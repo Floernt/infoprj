@@ -34,6 +34,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Après l'homologation](https://infoprj.be/dirigeants/apres-homologation/): Après l'homologation du plan de réorganisation : effets pour les créanciers, exécution, suivi par le tribunal, révocation, traitement des abandons.
 - [Votre responsabilité](https://infoprj.be/dirigeants/responsabilite-dirigeant/): Responsabilité du dirigeant en PRJ : activité sans issue (XX.227), faute grave (XX.225), aveu tardif, infractions pénales et conseils de prudence.
 - [Si la réorganisation échoue](https://infoprj.be/dirigeants/en-cas-echec/): Quand la réorganisation judiciaire échoue : fin du sursis, transfert sous autorité judiciaire, faillite silencieuse, aveu de faillite, dissolution.
+- [Plan de paiement ONSS](https://infoprj.be/dirigeants/plan-de-paiement-onss/): Plan de paiement amiable de l'ONSS : conditions, demande en ligne, délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.
 
 ## Je suis créancier
 
@@ -70,6 +71,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Grandes entreprises et classes](https://infoprj.be/comprendre/grandes-entreprises-classes/): PRJ des grandes entreprises : seuils et opt-in des PME (XX.83/1), classes de créanciers et de détenteurs de capital (XX.83/9), vote par classe (XX.83/14).
 - [Meilleur intérêt et cram-down](https://infoprj.be/comprendre/meilleur-interet-cram-down/): Critère du meilleur intérêt des créanciers, application forcée interclasse (cram-down, XX.83/18) et priorité absolue, avec un exemple chiffré simplifié.
 - [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84), sort des travailleurs, faillite silencieuse et dissolution : les issues quand la réorganisation échoue.
+- [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
 - [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public.
 
 ## Guides
