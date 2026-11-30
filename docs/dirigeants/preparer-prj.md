@@ -1,13 +1,12 @@
 ---
-description: Préparer une procédure de réorganisation judiciaire - Requête XX.41,
-  annexes, budget, liste des créanciers, choix PRJ publique ou privée, check-list
-  et erreurs fréquentes
+description: 'Préparer une réorganisation judiciaire : requête XX.41, annexes, budget,
+  liste des créanciers, choix PRJ publique ou privée, erreurs fréquentes.'
 keywords: requête réorganisation judiciaire, préparer PRJ, annexes requête PRJ, liste
   des créanciers PRJ, budget sursis, opt-in grandes entreprises, Regsol PRJ, erreurs
   PRJ
 public:
 - dirigeant
-updated: '2026-11-27'
+updated: '2026-11-30'
 ---
 # Préparer une procédure de réorganisation judiciaire
 

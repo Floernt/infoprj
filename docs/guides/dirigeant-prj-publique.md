@@ -1,16 +1,15 @@
 ---
-description: 'La PRJ publique pas à pas pour le dirigeant d''une PME : requête et annexes,
-  jugement d''ouverture, gestion pendant le sursis, information des créanciers, plan,
-  vote, homologation, exécution, et que faire si la procédure tourne mal.'
+description: 'La PRJ publique pas à pas pour le dirigeant d''une PME : requête, jugement
+  d''ouverture, sursis, plan, vote, homologation, exécution et échec.'
 keywords: PRJ publique étapes dirigeant, demander une réorganisation judiciaire, requête
-  PRJ annexes, jugement d'ouverture sursis, gérer l'entreprise pendant le sursis, déposer
-  le plan de réorganisation, vote double majorité, homologation du plan, exécution du
-  plan, fin anticipée PRJ, guide dirigeant
+  PRJ annexes, jugement d'ouverture sursis, gérer l'entreprise pendant le sursis,
+  déposer le plan de réorganisation, vote double majorité, homologation du plan, exécution
+  du plan, fin anticipée PRJ, guide dirigeant
 public:
 - dirigeant
 - chiffre
 date: '2027-01-05'
-updated: '2026-11-12'
+updated: '2026-11-30'
 ---
 # Dirigeant : la PRJ publique en huit étapes
 

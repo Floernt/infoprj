@@ -1,7 +1,7 @@
 ---
 description: 'Les acteurs de la réorganisation judiciaire : juge délégué, chambre
   des entreprises en difficulté, praticiens, administrateur provisoire, ministère
-  public, Regsol.'
+  public.'
 keywords: juge délégué réorganisation judiciaire, chambre des entreprises en difficulté,
   praticien de la réorganisation, mandataire de justice XX.30, administrateur provisoire
   XX.32 XX.49/1, médiateur d'entreprise XX.29/2, ministère public PRJ, praticien de
@@ -10,7 +10,7 @@ public:
 - dirigeant
 - creancier
 - chiffre
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Les acteurs de la réorganisation judiciaire
 

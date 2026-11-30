@@ -1,12 +1,11 @@
 ---
 description: 'Votre débiteur est en réorganisation judiciaire : publicité, effets
-  du sursis, montant de votre créance, contestation, cautions, compensation et contrats
-  en cours.'
+  du sursis, montant et contestation de votre créance, cautions, compensation, contrats.'
 keywords: débiteur en réorganisation judiciaire, sursis créancier, contester créance
   PRJ, caution réorganisation judiciaire, compensation sursis, contrats en cours XX.56
 public:
 - creancier
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Votre débiteur est en réorganisation judiciaire : ce qui change pour vous
 

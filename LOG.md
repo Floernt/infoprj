@@ -2,6 +2,14 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-11-30] seo | Corrections de l'audit SEO et GEO (François Hagege)
+
+- Site **absent de Google** au 30/11 (accueil « URL inconnue », aucun sitemap déclaré) : sitemap déclaré sur `sc-domain:infoprj.be`, lu le jour même (58 pages), indexation de l'accueil demandée.
+- `http://infoprj.be/` répond en 200 sans basculer en https : à régler par Florian (droits d'administrateur requis) : Settings > Pages > « Enforce HTTPS ».
+- `overrides/main.html` : titre `Titre · infoprj` au lieu de `Titre - La réorganisation judiciaire en Belgique` (45 signes de suffixe) ; pages de fond signées « Par Florian Ernotte, avocat » et balisées en JSON-LD `Article`, comme les notes.
+- 22 descriptions de pages de fond et de guides ramenées sous 160 signes (notes d'actualité non touchées).
+- Restent à décider (éditorial) : 21 titres de page de plus de 60 signes.
+
 ## [2026-11-27] feat | dossier de dépôt et note sur Cass. 22 octobre 2026 (C.25.0040.F)
 
 - Nouveau dossier `depot/` (contenu ignoré par Git, seul `depot/README.md` versionné) pour la matière première des actualités ; procédure « traiter le dépôt » dans CLAUDE.md. Même dispositif mis en place dans infofaillite.

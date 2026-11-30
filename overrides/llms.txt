@@ -25,25 +25,25 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Je dirige l'entreprise
 
-- [Je dirige une entreprise en difficulté : par où commencer ?](https://infoprj.be/dirigeants/): Dirigeant d'une entreprise en difficulté - Repérer les signaux, choisir entre accord, médiation, PRJ privée ou publique, préparer le dossier et protéger sa responsabilité
+- [Je dirige une entreprise en difficulté : par où commencer ?](https://infoprj.be/dirigeants/): Dirigeant d'une entreprise en difficulté : repérer les signaux, choisir entre accord, médiation, PRJ privée ou publique, préparer le dossier.
 - [Les signaux d'alarme](https://infoprj.be/dirigeants/signaux-alarme/): Signaux d'alarme d'une entreprise en difficulté - Indices financiers, opérationnels et humains, clignotants du tribunal et autodiagnostic pour le dirigeant
 - [Quelle voie choisir ?](https://infoprj.be/dirigeants/choisir-sa-voie/): Choisir la bonne procédure pour une entreprise en difficulté - Arbre de décision, comparaison accord, médiation, PRJ privée et publique, continuité ou cession
-- [Accord et médiation](https://infoprj.be/dirigeants/chambre-entreprises-difficulte/): Chambre des entreprises en difficulté - Convocation, examen à huis clos, accord avec les créanciers (XX.29/1) et médiation d'entreprise (XX.29/2) pour le dirigeant
-- [Préparer une PRJ](https://infoprj.be/dirigeants/preparer-prj/): Préparer une procédure de réorganisation judiciaire - Requête XX.41, annexes, budget, liste des créanciers, choix PRJ publique ou privée, check-list et erreurs fréquentes
-- [Rédiger le plan](https://infoprj.be/dirigeants/plan-reorganisation/): Rédiger un plan de réorganisation en PRJ - Contenu obligatoire XX.70/1, abattement de 80 % maximum, 24 mois pour les créanciers extraordinaires, 5 ans, budget crédible
-- [Après l'homologation](https://infoprj.be/dirigeants/apres-homologation/): Après l'homologation du plan de réorganisation - Effets pour les créanciers, exécution, suivi par le tribunal, révocation et traitement comptable et fiscal des abandons
-- [Votre responsabilité](https://infoprj.be/dirigeants/responsabilite-dirigeant/): Responsabilité du dirigeant d'une entreprise en PRJ - Activité sans issue XX.227, faute grave XX.225, aveu tardif, infractions pénales liées à la réorganisation et conseils de prudence
-- [Si la réorganisation échoue](https://infoprj.be/dirigeants/en-cas-echec/): Quand la réorganisation judiciaire échoue - Fin du sursis, transfert sous autorité judiciaire, faillite silencieuse, aveu de faillite et dissolution : les options du dirigeant
+- [Accord et médiation](https://infoprj.be/dirigeants/chambre-entreprises-difficulte/): Chambre des entreprises en difficulté : convocation, examen à huis clos, accord avec les créanciers (XX.29/1) et médiation d'entreprise (XX.29/2).
+- [Préparer une PRJ](https://infoprj.be/dirigeants/preparer-prj/): Préparer une réorganisation judiciaire : requête XX.41, annexes, budget, liste des créanciers, choix PRJ publique ou privée, erreurs fréquentes.
+- [Rédiger le plan](https://infoprj.be/dirigeants/plan-reorganisation/): Rédiger un plan de réorganisation : contenu obligatoire (XX.70/1), abattement de 80 % maximum, 24 mois pour les créanciers extraordinaires, 5 ans.
+- [Après l'homologation](https://infoprj.be/dirigeants/apres-homologation/): Après l'homologation du plan de réorganisation : effets pour les créanciers, exécution, suivi par le tribunal, révocation, traitement des abandons.
+- [Votre responsabilité](https://infoprj.be/dirigeants/responsabilite-dirigeant/): Responsabilité du dirigeant en PRJ : activité sans issue (XX.227), faute grave (XX.225), aveu tardif, infractions pénales et conseils de prudence.
+- [Si la réorganisation échoue](https://infoprj.be/dirigeants/en-cas-echec/): Quand la réorganisation judiciaire échoue : fin du sursis, transfert sous autorité judiciaire, faillite silencieuse, aveu de faillite, dissolution.
 
 ## Je suis créancier
 
 - [Je suis créancier d'une entreprise en réorganisation](https://infoprj.be/creanciers/): Créancier d'une entreprise en réorganisation judiciaire : sursis, montant de votre créance, vote du plan, recours et moyens d'action en droit belge.
-- [Votre débiteur est en PRJ](https://infoprj.be/creanciers/debiteur-en-prj/): Votre débiteur est en réorganisation judiciaire : publicité, effets du sursis, montant de votre créance, contestation, cautions, compensation et contrats en cours.
+- [Votre débiteur est en PRJ](https://infoprj.be/creanciers/debiteur-en-prj/): Votre débiteur est en réorganisation judiciaire : publicité, effets du sursis, montant et contestation de votre créance, cautions, compensation, contrats.
 - [Créanciers sursitaires](https://infoprj.be/creanciers/creanciers-sursitaires/): Créancier sursitaire ordinaire ou extraordinaire, ONSS et SPF Finances, dettes nées pendant la procédure et travailleurs dans une réorganisation judiciaire.
 - [Voter et contester le plan](https://infoprj.be/creanciers/vote-plan/): Créancier face au plan de réorganisation : consultation, observations, procuration, majorités de vote PME et par classes, homologation, refus et appel.
 - [Lever le sursis](https://infoprj.be/creanciers/lever-sursis/): Créancier : obtenir la levée du sursis à votre égard (XX.59/1), demander la fin anticipée de la réorganisation (XX.62) ou la révocation du plan (XX.83).
-- [Prendre l'initiative](https://infoprj.be/creanciers/initiative-creancier/): Créancier : demander une PRJ privée (XX.83/22), un praticien de la réorganisation, un administrateur provisoire ou un transfert sous autorité judiciaire (XX.84).
-- [Classes et cram-down](https://infoprj.be/creanciers/classes-cram-down/): Créancier dans le régime des classes : composition des classes, contestation, valorisation, application forcée interclasse, meilleur intérêt et priorité absolue.
+- [Prendre l'initiative](https://infoprj.be/creanciers/initiative-creancier/): Créancier : demander une PRJ privée (XX.83/22), un praticien de la réorganisation, un administrateur provisoire ou un transfert (XX.84).
+- [Classes et cram-down](https://infoprj.be/creanciers/classes-cram-down/): Créancier dans le régime des classes : composition, contestation, valorisation, application forcée interclasse, meilleur intérêt, priorité absolue.
 - [Repérer un débiteur fragile](https://infoprj.be/creanciers/signaux-creancier/): Repérer un client ou un emprunteur en difficulté : signaux d'alerte, protections contractuelles, suivi du risque et participation à un accord amiable.
 
 ## Professionnel du chiffre
@@ -55,7 +55,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Valoriser l'entreprise](https://infoprj.be/chiffre/valorisation-meilleur-interet/): Valeur de liquidation nette et valeur de continuité (DCF, plan d'affaires) dans le test du meilleur intérêt et la priorité absolue, avec un exemple chiffré.
 - [Plan d'affaires et trésorerie](https://infoprj.be/chiffre/plan-affaires-tresorerie/): Construire le budget de trésorerie joint à la requête en PRJ (art. XX.41) et le plan d'affaires qui soutient le plan de réorganisation (art. XX.70/1 et s.).
 - [Comptabilité et fiscalité](https://infoprj.be/chiffre/comptabilite-fiscalite-abandons/): Traitement comptable de l'abandon de créance après une PRJ, exonération temporaire et imposition étalée de l'article 48/1 CIR, conséquences pour le créancier.
-- [Check-list et responsabilité](https://infoprj.be/chiffre/checklist-responsabilite/): Check-list d'intervention du professionnel du chiffre face à l'entreprise en difficulté, responsabilité pénale, civile et déontologique, bonnes pratiques de documentation.
+- [Check-list et responsabilité](https://infoprj.be/chiffre/checklist-responsabilite/): Check-list du professionnel du chiffre face à l'entreprise en difficulté : responsabilité pénale, civile et déontologique, documentation du dossier.
 
 ## Comprendre la PRJ
 
@@ -63,19 +63,19 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Qu'est-ce qu'une PRJ ?](https://infoprj.be/comprendre/definition-prj/): Qu'est-ce qu'une réorganisation judiciaire (PRJ) en Belgique : objectif, entreprises concernées, condition de menace sur la continuité (art. XX.45 CDE).
 - [La boîte à outils du Livre XX](https://infoprj.be/comprendre/boite-a-outils/): Les outils du Livre XX CDE pour l'entreprise en difficulté : chambre, médiation, accords amiables, PRJ publique et privée, transfert, faillite.
 - [La réforme de 2023](https://infoprj.be/comprendre/reforme-2023/): Ce que la loi du 7 juin 2023 (directive 2019/1023) a changé dans la réorganisation judiciaire belge depuis le 1er septembre 2023.
-- [La PRJ publique](https://infoprj.be/comprendre/prj-publique/): La PRJ publique en Belgique : requête et annexes (XX.41), juge délégué, jugement d'ouverture (XX.46), publicité, calendrier, changement d'objectif et fin anticipée.
+- [La PRJ publique](https://infoprj.be/comprendre/prj-publique/): La PRJ publique en Belgique : requête et annexes (XX.41), juge délégué, jugement d'ouverture (XX.46), publicité, calendrier et fin anticipée.
 - [Le sursis](https://infoprj.be/comprendre/sursis/): Le sursis en réorganisation judiciaire : effets (XX.50 et ss.), durée de 4 mois prorogeable jusqu'à 12 mois, contrats en cours, exceptions, levée.
 - [La PRJ privée](https://infoprj.be/comprendre/prj-privee/): La PRJ privée (art. XX.83/22 à XX.83/41 CDE) : procédure confidentielle en deux phases, praticien de la réorganisation, sursis ciblé, homologation non publiée.
 - [Accord amiable et accord collectif](https://infoprj.be/comprendre/accord-amiable-collectif/): Accord amiable (XX.64) et plan collectif des PME en PRJ : contenu du plan, 20 % minimum, créanciers extraordinaires, 5 ans, double majorité, homologation.
 - [Grandes entreprises et classes](https://infoprj.be/comprendre/grandes-entreprises-classes/): PRJ des grandes entreprises : seuils et opt-in des PME (XX.83/1), classes de créanciers et de détenteurs de capital (XX.83/9), vote par classe (XX.83/14).
 - [Meilleur intérêt et cram-down](https://infoprj.be/comprendre/meilleur-interet-cram-down/): Critère du meilleur intérêt des créanciers, application forcée interclasse (cram-down, XX.83/18) et priorité absolue, avec un exemple chiffré simplifié.
-- [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84 et ss.), sort des travailleurs, faillite silencieuse (XX.97/1 à 97/6) et dissolution : les issues quand la réorganisation échoue.
-- [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public, Regsol.
+- [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84), sort des travailleurs, faillite silencieuse et dissolution : les issues quand la réorganisation échoue.
+- [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public.
 
 ## Guides
 
-- [Guides pas à pas](https://infoprj.be/guides/): Guides pas à pas sur la réorganisation judiciaire en Belgique : les procédures dans l'ordre où vous les vivrez, étape par étape, avec ce qu'il faut préparer à chaque moment.
-- [La PRJ privée en six étapes](https://infoprj.be/guides/prj-privee-six-etapes/): La PRJ privée pas à pas pour le dirigeant : requête, praticien de la réorganisation, négociation, sursis ciblé, accord amiable ou plan collectif, fin de la procédure ; ce qui reste confidentiel et ce qui ne l'est pas.
+- [Guides pas à pas](https://infoprj.be/guides/): Guides pas à pas sur la réorganisation judiciaire en Belgique : les procédures dans l'ordre où vous les vivrez, et ce qu'il faut préparer à chaque étape.
+- [La PRJ privée en six étapes](https://infoprj.be/guides/prj-privee-six-etapes/): La PRJ privée pas à pas : requête, praticien de la réorganisation, négociation, sursis ciblé, accord amiable ou plan collectif, confidentialité.
 
 ## Actualités
 
@@ -84,12 +84,12 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Questions fréquentes
 
-- [Questions fréquentes sur la réorganisation judiciaire](https://infoprj.be/faq/): Réorganisation judiciaire en Belgique - Les questions fréquentes des dirigeants, créanciers et professionnels du chiffre, avec des réponses fondées sur le Livre XX
+- [Questions fréquentes sur la réorganisation judiciaire](https://infoprj.be/faq/): Réorganisation judiciaire en Belgique : questions fréquentes des dirigeants, créanciers et professionnels du chiffre, réponses fondées sur le Livre XX.
 
 ## Pages utiles
 
 - [Les délais clés de la réorganisation judiciaire](https://infoprj.be/delais/): Tableau des délais clés de la réorganisation judiciaire en Belgique - Requête, sursis, contestation des créances, vote, homologation, appel, durée du plan
-- [La PRJ en chiffres](https://infoprj.be/chiffres/): La réorganisation judiciaire en chiffres - Nombre de PRJ en Belgique, taux de disparition à cinq ans, demandes au tribunal de l'entreprise de Liège, faillites 2025
+- [La PRJ en chiffres](https://infoprj.be/chiffres/): La réorganisation judiciaire en chiffres : nombre de PRJ en Belgique, disparition à cinq ans, demandes au tribunal de l'entreprise de Liège, faillites 2025.
 - [Glossaire de la réorganisation judiciaire](https://infoprj.be/glossaire/): Glossaire de la réorganisation judiciaire en Belgique - Définitions simples des termes du Livre XX (sursis, classes, cram-down, praticien, homologation)
 - [Ressources et organismes utiles](https://infoprj.be/ressources/): Ressources officielles et organismes utiles pour la réorganisation judiciaire en Belgique - Textes légaux, Regsol, tribunaux, ITAA, IRE, accompagnement
 - [À propos](https://infoprj.be/a-propos/): À propos d'infoprj.be - Guide de la réorganisation judiciaire en Belgique par Florian Ernotte, site frère d'infofaillite.be, fondé sur le Livre XX CDE
