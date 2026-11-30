@@ -70,7 +70,7 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 ---
 
-## Les étapes d'un rachat, côté repreneur { #etapes }
+## Comment se déroule un rachat, côté repreneur ? { #etapes }
 
 1. **Repérer** l'entreprise et la procédure : réorganisation avec transfert, ou faillite. Identifier le praticien ou le curateur.
 2. **Obtenir l'information** : liste des actifs, contrats en cours, personnel, chiffres. Le praticien transmet les informations prévues par la convention collective.
