@@ -6,6 +6,7 @@ keywords: échec réorganisation judiciaire, fin anticipée PRJ, plan rejeté, t
   aveu de faillite, dissolution déficitaire
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Si la réorganisation échoue

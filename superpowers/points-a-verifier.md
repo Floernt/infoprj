@@ -166,3 +166,8 @@ Point tranché à la lecture du texte : XX.83/14 n'exige, dans chaque classe, qu
 - actualites/2026-10-30-namur-application-forcee-interclasse.md — la note compte sept classes (cinq favorables) ; la requête en cassation n'en mentionne que cinq (classes 1 et 4 défavorables ; 2, 3 et 5 favorables). À confronter au jugement du 23 janvier 2024.
 - Même note — elle indique que le tribunal « requalifie en créanciers ordinaires » la classe des sous-traitants ; l'arrêt de cassation rapporte seulement que le premier juge a déclaré cette classe « irrégulière », tout en homologuant. À confronter au jugement.
 - Textes des art. XX.49, XX.68 et XX.83/11 repris de l'arrêt et de debiteur-en-prj.md ; la lecture de Justel par l'outil n'a pas atteint le Livre XX.
+
+## 30/11/2026 : note programmée du 3 décembre sur le plan de paiement du SPF Finances
+
+- `actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md` annonce un plan de **douze mois renouvelable**, accompagné le cas échéant d'une demande de **surséance indéfinie**. La page officielle du SPF Finances (« Planifier mes paiements », relevée le 30/11/2026) indique un plan de **huit mois au plus** à partir de l'échéance de la dette la plus récente, et **jusqu'à douze mois dans certains cas**, après évaluation des revenus et dépenses. Une présentation de l'administration du recouvrement (décembre 2025) indique que la surséance indéfinie n'existe plus depuis le 1er octobre 2025. À vérifier avant la parution du 3/12.
+- La nouvelle page `dirigeants/plan-de-paiement-onss.md` reprend les chiffres de la page officielle (8 mois, 12 dans certains cas) et ne mentionne pas la surséance.

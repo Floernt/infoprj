@@ -6,6 +6,7 @@ keywords: requête réorganisation judiciaire, préparer PRJ, annexes requête P
   PRJ
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Préparer une procédure de réorganisation judiciaire

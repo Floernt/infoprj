@@ -6,6 +6,7 @@ keywords: check-list insolvabilité ITAA, responsabilité expert-comptable faill
   civile comptable, documentation dossier
 public:
 - chiffre
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Check-list d'intervention et responsabilité

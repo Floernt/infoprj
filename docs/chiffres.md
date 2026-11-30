@@ -5,6 +5,7 @@ description: 'La réorganisation judiciaire en chiffres : nombre de PRJ en Belgi
 keywords: statistiques réorganisation judiciaire, nombre de PRJ belgique, taux de
   réussite PRJ, chiffres tribunal entreprise Liège, statistiques faillites Statbel
   2025, entreprises en difficulté chiffres
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # La PRJ en chiffres

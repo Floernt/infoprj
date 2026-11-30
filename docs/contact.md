@@ -3,6 +3,7 @@ description: Contacter infoprj.be - Poser une question sur la réorganisation ju
   en Belgique, signaler une imprécision, suggérer un sujet
 keywords: contact infoprj, question réorganisation judiciaire belgique, signaler erreur
   guide PRJ, contact Florian Ernotte
+published: '2026-10-30'
 updated: '2026-10-30'
 ---
 # Contact

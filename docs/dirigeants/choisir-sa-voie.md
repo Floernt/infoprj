@@ -7,6 +7,7 @@ keywords: choisir procédure entreprise en difficulté, PRJ privée ou publique,
   silencieuse, continuité
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-10-30'
 ---
 # Quelle voie choisir pour votre entreprise en difficulté ?

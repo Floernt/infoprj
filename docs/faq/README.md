@@ -6,6 +6,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
   transfert sous autorité judiciaire
 hide:
 - navigation
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Questions fréquentes sur la réorganisation judiciaire

@@ -8,6 +8,7 @@ public:
 - dirigeant
 - creancier
 - chiffre
+published: '2026-10-30'
 updated: '2026-11-27'
 ---
 # Grandes entreprises et classes de créanciers

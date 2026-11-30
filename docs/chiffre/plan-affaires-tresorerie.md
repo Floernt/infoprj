@@ -6,6 +6,7 @@ keywords: budget de trésorerie PRJ, plan d'affaires réorganisation judiciaire,
   requête PRJ
 public:
 - chiffre
+published: '2026-10-30'
 updated: '2026-10-30'
 ---
 # Plan d'affaires et budget de trésorerie

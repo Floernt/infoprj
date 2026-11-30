@@ -6,6 +6,7 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
   responsabilité dirigeant
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
