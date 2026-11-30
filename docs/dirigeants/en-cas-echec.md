@@ -1,11 +1,12 @@
 ---
-description: 'Quand la réorganisation judiciaire échoue : fin du sursis, transfert sous autorité judiciaire, faillite silencieuse, aveu de faillite, dissolution.'
+description: 'Quand la réorganisation judiciaire échoue : fin du sursis, transfert
+  sous autorité judiciaire, faillite silencieuse, aveu de faillite, dissolution.'
 keywords: échec réorganisation judiciaire, fin anticipée PRJ, plan rejeté, transfert
   sous autorité judiciaire, faillite silencieuse, préparation privée de faillite,
   aveu de faillite, dissolution déficitaire
 public:
 - dirigeant
-updated: '2026-11-12'
+updated: '2026-11-30'
 ---
 # Si la réorganisation échoue
 

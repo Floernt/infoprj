@@ -1,11 +1,12 @@
 ---
-description: 'Après l''homologation du plan de réorganisation : effets pour les créanciers, exécution, suivi par le tribunal, révocation, traitement des abandons.'
+description: 'Après l''homologation du plan de réorganisation : effets pour les créanciers,
+  exécution, suivi par le tribunal, révocation, traitement des abandons.'
 keywords: homologation plan réorganisation effets, exécution plan PRJ, révocation
   plan XX.83, créancier oublié plan, caution plan réorganisation, abandon de créance
   fiscalité, article 48/1 CIR
 public:
 - dirigeant
-updated: '2026-11-27'
+updated: '2026-11-30'
 ---
 # Après l'homologation : exécuter le plan sans faux pas
 

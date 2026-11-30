@@ -1,5 +1,6 @@
 ---
-description: 'Convoqué par la chambre des entreprises en difficulté : pourquoi, préparer l''audition à huis clos, questions du juge, suites possibles, rôle du comptable.'
+description: 'Convoqué par la chambre des entreprises en difficulté : pourquoi, préparer
+  l''audition à huis clos, questions du juge, suites possibles, rôle du comptable.'
 keywords: convocation chambre des entreprises en difficulté, audition huis clos tribunal
   de l'entreprise, juge rapporteur, que faire convocation tribunal entreprise, accord
   via la chambre, médiation d'entreprise, expert-comptable chambre, dirigeant
@@ -7,7 +8,7 @@ public:
 - dirigeant
 - chiffre
 date: '2027-02-02'
-updated: '2026-11-12'
+updated: '2026-11-30'
 ---
 # Convoqué par la chambre des entreprises en difficulté : les étapes
 
