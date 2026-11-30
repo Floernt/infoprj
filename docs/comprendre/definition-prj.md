@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-12'
+updated: '2026-11-30'
 ---
 # Qu'est-ce qu'une procédure de réorganisation judiciaire ?
 

@@ -6,7 +6,7 @@ keywords: délais réorganisation judiciaire, durée sursis PRJ, prorogation sur
   jours, délai contestation créance PRJ, délai appel homologation, durée plan 5 ans,
   faillite silencieuse 30 jours
 published: '2026-10-30'
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Les délais clés de la réorganisation judiciaire
 

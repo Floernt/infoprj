@@ -8,7 +8,7 @@ keywords: sonnette d'alarme 5:153 CSA, procédure d'alarme 7:228 SA, continuité
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Continuité d'exploitation et sonnette d'alarme
 

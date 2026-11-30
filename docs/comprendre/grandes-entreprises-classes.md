@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-27'
+updated: '2026-11-30'
 ---
 # Grandes entreprises et classes de créanciers
 

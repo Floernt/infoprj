@@ -13,7 +13,7 @@ published: '2026-11-30'
 En Belgique, on rachète une entreprise en difficulté de deux façons : dans une **réorganisation judiciaire**, par un **transfert sous autorité de justice** organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, en achetant des actifs au curateur. Dans les deux cas, le repreneur achète **des actifs, pas la société** : il ne reprend pas ses dettes, sauf celles des contrats qu'il choisit de reprendre. Dans le transfert, la vente est **purgeante** (article XX.92) et l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87). Le repreneur choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles.
 
 !!! note "Information générale"
-    Cette page s'adresse au candidat repreneur. Le déroulement côté entreprise cédante est décrit dans [le guide du transfert sous autorité de justice](../guides/transfert-sous-autorite-de-justice.md).
+    Cette page s'adresse au candidat repreneur. Le déroulement côté entreprise cédante est décrit dans [transfert et autres issues](transfert-alternatives.md#taj).
 
 ---
 
@@ -97,7 +97,6 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 ## Pour aller plus loin
 
-- [Le transfert sous autorité de justice en sept étapes](../guides/transfert-sous-autorite-de-justice.md)
 - [Transfert et autres issues](transfert-alternatives.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 - [Qu'est-ce qu'une PRJ ?](definition-prj.md)

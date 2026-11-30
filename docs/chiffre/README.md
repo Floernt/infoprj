@@ -7,7 +7,7 @@ keywords: expert-comptable entreprise en difficulté, réviseur PRJ, devoir d'al
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-12'
+updated: '2026-11-30'
 ---
 # Professionnel du chiffre : votre rôle face à l'entreprise en difficulté
 

@@ -489,6 +489,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
     },
     {
       "@type": "Question",
+      "@id": "https://infoprj.be/faq/#plan-de-paiement-onss",
+      "name": "Peut-on obtenir un plan de paiement de l'ONSS avant d'envisager une PRJ ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'ONSS peut accorder amiablement des termes et délais à ses débiteurs, avant de les citer en justice ou de procéder par voie de contrainte (article 40 de la loi du 27 juin 1969). La demande se fait en ligne, porte sur toute la dette échue, et l'ONSS annonce une réponse dans les dix jours ouvrables. La majoration de 10 % et les intérêts de retard restent dus. Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers pressent, les outils du Livre XX prennent le relais : accord devant la chambre des entreprises en difficulté, médiation, réorganisation judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
       "@id": "https://infoprj.be/faq/#conditions-ouverture",
       "name": "À quelles conditions une PRJ publique est-elle ouverte ?",
       "acceptedAnswer": {
@@ -755,6 +764,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "C'est la préparation privée d'une faillite, instaurée par la loi du 7 juin 2023 (articles XX.97/1 à XX.97/6 du CDE). Le débiteur qui estime être en état de faillite demande au tribunal, à huis clos, de préparer la cession de tout ou partie de ses actifs et activités avant le prononcé de la faillite. Il doit montrer que cette préparation facilite la liquidation, maximise le paiement des créanciers et préserve l'emploi autant que possible. Le tribunal désigne un « curateur potentiel » et un « juge-commissaire potentiel » pour trente jours au plus, prorogeables une fois de trente jours. Le curateur potentiel représente l'intérêt des créanciers ; si la faillite est prononcée, il devient en principe le curateur. Ce n'est plus une réorganisation : l'entreprise disparaît, seule l'activité cédée peut survivre."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#racheter-entreprise-en-difficulte",
+      "name": "Comment racheter l'activité d'une entreprise en réorganisation judiciaire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Par un transfert sous autorité de justice : le praticien de la liquidation désigné par le tribunal sollicite des offres et fixe un délai ultime. L'offre doit au moins égaler la valeur de réalisation forcée estimée des actifs (article XX.87, § 1er, du CDE). Le repreneur achète des actifs, pas la société : la vente est purgeante et les droits des créanciers sont reportés sur le prix (article XX.92). Il choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles (article XX.86, § 3)."
       }
     }
   ]

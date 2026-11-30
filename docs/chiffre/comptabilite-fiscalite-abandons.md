@@ -7,7 +7,7 @@ keywords: abandon de créance PRJ comptabilisation, produit non récurrent abatt
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Comptabilité et fiscalité des abandons de créances
 

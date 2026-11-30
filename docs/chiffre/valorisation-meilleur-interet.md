@@ -7,7 +7,7 @@ keywords: valorisation entreprise PRJ, meilleur intérêt des créanciers, best 
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-27'
+updated: '2026-11-30'
 ---
 # Valoriser l'entreprise : meilleur intérêt et priorité absolue
 

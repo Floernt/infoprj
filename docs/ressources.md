@@ -5,7 +5,7 @@ keywords: ressources réorganisation judiciaire, Regsol, Livre XX Code de droit 
   texte, directive 2019/1023, chambre des entreprises en difficulté, ITAA, IRE, aide
   entreprises en difficulté
 published: '2026-10-30'
-updated: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Ressources et organismes utiles
 
