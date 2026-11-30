@@ -2,6 +2,16 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-11-30] seo | Deux pages de fond, FAQ, datePublished (François Hagege)
+
+- Sujets choisis au Planificateur Google Ads (Belgique, 30/11) : « plan de paiement onss » et « plan de paiement spf finances » 100 à 1 000 recherches par mois (difficulté Ubersuggest 5), « prj belgique » 100 à 1 000, rachat et reprise d'entreprise en difficulté ou en faillite 10 à 100 chacune.
+- `dirigeants/plan-de-paiement-onss.md` : loi du 27 juin 1969, art. 40 ; lignes directrices de l'ONSS (dette échue entière, mensualités fixes, majorations et intérêts compris, réponse sous dix jours ouvrables) ; SPF Finances d'après sa page officielle (8 mois, 12 dans certains cas) ; renvoi vers les outils du Livre XX.
+- `comprendre/racheter-une-entreprise-en-difficulte.md` : côté repreneur ; CDE XX.85, XX.86, XX.87 (prix plancher, contrats repris, anciens dirigeants), XX.89, XX.90, XX.91, XX.92 (vente purgeante) ; ONSS art. 41quinquies et son exclusion des cessions par curateur. Pas de lien vers le guide du transfert, programmé au 02/03/2027.
+- `comprendre/definition-prj.md` : titre SEO « PRJ en Belgique : la réorganisation judiciaire expliquée ».
+- FAQ : `plan-de-paiement-onss` et `racheter-entreprise-en-difficulte` (37 questions).
+- Gabarit : `datePublished` (nouvelle clé `published`, date du premier commit, posée sur 45 pages de fond) et `sameAs` florianernotte.be dans le JSON-LD `Article`. Effet de bord : « Mise à jour le » passe au 30/11 sur ces pages.
+- ⚠️ Point à vérifier (superpowers/points-a-verifier.md) : la note du 3/12 sur le SPF Finances (12 mois renouvelable, surséance indéfinie) diffère de la page officielle du SPF.
+
 ## [2026-11-30] seo | Corrections de l'audit SEO et GEO (François Hagege)
 
 - Site **absent de Google** au 30/11 (accueil « URL inconnue », aucun sitemap déclaré) : sitemap déclaré sur `sc-domain:infoprj.be`, lu le jour même (58 pages), indexation de l'accueil demandée.
