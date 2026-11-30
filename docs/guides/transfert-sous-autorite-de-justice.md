@@ -1,7 +1,5 @@
 ---
-description: 'Le transfert sous autorité de justice pas à pas : qui le demande, le praticien
-  de la liquidation, les offres et le prix, le sort des travailleurs, l''autorisation
-  du tribunal, la répartition du prix et la fin de la société.'
+description: 'Le transfert sous autorité de justice pas à pas : demande, praticien de la liquidation, offres et prix, travailleurs, autorisation, répartition du prix.'
 keywords: transfert sous autorité de justice étapes, transfert sous autorité judiciaire
   mode d'emploi, TAJ, praticien de la liquidation, offre de reprise, candidat repreneur,
   travailleurs repris, répartition du prix, liquidation de la société, guide

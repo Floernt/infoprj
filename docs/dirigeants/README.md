@@ -1,7 +1,5 @@
 ---
-description: Dirigeant d'une entreprise en difficulté - Repérer les signaux, choisir
-  entre accord, médiation, PRJ privée ou publique, préparer le dossier et protéger
-  sa responsabilité
+description: 'Dirigeant d''une entreprise en difficulté : repérer les signaux, choisir entre accord, médiation, PRJ privée ou publique, préparer le dossier.'
 keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation judiciaire
   dirigeant, chambre des entreprises en difficulté, sursis, plan de réorganisation,
   responsabilité dirigeant

@@ -1,6 +1,5 @@
 ---
-description: 'Créancier dans le régime des classes : composition des classes, contestation,
-  valorisation, application forcée interclasse, meilleur intérêt et priorité absolue.'
+description: 'Créancier dans le régime des classes : composition, contestation, valorisation, application forcée interclasse, meilleur intérêt, priorité absolue.'
 keywords: classes de créanciers belgique, cram-down créancier, application forcée
   interclasse XX.83/18, meilleur intérêt des créanciers, priorité absolue, XX.83/17
   valeur entreprise

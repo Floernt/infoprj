@@ -1,7 +1,5 @@
 ---
-description: 'La PRJ privée pas à pas pour le dirigeant : requête, praticien de la
-  réorganisation, négociation, sursis ciblé, accord amiable ou plan collectif, fin
-  de la procédure ; ce qui reste confidentiel et ce qui ne l''est pas.'
+description: 'La PRJ privée pas à pas : requête, praticien de la réorganisation, négociation, sursis ciblé, accord amiable ou plan collectif, confidentialité.'
 keywords: PRJ privée étapes, réorganisation judiciaire privée mode d'emploi, requête
   praticien de la réorganisation, sursis ciblé, accord amiable, plan collectif, confidentialité
   PRJ privée, dirigeant

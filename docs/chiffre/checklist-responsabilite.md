@@ -1,7 +1,5 @@
 ---
-description: Check-list d'intervention du professionnel du chiffre face à l'entreprise
-  en difficulté, responsabilité pénale, civile et déontologique, bonnes pratiques
-  de documentation.
+description: 'Check-list du professionnel du chiffre face à l''entreprise en difficulté : responsabilité pénale, civile et déontologique, documentation du dossier.'
 keywords: check-list insolvabilité ITAA, responsabilité expert-comptable faillite,
   complicité infraction réorganisation judiciaire, nouveau Code pénal 494, responsabilité
   civile comptable, documentation dossier

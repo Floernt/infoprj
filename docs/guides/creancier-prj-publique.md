@@ -1,7 +1,5 @@
 ---
-description: 'Créancier d''une PME en PRJ publique, pas à pas : apprendre l''ouverture,
-  vérifier et contester sa créance, traverser le sursis, lire le plan, voter, faire
-  appel, suivre l''exécution et demander la révocation.'
+description: 'Créancier d''une PME en PRJ publique, pas à pas : contester sa créance, traverser le sursis, lire le plan, voter, faire appel, suivre l''exécution.'
 keywords: créancier PRJ publique étapes, débiteur en réorganisation judiciaire que
   faire, contester sa créance PRJ, vote du plan créancier, procuration vote plan,
   appel homologation créancier, révocation du plan, guide créancier

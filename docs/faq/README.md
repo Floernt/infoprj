@@ -1,7 +1,5 @@
 ---
-description: Réorganisation judiciaire en Belgique - Les questions fréquentes des
-  dirigeants, créanciers et professionnels du chiffre, avec des réponses fondées sur
-  le Livre XX
+description: 'Réorganisation judiciaire en Belgique : questions fréquentes des dirigeants, créanciers et professionnels du chiffre, réponses fondées sur le Livre XX.'
 keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, sursis
   PRJ, plan de réorganisation vote, PRJ privée, créancier sursitaire, alerte expert-comptable,
   transfert sous autorité judiciaire
