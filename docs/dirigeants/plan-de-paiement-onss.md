@@ -10,7 +10,7 @@ public:
 updated: '2026-11-30'
 published: '2026-11-30'
 ---
-# Plan de paiement ONSS : étaler les cotisations sociales de votre entreprise
+# Plan de paiement ONSS : étaler les cotisations sociales de votre entreprise
 
 Un employeur qui ne peut pas payer ses cotisations sociales à temps peut demander à l'ONSS un **plan de paiement amiable**. La loi permet à l'ONSS d'accorder « amiablement des termes et délais à ses débiteurs », **avant** de les citer en justice ou de procéder par voie de contrainte (article 40 de la loi du 27 juin 1969). La demande se fait en ligne ; l'ONSS annonce une réponse dans les dix jours ouvrables. Le plan doit couvrir **toute la dette échue**, et il ne supprime ni la majoration de 10 % ni les intérêts de retard. S'il n'est pas respecté, l'ONSS recouvre la dette par contrainte.
 
