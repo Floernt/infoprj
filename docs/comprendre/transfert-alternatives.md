@@ -9,6 +9,7 @@ public:
 - dirigeant
 - creancier
 - chiffre
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Transfert et autres issues

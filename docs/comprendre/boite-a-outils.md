@@ -9,7 +9,8 @@ public:
 - dirigeant
 - creancier
 - chiffre
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # La boîte à outils du Livre XX
 

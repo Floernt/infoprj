@@ -8,6 +8,7 @@ public:
 - dirigeant
 - creancier
 - chiffre
+published: '2026-11-11'
 updated: '2026-11-30'
 ---
 # Guides pas à pas

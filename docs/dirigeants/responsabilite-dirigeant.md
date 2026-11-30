@@ -6,6 +6,7 @@ keywords: responsabilité dirigeant réorganisation judiciaire, XX.227 activité
   article 494 nouveau Code pénal, administrateur provisoire XX.49/1
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Votre responsabilité de dirigeant pendant et après une réorganisation

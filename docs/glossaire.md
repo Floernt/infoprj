@@ -4,7 +4,8 @@ description: Glossaire de la réorganisation judiciaire en Belgique - Définitio
 keywords: glossaire réorganisation judiciaire, termes PRJ belgique, définitions sursis,
   créancier sursitaire, cram-down, praticien de la réorganisation, homologation plan,
   vocabulaire Livre XX
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Glossaire de la réorganisation judiciaire
 

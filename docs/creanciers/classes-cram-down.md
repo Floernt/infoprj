@@ -6,6 +6,7 @@ keywords: classes de créanciers belgique, cram-down créancier, application for
   valeur entreprise
 public:
 - creancier
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Classes de créanciers et cram-down : vos droits

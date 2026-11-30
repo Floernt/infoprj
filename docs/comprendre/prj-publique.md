@@ -8,6 +8,7 @@ public:
 - dirigeant
 - creancier
 - chiffre
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # La PRJ publique : de la requête à la clôture

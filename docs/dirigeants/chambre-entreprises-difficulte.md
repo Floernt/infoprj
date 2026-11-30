@@ -6,6 +6,7 @@ keywords: chambre des entreprises en difficulté, convocation chambre entreprise
   plan de paiement ONSS TVA
 public:
 - dirigeant
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # La chambre des entreprises en difficulté : accord et médiation

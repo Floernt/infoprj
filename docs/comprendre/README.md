@@ -8,7 +8,8 @@ public:
 - dirigeant
 - creancier
 - chiffre
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Comprendre la procédure de réorganisation judiciaire
 
@@ -27,6 +28,7 @@ Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créan
 [**Grandes entreprises et classes** Seuils, opt-in des PME, constitution des classes et vote.](grandes-entreprises-classes.md){ .ifa-subtile }
 [**Meilleur intérêt et cram-down** Le contrôle du tribunal face aux créanciers dissidents, exemple chiffré.](meilleur-interet-cram-down.md){ .ifa-subtile }
 [**Transfert et autres issues** Transfert sous autorité de justice, faillite silencieuse et dissolution.](transfert-alternatives.md){ .ifa-subtile }
+[**Racheter une entreprise en difficulté** Transfert ou faillite : offre, prix minimum, dettes, travailleurs.](racheter-une-entreprise-en-difficulte.md){ .ifa-subtile }
 [**Les acteurs** Juge délégué, chambre, praticiens, administrateur provisoire, ministère public, Regsol.](acteurs.md){ .ifa-subtile }
 </div>
 

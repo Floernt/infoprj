@@ -6,7 +6,8 @@ keywords: chambre des entreprises en difficulté expert-comptable, article XX.25
   secret professionnel
 public:
 - chiffre
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Face à la chambre des entreprises en difficulté
 

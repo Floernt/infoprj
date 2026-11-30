@@ -8,7 +8,8 @@ public:
 - dirigeant
 - creancier
 - chiffre
-updated: '2026-11-27'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # La réforme de 2023 : ce qui a changé
 

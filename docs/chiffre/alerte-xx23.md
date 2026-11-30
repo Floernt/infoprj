@@ -6,7 +6,8 @@ keywords: article XX.23 CDE, devoir d'alerte expert-comptable, faits graves et c
   pénal
 public:
 - chiffre
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Le devoir d'alerte de l'article XX.23, § 3
 

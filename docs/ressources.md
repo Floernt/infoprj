@@ -4,7 +4,8 @@ description: Ressources officielles et organismes utiles pour la réorganisation
 keywords: ressources réorganisation judiciaire, Regsol, Livre XX Code de droit économique
   texte, directive 2019/1023, chambre des entreprises en difficulté, ITAA, IRE, aide
   entreprises en difficulté
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Ressources et organismes utiles
 

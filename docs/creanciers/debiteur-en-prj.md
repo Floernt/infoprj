@@ -5,6 +5,7 @@ keywords: débiteur en réorganisation judiciaire, sursis créancier, contester 
   PRJ, caution réorganisation judiciaire, compensation sursis, contrats en cours XX.56
 public:
 - creancier
+published: '2026-10-30'
 updated: '2026-11-30'
 ---
 # Votre débiteur est en réorganisation judiciaire : ce qui change pour vous

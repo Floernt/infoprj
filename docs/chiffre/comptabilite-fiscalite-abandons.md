@@ -6,7 +6,8 @@ keywords: abandon de créance PRJ comptabilisation, produit non récurrent abatt
   TVA créance irrécouvrable
 public:
 - chiffre
-updated: '2026-10-30'
+published: '2026-10-30'
+updated: '2026-11-30'
 ---
 # Comptabilité et fiscalité des abandons de créances
 
