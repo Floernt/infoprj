@@ -69,6 +69,17 @@ Cet accord peut être homologué par le président du tribunal, sur requête con
 
 </details>
 
+<details class="ifa-faq" id="plan-de-paiement-onss" data-profils="dirigeant chiffre" markdown>
+<summary>Peut-on obtenir un plan de paiement de l'ONSS avant d'envisager une PRJ ?</summary>
+
+Oui. L'ONSS peut accorder amiablement des termes et délais à ses débiteurs, avant de les citer en justice ou de procéder par voie de contrainte (article 40 de la loi du 27 juin 1969). La demande se fait en ligne, porte sur toute la dette échue, et l'ONSS annonce une réponse dans les dix jours ouvrables. La majoration de 10 % et les intérêts de retard restent dus.
+
+Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers pressent, les outils du Livre XX prennent le relais : accord devant la chambre des entreprises en difficulté, médiation, réorganisation judiciaire.
+
+[Pour aller plus loin : le plan de paiement ONSS](../dirigeants/plan-de-paiement-onss.md){ .ifa-more }
+
+</details>
+
 ## L'ouverture { #ouverture }
 
 <details class="ifa-faq" id="conditions-ouverture" data-profils="dirigeant creancier chiffre" markdown>
@@ -410,6 +421,15 @@ C'est la préparation privée d'une faillite, instaurée par la loi du 7 juin 20
 Le tribunal désigne un « curateur potentiel » et un « juge-commissaire potentiel » pour trente jours au plus, prorogeables une fois de trente jours. Le curateur potentiel représente l'intérêt des créanciers ; si la faillite est prononcée, il devient en principe le curateur. Ce n'est plus une réorganisation : l'entreprise disparaît, seule l'activité cédée peut survivre.
 
 [Pour aller plus loin : transfert et autres issues](../comprendre/transfert-alternatives.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="racheter-entreprise-en-difficulte" data-profils="dirigeant creancier chiffre" markdown>
+<summary>Comment racheter l'activité d'une entreprise en réorganisation judiciaire ?</summary>
+
+Par un transfert sous autorité de justice : le praticien de la liquidation désigné par le tribunal sollicite des offres et fixe un délai ultime. L'offre doit au moins égaler la valeur de réalisation forcée estimée des actifs (article XX.87, § 1er, du CDE). Le repreneur achète des actifs, pas la société : la vente est purgeante et les droits des créanciers sont reportés sur le prix (article XX.92). Il choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles (article XX.86, § 3).
+
+[Pour aller plus loin : racheter une entreprise en difficulté](../comprendre/racheter-une-entreprise-en-difficulte.md){ .ifa-more }
 
 </details>
 

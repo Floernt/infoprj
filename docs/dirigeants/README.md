@@ -65,6 +65,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Votre responsabilité** Ce que vous risquez personnellement et comment vous prémunir.](responsabilite-dirigeant.md){ .ifa-subtile }
 [**Si la réorganisation échoue** Transfert sous autorité judiciaire, faillite silencieuse, aveu, dissolution.](en-cas-echec.md){ .ifa-subtile }
 [**Guide : le transfert sous autorité de justice** Céder l'activité à un repreneur, étape par étape.](../guides/transfert-sous-autorite-de-justice.md){ .ifa-subtile }
+[**Plan de paiement ONSS** Étaler les cotisations sociales avant toute contrainte : conditions et demande.](plan-de-paiement-onss.md){ .ifa-subtile }
 </div>
 
 ---

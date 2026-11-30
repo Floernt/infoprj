@@ -1,4 +1,5 @@
 ---
+title: 'PRJ en Belgique : la réorganisation judiciaire expliquée'
 description: 'Qu''est-ce qu''une réorganisation judiciaire (PRJ) en Belgique : objectif,
   entreprises concernées, condition de menace sur la continuité (art. XX.45 CDE).'
 keywords: définition réorganisation judiciaire, PRJ belgique, article XX.45 CDE, continuité

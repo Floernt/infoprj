@@ -62,6 +62,7 @@ nav = [
     { "Après l'homologation" = "dirigeants/apres-homologation.md" },
     { "Votre responsabilité" = "dirigeants/responsabilite-dirigeant.md" },
     { "Si la réorganisation échoue" = "dirigeants/en-cas-echec.md" },
+    { "Plan de paiement ONSS" = "dirigeants/plan-de-paiement-onss.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",
@@ -95,6 +96,7 @@ nav = [
     { "Grandes entreprises et classes" = "comprendre/grandes-entreprises-classes.md" },
     { "Meilleur intérêt et cram-down" = "comprendre/meilleur-interet-cram-down.md" },
     { "Transfert et autres issues" = "comprendre/transfert-alternatives.md" },
+    { "Racheter une entreprise" = "comprendre/racheter-une-entreprise-en-difficulte.md" },
     { "Les acteurs" = "comprendre/acteurs.md" },
   ] },
   { "Guides" = [
