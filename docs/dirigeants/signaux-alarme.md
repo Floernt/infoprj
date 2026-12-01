@@ -7,7 +7,7 @@ keywords: signaux alarme entreprise, entreprise en difficulté indices, clignota
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-01'
 ---
 # Les signaux d'alarme : reconnaître à temps une entreprise en difficulté
 
@@ -91,7 +91,7 @@ Une telle lettre ne sanctionne rien ; elle signale un risque qu'il faut prendre 
 Répondez honnêtement. Une ou deux réponses défavorables ne signifient pas que l'entreprise est perdue ; à partir de trois ou quatre, il est temps d'en parler avec votre comptable ou un avocat.
 
 1. Pouvez-vous payer toutes les dettes qui viennent à échéance dans les trois prochains mois sans nouveau crédit ?
-2. Êtes-vous à jour de l'ONSS, de la TVA et du précompte professionnel ? Si non, depuis combien de trimestres ?
+2. Êtes-vous à jour de l'ONSS, de la TVA et du précompte professionnel ? Si non, depuis combien de trimestres ? Un [plan de paiement ONSS](plan-de-paiement-onss.md) ou un [plan de paiement SPF Finances](plan-de-paiement-spf-finances.md) demandé tôt évite que le retard ne s'installe.
 3. Disposez-vous d'une situation comptable de moins de trois mois et d'un budget de trésorerie à douze mois ?
 4. Votre marge brute couvre-t-elle vos charges fixes, hors éléments exceptionnels ?
 5. Avez-vous perdu, ou risquez-vous de perdre, un client ou un contrat qui représente une part importante de votre chiffre d'affaires ?

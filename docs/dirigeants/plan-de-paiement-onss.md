@@ -1,13 +1,14 @@
 ---
 title: Plan de paiement ONSS pour l'employeur en difficulté
-description: 'Plan de paiement amiable de l''ONSS : conditions, demande en ligne, délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.'
+description: 'Plan de paiement amiable de l''ONSS : conditions, demande en ligne,
+  délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.'
 keywords: plan de paiement onss, plan d'apurement onss, plan de paiement amiable onss,
   dettes onss entreprise, cotisations sociales impayées employeur, étalement dettes
-  onss, plan de paiement spf finances
+  onss
 public:
 - dirigeant
 - chiffre
-updated: '2026-11-30'
+updated: '2026-12-01'
 published: '2026-11-30'
 ---
 # Plan de paiement ONSS : étaler les cotisations sociales de votre entreprise
@@ -26,7 +27,7 @@ Tout **employeur** qui doit des cotisations de sécurité sociale à l'ONSS : co
 Deux situations ne relèvent pas de ce plan :
 
 - **l'indépendant pour ses propres cotisations sociales** : elles sont dues à sa caisse d'assurances sociales, pas à l'ONSS, et c'est à elle qu'il faut s'adresser ;
-- **les dettes fiscales** (TVA, précompte professionnel, impôt des sociétés) : elles relèvent du SPF Finances, qui a son propre plan de paiement (voir plus bas).
+- **les dettes fiscales** (TVA, précompte professionnel, impôt des sociétés) : elles relèvent du SPF Finances, qui a son propre [plan de paiement](plan-de-paiement-spf-finances.md).
 
 ---
 
@@ -69,7 +70,7 @@ Pour toute question, le service Recouvrement amiable de l'ONSS est joignable les
 
 ## Et les dettes envers le SPF Finances ? { #spf-finances }
 
-Le SPF Finances a son propre dispositif. Sa page d'information indique qu'un plan de paiement peut être demandé via MyMinfin pour une échéance de **huit mois au plus**, et qu'un plan jusqu'à **douze mois** peut être envisagé dans certains cas, après examen de vos revenus et dépenses. L'ancien règlement administratif de dettes a été supprimé au 1er octobre 2025.
+Le SPF Finances a son propre dispositif. Sa page d'information indique qu'un plan de paiement peut être demandé via MyMinfin pour une échéance de **huit mois au plus**, et qu'un plan jusqu'à **douze mois** peut être envisagé dans certains cas, après examen de vos revenus et dépenses. L'ancien règlement administratif de dettes a été supprimé au 1er octobre 2025. Conditions, coût et suites possibles : voir [Plan de paiement SPF Finances](plan-de-paiement-spf-finances.md).
 
 Quand les dettes sociales et fiscales s'accumulent, deux plans séparés et courts suffisent rarement. C'est le signe qu'il faut regarder les outils du Livre XX.
 

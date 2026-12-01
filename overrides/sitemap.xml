@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/apres-homologation/</loc>
@@ -206,7 +206,11 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/plan-de-paiement-onss/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/dirigeants/plan-de-paiement-spf-finances/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/plan-reorganisation/</loc>
@@ -218,15 +222,15 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/responsabilite-dirigeant/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/signaux-alarme/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/faq/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/glossaire/</loc>
@@ -234,6 +238,10 @@
   </url>
   <url>
     <loc>https://infoprj.be/guides/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/guides/creancier-prj-publique/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>

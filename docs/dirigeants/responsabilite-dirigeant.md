@@ -7,7 +7,7 @@ keywords: responsabilité dirigeant réorganisation judiciaire, XX.227 activité
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-01'
 ---
 # Votre responsabilité de dirigeant pendant et après une réorganisation
 
@@ -40,7 +40,7 @@ C'est l'action la plus directement liée à la réorganisation. Le tribunal rech
 
 **Les cotisations sociales en cas de faillites successives (art. XX.226).** Le dirigeant impliqué dans au moins deux faillites ou liquidations ayant laissé des dettes ONSS au cours des cinq années précédentes peut être tenu de tout ou partie des cotisations dues, sans qu'une faute doive être prouvée.
 
-**Le précompte professionnel et la TVA.** Le Code des impôts sur les revenus (art. 442quater) et le Code de la TVA (art. 93undecies C) organisent la responsabilité solidaire des dirigeants en cas de non-paiement résultant d'une faute de gestion, présumée en cas de manquements répétés. Cette présomption ne joue pas lorsque le non-paiement résulte de difficultés financières ayant donné lieu à l'ouverture d'une procédure de réorganisation judiciaire ou de faillite : l'administration doit alors prouver la faute. Une PRJ ouverte à temps a donc aussi un effet protecteur sur ce terrain.
+**Le précompte professionnel et la TVA.** L'article 51 du Code du recouvrement amiable et forcé des créances fiscales et non fiscales (anciennement art. 442quater CIR 92 et 93undecies C du Code de la TVA, avant le 1er janvier 2020) organise la responsabilité solidaire des dirigeants en cas de non-paiement résultant d'une faute de gestion, présumée en cas de manquements répétés. Cette présomption ne joue pas lorsque le non-paiement résulte de difficultés financières ayant donné lieu à l'ouverture d'une procédure de réorganisation judiciaire ou de faillite : l'administration doit alors prouver la faute. Une PRJ ouverte à temps a donc aussi un effet protecteur sur ce terrain.
 
 Ces responsabilités sont plafonnées par l'article 2:57 du Code des sociétés et des associations pour certaines d'entre elles, mais pas en cas de faute grave, d'intention frauduleuse, ni pour le précompte, la TVA ou l'article XX.226.
 

@@ -2,6 +2,13 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-01] seo | Page de fond : plan de paiement SPF Finances (François Hagege)
+
+- Sujet choisi sur données (01/12, Belgique) : « plan de paiement spf finances » 170 recherches par mois (Planificateur Google Ads, compte à dépense active, volume exact ; Ubersuggest 170, difficulté 5), « plan de paiement » 170, « demander un plan de paiement » 20, « plan de paiement tva » 20 ; Trends BE stable et en hausse depuis août 2026. Première page de Google : pages du SPF Finances et du SPW, un seul site indépendant (orienté particuliers) ; aucune page sur l'angle entreprise.
+- `dirigeants/plan-de-paiement-spf-finances.md` : conditions du plan de 8 mois sans examen et de 12 mois après examen, dette sans avis de paiement exclue, intérêts maintenus (4 % pour les impôts), demande MyMinfin ou Team Recouvrement, Service de conciliation fiscale ; plan renouvelable et surséance indéfinie (pages particuliers du SPF) ; suites Livre XX (XX.29/1, XX.29/2, PRJ, XX.75/1, XX.23) ; responsabilité du dirigeant (art. 51 CRAF). Sources : pages du SPF Finances relevées le 01/12/2026.
+- Maillage : nav (Je dirige l'entreprise), tuile de la rubrique, FAQ `plan-de-paiement-spf-finances` (38 questions), liens depuis `plan-de-paiement-onss` et `signaux-alarme`.
+- `dirigeants/responsabilite-dirigeant.md` : renvoi corrigé vers l'article 51 du CRAF (les art. 442quater CIR 92 et 93undecies C TVA sont l'ancienne numérotation, avant le 1er janvier 2020), aligné sur infofaillite.
+
 ## [2026-11-30] seo | Deux pages de fond, FAQ, datePublished (François Hagege)
 
 - Sujets choisis au Planificateur Google Ads (Belgique, 30/11) : « plan de paiement onss » et « plan de paiement spf finances » 100 à 1 000 recherches par mois (difficulté Ubersuggest 5), « prj belgique » 100 à 1 000, rachat et reprise d'entreprise en difficulté ou en faillite 10 à 100 chacune.

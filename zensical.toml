@@ -63,6 +63,7 @@ nav = [
     { "Votre responsabilité" = "dirigeants/responsabilite-dirigeant.md" },
     { "Si la réorganisation échoue" = "dirigeants/en-cas-echec.md" },
     { "Plan de paiement ONSS" = "dirigeants/plan-de-paiement-onss.md" },
+    { "Plan de paiement SPF Finances" = "dirigeants/plan-de-paiement-spf-finances.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",
