@@ -1,13 +1,14 @@
 ---
 title: Plan de paiement ONSS pour l'employeur en difficulté
-description: 'Plan de paiement amiable de l''ONSS : conditions, demande en ligne, délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.'
+description: 'Plan de paiement amiable de l''ONSS : conditions, demande en ligne,
+  délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.'
 keywords: plan de paiement onss, plan d'apurement onss, plan de paiement amiable onss,
   dettes onss entreprise, cotisations sociales impayées employeur, étalement dettes
   onss
 public:
 - dirigeant
 - chiffre
-updated: '2026-11-30'
+updated: '2026-12-01'
 published: '2026-11-30'
 ---
 # Plan de paiement ONSS : étaler les cotisations sociales de votre entreprise

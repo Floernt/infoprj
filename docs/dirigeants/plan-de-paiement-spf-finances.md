@@ -1,6 +1,7 @@
 ---
 title: Plan de paiement SPF Finances pour votre entreprise
-description: 'Plan de paiement SPF Finances (TVA, impôt, précompte) : 8 ou 12 mois, demande MyMinfin, intérêts, refus, et que faire si le plan ne suffit pas.'
+description: 'Plan de paiement SPF Finances (TVA, impôt, précompte) : 8 ou 12 mois,
+  demande MyMinfin, intérêts, refus, et que faire si le plan ne suffit pas.'
 keywords: plan de paiement spf finances, demander un plan de paiement spf finances,
   plan de paiement tva, plan de paiement impôts entreprise, dette fiscale entreprise,
   plan de paiement myminfin, plan de paiement renouvelable 12 mois, surséance indéfinie
@@ -8,6 +9,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-01'
+updated: '2026-12-01'
 ---
 # Plan de paiement SPF Finances : étaler la dette fiscale de votre entreprise
 

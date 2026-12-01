@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-01'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 
@@ -505,6 +505,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui. L'ONSS peut accorder amiablement des termes et délais à ses débiteurs, avant de les citer en justice ou de procéder par voie de contrainte (article 40 de la loi du 27 juin 1969). La demande se fait en ligne, porte sur toute la dette échue, et l'ONSS annonce une réponse dans les dix jours ouvrables. La majoration de 10 % et les intérêts de retard restent dus. Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers pressent, les outils du Livre XX prennent le relais : accord devant la chambre des entreprises en difficulté, médiation, réorganisation judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#plan-de-paiement-spf-finances",
+      "name": "Peut-on étaler une dette de TVA ou d'impôt auprès du SPF Finances ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, par un plan de paiement demandé sur MyMinfin ou à la Team Recouvrement. Il est accordé sans examen si la demande est faite dès l'avis de paiement, sans autre dette envers le SPF, et si la dette est payée en huit mois. Jusqu'à douze mois, le SPF examine d'abord les revenus et les dépenses. Les intérêts de retard restent dus pendant le plan. Une dette fiscale qui ne peut pas être payée en douze mois relève d'un problème structurel : accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire."
       }
     },
     {

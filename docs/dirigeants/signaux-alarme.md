@@ -7,7 +7,7 @@ keywords: signaux alarme entreprise, entreprise en difficulté indices, clignota
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-01'
 ---
 # Les signaux d'alarme : reconnaître à temps une entreprise en difficulté
 
