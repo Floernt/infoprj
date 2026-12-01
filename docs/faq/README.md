@@ -81,6 +81,17 @@ Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers presse
 
 </details>
 
+<details class="ifa-faq" id="plan-de-paiement-spf-finances" data-profils="dirigeant chiffre" markdown>
+<summary>Peut-on étaler une dette de TVA ou d'impôt auprès du SPF Finances ?</summary>
+
+Oui, par un plan de paiement demandé sur MyMinfin ou à la Team Recouvrement. Il est accordé sans examen si la demande est faite dès l'avis de paiement, sans autre dette envers le SPF, et si la dette est payée en huit mois. Jusqu'à douze mois, le SPF examine d'abord les revenus et les dépenses. Les intérêts de retard restent dus pendant le plan.
+
+Une dette fiscale qui ne peut pas être payée en douze mois relève d'un problème structurel : accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire.
+
+[Pour aller plus loin : le plan de paiement SPF Finances](../dirigeants/plan-de-paiement-spf-finances.md){ .ifa-more }
+
+</details>
+
 ## L'ouverture { #ouverture }
 
 <details class="ifa-faq" id="conditions-ouverture" data-profils="dirigeant creancier chiffre" markdown>
