@@ -26,7 +26,7 @@ Tout **employeur** qui doit des cotisations de sécurité sociale à l'ONSS : co
 
 Deux situations ne relèvent pas de ce plan :
 
-- **l'indépendant pour ses propres cotisations sociales** : elles sont dues à sa caisse d'assurances sociales, pas à l'ONSS, et c'est à elle qu'il faut s'adresser ;
+- **l'indépendant pour ses propres cotisations sociales** : elles sont dues à sa caisse d'assurances sociales, pas à l'ONSS, et c'est à elle qu'il faut s'adresser (voir [la dispense de cotisations sociales](dispense-cotisations-sociales.md)) ;
 - **les dettes fiscales** (TVA, précompte professionnel, impôt des sociétés) : elles relèvent du SPF Finances, qui a son propre [plan de paiement](plan-de-paiement-spf-finances.md).
 
 ---
@@ -102,7 +102,7 @@ Pour comparer ces voies, voir [quelle voie choisir](choisir-sa-voie.md).
 
 **Que se passe-t-il si je ne respecte pas le plan ?** La dette qui a fait l'objet du plan est recouvrée par la voie de la contrainte, avec les frais qui en découlent.
 
-**Je suis indépendant et je ne peux pas payer mes cotisations sociales. Est-ce l'ONSS ?** Non. Les cotisations sociales de l'indépendant sont dues à sa caisse d'assurances sociales, à qui il faut demander un étalement.
+**Je suis indépendant et je ne peux pas payer mes cotisations sociales. Est-ce l'ONSS ?** Non. Les cotisations sociales de l'indépendant sont dues à sa caisse d'assurances sociales, à qui il faut demander un étalement ou une réduction, puis, si la difficulté est réelle, une [dispense de cotisations sociales](dispense-cotisations-sociales.md).
 
 ---
 

@@ -81,6 +81,15 @@ Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers presse
 
 </details>
 
+<details class="ifa-faq" id="dispense-cotisations-sociales" data-profils="dirigeant chiffre" markdown>
+<summary>Un indépendant qui ne peut plus payer ses cotisations sociales peut-il en être dispensé ?</summary>
+
+Oui, s'il prouve une difficulté financière ou économique temporaire. Il demande la dispense à l'INASTI, en ligne ou par sa caisse d'assurances sociales, dans les douze mois qui suivent le trimestre concerné. Les trimestres dispensés ne comptent pas pour la pension. L'indépendant qui a obtenu le sursis dans une réorganisation judiciaire est présumé en difficulté (article 17, § 4, de l'arrêté royal n° 38).
+
+[Pour aller plus loin : la dispense de cotisations sociales](../dirigeants/dispense-cotisations-sociales.md){ .ifa-more }
+
+</details>
+
 <details class="ifa-faq" id="plan-de-paiement-spf-finances" data-profils="dirigeant chiffre" markdown>
 <summary>Peut-on étaler une dette de TVA ou d'impôt auprès du SPF Finances ?</summary>
 
