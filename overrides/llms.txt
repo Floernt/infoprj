@@ -36,6 +36,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Si la réorganisation échoue](https://infoprj.be/dirigeants/en-cas-echec/): Quand la réorganisation judiciaire échoue : fin du sursis, transfert sous autorité judiciaire, faillite silencieuse, aveu de faillite, dissolution.
 - [Plan de paiement ONSS](https://infoprj.be/dirigeants/plan-de-paiement-onss/): Plan de paiement amiable de l'ONSS : conditions, demande en ligne, délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.
 - [Plan de paiement SPF Finances](https://infoprj.be/dirigeants/plan-de-paiement-spf-finances/): Plan de paiement SPF Finances (TVA, impôt, précompte) : 8 ou 12 mois, demande MyMinfin, intérêts, refus, et que faire si le plan ne suffit pas.
+- [Dispense de cotisations sociales](https://infoprj.be/dirigeants/dispense-cotisations-sociales/): Dispense de cotisations sociales : qui y a droit, délai de 12 mois, demande, effet sur la pension, recours, et le cas de la réorganisation judiciaire.
 
 ## Je suis créancier
 

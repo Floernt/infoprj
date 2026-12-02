@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-01'
+updated: '2026-12-02'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 
@@ -514,6 +514,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui. L'ONSS peut accorder amiablement des termes et délais à ses débiteurs, avant de les citer en justice ou de procéder par voie de contrainte (article 40 de la loi du 27 juin 1969). La demande se fait en ligne, porte sur toute la dette échue, et l'ONSS annonce une réponse dans les dix jours ouvrables. La majoration de 10 % et les intérêts de retard restent dus. Si l'entreprise ne peut pas tenir un tel plan, ou si d'autres créanciers pressent, les outils du Livre XX prennent le relais : accord devant la chambre des entreprises en difficulté, médiation, réorganisation judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#dispense-cotisations-sociales",
+      "name": "Un indépendant qui ne peut plus payer ses cotisations sociales peut-il en être dispensé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, s'il prouve une difficulté financière ou économique temporaire. Il demande la dispense à l'INASTI, en ligne ou par sa caisse d'assurances sociales, dans les douze mois qui suivent le trimestre concerné. Les trimestres dispensés ne comptent pas pour la pension. L'indépendant qui a obtenu le sursis dans une réorganisation judiciaire est présumé en difficulté (article 17, § 4, de l'arrêté royal n° 38)."
       }
     },
     {
