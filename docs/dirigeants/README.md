@@ -7,7 +7,7 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-01'
+updated: '2026-12-02'
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
 
@@ -68,6 +68,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Guide : le transfert sous autorité de justice** Céder l'activité à un repreneur, étape par étape.](../guides/transfert-sous-autorite-de-justice.md){ .ifa-subtile }
 [**Plan de paiement ONSS** Étaler les cotisations sociales avant toute contrainte : conditions et demande.](plan-de-paiement-onss.md){ .ifa-subtile }
 [**Plan de paiement SPF Finances** TVA, impôt, précompte : plan de 8 ou 12 mois, et la suite si cela ne suffit pas.](plan-de-paiement-spf-finances.md){ .ifa-subtile }
+[**Dispense de cotisations sociales** Indépendant qui ne peut plus payer sa caisse : conditions, délai de 12 mois, effet sur la pension.](dispense-cotisations-sociales.md){ .ifa-subtile }
 </div>
 
 ---

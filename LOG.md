@@ -2,6 +2,11 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-02] seo | Dispense de cotisations sociales de l'indépendant
+
+- dirigeants/dispense-cotisations-sociales : nouvelle page (Planificateur Google Ads BE, nov. 2025-oct. 2026 : « dispense de cotisations sociales » 40/mois, +33 % sur trois mois ; aucune page existante). Sources lues dans Justel : AR n° 38 art. 17 (§ 4, 5° : le sursis en PRJ fait présumer la difficulté ; § 8 : pension exclue ; § 11 : recours suspensif), règlement général art. 50ter/1 (délai de 12 mois), 50ter/2, 50ter/3 (critères), 50ter/4, 50ter/6 (proposition, 12 jours ouvrables) ; pages INASTI (conditions, recours 1 mois, tribunal du travail 2 mois), consultées le 02/12/2026.
+- Liens entrants : plan-de-paiement-onss (deux endroits), plan-de-paiement-spf-finances, grille dirigeants, FAQ (dispense-cotisations-sociales). Nav : après « Plan de paiement SPF Finances ».
+
 ## [2026-12-01] seo | Page de fond : plan de paiement SPF Finances (François Hagege)
 
 - Sujet choisi sur données (01/12, Belgique) : « plan de paiement spf finances » 170 recherches par mois (Planificateur Google Ads, compte à dépense active, volume exact ; Ubersuggest 170, difficulté 5), « plan de paiement » 170, « demander un plan de paiement » 20, « plan de paiement tva » 20 ; Trends BE stable et en hausse depuis août 2026. Première page de Google : pages du SPF Finances et du SPW, un seul site indépendant (orienté particuliers) ; aucune page sur l'angle entreprise.
