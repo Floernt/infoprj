@@ -65,6 +65,8 @@ nav = [
     { "Plan de paiement ONSS" = "dirigeants/plan-de-paiement-onss.md" },
     { "Plan de paiement SPF Finances" = "dirigeants/plan-de-paiement-spf-finances.md" },
     { "Dispense de cotisations sociales" = "dirigeants/dispense-cotisations-sociales.md" },
+    { "Plan d'apurement" = "dirigeants/plan-d-apurement.md" },
+    { "Cessation de paiement" = "dirigeants/cessation-de-paiement.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",
@@ -91,6 +93,7 @@ nav = [
     { "Qu'est-ce qu'une PRJ ?" = "comprendre/definition-prj.md" },
     { "La boîte à outils du Livre XX" = "comprendre/boite-a-outils.md" },
     { "La réforme de 2023" = "comprendre/reforme-2023.md" },
+    { "Redressement judiciaire en Belgique" = "comprendre/redressement-judiciaire-belgique.md" },
     { "La PRJ publique" = "comprendre/prj-publique.md" },
     { "Le sursis" = "comprendre/sursis.md" },
     { "La PRJ privée" = "comprendre/prj-privee.md" },

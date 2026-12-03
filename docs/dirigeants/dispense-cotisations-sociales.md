@@ -1,15 +1,15 @@
 ---
 title: Dispense de cotisations sociales de l'indépendant
-description: 'Dispense de cotisations sociales : qui y a droit, délai de 12 mois, demande,
-  effet sur la pension, recours, et le cas de la réorganisation judiciaire.'
+description: 'Dispense de cotisations sociales : qui y a droit, délai de 12 mois,
+  demande, effet sur la pension, recours, et le cas de la réorganisation judiciaire.'
 keywords: dispense de cotisations sociales, dispense cotisations sociales indépendant,
-  cotisations sociales impayées, dettes cotisations sociales, caisse d'assurances sociales,
-  inasti dispense, indépendant en difficulté, réduction cotisations provisoires
+  cotisations sociales impayées, dettes cotisations sociales, caisse d'assurances
+  sociales, inasti dispense, indépendant en difficulté, réduction cotisations provisoires
 public:
 - dirigeant
 - chiffre
 published: '2026-12-02'
-updated: '2026-12-02'
+updated: '2026-12-03'
 ---
 # Dispense de cotisations sociales : l'indépendant qui ne peut plus payer
 
@@ -108,7 +108,7 @@ L'INASTI précise que l'indépendant peut encore **payer plus tard** les cotisat
 | Situation | Outil | Auprès de qui | Ce que ça change |
 |---|---|---|---|
 | Revenus de l'année en forte baisse | Réduction des cotisations provisoires | Caisse d'assurances sociales | Cotisations calculées sur un revenu plus bas, régularisées ensuite |
-| Trésorerie tendue mais activité saine | Plan d'apurement | Caisse d'assurances sociales | Étalement ; les majorations restent dues |
+| Trésorerie tendue mais activité saine | [Plan d'apurement](plan-d-apurement.md#caisse) | Caisse d'assurances sociales | Étalement ; les majorations restent dues |
 | Difficulté temporaire qui empêche de payer | Dispense | INASTI | Dette effacée en tout ou partie, trimestres perdus pour la pension |
 | Dettes sociales, fiscales et commerciales qui s'accumulent | Réorganisation judiciaire | Tribunal de l'entreprise | Sursis contre les créanciers, et présomption de difficulté pour la dispense |
 

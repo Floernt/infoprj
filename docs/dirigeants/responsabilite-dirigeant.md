@@ -7,7 +7,7 @@ keywords: responsabilité dirigeant réorganisation judiciaire, XX.227 activité
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-01'
+updated: '2026-12-03'
 ---
 # Votre responsabilité de dirigeant pendant et après une réorganisation
 
@@ -48,7 +48,7 @@ Ces responsabilités sont plafonnées par l'article 2:57 du Code des sociétés 
 
 ## L'aveu de faillite et la PRJ { #aveu }
 
-Le débiteur en cessation de paiements doit faire aveu de faillite dans le mois (art. XX.102). Pendant une PRJ, cette obligation est suspendue et vous ne pouvez être déclaré en faillite que sur votre propre déclaration (art. XX.50, al. 2). Mais la suspension ne dure que le temps de la procédure. Si le sursis expire, si la procédure prend fin de manière anticipée ou si le plan est rejeté, la question de l'aveu se repose immédiatement : les créanciers retrouvent l'exercice intégral de leurs droits (art. XX.63), et votre obligation d'aveu redevient d'actualité si l'entreprise est en cessation de paiements.
+Le débiteur en [cessation de paiements](cessation-de-paiement.md) doit faire aveu de faillite dans le mois (art. XX.102). Pendant une PRJ, cette obligation est suspendue et vous ne pouvez être déclaré en faillite que sur votre propre déclaration (art. XX.50, al. 2). Mais la suspension ne dure que le temps de la procédure. Si le sursis expire, si la procédure prend fin de manière anticipée ou si le plan est rejeté, la question de l'aveu se repose immédiatement : les créanciers retrouvent l'exercice intégral de leurs droits (art. XX.63), et votre obligation d'aveu redevient d'actualité si l'entreprise est en cessation de paiements.
 
 Omettre de faire aveu dans le délai pour retarder la faillite est un cas de banqueroute simple (art. 490 du nouveau Code pénal, en vigueur depuis le 1er septembre 2026). Le retard peut aussi alimenter une action fondée sur l'article XX.227 ou XX.225, ou une demande d'interdiction de gérer.
 

@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-02'
+updated: '2026-12-03'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 
@@ -67,6 +67,33 @@ Oui. Le débiteur peut proposer à un ou plusieurs de ses créanciers un accord 
 Cet accord peut être homologué par le président du tribunal, sur requête contradictoire (article XX.38). L'homologation n'est pas publiée. Une fois l'accord homologué, ni l'article 8.22 du Code civil ni certaines inopposabilités de la période suspecte en cas de faillite ultérieure (articles XX.111, 2° et 3°, et XX.112) ne s'appliquent à l'accord et aux actes accomplis en exécution de celui-ci (article XX.38, § 2). Le président refuse l'homologation si le débiteur n'a manifestement pas de perspective de viabilité économique. La limite tient à l'absence de sursis : les créanciers qui ne sont pas parties à l'accord conservent tous leurs droits.
 
 [Pour aller plus loin : accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="redressement-judiciaire-belgique" data-profils="dirigeant creancier chiffre" markdown>
+<summary>Le redressement judiciaire existe-t-il en Belgique ?</summary>
+
+Non. Le redressement judiciaire est une procédure du droit français. En Belgique, c'est la procédure de réorganisation judiciaire (PRJ), prévue au Livre XX du Code de droit économique, qui en tient lieu. Elle a remplacé en 2009 l'ancien concordat judiciaire.
+
+[Pour aller plus loin : redressement judiciaire en Belgique](../comprendre/redressement-judiciaire-belgique.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="cessation-de-paiement" data-profils="dirigeant chiffre" markdown>
+<summary>Mon entreprise est en cessation de paiement : est-il trop tard pour une PRJ ?</summary>
+
+Non. L'état de faillite ne fait pas obstacle en soi à l'ouverture d'une réorganisation judiciaire (article XX.45, § 3). Le dirigeant a un mois, à partir de la cessation de paiement, pour faire aveu de faillite ; une requête en réorganisation judiciaire suspend cette obligation (article XX.102). Il faut encore que l'activité puisse couvrir ses charges courantes pendant le sursis.
+
+[Pour aller plus loin : cessation de paiement, que faire avant la faillite](../dirigeants/cessation-de-paiement.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="plan-d-apurement" data-profils="dirigeant chiffre" markdown>
+<summary>Peut-on obtenir un seul plan d'apurement pour toutes les dettes de l'entreprise ?</summary>
+
+Pas en dehors d'une procédure : chaque créancier accorde son propre plan (SPF Finances, ONSS, caisse d'assurances sociales, fournisseurs). Quand la somme des plans dépasse ce que l'entreprise peut payer, un accord devant la chambre des entreprises en difficulté ou un plan de réorganisation judiciaire, jusqu'à cinq ans (article XX.76), permet de regrouper les créanciers.
+
+[Pour aller plus loin : le plan d'apurement des dettes de l'entreprise](../dirigeants/plan-d-apurement.md){ .ifa-more }
 
 </details>
 
@@ -505,6 +532,33 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui. Le débiteur peut proposer à un ou plusieurs de ses créanciers un accord amiable en vue de réorganiser tout ou partie de ses actifs ou de ses activités ; les parties en fixent librement le contenu, qui n'oblige pas les tiers (article XX.37 du CDE). Cet accord peut être homologué par le président du tribunal, sur requête contradictoire (article XX.38). L'homologation n'est pas publiée. Une fois l'accord homologué, ni l'article 8.22 du Code civil ni certaines inopposabilités de la période suspecte en cas de faillite ultérieure (articles XX.111, 2° et 3°, et XX.112) ne s'appliquent à l'accord et aux actes accomplis en exécution de celui-ci (article XX.38, § 2). Le président refuse l'homologation si le débiteur n'a manifestement pas de perspective de viabilité économique. La limite tient à l'absence de sursis : les créanciers qui ne sont pas parties à l'accord conservent tous leurs droits."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#redressement-judiciaire-belgique",
+      "name": "Le redressement judiciaire existe-t-il en Belgique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le redressement judiciaire est une procédure du droit français. En Belgique, c'est la procédure de réorganisation judiciaire (PRJ), prévue au Livre XX du Code de droit économique, qui en tient lieu. Elle a remplacé en 2009 l'ancien concordat judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#cessation-de-paiement",
+      "name": "Mon entreprise est en cessation de paiement : est-il trop tard pour une PRJ ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. L'état de faillite ne fait pas obstacle en soi à l'ouverture d'une réorganisation judiciaire (article XX.45, § 3). Le dirigeant a un mois, à partir de la cessation de paiement, pour faire aveu de faillite ; une requête en réorganisation judiciaire suspend cette obligation (article XX.102). Il faut encore que l'activité puisse couvrir ses charges courantes pendant le sursis."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#plan-d-apurement",
+      "name": "Peut-on obtenir un seul plan d'apurement pour toutes les dettes de l'entreprise ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pas en dehors d'une procédure : chaque créancier accorde son propre plan (SPF Finances, ONSS, caisse d'assurances sociales, fournisseurs). Quand la somme des plans dépasse ce que l'entreprise peut payer, un accord devant la chambre des entreprises en difficulté ou un plan de réorganisation judiciaire, jusqu'à cinq ans (article XX.76), permet de regrouper les créanciers."
       }
     },
     {
