@@ -2,6 +2,14 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-03] seo | Trois pages de fond : plan d'apurement, cessation de paiement, redressement judiciaire (François Hagege)
+
+- Sujets choisis sur données (03/12, Belgique ; Ubersuggest locId 2056, fr ; Planificateur Google Ads du 02/12) : « plan d'apurement » 170/mois (Planificateur et Ubersuggest, difficulté 18, stable 140-210 sur 12 mois) ; « cessation de paiement » 30/mois (difficulté 13, stable 20-50) ; « redressement judiciaire » 170/mois (difficulté 20, 90-210 sur 12 mois) + « concordat judiciaire » 20 + « procédure de redressement judiciaire » 20.
+- `dirigeants/plan-d-apurement.md` : page de synthèse par créancier (SPF, ONSS, caisse, privés), sans reprendre la requête « plan de paiement » des pages SPF et ONSS. Règlement général du 19/12/1967 art. 44 (3 % par trimestre), 44bis (7 %), 46 (termes et délais dans le mois du dernier rappel, contrainte suspendue), 48 (renonciation) ; CDE XX.29/1 § 2, XX.29/2, XX.75/1, XX.76.
+- `dirigeants/cessation-de-paiement.md` : angle « avant la faillite » (la définition de la faillite reste à infofaillite `comprendre/definition-faillite`). CDE I.23 29°, XX.23 § 2, XX.41, XX.44, XX.45 §§ 3 et 5, XX.50, XX.99, XX.101 à XX.103, XX.105, XX.111, XX.112, XX.227.
+- `comprendre/redressement-judiciaire-belgique.md` : terme français, équivalent belge, historique (loi 17/07/1997 numac 1997009767 ; loi 31/01/2009 numac 2009009047, art. 85 ; loi 11/08/2017 numac 2017012998, art. 71 ; loi 7/06/2023 numac 2023031298) ; créancier belge d'une société française : règlement (UE) 2015/848 art. 19, 20, 53 à 55 et annexe A (JO L 141 du 5/06/2015). Pas de droit français décrit.
+- Maillage : nav (deux pages dans « Je dirige l'entreprise », une dans « Comprendre la PRJ »), grilles dirigeants et comprendre, tuile « La cessation de paiements est proche », FAQ `plan-d-apurement`, `cessation-de-paiement`, `redressement-judiciaire-belgique` (42 questions) ; liens entrants depuis plan-de-paiement-onss, plan-de-paiement-spf-finances, dispense-cotisations-sociales, signaux-alarme, responsabilite-dirigeant, definition-prj, reforme-2023.
+
 ## [2026-12-02] seo | Dispense de cotisations sociales de l'indépendant
 
 - dirigeants/dispense-cotisations-sociales : nouvelle page (Planificateur Google Ads BE, nov. 2025-oct. 2026 : « dispense de cotisations sociales » 40/mois, +33 % sur trois mois ; aucune page existante). Sources lues dans Justel : AR n° 38 art. 17 (§ 4, 5° : le sursis en PRJ fait présumer la difficulté ; § 8 : pension exclue ; § 11 : recours suspensif), règlement général art. 50ter/1 (délai de 12 mois), 50ter/2, 50ter/3 (critères), 50ter/4, 50ter/6 (proposition, 12 jours ouvrables) ; pages INASTI (conditions, recours 1 mois, tribunal du travail 2 mois), consultées le 02/12/2026.

@@ -1,15 +1,15 @@
 ---
 title: Dispense de cotisations sociales de l'indépendant
-description: 'Dispense de cotisations sociales : qui y a droit, délai de 12 mois, demande,
-  effet sur la pension, recours, et le cas de la réorganisation judiciaire.'
+description: 'Dispense de cotisations sociales : qui y a droit, délai de 12 mois,
+  demande, effet sur la pension, recours, et le cas de la réorganisation judiciaire.'
 keywords: dispense de cotisations sociales, dispense cotisations sociales indépendant,
-  cotisations sociales impayées, dettes cotisations sociales, caisse d'assurances sociales,
-  inasti dispense, indépendant en difficulté, réduction cotisations provisoires
+  cotisations sociales impayées, dettes cotisations sociales, caisse d'assurances
+  sociales, inasti dispense, indépendant en difficulté, réduction cotisations provisoires
 public:
 - dirigeant
 - chiffre
 published: '2026-12-02'
-updated: '2026-12-02'
+updated: '2026-12-03'
 ---
 # Dispense de cotisations sociales : l'indépendant qui ne peut plus payer
 

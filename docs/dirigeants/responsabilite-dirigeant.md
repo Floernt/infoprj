@@ -7,7 +7,7 @@ keywords: responsabilité dirigeant réorganisation judiciaire, XX.227 activité
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-01'
+updated: '2026-12-03'
 ---
 # Votre responsabilité de dirigeant pendant et après une réorganisation
 

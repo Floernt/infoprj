@@ -9,7 +9,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-01'
-updated: '2026-12-02'
+updated: '2026-12-03'
 ---
 # Plan de paiement SPF Finances : étaler la dette fiscale de votre entreprise
 

@@ -37,6 +37,8 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Plan de paiement ONSS](https://infoprj.be/dirigeants/plan-de-paiement-onss/): Plan de paiement amiable de l'ONSS : conditions, demande en ligne, délai de réponse, majorations et intérêts, et que faire si le plan ne suffit pas.
 - [Plan de paiement SPF Finances](https://infoprj.be/dirigeants/plan-de-paiement-spf-finances/): Plan de paiement SPF Finances (TVA, impôt, précompte) : 8 ou 12 mois, demande MyMinfin, intérêts, refus, et que faire si le plan ne suffit pas.
 - [Dispense de cotisations sociales](https://infoprj.be/dirigeants/dispense-cotisations-sociales/): Dispense de cotisations sociales : qui y a droit, délai de 12 mois, demande, effet sur la pension, recours, et le cas de la réorganisation judiciaire.
+- [Plan d'apurement](https://infoprj.be/dirigeants/plan-d-apurement/): Plan d'apurement en Belgique : SPF Finances, ONSS, caisse d'assurances sociales, fournisseurs, majorations, et la suite si cela ne suffit pas.
+- [Cessation de paiement](https://infoprj.be/dirigeants/cessation-de-paiement/): Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.
 
 ## Je suis créancier
 
@@ -66,6 +68,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Qu'est-ce qu'une PRJ ?](https://infoprj.be/comprendre/definition-prj/): Qu'est-ce qu'une réorganisation judiciaire (PRJ) en Belgique : objectif, entreprises concernées, condition de menace sur la continuité (art. XX.45 CDE).
 - [La boîte à outils du Livre XX](https://infoprj.be/comprendre/boite-a-outils/): Les outils du Livre XX CDE pour l'entreprise en difficulté : chambre, médiation, accords amiables, PRJ publique et privée, transfert, faillite.
 - [La réforme de 2023](https://infoprj.be/comprendre/reforme-2023/): Ce que la loi du 7 juin 2023 (directive 2019/1023) a changé dans la réorganisation judiciaire belge depuis le 1er septembre 2023.
+- [Redressement judiciaire en Belgique](https://infoprj.be/comprendre/redressement-judiciaire-belgique/): Pas de redressement judiciaire en droit belge : la réorganisation judiciaire en tient lieu. Vocabulaire, historique, créancier d'une société française.
 - [La PRJ publique](https://infoprj.be/comprendre/prj-publique/): La PRJ publique en Belgique : requête et annexes (XX.41), juge délégué, jugement d'ouverture (XX.46), publicité, calendrier et fin anticipée.
 - [Le sursis](https://infoprj.be/comprendre/sursis/): Le sursis en réorganisation judiciaire : effets (XX.50 et ss.), durée de 4 mois prorogeable jusqu'à 12 mois, contrats en cours, exceptions, levée.
 - [La PRJ privée](https://infoprj.be/comprendre/prj-privee/): La PRJ privée (art. XX.83/22 à XX.83/41 CDE) : procédure confidentielle en deux phases, praticien de la réorganisation, sursis ciblé, homologation non publiée.
@@ -102,6 +105,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Optional
 
+- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](https://infoprj.be/actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes/): Suppression du règlement administratif de dettes (SPF Finances) au 1er octobre 2025 - nouveau plan de paiement de 12 mois renouvelable et articulation avec les outils du Livre XX
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](https://infoprj.be/actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees/): Cass., 22 octobre 2026, C.25.0040.F - Homologation d'un plan par classes, qualité des créances non contestée dans le délai de l'article XX.68 CDE, office du juge sur la répartition en classes (art. XX.83/9 et XX.83/17)
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](https://infoprj.be/actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare/): Regard comparé sur les premières décisions étrangères de cram-down (Versailles, Grenoble ALLIMAND, Pontoise UNHYCOS, Rotterdam) et leur intérêt pour l'article XX.83/18 CDE
 - [Plan de réorganisation des PME : une liste de contrôle fixée par arrêté royal](https://infoprj.be/actualites/2026-11-19-arrete-royal-liste-controle-plan-pme/): Arrêté royal du 24 septembre 2023 - Liste de contrôle du plan de réorganisation des PME, vérification de forme par le juge délégué avant dépôt (art. XX.70/1 et XX.77 CDE)
