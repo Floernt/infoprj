@@ -21,6 +21,7 @@ Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créan
 [**Qu'est-ce qu'une PRJ ?** Objectif, entreprises concernées et condition de menace sur la continuité.](definition-prj.md){ .ifa-subtile }
 [**La boîte à outils du Livre XX** De la chambre des entreprises en difficulté à la faillite, avec un tableau comparatif.](boite-a-outils.md){ .ifa-subtile }
 [**La réforme de 2023** Ce que la transposition de la directive 2019/1023 a changé au 1er septembre 2023.](reforme-2023.md){ .ifa-subtile }
+[**Redressement judiciaire en Belgique** Le terme français, son équivalent belge, l'ancien concordat et le créancier d'une société française.](redressement-judiciaire-belgique.md){ .ifa-subtile }
 [**La PRJ publique** Requête, juge délégué, jugement d'ouverture, publicité et calendrier.](prj-publique.md){ .ifa-subtile }
 [**Le sursis** Effets, durée, contrats en cours, exceptions et levée à la demande d'un créancier.](sursis.md){ .ifa-subtile }
 [**La PRJ privée** Une procédure confidentielle en deux phases, avec un sursis ciblé possible.](prj-privee.md){ .ifa-subtile }

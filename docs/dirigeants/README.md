@@ -45,6 +45,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 ### [Il faut agir maintenant](preparer-prj.md)
 </div>
 
+- [Cessation de paiement : que faire dans le mois](cessation-de-paiement.md)
 - [Ce qu'il faut réunir sans attendre](preparer-prj.md#check-list)
 - [Votre responsabilité personnelle](responsabilite-dirigeant.md)
 - [Si la réorganisation n'est plus possible](en-cas-echec.md)
@@ -69,6 +70,8 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Plan de paiement ONSS** Étaler les cotisations sociales avant toute contrainte : conditions et demande.](plan-de-paiement-onss.md){ .ifa-subtile }
 [**Plan de paiement SPF Finances** TVA, impôt, précompte : plan de 8 ou 12 mois, et la suite si cela ne suffit pas.](plan-de-paiement-spf-finances.md){ .ifa-subtile }
 [**Dispense de cotisations sociales** Indépendant qui ne peut plus payer sa caisse : conditions, délai de 12 mois, effet sur la pension.](dispense-cotisations-sociales.md){ .ifa-subtile }
+[**Plan d'apurement** SPF Finances, ONSS, caisse, fournisseurs : étaler chaque dette, et la suite quand les plans ne tiennent plus.](plan-d-apurement.md){ .ifa-subtile }
+[**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 </div>
 
 ---
