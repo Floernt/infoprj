@@ -72,7 +72,7 @@ Pour toute question, le service Recouvrement amiable de l'ONSS est joignable les
 
 Le SPF Finances a son propre dispositif. Sa page d'information indique qu'un plan de paiement peut être demandé via MyMinfin pour une échéance de **huit mois au plus**, et qu'un plan jusqu'à **douze mois** peut être envisagé dans certains cas, après examen de vos revenus et dépenses. L'ancien règlement administratif de dettes a été supprimé au 1er octobre 2025. Conditions, coût et suites possibles : voir [Plan de paiement SPF Finances](plan-de-paiement-spf-finances.md).
 
-Quand les dettes sociales et fiscales s'accumulent, deux plans séparés et courts suffisent rarement. C'est le signe qu'il faut regarder les outils du Livre XX.
+Quand les dettes sociales et fiscales s'accumulent, deux plans séparés et courts suffisent rarement : voir [le plan d'apurement des dettes de l'entreprise](plan-d-apurement.md), créancier par créancier. C'est le signe qu'il faut regarder les outils du Livre XX.
 
 ---
 

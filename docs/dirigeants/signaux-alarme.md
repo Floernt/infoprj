@@ -17,7 +17,7 @@ Une entreprise bascule rarement du jour au lendemain. Les difficultés s'install
 
 ## Pourquoi agir tôt
 
-Le Livre XX raisonne en termes de **probabilité d'insolvabilité** et de **continuité menacée à court ou moyen terme** (art. XX.45, § 1er CDE), pas seulement de cessation de paiements. Les outils les plus souples, comme l'accord négocié devant la chambre des entreprises en difficulté ou la PRJ privée, supposent précisément que l'entreprise n'est pas encore à bout de souffle. Plus tard, il ne reste souvent que la PRJ publique, voire une procédure de liquidation.
+Le Livre XX raisonne en termes de **probabilité d'insolvabilité** et de **continuité menacée à court ou moyen terme** (art. XX.45, § 1er CDE), pas seulement de [cessation de paiement](cessation-de-paiement.md). Les outils les plus souples, comme l'accord négocié devant la chambre des entreprises en difficulté ou la PRJ privée, supposent précisément que l'entreprise n'est pas encore à bout de souffle. Plus tard, il ne reste souvent que la PRJ publique, voire une procédure de liquidation.
 
 Les banques le savent : leurs services de restructuration indiquent qu'une large majorité des clients pris en charge à temps reviennent ensuite à une gestion normale. Le constat vaut pour tous les créanciers. Une proposition faite quand l'entreprise est encore crédible se négocie autrement qu'un appel au secours.
 

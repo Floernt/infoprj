@@ -14,7 +14,7 @@ updated: '2026-11-30'
 ---
 # Qu'est-ce qu'une procédure de réorganisation judiciaire ?
 
-La procédure de réorganisation judiciaire (PRJ) permet à une entreprise dont la continuité est menacée de se placer sous le contrôle du tribunal de l'entreprise pour se restructurer, plutôt que de disparaître dans une faillite. Elle repose sur une idée simple : une activité encore viable vaut souvent davantage, pour les créanciers comme pour les travailleurs, si elle est maintenue que si ses actifs sont vendus séparément. Cette page en précise l'objectif, le champ d'application et la condition d'ouverture fixée par l'article XX.45 du Code de droit économique (CDE).
+La procédure de réorganisation judiciaire (PRJ) permet à une entreprise dont la continuité est menacée de se placer sous le contrôle du tribunal de l'entreprise pour se restructurer, plutôt que de disparaître dans une faillite. Elle repose sur une idée simple : une activité encore viable vaut souvent davantage, pour les créanciers comme pour les travailleurs, si elle est maintenue que si ses actifs sont vendus séparément. Cette page en précise l'objectif, le champ d'application et la condition d'ouverture fixée par l'article XX.45 du Code de droit économique (CDE). Le droit belge ne connaît pas le redressement judiciaire du droit français : c'est la PRJ qui en tient lieu (voir [redressement judiciaire en Belgique](redressement-judiciaire-belgique.md)).
 
 ---
 

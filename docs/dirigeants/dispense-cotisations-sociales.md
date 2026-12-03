@@ -108,7 +108,7 @@ L'INASTI précise que l'indépendant peut encore **payer plus tard** les cotisat
 | Situation | Outil | Auprès de qui | Ce que ça change |
 |---|---|---|---|
 | Revenus de l'année en forte baisse | Réduction des cotisations provisoires | Caisse d'assurances sociales | Cotisations calculées sur un revenu plus bas, régularisées ensuite |
-| Trésorerie tendue mais activité saine | Plan d'apurement | Caisse d'assurances sociales | Étalement ; les majorations restent dues |
+| Trésorerie tendue mais activité saine | [Plan d'apurement](plan-d-apurement.md#caisse) | Caisse d'assurances sociales | Étalement ; les majorations restent dues |
 | Difficulté temporaire qui empêche de payer | Dispense | INASTI | Dette effacée en tout ou partie, trimestres perdus pour la pension |
 | Dettes sociales, fiscales et commerciales qui s'accumulent | Réorganisation judiciaire | Tribunal de l'entreprise | Sursis contre les créanciers, et présomption de difficulté pour la dispense |
 
