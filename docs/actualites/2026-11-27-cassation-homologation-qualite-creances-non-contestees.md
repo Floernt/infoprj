@@ -28,7 +28,7 @@ description: Cass., 22 octobre 2026, C.25.0040.F - Homologation d'un plan par cl
 keywords: Cour de cassation 22 octobre 2026, C.25.0040.F, homologation plan de réorganisation,
   répartition en classes, contestation de créance XX.68, qualité de créance extraordinaire,
   privilège du sous-traitant, gage sur créances futures, XX.83/17
-updated: '2026-11-27'
+updated: '2026-12-06'
 ---
 # Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps
 

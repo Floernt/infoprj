@@ -7,7 +7,7 @@ keywords: chambre des entreprises en difficulté, convocation chambre entreprise
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # La chambre des entreprises en difficulté : accord et médiation
 

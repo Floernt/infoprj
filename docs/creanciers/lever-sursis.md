@@ -6,7 +6,7 @@ keywords: levée du sursis créancier, XX.59/1, fin anticipée réorganisation j
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Lever le sursis, mettre fin à la procédure, révoquer le plan
 

@@ -6,7 +6,7 @@ keywords: créancier réorganisation judiciaire, PRJ créancier, sursis créanci
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Je suis créancier d'une entreprise en réorganisation
 

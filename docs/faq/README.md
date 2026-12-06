@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-03'
+updated: '2026-12-06'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 

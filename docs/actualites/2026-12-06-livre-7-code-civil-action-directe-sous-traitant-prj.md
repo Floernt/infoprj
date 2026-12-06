@@ -1,26 +1,30 @@
 ---
-title: "Livre 7 du Code civil : l'action directe face à la PRJ"
+title: 'Livre 7 du Code civil : l''action directe face à la PRJ'
 date: '2026-12-06'
 type: legislation
 source:
-  publication: Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux »
-    dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses
+  publication: Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux
+    » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses
     autres lois
   date: '2026-09-23'
   reference: Moniteur belge du 23 septembre 2026, numac 2026005775 ; art. 7.4.31 C.
     civ. et art. 35 de la loi (art. XX.53 CDE)
   lien: https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2026-09-23&numac=2026005775
-themes: [sursis, classes-creanciers]
-articles_cde: [XX.53]
-resume: >-
-  Le livre 7 du Code civil, publié le 23 septembre 2026, étend l'action directe
+themes:
+- sursis
+- classes-creanciers
+articles_cde:
+- XX.53
+resume: 'Le livre 7 du Code civil, publié le 23 septembre 2026, étend l''action directe
   du sous-traitant à tous les contrats de service à partir du 1er septembre 2027.
-  L'article XX.53 est adapté : la réorganisation judiciaire du prestataire ne
-  bloque toujours pas cette action, mais une faillite peut la rendre inefficace.
-description: 'Livre 7 du Code civil (loi du 22 juillet 2026) : l''action directe du sous-traitant s''étend à tous les services et résiste à la PRJ (art. XX.53).'
+  L''article XX.53 est adapté : la réorganisation judiciaire du prestataire ne bloque
+  toujours pas cette action, mais une faillite peut la rendre inefficace.'
+description: 'Livre 7 du Code civil (loi du 22 juillet 2026) : l''action directe du
+  sous-traitant s''étend à tous les services et résiste à la PRJ (art. XX.53).'
 keywords: livre 7 code civil, contrats spéciaux, action directe sous-traitant, article
   7.4.31 code civil, article 1798 ancien code civil, XX.53, réorganisation judiciaire
   sous-traitant, auxiliaire prestataire client
+updated: '2026-12-06'
 ---
 # Livre 7 du Code civil : l'action directe face à la PRJ
 
