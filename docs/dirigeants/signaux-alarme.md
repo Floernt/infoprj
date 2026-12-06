@@ -121,6 +121,11 @@ Si vous répondez « non » à la dernière question, la continuité est probabl
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 
 [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](../actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md)

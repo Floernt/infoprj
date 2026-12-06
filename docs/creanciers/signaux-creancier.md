@@ -31,7 +31,7 @@ Les équipes de restructuration des banques travaillent avec des grilles de sign
 Prenons un grossiste en matériaux dont un client entrepreneur, régulier depuis dix ans, se met à payer 5 000 euros par mois « à valoir » sur des factures de 7 200 euros, alors que ses comptes de l'exercice précédent n'ont pas été déposés et que son responsable administratif a quitté l'entreprise. Aucun de ces éléments ne suffit isolément ; ensemble, ils justifient une conversation et un réexamen des conditions de crédit (exemple simplifié). Les signaux vus du côté du dirigeant sont décrits dans [Les signaux d'alarme](../dirigeants/signaux-alarme.md).
 
 !!! tip "Les sources publiques"
-    Les comptes annuels déposés à la Banque nationale, les publications au Moniteur belge (changements d'administrateurs, transfert de siège, mesures prises par le tribunal) et les décisions publiées par les juridictions sont accessibles gratuitement. Un dépôt tardif ou l'absence de dépôt des comptes est en soi un signal.
+    Les comptes annuels déposés à la Banque nationale, les publications au Moniteur belge (changements d'administrateurs, transfert de siège, mesures prises par le tribunal) et les décisions publiées par les juridictions sont accessibles gratuitement. Un dépôt tardif ou l'absence de dépôt des comptes est en soi un signal. Pour savoir si un client est déjà en réorganisation judiciaire, voyez [société en PRJ : comment le vérifier](societe-en-prj.md).
 
 ---
 
@@ -79,6 +79,11 @@ Avant de signer, vérifiez quelques points concrets : les informations financiè
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 

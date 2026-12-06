@@ -319,9 +319,20 @@ L'accord amiable conclu dans ce cadre et les actes accomplis en exécution de ce
 
 Le jugement qui ouvre une PRJ publique est publié par extrait au Moniteur belge dans les cinq jours (article XX.48 du CDE) et figure dans le registre Regsol. Lorsque la procédure vise un accord collectif, le débiteur doit en outre informer individuellement chaque créancier dans les huit jours du jugement, en lui communiquant le montant et la qualité de sa créance tels qu'il les a repris dans sa liste (article XX.49, § 1er).
 
-Vérifiez soigneusement ces données dès réception. Le créancier repris sur la liste peut consulter le dossier de la procédure dans le registre (article XX.40, § 3). En PRJ privée, rien n'est publié : vous ne serez informé que si le praticien de la réorganisation vous implique dans la négociation.
+Vérifiez soigneusement ces données dès réception. Le créancier repris sur la liste peut consulter le dossier de la procédure dans le registre (article XX.40, § 3). La fiche de l'entreprise dans la Banque-Carrefour des Entreprises affiche aussi, pendant le sursis, la mention « Sursis (réorganisation judiciaire) » à la ligne « Situation juridique ». En PRJ privée, rien n'est publié : vous ne serez informé que si le praticien de la réorganisation vous implique dans la négociation.
 
-[Pour aller plus loin : votre débiteur est en PRJ](../creanciers/debiteur-en-prj.md){ .ifa-more }
+[Pour aller plus loin : société en PRJ, comment le vérifier](../creanciers/societe-en-prj.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="travailleurs-salaire-prj" data-profils="creancier dirigeant" markdown>
+<summary>Mon employeur est en PRJ : mon salaire est-il encore payé ?</summary>
+
+Oui. Le salaire dû pour le travail effectué après l'ouverture de la procédure n'est pas soumis au sursis et doit être payé à l'échéance (article XX.57 du CDE). Le contrat de travail continue, et l'employeur ne peut pas en suspendre l'exécution (article XX.56).
+
+Les salaires impayés avant l'ouverture sont des créances sursitaires : le plan peut en étaler le paiement, sur cinq ans au plus, mais ne peut ni les réduire ni les abandonner (articles XX.73 et XX.76).
+
+[Pour aller plus loin : PRJ et travailleurs](../creanciers/travailleurs-prj.md){ .ifa-more }
 
 </details>
 
@@ -738,7 +749,16 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "name": "Comment savoir que mon débiteur est en PRJ ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Le jugement qui ouvre une PRJ publique est publié par extrait au Moniteur belge dans les cinq jours (article XX.48 du CDE) et figure dans le registre Regsol. Lorsque la procédure vise un accord collectif, le débiteur doit en outre informer individuellement chaque créancier dans les huit jours du jugement, en lui communiquant le montant et la qualité de sa créance tels qu'il les a repris dans sa liste (article XX.49, § 1er). Vérifiez soigneusement ces données dès réception. Le créancier repris sur la liste peut consulter le dossier de la procédure dans le registre (article XX.40, § 3). En PRJ privée, rien n'est publié : vous ne serez informé que si le praticien de la réorganisation vous implique dans la négociation."
+        "text": "Le jugement qui ouvre une PRJ publique est publié par extrait au Moniteur belge dans les cinq jours (article XX.48 du CDE) et figure dans le registre Regsol. Lorsque la procédure vise un accord collectif, le débiteur doit en outre informer individuellement chaque créancier dans les huit jours du jugement, en lui communiquant le montant et la qualité de sa créance tels qu'il les a repris dans sa liste (article XX.49, § 1er). Vérifiez soigneusement ces données dès réception. Le créancier repris sur la liste peut consulter le dossier de la procédure dans le registre (article XX.40, § 3). La fiche de l'entreprise dans la Banque-Carrefour des Entreprises affiche aussi, pendant le sursis, la mention « Sursis (réorganisation judiciaire) » à la ligne « Situation juridique ». En PRJ privée, rien n'est publié : vous ne serez informé que si le praticien de la réorganisation vous implique dans la négociation."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#travailleurs-salaire-prj",
+      "name": "Mon employeur est en PRJ : mon salaire est-il encore payé ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le salaire dû pour le travail effectué après l'ouverture de la procédure n'est pas soumis au sursis et doit être payé à l'échéance (article XX.57 du CDE). Le contrat de travail continue, et l'employeur ne peut pas en suspendre l'exécution (article XX.56). Les salaires impayés avant l'ouverture sont des créances sursitaires : le plan peut en étaler le paiement, sur cinq ans au plus, mais ne peut ni les réduire ni les abandonner (articles XX.73 et XX.76)."
       }
     },
     {
