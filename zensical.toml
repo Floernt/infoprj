@@ -77,6 +77,8 @@ nav = [
     { "Prendre l'initiative" = "creanciers/initiative-creancier.md" },
     { "Classes et cram-down" = "creanciers/classes-cram-down.md" },
     { "Repérer un débiteur fragile" = "creanciers/signaux-creancier.md" },
+    { "Société en PRJ : le vérifier" = "creanciers/societe-en-prj.md" },
+    { "Travailleurs : salaire et contrat" = "creanciers/travailleurs-prj.md" },
   ] },
   { "Professionnel du chiffre" = [
     "chiffre/README.md",
