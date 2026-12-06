@@ -50,6 +50,8 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Prendre l'initiative](https://infoprj.be/creanciers/initiative-creancier/): Créancier : demander une PRJ privée (XX.83/22), un praticien de la réorganisation, un administrateur provisoire ou un transfert (XX.84).
 - [Classes et cram-down](https://infoprj.be/creanciers/classes-cram-down/): Créancier dans le régime des classes : composition, contestation, valorisation, application forcée interclasse, meilleur intérêt, priorité absolue.
 - [Repérer un débiteur fragile](https://infoprj.be/creanciers/signaux-creancier/): Repérer un client ou un emprunteur en difficulté : signaux d'alerte, protections contractuelles, suivi du risque et participation à un accord amiable.
+- [Société en PRJ : le vérifier](https://infoprj.be/creanciers/societe-en-prj/): Savoir si une entreprise est en réorganisation judiciaire : fiche BCE, extrait du Moniteur belge, dossier Regsol, et ce qui reste invisible.
+- [Travailleurs : salaire et contrat](https://infoprj.be/creanciers/travailleurs-prj/): Employeur en PRJ : salaire payé à l'échéance, arriérés étalés mais jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.
 
 ## Professionnel du chiffre
 
@@ -105,6 +107,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Optional
 
+- [Livre 7 du Code civil : l'action directe face à la PRJ](https://infoprj.be/actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj/): Livre 7 du Code civil (loi du 22 juillet 2026) : l'action directe du sous-traitant s'étend à tous les services et résiste à la PRJ (art. XX.53).
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](https://infoprj.be/actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes/): Suppression du règlement administratif de dettes (SPF Finances) au 1er octobre 2025 - nouveau plan de paiement de 12 mois renouvelable et articulation avec les outils du Livre XX
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](https://infoprj.be/actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees/): Cass., 22 octobre 2026, C.25.0040.F - Homologation d'un plan par classes, qualité des créances non contestée dans le délai de l'article XX.68 CDE, office du juge sur la répartition en classes (art. XX.83/9 et XX.83/17)
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](https://infoprj.be/actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare/): Regard comparé sur les premières décisions étrangères de cram-down (Versailles, Grenoble ALLIMAND, Pontoise UNHYCOS, Rotterdam) et leur intérêt pour l'article XX.83/18 CDE

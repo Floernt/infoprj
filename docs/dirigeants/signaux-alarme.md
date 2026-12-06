@@ -7,7 +7,7 @@ keywords: signaux alarme entreprise, entreprise en difficulté indices, clignota
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-03'
+updated: '2026-12-06'
 ---
 # Les signaux d'alarme : reconnaître à temps une entreprise en difficulté
 
@@ -120,6 +120,11 @@ Si vous répondez « non » à la dernière question, la continuité est probabl
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 

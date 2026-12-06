@@ -7,7 +7,7 @@ keywords: classes de créanciers belgique, cram-down créancier, application for
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Classes de créanciers et cram-down : vos droits
 
@@ -99,6 +99,11 @@ Pour un créancier, la règle est un argument concret. Si votre classe dissident
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
+
+[Livre 7 du Code civil : l'action directe face à la PRJ](../actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">22.10.2026 · Cour de cassation</span>
 

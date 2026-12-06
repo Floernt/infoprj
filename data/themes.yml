@@ -74,7 +74,7 @@ creanciers-publics:
 
 travailleurs:
   label: Travailleurs et transfert d'entreprise
-  pages: [comprendre/transfert-alternatives.md]
+  pages: [comprendre/transfert-alternatives.md, creanciers/travailleurs-prj.md]
 
 fiscalite-comptabilite:
   label: Fiscalité et comptabilité

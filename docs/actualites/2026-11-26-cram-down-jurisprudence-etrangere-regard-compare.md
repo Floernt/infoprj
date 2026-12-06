@@ -24,7 +24,7 @@ description: Regard comparé sur les premières décisions étrangères de cram-
 keywords: cram-down jurisprudence française, application forcée interclasse, ALLIMAND
   Grenoble, UNHYCOS Pontoise, cour d'appel de Versailles classes, Rotterdam WHOA,
   priorité absolue dérogation, directive 2019/1023
-updated: '2026-11-27'
+updated: '2026-12-06'
 ---
 # Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge
 
@@ -73,7 +73,7 @@ Pour celui qui prépare un plan par classes, ces décisions montrent que l'issue
 
 ## Sur le même thème
 
+- [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md) — législation, 6 décembre 2026
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
-- [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
 <!-- actualites:auto:end -->

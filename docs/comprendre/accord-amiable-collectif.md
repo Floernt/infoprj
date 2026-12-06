@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Accord amiable et accord collectif
 
@@ -126,6 +126,11 @@ Tout créancier peut demander la révocation du plan qui n'est pas ponctuellemen
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">24.09.2023 · Arrêté royal du 24 septembre 2023 établissant une liste de contrôle relative au plan de réorganisation des petites et moyennes entreprises</span>
 

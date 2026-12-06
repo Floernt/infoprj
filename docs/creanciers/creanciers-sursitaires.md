@@ -7,7 +7,7 @@ keywords: créancier sursitaire extraordinaire, créancier sursitaire ordinaire,
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Créanciers sursitaires : ordinaire, extraordinaire, public
 
@@ -70,7 +70,7 @@ Prenons un bailleur dont le locataire commercial est en PRJ depuis le 1er mars :
 
 Le plan ne peut comporter aucune réduction ni abandon des créances sursitaires « nées de prestations de travail », à l'exclusion des cotisations sociales et dettes fiscales qui s'y rattachent (art. XX.73 ; art. XX.83/7 pour les grandes entreprises). Les arriérés de salaire peuvent donc être étalés dans le délai du plan, mais pas réduits. Le débiteur ne peut pas non plus suspendre unilatéralement l'exécution des contrats de travail pendant le sursis (art. XX.56, § 2).
 
-Les représentants du personnel ont accès au dossier de la procédure publique (art. XX.40, § 3). Lorsque la continuité exige une réduction de la masse salariale, le plan comporte un volet social, qui peut prévoir des licenciements ; les représentants du personnel sont entendus lors de son élaboration (art. XX.74/1 ; art. XX.83/8). Le plan doit décrire la situation des travailleurs et les conséquences sur l'emploi (art. XX.70/1, § 2).
+Les représentants du personnel ont accès au dossier de la procédure publique (art. XX.40, § 3). Lorsque la continuité exige une réduction de la masse salariale, le plan comporte un volet social, qui peut prévoir des licenciements ; les représentants du personnel sont entendus lors de son élaboration (art. XX.74/1 ; art. XX.83/8). Le plan doit décrire la situation des travailleurs et les conséquences sur l'emploi (art. XX.70/1, § 2). Le salaire courant, le licenciement, le transfert et le Fonds de fermeture sont détaillés dans [PRJ et travailleurs](travailleurs-prj.md).
 
 ---
 
@@ -87,6 +87,11 @@ Les représentants du personnel ont accès au dossier de la procédure publique 
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">23.01.2024 · Tribunal de l'entreprise de Liège, division Namur</span>
 

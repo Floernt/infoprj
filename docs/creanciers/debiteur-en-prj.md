@@ -6,7 +6,7 @@ keywords: débiteur en réorganisation judiciaire, sursis créancier, contester 
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Votre débiteur est en réorganisation judiciaire : ce qui change pour vous
 
@@ -22,7 +22,7 @@ Le jugement qui ouvre la procédure est publié par extrait au Moniteur belge, p
 
 Lorsque la procédure vise un accord collectif (ou un transfert sous autorité judiciaire), le débiteur doit en outre communiquer individuellement ces données à chaque créancier dans les huit jours du jugement (art. XX.49, § 1er). Il joint la liste des créanciers, le montant de leur créance et la mention de la qualité de créancier sursitaire extraordinaire et des biens grevés. La communication se fait par voie électronique, ou par recommandé si vous ne pouvez pas recevoir d'avis électronique, et elle doit vous permettre de **confirmer l'exactitude** des données vous concernant.
 
-Si la procédure vise seulement un accord amiable, cette communication individuelle n'est pas imposée par l'article XX.49 : seule la publication au Moniteur vous informe. Une veille des publications concernant vos principaux clients reste donc utile.
+Si la procédure vise seulement un accord amiable, cette communication individuelle n'est pas imposée par l'article XX.49 : seule la publication au Moniteur vous informe. Une veille des publications concernant vos principaux clients reste donc utile. Pour vérifier vous-même une entreprise, voyez [société en PRJ : comment le vérifier](societe-en-prj.md) : la fiche BCE affiche la mention « Sursis (réorganisation judiciaire) ».
 
 ### En PRJ privée
 
@@ -101,6 +101,11 @@ Les prestations que vous effectuez après l'ouverture dans un contrat à prestat
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">23.01.2024 · Tribunal de l'entreprise de Liège, division Namur</span>
 

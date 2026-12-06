@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # Le sursis
 
@@ -74,7 +74,7 @@ Un manquement du débiteur antérieur au sursis ne permet pas non plus au cocont
 
 ### La suspension par le débiteur
 
-Dès l'ouverture, le débiteur peut décider unilatéralement de suspendre l'exécution de ses propres obligations contractuelles pendant le sursis, en le notifiant au cocontractant, lorsque la réorganisation ou le transfert le requièrent nécessairement (art. XX.56, § 2). Le cocontractant peut alors suspendre ses propres prestations, mais pas résilier le contrat pour ce seul motif. Sa créance de dommages et intérêts est sursitaire. Cette faculté ne s'applique pas aux contrats de travail.
+Dès l'ouverture, le débiteur peut décider unilatéralement de suspendre l'exécution de ses propres obligations contractuelles pendant le sursis, en le notifiant au cocontractant, lorsque la réorganisation ou le transfert le requièrent nécessairement (art. XX.56, § 2). Le cocontractant peut alors suspendre ses propres prestations, mais pas résilier le contrat pour ce seul motif. Sa créance de dommages et intérêts est sursitaire. Cette faculté ne s'applique pas aux contrats de travail. Cette faculté ne vaut pas pour les contrats de travail : voir [PRJ et travailleurs](../creanciers/travailleurs-prj.md#contrat).
 
 ### Les clauses pénales et les intérêts majorés
 
@@ -94,7 +94,7 @@ Il n'affecte pas le **gage sur créances** spécifiquement gagées ; un gage sur
 
 La **compensation** entre une créance sursitaire et une créance née pendant le sursis n'est permise que si ces créances sont connexes (art. XX.55).
 
-L'**action directe** du sous-traitant contre le maître de l'ouvrage (art. 1798 de l'ancien Code civil) n'est pas entravée par la PRJ de l'entrepreneur (art. XX.53, al. 4).
+L'**action directe** du sous-traitant contre le maître de l'ouvrage (art. 1798 de l'ancien Code civil) n'est pas entravée par la PRJ de l'entrepreneur (art. XX.53, al. 4). À partir du 1er septembre 2027, elle s'étend à tous les contrats de service (art. 7.4.31 du Code civil) : voir [la note sur le livre 7 du Code civil](../actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md).
 
 Le sursis ne profite pas aux **codébiteurs** ni aux **cautions** et autres constituants de sûretés personnelles (art. XX.54, § 2). Le créancier d'une société en PRJ peut donc, en principe, poursuivre le dirigeant qui s'est porté caution. Deux tempéraments existent : le sursis profite au conjoint, à l'ex-conjoint, au cohabitant légal et à l'ex-cohabitant légal personnellement coobligés aux dettes professionnelles du débiteur (art. XX.54, § 1er), et la caution « consommateur » au sens de l'article 9.1.42 du Code civil peut demander au tribunal de constater que son engagement est manifestement disproportionné à ses facultés de remboursement, auquel cas elle bénéficie du sursis et des effets de l'accord (art. XX.54, §§ 3 et 4).
 
@@ -123,3 +123,21 @@ Le sursis prend fin à son échéance s'il n'est pas prorogé, par le jugement q
 - [Lever le sursis](../creanciers/lever-sursis.md)
 - [Votre débiteur est en PRJ](../creanciers/debiteur-en-prj.md)
 - [La FAQ sur le sursis](../faq/README.md#sursis)
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
+
+[Livre 7 du Code civil : l'action directe face à la PRJ](../actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
+</div>
+</div>
+
+Toutes les notes sur : [Le sursis](../actualites/themes.md#sursis)
+
+</div>
+<!-- actualites:auto:end -->

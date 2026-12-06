@@ -3,7 +3,7 @@ description: 'Les actualités de la réorganisation judiciaire classées par th�
   sursis, PRJ privée, classes de créanciers, cram-down, transfert, fiscalité'
 keywords: réorganisation judiciaire thèmes, jurisprudence classes de créanciers, actualité
   sursis PRJ, transfert sous autorité de justice jurisprudence
-updated: '2026-11-27'
+updated: '2026-12-06'
 ---
 # Les actualités par thème
 
@@ -14,6 +14,7 @@ Chaque thème regroupe les notes qui s'y rapportent et renvoie aux pages du guid
 
 Dans le guide : [Les signaux d'alarme : reconnaître à temps une entreprise en difficulté](../dirigeants/signaux-alarme.md) · [Repérer un débiteur fragile et vous protéger à temps](../creanciers/signaux-creancier.md)
 
+- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
 
@@ -23,10 +24,17 @@ Dans le guide : [Qu'est-ce qu'une procédure de réorganisation judiciaire ?](..
 
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
 
+## Le sursis { #sursis }
+
+Dans le guide : [Le sursis](../comprendre/sursis.md) · [Lever le sursis, mettre fin à la procédure, révoquer le plan](../creanciers/lever-sursis.md)
+
+- [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md) — législation, 6 décembre 2026
+
 ## Accord amiable { #accord-amiable }
 
 Dans le guide : [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md) · [La chambre des entreprises en difficulté : accord et médiation](../dirigeants/chambre-entreprises-difficulte.md)
 
+- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [Abandons de créances en réorganisation : l'exonération devient temporaire (art. 48/1 CIR)](2026-10-30-abandons-creance-imposition-etalee-48-1-cir.md) — législation, 30 octobre 2026
 
 ## Plan de réorganisation des PME { #plan-pme }
@@ -39,6 +47,7 @@ Dans le guide : [Accord amiable et accord collectif](../comprendre/accord-amiabl
 
 Dans le guide : [Grandes entreprises et classes de créanciers](../comprendre/grandes-entreprises-classes.md) · [Classes de créanciers et cram-down : vos droits](../creanciers/classes-cram-down.md)
 
+- [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md) — législation, 6 décembre 2026
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
 - [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
@@ -79,11 +88,12 @@ Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternative
 
 Dans le guide : [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md) · [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
 
+- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
 
 ## Travailleurs et transfert d'entreprise { #travailleurs }
 
-Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md)
+Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
 
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 

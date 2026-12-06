@@ -8,7 +8,7 @@ template: home.html
 hide:
 - navigation
 - toc
-updated: '2026-11-27'
+updated: '2026-12-06'
 ---
 <div class="ifa-opening" markdown>
 <div markdown>
@@ -27,25 +27,25 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 
 <!-- actualites:auto:start -->
 <div class="ifa-feat" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
+
+### [Livre 7 du Code civil : l'action directe face à la PRJ](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
+
+[Lire la note](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md){ .ifa-more }
+</div>
+<div class="ifa-feat" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+### [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+
+[Lire la note](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md){ .ifa-more }
+</div>
+<div class="ifa-feat" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">22.10.2026 · Cour de cassation</span>
 
 ### [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees.md)
 
 [Lire la note](actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees.md){ .ifa-more }
-</div>
-<div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">26.11.2026 · Juridictions françaises et néerlandaises</span>
-
-### [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md)
-
-[Lire la note](actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md){ .ifa-more }
-</div>
-<div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">24.09.2023 · Arrêté royal du 24 septembre 2023 établissant une liste de contrôle relative au plan de réorganisation des petites et moyennes entreprises</span>
-
-### [Plan de réorganisation des PME : une liste de contrôle fixée par arrêté royal](actualites/2026-11-19-arrete-royal-liste-controle-plan-pme.md)
-
-[Lire la note](actualites/2026-11-19-arrete-royal-liste-controle-plan-pme.md){ .ifa-more }
 </div>
 
 [Toutes les actualités](actualites/README.md){ .ifa-more }

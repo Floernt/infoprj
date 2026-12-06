@@ -6,7 +6,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://infoprj.be/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/a-propos/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-10-30-abandons-creance-imposition-etalee-48-1-cir/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-10-30-bruxelles-faillite-silencieuse-conditions-souples/</loc>
@@ -22,19 +22,19 @@
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-10-30-namur-application-forcee-interclasse/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-10-30-plessers-heiploeg-transfert-liquidation/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-11-05-faillites-record-2025-recours-reorganisation/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-11-19-arrete-royal-liste-controle-plan-pme/</loc>
@@ -42,23 +42,27 @@
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes/</loc>
     <lastmod>2026-11-12</lastmod>
   </url>
   <url>
+    <loc>https://infoprj.be/actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
     <loc>https://infoprj.be/actualites/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/themes/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/chiffre/</loc>
@@ -102,7 +106,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/accord-amiable-collectif/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/acteurs/</loc>
@@ -118,7 +122,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/grandes-entreprises-classes/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/meilleur-interet-cram-down/</loc>
@@ -146,7 +150,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/sursis/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/transfert-alternatives/</loc>
@@ -158,19 +162,19 @@
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/classes-cram-down/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/creanciers-sursitaires/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/debiteur-en-prj/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/initiative-creancier/</loc>
@@ -178,11 +182,19 @@
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/lever-sursis/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/signaux-creancier/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/creanciers/societe-en-prj/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/creanciers/travailleurs-prj/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/vote-plan/</loc>
@@ -206,7 +218,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/chambre-entreprises-difficulte/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/choisir-sa-voie/</loc>
@@ -246,11 +258,11 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/signaux-alarme/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/faq/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/glossaire/</loc>

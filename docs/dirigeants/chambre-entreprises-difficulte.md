@@ -7,7 +7,7 @@ keywords: chambre des entreprises en difficulté, convocation chambre entreprise
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-06'
 ---
 # La chambre des entreprises en difficulté : accord et médiation
 
@@ -109,6 +109,11 @@ Si vous avez besoin d'être protégé contre des poursuites ou d'imposer un plan
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
+
+[Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">28.12.2023 · Loi du 28 décembre 2023 (M.B. 29 décembre 2023)</span>
 
