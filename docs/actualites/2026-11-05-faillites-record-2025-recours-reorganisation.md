@@ -60,5 +60,6 @@ La réforme de 2023 a précisément voulu avancer le moment de l'intervention : 
 
 ## Sur le même thème
 
+- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 <!-- actualites:auto:end -->

@@ -68,6 +68,7 @@ Pour un dirigeant, demander un transfert sous autorité judiciaire revient à or
 
 - [Transfert et autres issues](../comprendre/transfert-alternatives.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
+- [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
 - [La réforme de 2023 : ce qui a changé](../comprendre/reforme-2023.md)
 
 ## Sur le même thème

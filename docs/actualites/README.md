@@ -14,6 +14,30 @@ Vous pouvez aussi [parcourir les notes par thème](themes.md).
 <!-- actualites:auto:start -->
 ## 2026
 
+<div class="ifa-note" data-type="legislation" data-themes="sursis classes-creanciers" markdown>
+
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-note__meta">Publiée le 6 décembre 2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois, 23 septembre 2026</span>
+
+### [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
+
+Le livre 7 du Code civil, publié le 23 septembre 2026, étend l'action directe du sous-traitant à tous les contrats de service à partir du 1er septembre 2027. L'article XX.53 est adapté : la réorganisation judiciaire du prestataire ne bloque toujours pas cette action, mais une faillite peut la rendre inefficace.
+
+[Le sursis](themes.md#sursis){ .ifa-tag } [Classes de créanciers](themes.md#classes-creanciers){ .ifa-tag }
+
+</div>
+
+<div class="ifa-note" data-type="pratique" data-themes="creanciers-publics prevention accord-amiable" markdown>
+
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-note__meta">Publiée le 3 décembre 2026</span>
+
+### [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
+
+Depuis le 1er octobre 2025, le règlement administratif de dettes du SPF Finances n'existe plus. L'entreprise qui ne peut pas payer sa dette fiscale doit désormais demander à l'équipe de recouvrement compétente un plan de paiement de douze mois, renouvelable. Pour une dette importante, ce plan peut laisser un solde élevé à négocier à son terme.
+
+[Créanciers publics](themes.md#creanciers-publics){ .ifa-tag } [Prévention et signaux d'alarme](themes.md#prevention){ .ifa-tag } [Accord amiable](themes.md#accord-amiable){ .ifa-tag }
+
+</div>
+
 <div class="ifa-note" data-type="jurisprudence" data-themes="homologation classes-creanciers cram-down" markdown>
 
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-note__meta">Publiée le 27 novembre 2026 · Cour de cassation, 22 octobre 2026</span>
