@@ -1,5 +1,5 @@
 ---
-title: "Cessation de paiement : l'appel court dès la publication"
+title: 'Cessation de paiement : l''appel court dès la publication'
 date: '2026-12-09'
 type: jurisprudence
 source:
@@ -7,18 +7,25 @@ source:
   date: '2026-09-24'
   reference: Arrêt n° 111/2026 (ECLI:BE:GHCC:2026:ARR.111)
   lien: https://fr.const-court.be/public/f/2026/2026-111f.pdf
-themes: [faillite-recours, responsabilite-dirigeants]
-articles_cde: [XX.105, XX.106, XX.107, XX.108]
-resume: >-
-  Par son arrêt n° 111/2026 du 24 septembre 2026, la Cour constitutionnelle juge
-  conforme à la Constitution le délai de quinze jours pour faire appel d'un jugement
+themes:
+- faillite-recours
+- responsabilite-dirigeants
+articles_cde:
+- XX.105
+- XX.106
+- XX.107
+- XX.108
+resume: Par son arrêt n° 111/2026 du 24 septembre 2026, la Cour constitutionnelle
+  juge conforme à la Constitution le délai de quinze jours pour faire appel d'un jugement
   qui fixe la date de cessation de paiement, calculé à partir de la publication de
   l'extrait au Moniteur belge (art. XX.108, § 3, dernier alinéa, CDE).
-description: Cour constitutionnelle, 24 septembre 2026, n° 111/2026 - Appel contre un jugement
-  fixant la date de cessation de paiement, délai de quinze jours à compter de la publication
-  au Moniteur belge, art. XX.107 et XX.108 CDE
-keywords: date de cessation de paiement, appel faillite quinze jours, publication Moniteur
-  belge, XX.108, Cour constitutionnelle 111/2026, période suspecte, droit d'accès au juge
+description: Cour constitutionnelle, 24 septembre 2026, n° 111/2026 - Appel contre
+  un jugement fixant la date de cessation de paiement, délai de quinze jours à compter
+  de la publication au Moniteur belge, art. XX.107 et XX.108 CDE
+keywords: date de cessation de paiement, appel faillite quinze jours, publication
+  Moniteur belge, XX.108, Cour constitutionnelle 111/2026, période suspecte, droit
+  d'accès au juge
+updated: '2026-12-09'
 ---
 # Cessation de paiement : l'appel court dès la publication
 

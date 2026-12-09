@@ -175,3 +175,9 @@ Point tranché à la lecture du texte : XX.83/14 n'exige, dans chaque classe, qu
 ## 01/12/2026 : surséance indéfinie (note programmée du 3 décembre)
 
 - La page officielle du SPF Finances « Surséance indéfinie et exonération des intérêts de retard » (relevée le 01/12/2026, formulaires datés du 10/04/2026) décrit toujours la surséance indéfinie : contribuable « malheureux et de bonne foi », pas de surséance dans les 5 ans précédents, exclue en faillite non clôturée, en règlement collectif de dettes ou en réorganisation judiciaire, décision dans les 6 mois. L'affirmation selon laquelle elle « n'existe plus depuis le 1er octobre 2025 » n'est donc pas confirmée par la source officielle. La même rubrique décrit un plan renouvelable de 12 mensualités (formulaire pour personnes physiques). La note du 3/12 et la nouvelle page `dirigeants/plan-de-paiement-spf-finances.md` s'appuient sur ces pages.
+
+## 09/12/2026 : faillite silencieuse et aide aux entreprises
+
+- `comprendre/faillite-silencieuse.md` : le texte de l'art. XX.97/1 ne dit pas où est publié le jugement de faillite ; la page indique que le Livre XX ne prévoit pas d'exception à la publication (XX.107, § 1er). À confirmer avec la pratique des greffes.
+- Même page : le régime social de la cession réalisée dans la faillite silencieuse reste présenté comme discuté (reprise de la page transfert-alternatives). Chiffres de la presse sur la hausse des demandes (12/11/2026) volontairement non repris : source non primaire.
+- `dirigeants/aide-entreprise-en-difficulte.md` : coordonnées et conditions relevées sur les sites de BECI, du 1890, de DYZO le 09/12/2026 ; le coût du programme REACTION n'est pas précisé sur la page du 1890. Le texte sur XX.58 (nouveaux financements) ne tranche pas le cas d'un prêt : à confirmer.

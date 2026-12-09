@@ -1,15 +1,16 @@
 ---
-title: "Plan d'apurement : étaler les dettes de votre entreprise"
-description: 'Plan d''apurement en Belgique : SPF Finances, ONSS, caisse d''assurances sociales, fournisseurs, majorations, et la suite si cela ne suffit pas.'
+title: 'Plan d''apurement : étaler les dettes de votre entreprise'
+description: 'Plan d''apurement en Belgique : SPF Finances, ONSS, caisse d''assurances
+  sociales, fournisseurs, majorations, et la suite si cela ne suffit pas.'
 keywords: plan d'apurement, plan d'apurement dettes entreprise, plan d'apurement caisse
-  d'assurances sociales, plan d'apurement cotisations sociales indépendant, termes et
-  délais de paiement, majorations cotisations sociales, étaler ses dettes entreprise,
+  d'assurances sociales, plan d'apurement cotisations sociales indépendant, termes
+  et délais de paiement, majorations cotisations sociales, étaler ses dettes entreprise,
   apurement du passif
 public:
 - dirigeant
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-03'
+updated: '2026-12-09'
 ---
 # Plan d'apurement : étaler les dettes de votre entreprise
 
