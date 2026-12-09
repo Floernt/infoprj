@@ -103,6 +103,7 @@ nav = [
     { "Grandes entreprises et classes" = "comprendre/grandes-entreprises-classes.md" },
     { "Meilleur intérêt et cram-down" = "comprendre/meilleur-interet-cram-down.md" },
     { "Transfert et autres issues" = "comprendre/transfert-alternatives.md" },
+    { "Faillite silencieuse" = "comprendre/faillite-silencieuse.md" },
     { "Racheter une entreprise" = "comprendre/racheter-une-entreprise-en-difficulte.md" },
     { "Les acteurs" = "comprendre/acteurs.md" },
   ] },

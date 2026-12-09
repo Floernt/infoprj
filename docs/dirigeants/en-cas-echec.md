@@ -51,7 +51,7 @@ Les règles détaillées figurent dans [transfert et autres issues](../comprendr
 
 ## Préparer une reprise en confidentialité : la faillite silencieuse { #faillite-silencieuse }
 
-Si l'entreprise est déjà en état de faillite et que vous voyez une possibilité de céder tout ou partie de l'activité, vous pouvez demander au tribunal de vous déclarer en faillite tout en préparant, avant le jugement, le transfert de vos actifs et activités (art. XX.97/1, § 1er). C'est la « préparation privée de faillite », souvent appelée faillite silencieuse ou pre-pack.
+Si l'entreprise est déjà en état de faillite et que vous voyez une possibilité de céder tout ou partie de l'activité, vous pouvez demander au tribunal de vous déclarer en faillite tout en préparant, avant le jugement, le transfert de vos actifs et activités (art. XX.97/1, § 1er). C'est la « préparation privée de faillite », souvent appelée faillite silencieuse ou pre-pack. Conditions, pièces et étapes sont détaillées sur la page [Faillite silencieuse](../comprendre/faillite-silencieuse.md).
 
 **La requête** est déposée dans le registre avec les pièces exigées pour un aveu de faillite. La procédure se déroule à huis clos et sans publicité, et la requête est traitée en chambre du conseil dans les trois jours ouvrables (art. XX.97/1, § 2). Vous devez démontrer que ce mode préparatoire facilite la liquidation, permet le paiement le plus élevé possible à l'ensemble des créanciers et sauvegarde autant que possible l'emploi (art. XX.97/1, § 3).
 

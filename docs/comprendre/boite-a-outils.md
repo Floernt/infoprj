@@ -78,7 +78,7 @@ Le tribunal peut ordonner le transfert de tout ou partie des activités « en vu
 
 ### La faillite silencieuse
 
-Le débiteur qui estime être en état de faillite peut demander au tribunal de préparer, en toute confidentialité et pendant trente jours prorogeables une fois, le transfert de ses actifs ou de ses activités avant la déclaration de faillite, sous le contrôle d'un curateur et d'un juge-commissaire « potentiels » (art. XX.97/1 à XX.97/6).
+Le débiteur qui estime être en état de faillite peut demander au tribunal de préparer, en toute confidentialité et pendant trente jours prorogeables une fois, le transfert de ses actifs ou de ses activités avant la déclaration de faillite, sous le contrôle d'un curateur et d'un juge-commissaire « potentiels » (art. XX.97/1 à XX.97/6). Voir la page [Faillite silencieuse](faillite-silencieuse.md).
 
 ### La dissolution et la faillite
 

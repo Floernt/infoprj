@@ -479,7 +479,7 @@ C'est la préparation privée d'une faillite, instaurée par la loi du 7 juin 20
 
 Le tribunal désigne un « curateur potentiel » et un « juge-commissaire potentiel » pour trente jours au plus, prorogeables une fois de trente jours. Le curateur potentiel représente l'intérêt des créanciers ; si la faillite est prononcée, il devient en principe le curateur. Ce n'est plus une réorganisation : l'entreprise disparaît, seule l'activité cédée peut survivre.
 
-[Pour aller plus loin : transfert et autres issues](../comprendre/transfert-alternatives.md){ .ifa-more }
+[Pour aller plus loin : la faillite silencieuse](../comprendre/faillite-silencieuse.md){ .ifa-more }
 
 </details>
 

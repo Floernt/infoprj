@@ -62,7 +62,7 @@ transfert:
 
 faillite-silencieuse:
   label: Faillite silencieuse
-  pages: [comprendre/transfert-alternatives.md, dirigeants/en-cas-echec.md]
+  pages: [comprendre/faillite-silencieuse.md, comprendre/transfert-alternatives.md, dirigeants/en-cas-echec.md]
 
 praticiens:
   label: Praticiens et mandataires de justice

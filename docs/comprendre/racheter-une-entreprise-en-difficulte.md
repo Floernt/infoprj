@@ -98,6 +98,7 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 ## Pour aller plus loin
 
 - [Transfert et autres issues](transfert-alternatives.md)
+- [Faillite silencieuse : la reprise préparée avant la faillite](faillite-silencieuse.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 - [Qu'est-ce qu'une PRJ ?](definition-prj.md)
 - [Livre XX du Code de droit économique (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/02/28/2013A11134/justel)

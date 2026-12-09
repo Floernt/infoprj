@@ -46,7 +46,7 @@ En combinant ces réponses, on obtient une orientation de départ :
 - plusieurs créanciers aux intérêts divergents, pas encore de poursuites : [médiation d'entreprise](chambre-entreprises-difficulte.md#mediation) ou PRJ privée ;
 - besoin d'un plan collectif mais publicité dangereuse, pression contentieuse limitée : PRJ privée par accord collectif ;
 - poursuites en cours ou imminentes, nombreux créanciers : PRJ publique ;
-- activité viable mais entité condamnée : transfert sous autorité judiciaire ou faillite silencieuse (voir [si la réorganisation échoue](en-cas-echec.md)).
+- activité viable mais entité condamnée : transfert sous autorité judiciaire ou [faillite silencieuse](../comprendre/faillite-silencieuse.md) (voir [si la réorganisation échoue](en-cas-echec.md)).
 
 !!! warning "Discrétion n'est pas protection"
     L'erreur la plus fréquente consiste à choisir la PRJ privée pour sa confidentialité alors que l'entreprise subit déjà des saisies. Le sursis ciblé de la PRJ privée dépend d'une demande du praticien et d'une décision du président du tribunal ; il ne remplace pas le sursis général de la PRJ publique.
