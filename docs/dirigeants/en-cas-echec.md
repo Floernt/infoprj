@@ -7,7 +7,7 @@ keywords: échec réorganisation judiciaire, fin anticipée PRJ, plan rejeté, t
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-09'
 ---
 # Si la réorganisation échoue
 
@@ -51,7 +51,7 @@ Les règles détaillées figurent dans [transfert et autres issues](../comprendr
 
 ## Préparer une reprise en confidentialité : la faillite silencieuse { #faillite-silencieuse }
 
-Si l'entreprise est déjà en état de faillite et que vous voyez une possibilité de céder tout ou partie de l'activité, vous pouvez demander au tribunal de vous déclarer en faillite tout en préparant, avant le jugement, le transfert de vos actifs et activités (art. XX.97/1, § 1er). C'est la « préparation privée de faillite », souvent appelée faillite silencieuse ou pre-pack.
+Si l'entreprise est déjà en état de faillite et que vous voyez une possibilité de céder tout ou partie de l'activité, vous pouvez demander au tribunal de vous déclarer en faillite tout en préparant, avant le jugement, le transfert de vos actifs et activités (art. XX.97/1, § 1er). C'est la « préparation privée de faillite », souvent appelée faillite silencieuse ou pre-pack. Conditions, pièces et étapes sont détaillées sur la page [Faillite silencieuse](../comprendre/faillite-silencieuse.md).
 
 **La requête** est déposée dans le registre avec les pièces exigées pour un aveu de faillite. La procédure se déroule à huis clos et sans publicité, et la requête est traitée en chambre du conseil dans les trois jours ouvrables (art. XX.97/1, § 2). Vous devez démontrer que ce mode préparatoire facilite la liquidation, permet le paiement le plus élevé possible à l'ensemble des créanciers et sauvegarde autant que possible l'emploi (art. XX.97/1, § 3).
 
@@ -104,6 +104,11 @@ Une faillite ne vous empêche pas, sauf interdiction prononcée par le tribunal,
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+
+[Cessation de paiement : l'appel court dès la publication](../actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 
 [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](../actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md)
@@ -120,7 +125,7 @@ Une faillite ne vous empêche pas, sauf interdiction prononcée par le tribunal,
 </div>
 </div>
 
-Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
+Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite : recours et délais](../actualites/themes.md#faillite-recours) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
 
 </div>
 <!-- actualites:auto:end -->

@@ -39,6 +39,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Dispense de cotisations sociales](https://infoprj.be/dirigeants/dispense-cotisations-sociales/): Dispense de cotisations sociales : qui y a droit, délai de 12 mois, demande, effet sur la pension, recours, et le cas de la réorganisation judiciaire.
 - [Plan d'apurement](https://infoprj.be/dirigeants/plan-d-apurement/): Plan d'apurement en Belgique : SPF Finances, ONSS, caisse d'assurances sociales, fournisseurs, majorations, et la suite si cela ne suffit pas.
 - [Cessation de paiement](https://infoprj.be/dirigeants/cessation-de-paiement/): Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.
+- [Aide aux entreprises en difficulté](https://infoprj.be/dirigeants/aide-entreprise-en-difficulte/): Aide à une entreprise ou un indépendant en difficulté : CEd Relance, 1890, DYZO, gratuité, financement, puis les outils du tribunal.
 
 ## Je suis créancier
 
@@ -78,6 +79,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Grandes entreprises et classes](https://infoprj.be/comprendre/grandes-entreprises-classes/): PRJ des grandes entreprises : seuils et opt-in des PME (XX.83/1), classes de créanciers et de détenteurs de capital (XX.83/9), vote par classe (XX.83/14).
 - [Meilleur intérêt et cram-down](https://infoprj.be/comprendre/meilleur-interet-cram-down/): Critère du meilleur intérêt des créanciers, application forcée interclasse (cram-down, XX.83/18) et priorité absolue, avec un exemple chiffré simplifié.
 - [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84), sort des travailleurs, faillite silencieuse et dissolution : les issues quand la réorganisation échoue.
+- [Faillite silencieuse](https://infoprj.be/comprendre/faillite-silencieuse/): Faillite silencieuse (pre-pack) : conditions, étapes, délais de 30 jours, pièces à joindre, créanciers, travailleurs, coût. Art. XX.97/1 à 6 CDE.
 - [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
 - [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public.
 
@@ -107,6 +109,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Optional
 
+- [Cessation de paiement : l'appel court dès la publication](https://infoprj.be/actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la/): Cour constitutionnelle, 24 septembre 2026, n° 111/2026 - Appel contre un jugement fixant la date de cessation de paiement, délai de quinze jours à compter de la publication au Moniteur belge, art. XX.107 et XX.108 CDE
 - [Livre 7 du Code civil : l'action directe face à la PRJ](https://infoprj.be/actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj/): Livre 7 du Code civil (loi du 22 juillet 2026) : l'action directe du sous-traitant s'étend à tous les services et résiste à la PRJ (art. XX.53).
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](https://infoprj.be/actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes/): Suppression du règlement administratif de dettes (SPF Finances) au 1er octobre 2025 - nouveau plan de paiement de 12 mois renouvelable et articulation avec les outils du Livre XX
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](https://infoprj.be/actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees/): Cass., 22 octobre 2026, C.25.0040.F - Homologation d'un plan par classes, qualité des créances non contestée dans le délai de l'article XX.68 CDE, office du juge sur la répartition en classes (art. XX.83/9 et XX.83/17)

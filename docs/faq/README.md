@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-06'
+updated: '2026-12-09'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 
@@ -76,6 +76,15 @@ Cet accord peut être homologué par le président du tribunal, sur requête con
 Non. Le redressement judiciaire est une procédure du droit français. En Belgique, c'est la procédure de réorganisation judiciaire (PRJ), prévue au Livre XX du Code de droit économique, qui en tient lieu. Elle a remplacé en 2009 l'ancien concordat judiciaire.
 
 [Pour aller plus loin : redressement judiciaire en Belgique](../comprendre/redressement-judiciaire-belgique.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="aide-entreprise-en-difficulte" data-profils="dirigeant" markdown>
+<summary>Où trouver de l'aide quand mon entreprise est en difficulté ?</summary>
+
+Auprès du service gratuit de votre région : CEd Relance (BECI) à Bruxelles, le 1890 avec son programme REACTION en Wallonie, DYZO en Flandre. Ces services écoutent, font le point sur la situation et orientent vers la bonne solution ; ils ne versent pas d'aide financière directe. Pour étaler des dettes ou négocier avec les créanciers, il faut ensuite recourir aux outils du Livre XX : plans de paiement, accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire.
+
+[Pour aller plus loin : aide aux entreprises en difficulté](../dirigeants/aide-entreprise-en-difficulte.md){ .ifa-more }
 
 </details>
 
@@ -479,7 +488,7 @@ C'est la préparation privée d'une faillite, instaurée par la loi du 7 juin 20
 
 Le tribunal désigne un « curateur potentiel » et un « juge-commissaire potentiel » pour trente jours au plus, prorogeables une fois de trente jours. Le curateur potentiel représente l'intérêt des créanciers ; si la faillite est prononcée, il devient en principe le curateur. Ce n'est plus une réorganisation : l'entreprise disparaît, seule l'activité cédée peut survivre.
 
-[Pour aller plus loin : transfert et autres issues](../comprendre/transfert-alternatives.md){ .ifa-more }
+[Pour aller plus loin : la faillite silencieuse](../comprendre/faillite-silencieuse.md){ .ifa-more }
 
 </details>
 
@@ -552,6 +561,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Non. Le redressement judiciaire est une procédure du droit français. En Belgique, c'est la procédure de réorganisation judiciaire (PRJ), prévue au Livre XX du Code de droit économique, qui en tient lieu. Elle a remplacé en 2009 l'ancien concordat judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#aide-entreprise-en-difficulte",
+      "name": "Où trouver de l'aide quand mon entreprise est en difficulté ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auprès du service gratuit de votre région : CEd Relance (BECI) à Bruxelles, le 1890 avec son programme REACTION en Wallonie, DYZO en Flandre. Ces services écoutent, font le point sur la situation et orientent vers la bonne solution ; ils ne versent pas d'aide financière directe. Pour étaler des dettes ou négocier avec les créanciers, il faut ensuite recourir aux outils du Livre XX : plans de paiement, accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire."
       }
     },
     {

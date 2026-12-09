@@ -62,7 +62,7 @@ transfert:
 
 faillite-silencieuse:
   label: Faillite silencieuse
-  pages: [comprendre/transfert-alternatives.md, dirigeants/en-cas-echec.md]
+  pages: [comprendre/faillite-silencieuse.md, comprendre/transfert-alternatives.md, dirigeants/en-cas-echec.md]
 
 praticiens:
   label: Praticiens et mandataires de justice
@@ -91,3 +91,7 @@ statistiques:
 droit-europeen:
   label: Droit européen
   pages: [comprendre/reforme-2023.md]
+
+faillite-recours:
+  label: "Faillite : recours et délais"
+  pages: [dirigeants/cessation-de-paiement.md, dirigeants/en-cas-echec.md]

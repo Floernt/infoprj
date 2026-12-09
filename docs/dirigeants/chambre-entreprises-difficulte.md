@@ -7,7 +7,7 @@ keywords: chambre des entreprises en difficulté, convocation chambre entreprise
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-06'
+updated: '2026-12-09'
 ---
 # La chambre des entreprises en difficulté : accord et médiation
 
@@ -97,6 +97,7 @@ Si vous avez besoin d'être protégé contre des poursuites ou d'imposer un plan
 
 ## Pour aller plus loin
 
+- [Aide aux entreprises en difficulté : les services gratuits par région](aide-entreprise-en-difficulte.md)
 - [Face à la chambre : le rôle du professionnel du chiffre](../chiffre/chambre-comptable.md)
 - [La boîte à outils du Livre XX](../comprendre/boite-a-outils.md)
 - [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md)

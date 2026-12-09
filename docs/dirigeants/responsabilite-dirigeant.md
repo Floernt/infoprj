@@ -7,7 +7,7 @@ keywords: responsabilité dirigeant réorganisation judiciaire, XX.227 activité
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-03'
+updated: '2026-12-09'
 ---
 # Votre responsabilité de dirigeant pendant et après une réorganisation
 
@@ -95,3 +95,21 @@ Prenons un gérant qui, pour faciliter l'adoption du plan, « oublie » de menti
 - [Check-list et responsabilité du professionnel du chiffre](../chiffre/checklist-responsabilite.md)
 - [Les acteurs : juge délégué, praticien, administrateur provisoire](../comprendre/acteurs.md)
 - [infofaillite.be](https://infofaillite.be/), pour la responsabilité du dirigeant après faillite
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+
+[Cessation de paiement : l'appel court dès la publication](../actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+</div>
+</div>
+
+Toutes les notes sur : [Responsabilité des dirigeants](../actualites/themes.md#responsabilite-dirigeants)
+
+</div>
+<!-- actualites:auto:end -->

@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-09'
 ---
 # Transfert et autres issues
 
@@ -72,6 +72,8 @@ Le législateur belge en a tiré deux conséquences : la requalification du tran
 
 ### Le principe
 
+*Cette section est résumée ici ; la page [Faillite silencieuse](faillite-silencieuse.md) détaille les conditions, les pièces et les étapes.*
+
 Le titre V/III du Livre XX, inséré en 2023, organise la « préparation privée d'une faillite ». « Le débiteur qui estime se trouver en état de faillite peut demander au tribunal [...] de le déclarer en faillite et que, préalablement à la déclaration de faillite, le transfert de tout ou partie de ses actifs et activités soit préparé » (art. XX.97/1, § 1er). On parle couramment de faillite silencieuse ou de « pre-pack faillite ».
 
 L'idée est de préparer la cession en toute discrétion, avant que la publicité de la faillite ne fasse fuir clients, fournisseurs et personnel et ne détruise la valeur de l'entreprise. Elle concerne surtout des entreprises actives sur des marchés où la perte de confiance est immédiate.
@@ -129,7 +131,7 @@ Cette voie n'ouvre pas droit à l'effacement des dettes réservé à la faillite
 </div>
 </div>
 
-Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse) · [Travailleurs et transfert d'entreprise](../actualites/themes.md#travailleurs)
+Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Travailleurs et transfert d'entreprise](../actualites/themes.md#travailleurs) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
 
 </div>
 <!-- actualites:auto:end -->

@@ -27,7 +27,7 @@ description: CJUE Plessers (C-509/17) et Heiploeg (C-237/20) - Directive 2001/23
 keywords: arrêt Plessers, arrêt Heiploeg, transfert sous autorité judiciaire, directive
   2001/23, maintien des droits des travailleurs, XX.84, procédure de liquidation,
   pre-pack faillite
-updated: '2026-12-06'
+updated: '2026-12-09'
 ---
 # Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation
 
@@ -68,8 +68,9 @@ Pour un dirigeant, demander un transfert sous autorité judiciaire revient à or
 
 - [Transfert et autres issues](../comprendre/transfert-alternatives.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
-- [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
+- [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
 - [La réforme de 2023 : ce qui a changé](../comprendre/reforme-2023.md)
+- [Faillite silencieuse en Belgique : la préparation privée de faillite](../comprendre/faillite-silencieuse.md)
 
 ## Sur le même thème
 
