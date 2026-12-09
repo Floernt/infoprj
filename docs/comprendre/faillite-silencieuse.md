@@ -144,3 +144,26 @@ Si l'entreprise a encore une chance de se redresser, la [PRJ privée](prj-privee
 - [La boîte à outils du Livre XX](boite-a-outils.md)
 - [Cessation de paiement : que faire avant la faillite ?](../dirigeants/cessation-de-paiement.md)
 - Sources : [Code de droit économique, Livre XX (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/02/28/2013A11134/justel), art. XX.97/1 à XX.97/6, XX.99, XX.103, XX.107 ; [loi du 7 juin 2023 (Moniteur belge)](https://www.ejustice.just.fgov.be/cgi/article_body.pl?language=fr&caller=summary&pub_date=2023-07-07&numac=2023031298) ; CJUE, 28 avril 2022, Heiploeg, C-237/20.
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">16.05.2019 · Cour de justice de l'Union européenne</span>
+
+[Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](../actualites/2026-10-30-plessers-heiploeg-transfert-liquidation.md)
+</div>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">21.12.2023 · Cour d'appel de Bruxelles</span>
+
+[Faillite silencieuse : la cour d'appel de Bruxelles assouplit les conditions d'accès](../actualites/2026-10-30-bruxelles-faillite-silencieuse-conditions-souples.md)
+</div>
+</div>
+
+Toutes les notes sur : [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
+
+</div>
+<!-- actualites:auto:end -->

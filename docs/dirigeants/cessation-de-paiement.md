@@ -118,3 +118,21 @@ C'est souvent à ce stade qu'un avis extérieur fait la différence entre une r�
 - [Si la réorganisation échoue](en-cas-echec.md)
 - [Faillite silencieuse : préparer une reprise avant la faillite](../comprendre/faillite-silencieuse.md)
 - Sources : [Code de droit économique, articles I.23, XX.41, XX.44, XX.45, XX.50, XX.99, XX.101 à XX.103, XX.105, XX.111, XX.112 et XX.227 (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/02/28/2013A11134/justel), consulté le 3 décembre 2026.
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+
+[Cessation de paiement : l'appel court dès la publication](../actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+</div>
+</div>
+
+Toutes les notes sur : [Faillite : recours et délais](../actualites/themes.md#faillite-recours)
+
+</div>
+<!-- actualites:auto:end -->

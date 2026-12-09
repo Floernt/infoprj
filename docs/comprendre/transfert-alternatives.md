@@ -131,7 +131,7 @@ Cette voie n'ouvre pas droit à l'effacement des dettes réservé à la faillite
 </div>
 </div>
 
-Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse) · [Travailleurs et transfert d'entreprise](../actualites/themes.md#travailleurs)
+Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Travailleurs et transfert d'entreprise](../actualites/themes.md#travailleurs) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
 
 </div>
 <!-- actualites:auto:end -->

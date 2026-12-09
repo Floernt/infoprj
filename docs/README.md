@@ -27,6 +27,13 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 
 <!-- actualites:auto:start -->
 <div class="ifa-feat" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+
+### [Cessation de paiement : l'appel court dès la publication](actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+
+[Lire la note](actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md){ .ifa-more }
+</div>
+<div class="ifa-feat" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
 
 ### [Livre 7 du Code civil : l'action directe face à la PRJ](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
@@ -39,13 +46,6 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 ### [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
 
 [Lire la note](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md){ .ifa-more }
-</div>
-<div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">22.10.2026 · Cour de cassation</span>
-
-### [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees.md)
-
-[Lire la note](actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees.md){ .ifa-more }
 </div>
 
 [Toutes les actualités](actualites/README.md){ .ifa-more }

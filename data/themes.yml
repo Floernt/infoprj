@@ -91,3 +91,7 @@ statistiques:
 droit-europeen:
   label: Droit européen
   pages: [comprendre/reforme-2023.md]
+
+faillite-recours:
+  label: "Faillite : recours et délais"
+  pages: [dirigeants/cessation-de-paiement.md, dirigeants/en-cas-echec.md]

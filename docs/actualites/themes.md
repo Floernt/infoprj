@@ -79,7 +79,7 @@ Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternative
 
 ## Faillite silencieuse { #faillite-silencieuse }
 
-Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
+Dans le guide : [Faillite silencieuse en Belgique : la préparation privée de faillite](../comprendre/faillite-silencieuse.md) · [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 - [Faillite silencieuse : la cour d'appel de Bruxelles assouplit les conditions d'accès](2026-10-30-bruxelles-faillite-silencieuse-conditions-souples.md) — jurisprudence, 30 octobre 2026
@@ -93,7 +93,7 @@ Dans le guide : [Créanciers sursitaires : ordinaire, extraordinaire, public](..
 
 ## Travailleurs et transfert d'entreprise { #travailleurs }
 
-Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
+Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
 
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 
@@ -102,6 +102,12 @@ Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternative
 Dans le guide : [Comptabilité et fiscalité des abandons de créances](../chiffre/comptabilite-fiscalite-abandons.md) · [Après l'homologation : exécuter le plan sans faux pas](../dirigeants/apres-homologation.md)
 
 - [Abandons de créances en réorganisation : l'exonération devient temporaire (art. 48/1 CIR)](2026-10-30-abandons-creance-imposition-etalee-48-1-cir.md) — législation, 30 octobre 2026
+
+## Responsabilité des dirigeants { #responsabilite-dirigeants }
+
+Dans le guide : [Votre responsabilité de dirigeant pendant et après une réorganisation](../dirigeants/responsabilite-dirigeant.md)
+
+- [Cessation de paiement : l'appel court dès la publication](2026-12-09-cessation-de-paiement-l-appel-court-des-la.md) — jurisprudence, 9 décembre 2026
 
 ## Statistiques { #statistiques }
 
@@ -116,4 +122,10 @@ Dans le guide : [La réforme de 2023 : ce qui a changé](../comprendre/reforme-2
 
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
+
+## Faillite : recours et délais { #faillite-recours }
+
+Dans le guide : [Cessation de paiement : que faire avant la faillite ?](../dirigeants/cessation-de-paiement.md) · [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
+
+- [Cessation de paiement : l'appel court dès la publication](2026-12-09-cessation-de-paiement-l-appel-court-des-la.md) — jurisprudence, 9 décembre 2026
 <!-- actualites:auto:end -->

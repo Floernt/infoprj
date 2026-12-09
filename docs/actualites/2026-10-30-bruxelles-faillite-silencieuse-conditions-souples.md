@@ -63,6 +63,7 @@ Pour un dirigeant dont l'entreprise ne peut plus être réorganisée, la faillit
 
 ## Pour approfondir sur infoprj.be
 
+- [Faillite silencieuse en Belgique : la préparation privée de faillite](../comprendre/faillite-silencieuse.md)
 - [Transfert et autres issues](../comprendre/transfert-alternatives.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 

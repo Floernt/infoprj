@@ -14,6 +14,18 @@ Vous pouvez aussi [parcourir les notes par thème](themes.md).
 <!-- actualites:auto:start -->
 ## 2026
 
+<div class="ifa-note" data-type="jurisprudence" data-themes="faillite-recours responsabilite-dirigeants" markdown>
+
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-note__meta">Publiée le 9 décembre 2026 · Cour constitutionnelle, 24 septembre 2026</span>
+
+### [Cessation de paiement : l'appel court dès la publication](2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+
+Par son arrêt n° 111/2026 du 24 septembre 2026, la Cour constitutionnelle juge conforme à la Constitution le délai de quinze jours pour faire appel d'un jugement qui fixe la date de cessation de paiement, calculé à partir de la publication de l'extrait au Moniteur belge (art. XX.108, § 3, dernier alinéa, CDE).
+
+[Faillite : recours et délais](themes.md#faillite-recours){ .ifa-tag } [Responsabilité des dirigeants](themes.md#responsabilite-dirigeants){ .ifa-tag }
+
+</div>
+
 <div class="ifa-note" data-type="legislation" data-themes="sursis classes-creanciers" markdown>
 
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-note__meta">Publiée le 6 décembre 2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois, 23 septembre 2026</span>

@@ -104,6 +104,11 @@ Une faillite ne vous empêche pas, sauf interdiction prononcée par le tribunal,
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+
+[Cessation de paiement : l'appel court dès la publication](../actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 
 [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](../actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md)
@@ -120,7 +125,7 @@ Une faillite ne vous empêche pas, sauf interdiction prononcée par le tribunal,
 </div>
 </div>
 
-Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
+Toutes les notes sur : [Transfert sous autorité de justice](../actualites/themes.md#transfert) · [Faillite : recours et délais](../actualites/themes.md#faillite-recours) · [Faillite silencieuse](../actualites/themes.md#faillite-silencieuse)
 
 </div>
 <!-- actualites:auto:end -->
