@@ -1,14 +1,15 @@
 ---
 title: 'Cessation de paiement : que faire avant la faillite ?'
-description: 'Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.'
+description: 'Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation
+  judiciaire encore possible, risques pour le dirigeant.'
 keywords: cessation de paiement, cessation de paiements belgique, entreprise en cessation
-  de paiement, aveu de faillite délai un mois, date de cessation de paiement, état de
-  faillite, réorganisation judiciaire cessation de paiement, éviter la faillite
+  de paiement, aveu de faillite délai un mois, date de cessation de paiement, état
+  de faillite, réorganisation judiciaire cessation de paiement, éviter la faillite
 public:
 - dirigeant
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-03'
+updated: '2026-12-09'
 ---
 # Cessation de paiement : que faire avant la faillite ?
 

@@ -72,6 +72,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Dispense de cotisations sociales** Indépendant qui ne peut plus payer sa caisse : conditions, délai de 12 mois, effet sur la pension.](dispense-cotisations-sociales.md){ .ifa-subtile }
 [**Plan d'apurement** SPF Finances, ONSS, caisse, fournisseurs : étaler chaque dette, et la suite quand les plans ne tiennent plus.](plan-d-apurement.md){ .ifa-subtile }
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
+[**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
 </div>
 
 ---

@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-03'
+updated: '2026-12-09'
 ---
 # Comprendre la procédure de réorganisation judiciaire
 

@@ -1,11 +1,12 @@
 ---
 title: Racheter une entreprise en faillite ou en difficulté
-description: 'Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.'
+description: 'Racheter une entreprise en difficulté en Belgique : transfert sous autorité
+  de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.'
 keywords: racheter une entreprise en faillite, reprendre une entreprise en faillite,
   rachat entreprise en difficulté, reprise entreprise en difficulté belgique, transfert
-  sous autorité de justice repreneur, offre praticien de la liquidation, curateur vente
-  fonds de commerce
-updated: '2026-11-30'
+  sous autorité de justice repreneur, offre praticien de la liquidation, curateur
+  vente fonds de commerce
+updated: '2026-12-09'
 published: '2026-11-30'
 ---
 # Racheter une entreprise en faillite ou en difficulté en Belgique

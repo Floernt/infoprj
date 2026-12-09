@@ -67,6 +67,7 @@ nav = [
     { "Dispense de cotisations sociales" = "dirigeants/dispense-cotisations-sociales.md" },
     { "Plan d'apurement" = "dirigeants/plan-d-apurement.md" },
     { "Cessation de paiement" = "dirigeants/cessation-de-paiement.md" },
+    { "Aide aux entreprises en difficulté" = "dirigeants/aide-entreprise-en-difficulte.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",

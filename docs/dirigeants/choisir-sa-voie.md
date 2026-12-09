@@ -8,7 +8,7 @@ keywords: choisir procédure entreprise en difficulté, PRJ privée ou publique,
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-09'
 ---
 # Quelle voie choisir pour votre entreprise en difficulté ?
 
@@ -80,6 +80,7 @@ Prenons une SRL de transport de 12 personnes, rentable avant la hausse du gazole
 
 ## Pour aller plus loin
 
+- [Aide aux entreprises en difficulté : les services gratuits par région](aide-entreprise-en-difficulte.md)
 - [La boîte à outils du Livre XX](../comprendre/boite-a-outils.md)
 - [La PRJ publique](../comprendre/prj-publique.md) et [la PRJ privée](../comprendre/prj-privee.md)
 - [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md)

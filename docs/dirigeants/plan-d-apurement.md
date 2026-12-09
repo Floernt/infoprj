@@ -120,6 +120,7 @@ Pour comparer ces voies à votre situation, voir [quelle voie choisir ?](choisir
 
 ## Pour aller plus loin
 
+- [Aide aux entreprises en difficulté : les services gratuits par région](aide-entreprise-en-difficulte.md)
 - [Plan de paiement SPF Finances](plan-de-paiement-spf-finances.md)
 - [Plan de paiement ONSS](plan-de-paiement-onss.md)
 - [Dispense de cotisations sociales de l'indépendant](dispense-cotisations-sociales.md)

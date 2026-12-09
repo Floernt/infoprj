@@ -108,6 +108,7 @@ Si vous répondez « non » à la dernière question, la continuité est probabl
 ## Pour aller plus loin
 
 - [Quelle voie choisir ?](choisir-sa-voie.md)
+- [Aide aux entreprises en difficulté : les services gratuits par région](aide-entreprise-en-difficulte.md)
 - [Accord et médiation devant la chambre des entreprises en difficulté](chambre-entreprises-difficulte.md)
 - [Continuité et sonnette d'alarme dans le CSA](../chiffre/continuite-alarme-csa.md)
 - [Le devoir d'alerte de l'expert-comptable](../chiffre/alerte-xx23.md)
