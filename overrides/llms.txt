@@ -40,6 +40,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Plan d'apurement](https://infoprj.be/dirigeants/plan-d-apurement/): Plan d'apurement en Belgique : SPF Finances, ONSS, caisse d'assurances sociales, fournisseurs, majorations, et la suite si cela ne suffit pas.
 - [Cessation de paiement](https://infoprj.be/dirigeants/cessation-de-paiement/): Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.
 - [Aide aux entreprises en difficulté](https://infoprj.be/dirigeants/aide-entreprise-en-difficulte/): Aide à une entreprise ou un indépendant en difficulté : CEd Relance, 1890, DYZO, gratuité, financement, puis les outils du tribunal.
+- [Licenciement collectif](https://infoprj.be/dirigeants/licenciement-collectif/): Licenciement collectif en Belgique : seuils, procédure Renault, délai de 30 jours, indemnité CCT 10. Et en PRJ ou en faillite ?
 
 ## Je suis créancier
 
@@ -70,6 +71,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Comprendre la procédure de réorganisation judiciaire](https://infoprj.be/comprendre/): Comprendre la réorganisation judiciaire (PRJ) en Belgique : définition, outils du Livre XX CDE, sursis, PRJ publique et privée, classes, transfert.
 - [Qu'est-ce qu'une PRJ ?](https://infoprj.be/comprendre/definition-prj/): Qu'est-ce qu'une réorganisation judiciaire (PRJ) en Belgique : objectif, entreprises concernées, condition de menace sur la continuité (art. XX.45 CDE).
 - [La boîte à outils du Livre XX](https://infoprj.be/comprendre/boite-a-outils/): Les outils du Livre XX CDE pour l'entreprise en difficulté : chambre, médiation, accords amiables, PRJ publique et privée, transfert, faillite.
+- [Le Livre XX, article par article](https://infoprj.be/comprendre/livre-xx-code-de-droit-economique/): Livre XX du Code de droit économique : plan complet titre par titre, numéros d'articles, définitions de l'article I.23 et lecture du texte sur Justel.
 - [La réforme de 2023](https://infoprj.be/comprendre/reforme-2023/): Ce que la loi du 7 juin 2023 (directive 2019/1023) a changé dans la réorganisation judiciaire belge depuis le 1er septembre 2023.
 - [Redressement judiciaire en Belgique](https://infoprj.be/comprendre/redressement-judiciaire-belgique/): Pas de redressement judiciaire en droit belge : la réorganisation judiciaire en tient lieu. Vocabulaire, historique, créancier d'une société française.
 - [La PRJ publique](https://infoprj.be/comprendre/prj-publique/): La PRJ publique en Belgique : requête et annexes (XX.41), juge délégué, jugement d'ouverture (XX.46), publicité, calendrier et fin anticipée.
@@ -109,6 +111,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Optional
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](https://infoprj.be/actualites/2026-12-10-statistiques-prj-liege-2009-2024/): Nombre de requêtes en réorganisation judiciaire et en transfert au tribunal de l'entreprise de Liège de 2009 à 2024, par division - évolution et lecture des chiffres
 - [Cessation de paiement : l'appel court dès la publication](https://infoprj.be/actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la/): Cour constitutionnelle, 24 septembre 2026, n° 111/2026 - Appel contre un jugement fixant la date de cessation de paiement, délai de quinze jours à compter de la publication au Moniteur belge, art. XX.107 et XX.108 CDE
 - [Livre 7 du Code civil : l'action directe face à la PRJ](https://infoprj.be/actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj/): Livre 7 du Code civil (loi du 22 juillet 2026) : l'action directe du sous-traitant s'étend à tous les services et résiste à la PRJ (art. XX.53).
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](https://infoprj.be/actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes/): Suppression du règlement administratif de dettes (SPF Finances) au 1er octobre 2025 - nouveau plan de paiement de 12 mois renouvelable et articulation avec les outils du Livre XX

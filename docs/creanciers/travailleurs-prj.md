@@ -1,6 +1,7 @@
 ---
 title: 'PRJ et travailleurs : salaire, contrat et licenciement'
-description: 'Employeur en PRJ : salaire payé à l''échéance, arriérés étalés mais jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.'
+description: 'Employeur en PRJ : salaire payé à l''échéance, arriérés étalés mais
+  jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.'
 keywords: prj salaire, réorganisation judiciaire travailleurs, salaire impayé réorganisation
   judiciaire, licenciement prj, contrat de travail réorganisation judiciaire, employeur
   en prj, transfert sous autorité judiciaire travailleurs, CCT 102, fonds de fermeture
@@ -9,7 +10,7 @@ public:
 - creancier
 - dirigeant
 published: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-10'
 ---
 # PRJ et travailleurs : salaire, contrat de travail et licenciement
 
@@ -46,7 +47,7 @@ Pendant le sursis, l'entreprise peut suspendre certains contrats lorsque la réo
 
 **Oui, selon les règles ordinaires du droit du travail.** La PRJ ne crée pas de licenciement simplifié et ne supprime ni le préavis ni l'indemnité de rupture. Le Livre XX laisse entières les obligations d'information et de consultation des travailleurs prévues par la loi et les conventions collectives (article XX.39/2).
 
-Lorsque la survie de l'entreprise passe par une réduction de la masse salariale, le plan de réorganisation comporte un **volet social**, qui peut prévoir des licenciements. Les représentants du personnel sont entendus lors de son élaboration (article XX.74/1 ; article XX.83/8 pour les grandes entreprises).
+Lorsque la survie de l'entreprise passe par une réduction de la masse salariale, le plan de réorganisation comporte un **volet social**, qui peut prévoir des licenciements. Les représentants du personnel sont entendus lors de son élaboration (article XX.74/1 ; article XX.83/8 pour les grandes entreprises). Au-delà d'un certain nombre de départs, l'employeur doit en outre suivre la procédure Renault : voir [le licenciement collectif en PRJ](../dirigeants/licenciement-collectif.md).
 
 Une règle protège l'indemnité de rupture si la PRJ échoue ensuite. Les indemnités dues à la fin d'un contrat sont réparties au prorata de leur lien avec la période antérieure et avec la période postérieure à l'ouverture de la procédure (article XX.58, alinéa 3). La part qui se rattache à la période de la PRJ suit le régime des dettes de la masse dans la faillite ou la liquidation qui suit.
 

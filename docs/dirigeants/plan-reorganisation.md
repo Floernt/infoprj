@@ -7,7 +7,7 @@ keywords: plan de réorganisation, contenu plan PRJ, article XX.70/1, abattement
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-10'
 ---
 # Rédiger le plan de réorganisation
 
@@ -53,7 +53,7 @@ Le plan peut aussi prévoir :
 
 - la cession volontaire de tout ou partie des actifs ou des activités, et la conversion de créances en actions, sauf pour les créances de certaines entités exclues par renvoi à l'article I.1 (art. XX.75) ;
 - l'interdiction de compenser les créances sursitaires avec des dettes du créancier postérieures à l'homologation, hors créances connexes (art. XX.74/1, al. 1er) ;
-- un volet social, lorsque la continuité exige une réduction de la masse salariale, après audition des représentants du personnel (art. XX.74/1, al. 2 et 3).
+- un volet social, lorsque la continuité exige une réduction de la masse salariale, après audition des représentants du personnel (art. XX.74/1, al. 2 et 3) ; si des licenciements sont prévus, voir [le licenciement collectif et la procédure Renault](licenciement-collectif.md).
 
 !!! tip "La liste de contrôle officielle"
     L'article XX.70/1, § 4 prévoit qu'une liste de contrôle détaillée, avec des orientations pratiques pour la rédaction du plan, est mise à disposition dans le registre. Un arrêté royal du 24 septembre 2023 établit cette liste pour les plans des PME ; les juges délégués s'en servent pour vérifier les conditions de forme. Suivre sa structure vous épargne des allers-retours.

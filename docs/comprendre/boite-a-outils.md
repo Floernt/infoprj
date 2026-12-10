@@ -10,11 +10,11 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2026-12-10'
 ---
 # La boîte à outils du Livre XX
 
-La réorganisation judiciaire n'est qu'un des instruments que le Livre XX du Code de droit économique met à la disposition d'une entreprise en difficulté. Le législateur a construit une gradation, de la prévention discrète à la liquidation, en passant par la restructuration négociée puis imposée. Cette page dresse la carte de ces outils, explique dans quelle situation chacun trouve sa place et les compare dans un tableau.
+La réorganisation judiciaire n'est qu'un des instruments que le Livre XX du Code de droit économique met à la disposition d'une entreprise en difficulté. Le législateur a construit une gradation, de la prévention discrète à la liquidation, en passant par la restructuration négociée puis imposée. Cette page dresse la carte de ces outils, explique dans quelle situation chacun trouve sa place et les compare dans un tableau. Le plan article par article du texte est sur la page [Livre XX du Code de droit économique : plan et articles](livre-xx-code-de-droit-economique.md).
 
 ---
 

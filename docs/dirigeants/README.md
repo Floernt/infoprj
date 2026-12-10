@@ -7,7 +7,7 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2026-12-10'
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
 
@@ -73,6 +73,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Plan d'apurement** SPF Finances, ONSS, caisse, fournisseurs : étaler chaque dette, et la suite quand les plans ne tiennent plus.](plan-d-apurement.md){ .ifa-subtile }
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 [**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
+[**Licenciement collectif** Seuils, procédure Renault, délai de 30 jours, indemnité : ce qui change en PRJ et en faillite.](licenciement-collectif.md){ .ifa-subtile }
 </div>
 
 ---
