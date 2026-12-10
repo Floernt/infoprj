@@ -68,6 +68,7 @@ nav = [
     { "Plan d'apurement" = "dirigeants/plan-d-apurement.md" },
     { "Cessation de paiement" = "dirigeants/cessation-de-paiement.md" },
     { "Aide aux entreprises en difficulté" = "dirigeants/aide-entreprise-en-difficulte.md" },
+    { "Licenciement collectif" = "dirigeants/licenciement-collectif.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",
@@ -95,6 +96,7 @@ nav = [
     "comprendre/README.md",
     { "Qu'est-ce qu'une PRJ ?" = "comprendre/definition-prj.md" },
     { "La boîte à outils du Livre XX" = "comprendre/boite-a-outils.md" },
+    { "Le Livre XX, article par article" = "comprendre/livre-xx-code-de-droit-economique.md" },
     { "La réforme de 2023" = "comprendre/reforme-2023.md" },
     { "Redressement judiciaire en Belgique" = "comprendre/redressement-judiciaire-belgique.md" },
     { "La PRJ publique" = "comprendre/prj-publique.md" },

@@ -79,6 +79,15 @@ Non. Le redressement judiciaire est une procédure du droit français. En Belgiq
 
 </details>
 
+<details class="ifa-faq" id="livre-xx-code-droit-economique" data-profils="dirigeant creancier chiffre" markdown>
+<summary>Qu'est-ce que le Livre XX du Code de droit économique ?</summary>
+
+C'est la partie du Code de droit économique consacrée à l'« insolvabilité des entreprises ». Entré en vigueur le 1er mai 2018 et profondément réformé au 1er septembre 2023, il regroupe la prévention, la réorganisation judiciaire, le transfert sous autorité judiciaire, la faillite silencieuse, la faillite, la responsabilité et les interdictions, dans les articles XX.1 à XX.243. Ses définitions figurent à l'article I.23 du même Code. Le texte à jour se consulte gratuitement sur Justel.
+
+[Pour aller plus loin : le Livre XX, article par article](../comprendre/livre-xx-code-de-droit-economique.md){ .ifa-more }
+
+</details>
+
 <details class="ifa-faq" id="aide-entreprise-en-difficulte" data-profils="dirigeant" markdown>
 <summary>Où trouver de l'aide quand mon entreprise est en difficulté ?</summary>
 
@@ -345,6 +354,15 @@ Les salaires impayés avant l'ouverture sont des créances sursitaires : le plan
 
 </details>
 
+<details class="ifa-faq" id="licenciement-collectif-prj" data-profils="dirigeant creancier" markdown>
+<summary>Une entreprise en PRJ peut-elle procéder à un licenciement collectif ?</summary>
+
+Oui, mais la réorganisation judiciaire ne dispense d'aucune obligation du droit du travail : le Livre XX laisse entières les obligations d'information et de consultation des travailleurs (article XX.39/2 du CDE). Au-delà des seuils légaux, l'employeur doit suivre la procédure Renault (rapport écrit, réunion, réponses aux représentants, notification) et attendre 30 jours après la notification avant de donner les congés. En faillite, en revanche, la loi Renault ne s'applique pas.
+
+[Pour aller plus loin : licenciement collectif, PRJ et faillite](../dirigeants/licenciement-collectif.md){ .ifa-more }
+
+</details>
+
 <details class="ifa-faq" id="contester-montant-creance" data-profils="creancier" markdown>
 <summary>Le débiteur a sous-évalué ma créance : que faire ?</summary>
 
@@ -565,6 +583,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
     },
     {
       "@type": "Question",
+      "@id": "https://infoprj.be/faq/#livre-xx-code-droit-economique",
+      "name": "Qu'est-ce que le Livre XX du Code de droit économique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est la partie du Code de droit économique consacrée à l'« insolvabilité des entreprises ». Entré en vigueur le 1er mai 2018 et profondément réformé au 1er septembre 2023, il regroupe la prévention, la réorganisation judiciaire, le transfert sous autorité judiciaire, la faillite silencieuse, la faillite, la responsabilité et les interdictions, dans les articles XX.1 à XX.243. Ses définitions figurent à l'article I.23 du même Code. Le texte à jour se consulte gratuitement sur Justel."
+      }
+    },
+    {
+      "@type": "Question",
       "@id": "https://infoprj.be/faq/#aide-entreprise-en-difficulte",
       "name": "Où trouver de l'aide quand mon entreprise est en difficulté ?",
       "acceptedAnswer": {
@@ -777,6 +804,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui. Le salaire dû pour le travail effectué après l'ouverture de la procédure n'est pas soumis au sursis et doit être payé à l'échéance (article XX.57 du CDE). Le contrat de travail continue, et l'employeur ne peut pas en suspendre l'exécution (article XX.56). Les salaires impayés avant l'ouverture sont des créances sursitaires : le plan peut en étaler le paiement, sur cinq ans au plus, mais ne peut ni les réduire ni les abandonner (articles XX.73 et XX.76)."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#licenciement-collectif-prj",
+      "name": "Une entreprise en PRJ peut-elle procéder à un licenciement collectif ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, mais la réorganisation judiciaire ne dispense d'aucune obligation du droit du travail : le Livre XX laisse entières les obligations d'information et de consultation des travailleurs (article XX.39/2 du CDE). Au-delà des seuils légaux, l'employeur doit suivre la procédure Renault (rapport écrit, réunion, réponses aux représentants, notification) et attendre 30 jours après la notification avant de donner les congés. En faillite, en revanche, la loi Renault ne s'applique pas."
       }
     },
     {
