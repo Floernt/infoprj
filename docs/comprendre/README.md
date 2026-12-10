@@ -20,6 +20,7 @@ Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créan
 <div class="ifa-subtiles" markdown>
 [**Qu'est-ce qu'une PRJ ?** Objectif, entreprises concernées et condition de menace sur la continuité.](definition-prj.md){ .ifa-subtile }
 [**La boîte à outils du Livre XX** De la chambre des entreprises en difficulté à la faillite, avec un tableau comparatif.](boite-a-outils.md){ .ifa-subtile }
+[**Le Livre XX, article par article** Le plan du Code de droit économique titre par titre, les définitions de l'article I.23 et la lecture sur Justel.](livre-xx-code-de-droit-economique.md){ .ifa-subtile }
 [**La réforme de 2023** Ce que la transposition de la directive 2019/1023 a changé au 1er septembre 2023.](reforme-2023.md){ .ifa-subtile }
 [**Redressement judiciaire en Belgique** Le terme français, son équivalent belge, l'ancien concordat et le créancier d'une société française.](redressement-judiciaire-belgique.md){ .ifa-subtile }
 [**La PRJ publique** Requête, juge délégué, jugement d'ouverture, publicité et calendrier.](prj-publique.md){ .ifa-subtile }
