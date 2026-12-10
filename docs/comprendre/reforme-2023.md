@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-03'
+updated: '2026-12-10'
 ---
 # La réforme de 2023 : ce qui a changé
 

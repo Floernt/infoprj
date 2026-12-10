@@ -1,6 +1,7 @@
 ---
 title: 'PRJ et travailleurs : salaire, contrat et licenciement'
-description: 'Employeur en PRJ : salaire payé à l''échéance, arriérés étalés mais jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.'
+description: 'Employeur en PRJ : salaire payé à l''échéance, arriérés étalés mais
+  jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.'
 keywords: prj salaire, réorganisation judiciaire travailleurs, salaire impayé réorganisation
   judiciaire, licenciement prj, contrat de travail réorganisation judiciaire, employeur
   en prj, transfert sous autorité judiciaire travailleurs, CCT 102, fonds de fermeture
@@ -9,7 +10,7 @@ public:
 - creancier
 - dirigeant
 published: '2026-12-06'
-updated: '2026-12-06'
+updated: '2026-12-10'
 ---
 # PRJ et travailleurs : salaire, contrat de travail et licenciement
 
