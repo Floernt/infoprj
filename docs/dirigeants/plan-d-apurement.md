@@ -10,7 +10,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-09'
+updated: '2026-12-11'
 ---
 # Plan d'apurement : étaler les dettes de votre entreprise
 

@@ -3,14 +3,15 @@ title: 'Précompte immobilier : plan de paiement de l''entreprise'
 description: 'Précompte immobilier impayé : plan de paiement en Wallonie, à Bruxelles
   et en Flandre, intérêts, pièces pour une société, et la suite en PRJ.'
 keywords: précompte immobilier plan de paiement, plan de paiement précompte immobilier,
-  demande de plan de paiement précompte immobilier, précompte immobilier payer en plusieurs
-  fois, plan de paiement précompte immobilier Bruxelles, plan de paiement précompte immobilier
-  Wallonie, afbetalingsplan onroerende voorheffing, précompte immobilier société en difficulté,
-  précompte immobilier réorganisation judiciaire
+  demande de plan de paiement précompte immobilier, précompte immobilier payer en
+  plusieurs fois, plan de paiement précompte immobilier Bruxelles, plan de paiement
+  précompte immobilier Wallonie, afbetalingsplan onroerende voorheffing, précompte
+  immobilier société en difficulté, précompte immobilier réorganisation judiciaire
 public:
 - dirigeant
 - chiffre
 published: '2026-12-11'
+updated: '2026-12-11'
 ---
 # Précompte immobilier : obtenir un plan de paiement pour votre entreprise
 

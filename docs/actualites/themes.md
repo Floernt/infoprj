@@ -3,7 +3,7 @@ description: 'Les actualités de la réorganisation judiciaire classées par th�
   sursis, PRJ privée, classes de créanciers, cram-down, transfert, fiscalité'
 keywords: réorganisation judiciaire thèmes, jurisprudence classes de créanciers, actualité
   sursis PRJ, transfert sous autorité de justice jurisprudence
-updated: '2026-12-09'
+updated: '2026-12-11'
 ---
 # Les actualités par thème
 

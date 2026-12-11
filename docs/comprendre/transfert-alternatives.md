@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2026-12-11'
 ---
 # Transfert et autres issues
 
