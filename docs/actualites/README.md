@@ -14,6 +14,18 @@ Vous pouvez aussi [parcourir les notes par thème](themes.md).
 <!-- actualites:auto:start -->
 ## 2026
 
+<div class="ifa-note" data-type="pratique" data-themes="statistiques conditions-ouverture transfert" markdown>
+
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-note__meta">Publiée le 10 décembre 2026 · Statistiques du tribunal de l'entreprise de Liège, 20 février 2025</span>
+
+### [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md)
+
+Le tribunal de l'entreprise de Liège a enregistré 3.103 requêtes en réorganisation judiciaire publique ou en transfert entre 2009 et 2024. Après un pic de 350 requêtes en 2013, le nombre est tombé à 92 en 2021 avant de remonter légèrement, à 132 en 2024. La réforme de 2023 n'a pas, à ce stade, provoqué de rebond marqué.
+
+[Statistiques](themes.md#statistiques){ .ifa-tag } [Conditions d'ouverture](themes.md#conditions-ouverture){ .ifa-tag } [Transfert sous autorité de justice](themes.md#transfert){ .ifa-tag }
+
+</div>
+
 <div class="ifa-note" data-type="jurisprudence" data-themes="faillite-recours responsabilite-dirigeants" markdown>
 
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-note__meta">Publiée le 9 décembre 2026 · Cour constitutionnelle, 24 septembre 2026</span>

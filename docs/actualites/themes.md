@@ -22,6 +22,7 @@ Dans le guide : [Les signaux d'alarme : reconnaître à temps une entreprise en 
 
 Dans le guide : [Qu'est-ce qu'une procédure de réorganisation judiciaire ?](../comprendre/definition-prj.md) · [La PRJ publique : de la requête à la clôture](../comprendre/prj-publique.md) · [Préparer une procédure de réorganisation judiciaire](../dirigeants/preparer-prj.md)
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
 
 ## Le sursis { #sursis }
@@ -73,6 +74,7 @@ Dans le guide : [Voter et contester le plan de réorganisation](../creanciers/vo
 
 Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 - [Faillite silencieuse : la cour d'appel de Bruxelles assouplit les conditions d'accès](2026-10-30-bruxelles-faillite-silencieuse-conditions-souples.md) — jurisprudence, 30 octobre 2026
@@ -86,14 +88,14 @@ Dans le guide : [Faillite silencieuse en Belgique : la préparation privée de 
 
 ## Créanciers publics { #creanciers-publics }
 
-Dans le guide : [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md) · [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
+Dans le guide : [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md) · [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md) · [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
 
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
 
 ## Travailleurs et transfert d'entreprise { #travailleurs }
 
-Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
+Dans le guide : [Transfert et autres issues](../comprendre/transfert-alternatives.md) · [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md) · [Licenciement collectif en Belgique : procédure Renault, PRJ et faillite](../dirigeants/licenciement-collectif.md)
 
 - [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 
@@ -113,6 +115,7 @@ Dans le guide : [Votre responsabilité de dirigeant pendant et après une réorg
 
 Dans le guide : [La PRJ en chiffres](../chiffres.md)
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
 

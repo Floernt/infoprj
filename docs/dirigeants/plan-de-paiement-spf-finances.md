@@ -26,7 +26,7 @@ Toutes les dettes recouvrées par le SPF Finances : la **TVA**, l'**impôt des s
 
 Une condition pratique bloque souvent les entreprises : le SPF n'accorde **pas de plan pour une dette qui n'a pas encore fait l'objet d'un avis de paiement**. Pour la TVA d'une déclaration qui vient d'être déposée, vous pouvez en revanche déjà verser des acomptes sur le compte-provisions TVA pour réduire la dette.
 
-Les **cotisations ONSS** ne relèvent pas du SPF Finances : l'ONSS a son propre plan amiable (voir [Plan de paiement ONSS](plan-de-paiement-onss.md)). Les **cotisations sociales de l'indépendant** se négocient avec sa caisse d'assurances sociales (voir [le plan d'apurement auprès de la caisse](plan-d-apurement.md#caisse)), et peuvent faire l'objet d'une [dispense](dispense-cotisations-sociales.md) en cas de difficulté temporaire.
+Les **cotisations ONSS** ne relèvent pas du SPF Finances : l'ONSS a son propre plan amiable (voir [Plan de paiement ONSS](plan-de-paiement-onss.md)). Les **cotisations sociales de l'indépendant** se négocient avec sa caisse d'assurances sociales (voir [le plan d'apurement auprès de la caisse](plan-d-apurement.md#caisse)), et peuvent faire l'objet d'une [dispense](dispense-cotisations-sociales.md) en cas de difficulté temporaire. Le **précompte immobilier**, impôt régional, se négocie avec la Région du bien : voir [le plan de paiement du précompte immobilier](plan-de-paiement-precompte-immobilier.md).
 
 ---
 

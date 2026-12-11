@@ -69,12 +69,13 @@ Pour un dirigeant, demander un transfert sous autorité judiciaire revient à or
 - [Transfert et autres issues](../comprendre/transfert-alternatives.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 - [PRJ et travailleurs : salaire, contrat de travail et licenciement](../creanciers/travailleurs-prj.md)
+- [Licenciement collectif en Belgique : procédure Renault, PRJ et faillite](../dirigeants/licenciement-collectif.md)
 - [La réforme de 2023 : ce qui a changé](../comprendre/reforme-2023.md)
 - [Faillite silencieuse en Belgique : la préparation privée de faillite](../comprendre/faillite-silencieuse.md)
 
 ## Sur le même thème
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
-- [Faillite silencieuse : la cour d'appel de Bruxelles assouplit les conditions d'accès](2026-10-30-bruxelles-faillite-silencieuse-conditions-souples.md) — jurisprudence, 30 octobre 2026
 <!-- actualites:auto:end -->

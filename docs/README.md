@@ -27,6 +27,13 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 
 <!-- actualites:auto:start -->
 <div class="ifa-feat" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+
+### [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+
+[Lire la note](actualites/2026-12-10-statistiques-prj-liege-2009-2024.md){ .ifa-more }
+</div>
+<div class="ifa-feat" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
 
 ### [Cessation de paiement : l'appel court dès la publication](actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
@@ -39,13 +46,6 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 ### [Livre 7 du Code civil : l'action directe face à la PRJ](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
 
 [Lire la note](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md){ .ifa-more }
-</div>
-<div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
-
-### [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
-
-[Lire la note](actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md){ .ifa-more }
 </div>
 
 [Toutes les actualités](actualites/README.md){ .ifa-more }

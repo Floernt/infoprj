@@ -74,6 +74,7 @@ Une PME qui envisage le régime des classes a intérêt à faire établir tôt, 
 - [Après l'homologation : exécuter le plan sans faux pas](../dirigeants/apres-homologation.md)
 - [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md)
 - [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
+- [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
 
 ## Sur le même thème
 

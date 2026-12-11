@@ -115,6 +115,11 @@ Cette voie n'ouvre pas droit à l'effacement des dettes réservé à la faillite
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+
+[Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](../actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 
 [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](../actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md)
