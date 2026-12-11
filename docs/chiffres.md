@@ -6,7 +6,7 @@ keywords: statistiques réorganisation judiciaire, nombre de PRJ belgique, taux 
   réussite PRJ, chiffres tribunal entreprise Liège, statistiques faillites Statbel
   2025, entreprises en difficulté chiffres
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-11'
 ---
 # La PRJ en chiffres
 
@@ -119,6 +119,11 @@ Ce chiffre ne porte pas sur la PRJ. Il concerne des restructurations négociées
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+
+[Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">12.11.2026</span>
 

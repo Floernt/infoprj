@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-10'
+updated: '2026-12-11'
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 
@@ -143,6 +143,17 @@ Oui, par un plan de paiement demandé sur MyMinfin ou à la Team Recouvrement. I
 Une dette fiscale qui ne peut pas être payée en douze mois relève d'un problème structurel : accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire.
 
 [Pour aller plus loin : le plan de paiement SPF Finances](../dirigeants/plan-de-paiement-spf-finances.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="plan-de-paiement-precompte-immobilier" data-profils="dirigeant chiffre" markdown>
+<summary>Comment obtenir un plan de paiement pour le précompte immobilier de l'entreprise ?</summary>
+
+En le demandant à la Région du bien, pas au SPF Finances : le SPW Finances en Wallonie, Bruxelles Fiscalité à Bruxelles, la Vlaamse Belastingdienst en Flandre. C'est une mesure de faveur, à motiver par des difficultés financières et à demander avant l'échéance. Bruxelles accorde au plus quatre mensualités, la Flandre douze mois ; en Wallonie, une société doit avoir déposé ses comptes annuels. Les intérêts de retard de 4 % l'an continuent de courir.
+
+En réorganisation judiciaire, le précompte né avant l'ouverture devient une créance sursitaire : plus de saisie pendant le sursis, et la dette est traitée par le plan.
+
+[Pour aller plus loin : le plan de paiement du précompte immobilier](../dirigeants/plan-de-paiement-precompte-immobilier.md){ .ifa-more }
 
 </details>
 
@@ -642,6 +653,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui, par un plan de paiement demandé sur MyMinfin ou à la Team Recouvrement. Il est accordé sans examen si la demande est faite dès l'avis de paiement, sans autre dette envers le SPF, et si la dette est payée en huit mois. Jusqu'à douze mois, le SPF examine d'abord les revenus et les dépenses. Les intérêts de retard restent dus pendant le plan. Une dette fiscale qui ne peut pas être payée en douze mois relève d'un problème structurel : accord devant la chambre des entreprises en difficulté, médiation ou réorganisation judiciaire."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#plan-de-paiement-precompte-immobilier",
+      "name": "Comment obtenir un plan de paiement pour le précompte immobilier de l'entreprise ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En le demandant à la Région du bien, pas au SPF Finances : le SPW Finances en Wallonie, Bruxelles Fiscalité à Bruxelles, la Vlaamse Belastingdienst en Flandre. C'est une mesure de faveur, à motiver par des difficultés financières et à demander avant l'échéance. Bruxelles accorde au plus quatre mensualités, la Flandre douze mois ; en Wallonie, une société doit avoir déposé ses comptes annuels. Les intérêts de retard de 4 % l'an continuent de courir. En réorganisation judiciaire, le précompte né avant l'ouverture devient une créance sursitaire : plus de saisie pendant le sursis, et la dette est traitée par le plan."
       }
     },
     {

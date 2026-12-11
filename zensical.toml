@@ -66,6 +66,7 @@ nav = [
     { "Plan de paiement SPF Finances" = "dirigeants/plan-de-paiement-spf-finances.md" },
     { "Dispense de cotisations sociales" = "dirigeants/dispense-cotisations-sociales.md" },
     { "Plan d'apurement" = "dirigeants/plan-d-apurement.md" },
+    { "Plan de paiement du précompte immobilier" = "dirigeants/plan-de-paiement-precompte-immobilier.md" },
     { "Cessation de paiement" = "dirigeants/cessation-de-paiement.md" },
     { "Aide aux entreprises en difficulté" = "dirigeants/aide-entreprise-en-difficulte.md" },
     { "Licenciement collectif" = "dirigeants/licenciement-collectif.md" },

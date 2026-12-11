@@ -10,7 +10,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-09'
+updated: '2026-12-11'
 ---
 # Plan d'apurement : étaler les dettes de votre entreprise
 
@@ -41,6 +41,7 @@ Deux idées reçues à écarter :
 | SPF Finances | TVA, impôt des sociétés ou des personnes physiques, précompte professionnel | Plan de huit mois sans examen dans certaines conditions, jusqu'à douze mois après examen ; intérêts de retard maintenus | [Plan de paiement SPF Finances](plan-de-paiement-spf-finances.md) |
 | ONSS | Cotisations patronales et personnelles des travailleurs | Plan amiable avant la contrainte, portant sur toute la dette échue, mensualités fixes, majorations et intérêts compris | [Plan de paiement ONSS](plan-de-paiement-onss.md) |
 | Caisse d'assurances sociales | Cotisations sociales de l'indépendant, du conjoint aidant, du mandataire de société | Termes et délais demandés par recommandé dans le mois du dernier rappel ; majorations maintenues | [Section ci-dessous](#caisse) |
+| Région du bien (SPW Finances, Bruxelles Fiscalité, Vlaamse Belastingdienst) | Précompte immobilier | Mesure de faveur demandée avant l'échéance : 4 mensualités au plus à Bruxelles, 12 mois en Flandre, comptes annuels déposés pour une société en Wallonie ; intérêts maintenus | [Plan de paiement du précompte immobilier](plan-de-paiement-precompte-immobilier.md) |
 | Fournisseurs, bailleur, banque | Factures, loyers, crédits | Aucune règle générale : accord libre, à mettre par écrit | [Section ci-dessous](#prives) |
 | Tous les créanciers ensemble | Toutes les dettes | Accord devant la chambre ou plan de réorganisation judiciaire, jusqu'à cinq ans | [Section ci-dessous](#si-insuffisant) |
 

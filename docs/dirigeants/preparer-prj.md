@@ -7,7 +7,7 @@ keywords: requête réorganisation judiciaire, préparer PRJ, annexes requête P
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-11'
 ---
 # Préparer une procédure de réorganisation judiciaire
 
@@ -139,6 +139,11 @@ La requête est unilatérale et adressée au président du tribunal (art. XX.83/
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+
+[Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](../actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">16.01.2026 · Statbel, « 11.665 faillites en 2025 : résultats régionaux contrastés »</span>
 

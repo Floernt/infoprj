@@ -17,7 +17,7 @@ description: 79 % des entreprises en PRJ (2009-2017) disparues dans les cinq ans
 keywords: taux de réussite réorganisation judiciaire, PRJ statistiques, entreprises
   disparues après PRJ, échec réorganisation judiciaire, recours tardif PRJ, transfert
   sous autorité judiciaire
-updated: '2026-12-06'
+updated: '2026-12-11'
 ---
 # 79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre
 
@@ -58,7 +58,7 @@ Pour un dirigeant, les chances de succès dépendent largement du moment de la d
 
 ## Sur le même thème
 
+- [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
-- [Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation](2026-10-30-plessers-heiploeg-transfert-liquidation.md) — jurisprudence, 30 octobre 2026
 <!-- actualites:auto:end -->

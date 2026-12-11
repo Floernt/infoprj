@@ -18,7 +18,7 @@ description: Suppression du règlement administratif de dettes (SPF Finances) au
 keywords: règlement administratif de dettes supprimé, plan de paiement SPF Finances,
   dette fiscale entreprise difficulté, team recouvrement, plan de paiement 12 mois,
   accord amiable chambre des entreprises en difficulté
-updated: '2026-11-12'
+updated: '2026-12-11'
 ---
 # Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois
 
@@ -51,6 +51,7 @@ Pour un dirigeant, le plan de paiement de douze mois peut suffire à passer un c
 
 - [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md)
 - [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
+- [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
 - [Les signaux d'alarme : reconnaître à temps une entreprise en difficulté](../dirigeants/signaux-alarme.md)
 - [Repérer un débiteur fragile et vous protéger à temps](../creanciers/signaux-creancier.md)
 - [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md)

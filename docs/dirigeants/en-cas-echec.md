@@ -7,7 +7,7 @@ keywords: échec réorganisation judiciaire, fin anticipée PRJ, plan rejeté, t
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2026-12-11'
 ---
 # Si la réorganisation échoue
 
@@ -103,6 +103,11 @@ Une faillite ne vous empêche pas, sauf interdiction prononcée par le tribunal,
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+
+[Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](../actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
 

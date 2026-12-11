@@ -70,7 +70,7 @@ praticiens:
 
 creanciers-publics:
   label: Créanciers publics
-  pages: [creanciers/creanciers-sursitaires.md, creanciers/debiteur-en-prj.md]
+  pages: [creanciers/creanciers-sursitaires.md, creanciers/debiteur-en-prj.md, dirigeants/plan-de-paiement-precompte-immobilier.md]
 
 travailleurs:
   label: Travailleurs et transfert d'entreprise

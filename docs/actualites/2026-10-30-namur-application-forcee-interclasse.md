@@ -26,7 +26,7 @@ description: Entr. Liège (div. Namur), 23 janvier 2024 - Application forcée in
 keywords: cram-down Belgique, application forcée interclasse, XX.83/18, priorité absolue,
   classes de créanciers, valeur de réorganisation, DCF, meilleur intérêt des créanciers,
   Namur 23 janvier 2024
-updated: '2026-12-06'
+updated: '2026-12-11'
 ---
 # Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics
 
@@ -74,6 +74,7 @@ Une PME qui envisage le régime des classes a intérêt à faire établir tôt, 
 - [Après l'homologation : exécuter le plan sans faux pas](../dirigeants/apres-homologation.md)
 - [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md)
 - [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
+- [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
 
 ## Sur le même thème
 
