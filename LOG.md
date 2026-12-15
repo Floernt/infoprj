@@ -8,6 +8,7 @@
 - Chiffres des hero tous repris du texte des pages : sursis 4 mois puis 12 mois (XX.46 § 2), requête examinée en 15 jours (XX.46), contestation de créance un mois avant l'audience de vote (XX.68), devoir d'alerte XX.23 § 3, condition d'ouverture XX.45.
 - Le formulaire de contact ouvre la messagerie (mailto) : le service d'envoi `poste-infofaillite` n'autorise que l'origine infofaillite.be (CORS). Pour un envoi direct, autoriser infoprj.be côté service.
 - Visuels générés sur le VPS (gemini-3-pro-image), détourés : gouvernail chromé (dirigeants), abaque en marbre (chiffre) ; sablier repris d'infofaillite, pièces et registre passés au vert.
+- Seconde passe (15/12) : identité distincte d'infofaillite après relevé Pinterest : hero vert forêt sans statue, titres en casse normale avec un mot en italique serif (Fraunces hébergée), chiffres alignés en bas du hero, accueil avec frise du sursis (4 étapes tirées du texte des pages), échelle à trois barreaux (prévenir, négocier, réorganiser) à la place des panneaux, rangées de situations à la place des cartes.
 - Branche `refonte-design`, non fusionnée dans `main` (revue du user d'abord).
 
 ## [2026-12-11] seo | Page de fond : plan de paiement du précompte immobilier (François Hagege)
