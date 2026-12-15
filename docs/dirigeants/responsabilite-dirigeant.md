@@ -63,7 +63,7 @@ Le droit pénal sanctionne spécifiquement les fraudes commises pour obtenir ou 
 3. a sciemment omis un ou plusieurs créanciers de la liste des créanciers ;
 4. a fait ou laissé faire sciemment au tribunal ou à un mandataire de justice des déclarations inexactes ou incomplètes sur l'état de ses affaires ou sur les perspectives de réorganisation.
 
-Depuis le 1er septembre 2026, ces manœuvres du débiteur relèvent de l'article 494 du nouveau Code pénal, qui les punit d'une peine de niveau 2. L'article 495 vise les fraudes de tiers au vote sur le plan : prendre part au vote sans être créancier, exagérer sa créance, ou stipuler des avantages particuliers en échange de son vote (ancien article 490quater).
+Depuis le 1er septembre 2026, ces manœuvres du débiteur relèvent de l'article 494 du nouveau Code pénal (l'abus de biens sociaux de l'article 476 est traité dans [une page dédiée](abus-de-biens-sociaux.md)), qui les punit d'une peine de niveau 2. L'article 495 vise les fraudes de tiers au vote sur le plan : prendre part au vote sans être créancier, exagérer sa créance, ou stipuler des avantages particuliers en échange de son vote (ancien article 490quater).
 
 Prenons un gérant qui, pour faciliter l'adoption du plan, « oublie » de mentionner une dette envers un fournisseur hostile et gonfle la valeur de son stock dans la situation comptable. Il s'expose à des poursuites pénales, mais aussi à une fin anticipée de la procédure pour information manifestement inexacte (art. XX.62) et, si la faillite suit, à un examen sévère par le curateur.
 
@@ -91,6 +91,9 @@ Prenons un gérant qui, pour faciliter l'adoption du plan, « oublie » de menti
 ## Pour aller plus loin
 
 - [Les signaux d'alarme](signaux-alarme.md)
+- [Abus de biens sociaux en Belgique : définition, peine et risques](abus-de-biens-sociaux.md)
+- [Caution personnelle du dirigeant en PRJ ou en faillite](caution-personnelle-dirigeant.md)
+- [ASBL en difficulté : administrateurs et responsabilité](asbl-en-difficulte.md)
 - [Si la réorganisation échoue](en-cas-echec.md)
 - [Check-list et responsabilité du professionnel du chiffre](../chiffre/checklist-responsabilite.md)
 - [Les acteurs : juge délégué, praticien, administrateur provisoire](../comprendre/acteurs.md)

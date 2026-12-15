@@ -66,7 +66,7 @@ Le sursis ne profite pas aux codébiteurs ni aux constituants de sûretés perso
 
 Deux exceptions limitent ce principe. Le conjoint, l'ex-conjoint, le cohabitant légal et l'ex-cohabitant légal du débiteur personnellement coobligés à ses dettes professionnelles contractuelles bénéficient du sursis, sauf déclaration de cohabitation faite dans les six mois précédant la requête (art. XX.54, § 1er). Le consommateur qui s'est constitué sûreté personnelle du débiteur peut demander au tribunal de constater que son engagement est manifestement disproportionné à ses biens et revenus ; le dépôt de cette requête suspend les voies d'exécution contre lui et, si la demande est accueillie, il bénéficie du sursis et des effets de l'accord (art. XX.54, §§ 3 et 4).
 
-Le juge délégué peut décider que les cautions et codébiteurs reçoivent la communication du plan et puissent faire valoir leurs observations (art. XX.77, § 6).
+Le juge délégué peut décider que les cautions et codébiteurs reçoivent la communication du plan et puissent faire valoir leurs observations (art. XX.77, § 6). Pour la caution qui est dirigeant de la société, voir [la caution personnelle du dirigeant](../dirigeants/caution-personnelle-dirigeant.md).
 
 ---
 
