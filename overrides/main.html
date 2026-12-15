@@ -178,6 +178,8 @@
   {% elif _slug == 'guides' %}{% set _img = 'statue-chrome-alpha' %}{% set _flip = false %}{% set _kind = 'bust' %}
   {% else %}{% set _img = 'statue-justice-vert' %}{% set _flip = true %}{% set _kind = 'full' %}
   {% endif %}
+  {% set _photo = 'actualites' if (_is_note or _slug == 'actualites') else (_slug if _slug in ['dirigeants', 'creanciers', 'chiffre', 'comprendre', 'guides', 'faq', 'contact'] else 'accueil') %}
+  {% if _slug == 'dirigeants' %}{% set _ghost = 'Diriger' %}{% elif _slug == 'creanciers' %}{% set _ghost = 'Créance' %}{% elif _slug == 'chiffre' %}{% set _ghost = 'Chiffres' %}{% elif _slug == 'comprendre' %}{% set _ghost = 'Comprendre' %}{% elif _slug == 'guides' %}{% set _ghost = 'Guides' %}{% elif _slug == 'actualites' %}{% set _ghost = 'Actualité' %}{% elif _slug == 'faq' %}{% set _ghost = 'Questions' %}{% elif _slug == 'contact' %}{% set _ghost = 'Contact' %}{% else %}{% set _ghost = '' %}{% endif %}
   <section class="ifa-pagehead ifa-ph ifa-ph--{{ _slug if _slug else 'page' }}{% if _hero %} ifa-ph--hub{% endif %}{% if _flip %} ifa-ph--flip{% endif %} ifa-ph--{{ _kind }}">
     <div class="md-grid ifa-pagehead__inner">
       <nav class="ifa-crumbs" aria-label="Fil d'Ariane">
@@ -233,6 +235,7 @@
         <div class="ifa-pagehead__meta">Mise à jour le {{ format_fr(page.meta.updated) }}{% if _is_fond %} · Par <a href="{{ 'a-propos/' | url }}">Florian Ernotte</a>, avocat{% endif %}{% if _is_fond and _min > 1 %} · {{ _min }} min de lecture{% endif %}</div>
       {% endif %}
     </div>
+    <div class="ifa-ph__media" data-ghost="{{ _ghost if _hero else '' }}"><img src="{{ ('assets/images/photo-' ~ _photo ~ '.webp') | url }}" alt="" width="1500" height="1000" loading="eager" decoding="async"></div>
   </section>
 {% endblock %}
 

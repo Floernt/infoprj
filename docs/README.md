@@ -16,7 +16,7 @@ updated: '2026-12-11'
 <div class="ifa-hero__text" markdown>
 # La réorganisation judiciaire en Belgique, <em>expliquée clairement.</em>
 
-Vos droits, vos obligations et les délais de la PRJ, article par article, pour le dirigeant, le créancier et le professionnel du chiffre. Gratuit, rédigé par un avocat.
+Les factures s'empilent, la banque devient nerveuse, un client important vient de partir ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
 {: .ifa-lead }
 
 [Je dirige l'entreprise](dirigeants/README.md){ .ifa-pill .ifa-pill--solid } [Je suis créancier](creanciers/README.md){ .ifa-pill .ifa-pill--line }
@@ -28,16 +28,12 @@ Vos droits, vos obligations et les délais de la PRJ, article par article, pour 
 </a>
 
 </div>
-<aside class="prj-sursis" aria-labelledby="sursis-titre">
-<h2 id="sursis-titre">Le sursis, en un coup d'œil</h2>
-<ol class="prj-sursis__steps">
-<li><strong>Dépôt de la requête</strong><span>Le dirigeant saisit le tribunal de l'entreprise.</span></li>
-<li><strong>Quinze jours</strong><span>Le tribunal examine la requête et ouvre la procédure si les conditions paraissent remplies (art. XX.46).</span></li>
-<li><strong>Jugement d'ouverture</strong><span>Le sursis démarre : quatre mois au plus (art. XX.46, § 2).</span></li>
-<li><strong>Prorogation possible</strong><span>Jusqu'à douze mois au total à compter du jugement.</span></li>
-</ol>
-<a class="prj-sursis__more" href="comprendre/sursis/">Comprendre le sursis</a>
-</aside>
+<div class="prj-hero__media"><img src="/assets/images/photo-accueil.webp" alt="Une cheffe d'entreprise, la main sur le front, calcule ses factures" width="1500" height="999" fetchpriority="high" decoding="async"></div>
+</div>
+<div class="prj-hero__band">
+<a href="comprendre/sursis/"><strong>4 mois</strong><span>de sursis au plus à l'ouverture (art. XX.46, § 2)</span></a>
+<a href="comprendre/sursis/"><strong>12 mois</strong><span>au total, avec la prorogation</span></a>
+<a href="comprendre/definition-prj/"><strong>15 jours</strong><span>pour que le tribunal examine la requête (art. XX.46)</span></a>
 </div>
 </div>
 <div class="ifa-featured" markdown>
