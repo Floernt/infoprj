@@ -519,3 +519,4 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 
 ---
 - Troisième passe (15/12), retour du user (« pas haut de gamme à côté d'infofaillite et d'okoma ») : abandon des aplats vifs, du mot géant et des bandeaux ; reprise de la grammaire d'okoma (photo réelle en duotone vert dans un cadre arrondi, titre grotesque blanc en bas de casse, chiffres simples en haut, boutons en pilule blanche), puis page blanche nette : énoncé en grand, trois outils en cartes, rangées avec photo.
+- Quatrième passe (15/12) : photos d'architecture belge en duotone vert (Palais de justice de Bruxelles à l'accueil, escalier en colimaçon, colonnades, façades) à la place de la photo de la dame ; trois outils et quatre situations en cartes à image en tête, dernière carte pleine vert foncé. Pinterest indisponible (connexion exigée, crédits ScrapeCreators épuisés) : grammaire d'okoma et d'infofaillite reprise.

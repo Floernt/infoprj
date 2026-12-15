@@ -12,7 +12,7 @@ updated: '2026-12-11'
 ---
 <div class="ifa-opening" markdown>
 <div class="ifa-hero prj-hero" markdown>
-<img class="prj-hero__photo" src="/assets/images/photo-accueil.webp" alt="Une cheffe d'entreprise, la main sur le front, calcule ses factures" width="1600" height="1066" fetchpriority="high" decoding="async">
+<img class="prj-hero__photo" src="/assets/images/photo-accueil.webp" alt="Le Palais de justice de Bruxelles" width="1600" height="1066" fetchpriority="high" decoding="async">
 <div class="prj-hero__content" markdown>
 <ul class="prj-hero__figs">
 <li><a href="comprendre/sursis/"><strong>4 mois</strong><span>de sursis au plus à l'ouverture (XX.46)</span></a></li>
@@ -73,17 +73,17 @@ Les factures s'empilent, la banque devient nerveuse, un client important vient d
 <section class="prj-steps" aria-labelledby="steps-titre">
 <h2 id="steps-titre">Trois outils, du plus discret au plus protecteur</h2>
 <div class="prj-steps__grid">
-<article class="prj-stepcol">
+<article class="prj-stepcol prj-stepcol--a">
 <h3>Prévenir</h3>
 <p>La chambre des entreprises en difficulté suit les débiteurs et peut les aider à s'entendre avec leurs créanciers.</p>
 <ul><li>Suivi des débiteurs en difficulté (art. XX.25)</li><li>Accord conclu devant la chambre (art. XX.29/1)</li><li>Médiation d'entreprise (art. XX.29/2)</li></ul>
 </article>
-<article class="prj-stepcol">
+<article class="prj-stepcol prj-stepcol--b">
 <h3>Négocier</h3>
 <p>Hors réorganisation judiciaire, le débiteur propose un accord à un ou plusieurs créanciers, et peut le faire homologuer.</p>
 <ul><li>Contenu librement fixé, sans obliger les tiers (art. XX.37)</li><li>Homologation discrète : ni publiée ni notifiée (art. XX.38)</li></ul>
 </article>
-<article class="prj-stepcol">
+<article class="prj-stepcol prj-stepcol--c">
 <h3>Réorganiser</h3>
 <p>Le tribunal protège l'entreprise le temps de bâtir un plan, si sa continuité est menacée à court ou moyen terme.</p>
 <ul><li>Condition d'ouverture : continuité menacée (art. XX.45)</li><li>Requête examinée dans les quinze jours (art. XX.46)</li><li>Sursis de quatre mois au plus, prorogeable jusqu'à douze mois</li></ul>

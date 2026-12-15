@@ -2554,3 +2554,40 @@ html { font-size: 100%; }
   .md-typeset .prj-hero__figs span, [data-md-color-scheme="default"] .ifa-ph .ifa-ph__facts span { font-size: .72rem; }
   [data-md-color-scheme="default"] .ifa-ph .ifa-ph__facts li { padding: 0; border: 0 !important; }
 }
+
+/* ---- v4 : photos d'architecture, cartes à image en tête ---- */
+.md-typeset .prj-hero__photo { object-position: 50% 45%; }
+.ifa-ph--dirigeants .ifa-ph__media img { object-position: 50% 55%; }
+.ifa-ph--creanciers .ifa-ph__media img { object-position: 50% 40%; }
+.ifa-ph--chiffre .ifa-ph__media img { object-position: 50% 50%; }
+.ifa-ph--comprendre .ifa-ph__media img { object-position: 50% 45%; }
+.ifa-ph--guides .ifa-ph__media img { object-position: 50% 50%; }
+.ifa-ph--actualites .ifa-ph__media img { object-position: 50% 40%; }
+.ifa-ph--faq .ifa-ph__media img { object-position: 50% 50%; }
+.ifa-ph--contact .ifa-ph__media img { object-position: 50% 45%; }
+/* trois outils : image en tête, dernière carte pleine */
+.md-typeset .prj-stepcol { padding: 0; overflow: hidden; box-shadow: none; background: #fff; border-radius: 28px; box-shadow: inset 0 0 0 1px var(--prj-line); }
+.md-typeset .prj-stepcol::before { content: ""; display: block; height: clamp(11rem, 17vw, 14rem); background: no-repeat center / cover; transition: transform 500ms var(--ifa-ease); }
+.md-typeset .prj-stepcol--a::before { background-image: url("/assets/images/photo-guides.webp"); }
+.md-typeset .prj-stepcol--b::before { background-image: url("/assets/images/photo-creanciers.webp"); }
+.md-typeset .prj-stepcol--c::before { background-image: url("/assets/images/photo-accueil.webp"); }
+.md-typeset .prj-stepcol > h3, .md-typeset .prj-stepcol > p, .md-typeset .prj-stepcol > ul { margin-left: 1.6rem !important; margin-right: 1.6rem !important; }
+.md-typeset .prj-stepcol > h3 { margin-top: 1.5rem !important; }
+.md-typeset .prj-stepcol > ul { margin-bottom: 1.4rem !important; }
+.md-typeset .prj-stepcol:last-child { background: #06361d; box-shadow: none; color: #fff; }
+.md-typeset .prj-stepcol:last-child h3, .md-typeset .prj-stepcol:last-child li { color: #fff; }
+.md-typeset .prj-stepcol:last-child p { color: rgba(255, 255, 255, .78); }
+.md-typeset .prj-stepcol:last-child li { border-top-color: rgba(255, 255, 255, .22); }
+@media (hover: hover) and (pointer: fine) { .md-typeset .prj-stepcol:hover::before { transform: scale(1.03); } }
+/* situations : quatre cartes à image en tête */
+.md-typeset .prj-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; border-top: 0; margin-top: 1.8rem; }
+.md-typeset .prj-row { display: flex; flex-direction: column; align-items: stretch; gap: .9rem; padding: 0 0 1.5rem; border: 0; border-radius: 28px; box-shadow: inset 0 0 0 1px var(--prj-line); overflow: hidden; background: #fff; }
+.md-typeset .prj-row::after { order: -1; width: 100%; height: clamp(11rem, 16vw, 14rem); border-radius: 0; grid-column: auto; justify-self: auto; }
+.md-typeset .prj-row__main, .md-typeset .prj-row__links { padding: 0 1.6rem; }
+.md-typeset .prj-row__main { margin-top: .4rem; }
+.md-typeset .prj-row--dirigeants::after { background-image: url("/assets/images/photo-dirigeants.webp"); }
+.md-typeset .prj-row--creanciers::after { background-image: url("/assets/images/photo-creanciers.webp"); }
+.md-typeset .prj-row--chiffre::after { background-image: url("/assets/images/photo-chiffre.webp"); }
+.md-typeset .prj-row--comprendre::after { background-image: url("/assets/images/photo-comprendre.webp"); }
+@media (hover: hover) and (pointer: fine) { .md-typeset .prj-row:hover { background: #fff; padding: 0 0 1.5rem; border-radius: 28px; box-shadow: inset 0 0 0 1.5px var(--prj-g); } .md-typeset .prj-row:hover::after { transform: scale(1.03); } }
+@media (max-width: 800px) { .md-typeset .prj-rows { grid-template-columns: minmax(0, 1fr); } }
