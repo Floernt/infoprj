@@ -7,6 +7,16 @@ public:
 - creancier
 published: '2026-10-30'
 updated: '2026-12-06'
+hero:
+  kicker: "Je suis créancier"
+  lede: "Votre débiteur a obtenu l'ouverture d'une réorganisation judiciaire : vous ne pouvez plus saisir ses biens ni le citer en faillite, mais vous pouvez contrôler votre créance, voter et contester le plan."
+  actions:
+    - {label: "Mon débiteur est en PRJ", href: "/creanciers/debiteur-en-prj/", primary: true}
+    - {label: "Voter et contester le plan", href: "/creanciers/vote-plan/"}
+  facts:
+    - {value: "1 mois", label: "avant l'audience de vote : dernier délai pour contester sa créance (art. XX.68)"}
+    - {value: "Sursis", label: "pas de saisie ni de citation en faillite pendant la procédure"}
+    - {value: "8 étapes", label: "dans le guide du créancier, de l'ouverture à l'exécution du plan"}
 ---
 # Je suis créancier d'une entreprise en réorganisation
 

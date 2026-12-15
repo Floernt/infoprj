@@ -176,7 +176,7 @@
     var search = document.createElement("input");
     search.type = "search";
     search.className = "ifa-faq-search";
-    search.placeholder = "Rechercher : caution, délai de déclaration, salaire impayé…";
+    search.placeholder = "Rechercher : sursis, plan, vote, chambre, créancier…";
     search.setAttribute("aria-label", "Rechercher dans les questions");
     search.setAttribute("autocomplete", "off");
     search.setAttribute("enterkeyhint", "search");
