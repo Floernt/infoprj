@@ -518,3 +518,4 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 **Outils utilises :** aucun
 
 ---
+- Troisième passe (15/12), retour du user (« pas haut de gamme à côté d'infofaillite et d'okoma ») : abandon des aplats vifs, du mot géant et des bandeaux ; reprise de la grammaire d'okoma (photo réelle en duotone vert dans un cadre arrondi, titre grotesque blanc en bas de casse, chiffres simples en haut, boutons en pilule blanche), puis page blanche nette : énoncé en grand, trois outils en cartes, rangées avec photo.

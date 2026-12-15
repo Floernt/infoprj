@@ -12,28 +12,26 @@ updated: '2026-12-11'
 ---
 <div class="ifa-opening" markdown>
 <div class="ifa-hero prj-hero" markdown>
-<div class="ifa-hero__inner" markdown>
-<div class="ifa-hero__text" markdown>
+<img class="prj-hero__photo" src="/assets/images/photo-accueil.webp" alt="Une cheffe d'entreprise, la main sur le front, calcule ses factures" width="1600" height="1066" fetchpriority="high" decoding="async">
+<div class="prj-hero__content" markdown>
+<ul class="prj-hero__figs">
+<li><a href="comprendre/sursis/"><strong>4 mois</strong><span>de sursis au plus à l'ouverture (XX.46)</span></a></li>
+<li><a href="comprendre/sursis/"><strong>12 mois</strong><span>au total, avec la prorogation</span></a></li>
+<li><a href="comprendre/definition-prj/"><strong>15 jours</strong><span>pour que le tribunal examine la requête</span></a></li>
+</ul>
+<div class="prj-hero__text" markdown>
 # La réorganisation judiciaire en Belgique, <em>expliquée clairement.</em>
 
 Les factures s'empilent, la banque devient nerveuse, un client important vient de partir ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
-{: .ifa-lead }
+{: .prj-hero__lede }
 
-[Je dirige l'entreprise](dirigeants/README.md){ .ifa-pill .ifa-pill--solid } [Je suis créancier](creanciers/README.md){ .ifa-pill .ifa-pill--line }
-{: .ifa-ctas }
-
-<a class="ifa-hero__card ifa-hero__card--auteur" href="contact/">
+[Je dirige l'entreprise](dirigeants/README.md){ .prj-btn .prj-btn--white } [Je suis créancier](creanciers/README.md){ .prj-btn .prj-btn--line }
+{: .prj-hero__ctas }
+</div>
+<a class="prj-hero__auteur" href="contact/">
 <img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="" width="96" height="96" decoding="async">
-<span><strong>Contacter Avroy avocat</strong><em>Florian Ernotte vous répond par courriel</em><u>Poser ma question</u></span>
+<span><strong>Contacter Avroy avocat</strong><em>Florian Ernotte vous répond par courriel</em></span>
 </a>
-
-</div>
-<div class="prj-hero__media"><img src="/assets/images/photo-accueil.webp" alt="Une cheffe d'entreprise, la main sur le front, calcule ses factures" width="1500" height="999" fetchpriority="high" decoding="async"></div>
-</div>
-<div class="prj-hero__band">
-<a href="comprendre/sursis/"><strong>4 mois</strong><span>de sursis au plus à l'ouverture (art. XX.46, § 2)</span></a>
-<a href="comprendre/sursis/"><strong>12 mois</strong><span>au total, avec la prorogation</span></a>
-<a href="comprendre/definition-prj/"><strong>15 jours</strong><span>pour que le tribunal examine la requête (art. XX.46)</span></a>
 </div>
 </div>
 <div class="ifa-featured" markdown>
@@ -67,32 +65,31 @@ Les factures s'empilent, la banque devient nerveuse, un client important vient d
 </div>
 </div>
 
-<section class="prj-ladder" aria-labelledby="ladder-titre">
-<div class="prj-ladder__head">
-<h2 id="ladder-titre">Une échelle à trois barreaux, <em>avant la faillite.</em></h2>
-<p>La PRJ permet à une entreprise dont la continuité est menacée de se placer sous le contrôle du tribunal de l'entreprise pour se restructurer, plutôt que de disparaître dans une faillite. Le Livre XX prévoit d'abord des outils de prévention et de négociation : on monte d'un barreau quand le précédent ne suffit plus.</p>
-</div>
-<ol class="prj-ladder__steps">
-<li class="prj-step">
-<span class="prj-step__tag">Prévenir</span>
-<h3>La chambre des entreprises en difficulté</h3>
-<p>Avant toute procédure, la chambre suit les débiteurs et peut les aider à s'entendre avec leurs créanciers.</p>
+<section class="prj-statement" aria-label="En une phrase">
+<p class="prj-statement__text"><span>La PRJ permet à une entreprise dont la continuité est menacée de se restructurer sous le contrôle du tribunal de l'entreprise,</span> plutôt que de disparaître dans une faillite.</p>
+<a class="prj-statement__link" href="comprendre/definition-prj/">Lire la définition complète</a>
+</section>
+
+<section class="prj-steps" aria-labelledby="steps-titre">
+<h2 id="steps-titre">Trois outils, du plus discret au plus protecteur</h2>
+<div class="prj-steps__grid">
+<article class="prj-stepcol">
+<h3>Prévenir</h3>
+<p>La chambre des entreprises en difficulté suit les débiteurs et peut les aider à s'entendre avec leurs créanciers.</p>
 <ul><li>Suivi des débiteurs en difficulté (art. XX.25)</li><li>Accord conclu devant la chambre (art. XX.29/1)</li><li>Médiation d'entreprise (art. XX.29/2)</li></ul>
-</li>
-<li class="prj-step">
-<span class="prj-step__tag">Négocier</span>
-<h3>L'accord amiable</h3>
+</article>
+<article class="prj-stepcol">
+<h3>Négocier</h3>
 <p>Hors réorganisation judiciaire, le débiteur propose un accord à un ou plusieurs créanciers, et peut le faire homologuer.</p>
 <ul><li>Contenu librement fixé, sans obliger les tiers (art. XX.37)</li><li>Homologation discrète : ni publiée ni notifiée (art. XX.38)</li></ul>
-</li>
-<li class="prj-step">
-<span class="prj-step__tag">Réorganiser</span>
-<h3>La PRJ</h3>
+</article>
+<article class="prj-stepcol">
+<h3>Réorganiser</h3>
 <p>Le tribunal protège l'entreprise le temps de bâtir un plan, si sa continuité est menacée à court ou moyen terme.</p>
 <ul><li>Condition d'ouverture : continuité menacée (art. XX.45)</li><li>Requête examinée dans les quinze jours (art. XX.46)</li><li>Sursis de quatre mois au plus, prorogeable jusqu'à douze mois</li></ul>
-</li>
-</ol>
-<a class="prj-ladder__cta" href="comprendre/boite-a-outils/">Comparer tous les outils dans un tableau</a>
+</article>
+</div>
+<a class="prj-steps__cta" href="comprendre/boite-a-outils/">Comparer tous les outils dans un tableau</a>
 </section>
 
 <div class="ifa-band" markdown>
