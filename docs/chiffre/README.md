@@ -8,6 +8,16 @@ public:
 - chiffre
 published: '2026-10-30'
 updated: '2026-11-30'
+hero:
+  kicker: "Professionnel du chiffre"
+  lede: "Expert-comptable, réviseur ou conseiller fiscal : vous voyez souvent les difficultés avant le dirigeant. Voici ce que le Livre XX attend de vous, et comment l'assumer."
+  actions:
+    - {label: "Le devoir d'alerte", href: "/chiffre/alerte-xx23/", primary: true}
+    - {label: "Face à la chambre", href: "/chiffre/chambre-comptable/"}
+  facts:
+    - {value: "XX.23, § 3", label: "devoir d'information écrite du débiteur"}
+    - {value: "CSA", label: "procédure de sonnette d'alarme et critères de continuité"}
+    - {value: "8 pages", label: "du devoir d'alerte à la check-list de responsabilité"}
 ---
 # Professionnel du chiffre : votre rôle face à l'entreprise en difficulté
 

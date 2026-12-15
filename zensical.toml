@@ -141,7 +141,7 @@ extra_css = ["stylesheets/extra.css"]
 # The path provided should be relative to the "docs_dir".
 #
 # Read more: https://zensical.org/docs/customization/#additional-javascript
-extra_javascript = ["javascripts/clicky.js", "javascripts/schema.js", "javascripts/actualites.js", "javascripts/faq.js"]
+extra_javascript = ["javascripts/clicky.js", "javascripts/schema.js", "javascripts/actualites.js", "javascripts/faq.js", "javascripts/contact.js", "javascripts/anim.js", "javascripts/une.js", "javascripts/recherche.js", "javascripts/pagehead.js", "javascripts/filtres.js"]
 
 # ----------------------------------------------------------------------------
 # Section for configuring theme options
@@ -357,7 +357,7 @@ toggle.name = "Passer en mode clair"
 # Sans effet sur le chargement : overrides/main.html remplace le bloc `fonts`
 # pour servir Albert Sans depuis docs/assets/fonts (pas de Google Fonts).
 [project.theme.font]
-text = "Albert Sans"
+text = "Plus Jakarta Sans"
 #code = "Jetbrains Mono"
 
 # ----------------------------------------------------------------------------

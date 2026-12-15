@@ -2,6 +2,15 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-15] design | Refonte du design d'infoprj sur le modèle d'infofaillite (François Hagege)
+
+- Même système que la refonte d'infofaillite.be, identité verte conservée : police Plus Jakarta Sans hébergée (docs/assets/fonts, plus de Albert Sans), échelle 16 px, en-tête compact (libellés courts), hero personnalisé par rubrique (front matter `hero:` : kicker, introduction, boutons, chiffres ; `count:` pour les chiffres calculés), statues par rubrique, accueil refait (hero, à la une, échelle prévenir-négocier-réorganiser, quatre cartes avec visuels propres), actualités et FAQ à filtres repliables, recherche habillée, page contact avec plan et formulaire, menu mobile, bouton « Propulsé par nonobstant.io ».
+- Chiffres des hero tous repris du texte des pages : sursis 4 mois puis 12 mois (XX.46 § 2), requête examinée en 15 jours (XX.46), contestation de créance un mois avant l'audience de vote (XX.68), devoir d'alerte XX.23 § 3, condition d'ouverture XX.45.
+- Le formulaire de contact ouvre la messagerie (mailto) : le service d'envoi `poste-infofaillite` n'autorise que l'origine infofaillite.be (CORS). Pour un envoi direct, autoriser infoprj.be côté service.
+- Visuels générés sur le VPS (gemini-3-pro-image), détourés : gouvernail chromé (dirigeants), abaque en marbre (chiffre) ; sablier repris d'infofaillite, pièces et registre passés au vert.
+- Seconde passe (15/12), après retour du user (« trop de motifs IA ») : relevé Pinterest (titres géants rognés sur photo, aplats chauds, phrases directes) ; fin du vert sombre, de l'italique serif, du quadrillage, de la carte en verre et de la frise à points. Nouvelle identité : papier chaud et aplats brique, Hunter, graphite, lime, sauge (palette d'origine du site), vraies photos Pexels (petits entrepreneurs ; licence libre), une couleur par rubrique, mot géant en contour qui déborde sur la photo (Diriger, Créance, Chiffres…), « PRJ » géant sur l'accueil, bandeau brique de trois chiffres, échelle en trois aplats, rangées avec photo. Visuels générés abandonnés.
+- Branche `refonte-design`, non fusionnée dans `main` (revue du user d'abord).
+
 ## [2026-12-11] seo | Page de fond : plan de paiement du précompte immobilier (François Hagege)
 
 - Sujet choisi sur données (11/12, Belgique) : Ubersuggest BE (locId 2056 vérifié, fr, sans rafraîchissement) « précompte immobilier plan de paiement » 50/mois, difficulté 5, saisonnier et récurrent (nov. 2025 : 70, pic sept. 2026 : 210, nov. 2026 : 50), grappe « précompte immobilier demande de plan de paiement » 30, « payer en plusieurs fois » 20, « wallonie plan de paiement » 10. Google Trends BE 12 mois : « précompte immobilier » moyenne 18 contre 36 pour « faillite », pic fin août (envoi des avertissements-extraits de rôle). Aucune page du site ni d'infofaillite ne parlait du précompte immobilier (grep, inventaire du sitemap : 60 % au plus, pages SPF et ONSS voisines).
@@ -509,3 +518,5 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 **Outils utilises :** aucun
 
 ---
+- Troisième passe (15/12), retour du user (« pas haut de gamme à côté d'infofaillite et d'okoma ») : abandon des aplats vifs, du mot géant et des bandeaux ; reprise de la grammaire d'okoma (photo réelle en duotone vert dans un cadre arrondi, titre grotesque blanc en bas de casse, chiffres simples en haut, boutons en pilule blanche), puis page blanche nette : énoncé en grand, trois outils en cartes, rangées avec photo.
+- Quatrième passe (15/12) : photos d'architecture belge en duotone vert (Palais de justice de Bruxelles à l'accueil, escalier en colimaçon, colonnades, façades) à la place de la photo de la dame ; trois outils et quatre situations en cartes à image en tête, dernière carte pleine vert foncé. Pinterest indisponible (connexion exigée, crédits ScrapeCreators épuisés) : grammaire d'okoma et d'infofaillite reprise.

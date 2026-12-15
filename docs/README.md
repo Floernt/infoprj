@@ -11,19 +11,31 @@ hide:
 updated: '2026-12-11'
 ---
 <div class="ifa-opening" markdown>
-<div markdown>
-<span class="ifa-kicker">Livre XX du Code de droit économique</span>
-
+<div class="ifa-hero prj-hero" markdown>
+<img class="prj-hero__photo" src="/assets/images/photo-accueil.webp" alt="Le Palais de justice de Bruxelles" width="1600" height="1066" fetchpriority="high" decoding="async">
+<div class="prj-hero__content" markdown>
+<ul class="prj-hero__figs">
+<li><a href="comprendre/sursis/"><strong>4 mois</strong><span>de sursis au plus à l'ouverture (XX.46)</span></a></li>
+<li><a href="comprendre/sursis/"><strong>12 mois</strong><span>au total, avec la prorogation</span></a></li>
+<li><a href="comprendre/definition-prj/"><strong>15 jours</strong><span>pour que le tribunal examine la requête</span></a></li>
+</ul>
+<div class="prj-hero__text" markdown>
 # La réorganisation judiciaire en Belgique, <em>expliquée clairement.</em>
 
-Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créanciers et les professionnels du chiffre qui les accompagnent : les voies de redressement, le sursis, le plan et le vote, les délais, article par article.
-{: .ifa-lead }
+Les factures s'empilent, la banque devient nerveuse, un client important vient de partir ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
+{: .prj-hero__lede }
 
-[Je dirige l'entreprise](dirigeants/README.md){ .ifa-arrow } [Je suis créancier](creanciers/README.md){ .ifa-arrow } [Questions fréquentes](faq/README.md){ .ifa-arrow }
-{: .ifa-ctas }
+[Je dirige l'entreprise](dirigeants/README.md){ .prj-btn .prj-btn--white } [Je suis créancier](creanciers/README.md){ .prj-btn .prj-btn--line }
+{: .prj-hero__ctas }
+</div>
+<a class="prj-hero__auteur" href="contact/">
+<img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="" width="96" height="96" decoding="async">
+<span><strong>Contacter Avroy avocat</strong><em>Florian Ernotte vous répond par courriel</em></span>
+</a>
+</div>
 </div>
 <div class="ifa-featured" markdown>
-<span class="ifa-kicker">À la une</span>
+<h2 class="ifa-featured__title">À la une</h2>
 
 <!-- actualites:auto:start -->
 <div class="ifa-feat" markdown>
@@ -53,56 +65,99 @@ Un guide pratique pour les dirigeants d'entreprises en difficulté, leurs créan
 </div>
 </div>
 
+<section class="prj-statement" aria-label="En une phrase">
+<p class="prj-statement__text"><span>La PRJ permet à une entreprise dont la continuité est menacée de se restructurer sous le contrôle du tribunal de l'entreprise,</span> plutôt que de disparaître dans une faillite.</p>
+<a class="prj-statement__link" href="comprendre/definition-prj/">Lire la définition complète</a>
+</section>
+
+<section class="prj-steps" aria-labelledby="steps-titre">
+<h2 id="steps-titre">Trois outils, du plus discret au plus protecteur</h2>
+<div class="prj-steps__grid">
+<article class="prj-stepcol prj-stepcol--a">
+<h3>Prévenir</h3>
+<p>La chambre des entreprises en difficulté suit les débiteurs et peut les aider à s'entendre avec leurs créanciers.</p>
+<ul><li>Suivi des débiteurs en difficulté (art. XX.25)</li><li>Accord conclu devant la chambre (art. XX.29/1)</li><li>Médiation d'entreprise (art. XX.29/2)</li></ul>
+</article>
+<article class="prj-stepcol prj-stepcol--b">
+<h3>Négocier</h3>
+<p>Hors réorganisation judiciaire, le débiteur propose un accord à un ou plusieurs créanciers, et peut le faire homologuer.</p>
+<ul><li>Contenu librement fixé, sans obliger les tiers (art. XX.37)</li><li>Homologation discrète : ni publiée ni notifiée (art. XX.38)</li></ul>
+</article>
+<article class="prj-stepcol prj-stepcol--c">
+<h3>Réorganiser</h3>
+<p>Le tribunal protège l'entreprise le temps de bâtir un plan, si sa continuité est menacée à court ou moyen terme.</p>
+<ul><li>Condition d'ouverture : continuité menacée (art. XX.45)</li><li>Requête examinée dans les quinze jours (art. XX.46)</li><li>Sursis de quatre mois au plus, prorogeable jusqu'à douze mois</li></ul>
+</article>
+</div>
+<a class="prj-steps__cta" href="comprendre/boite-a-outils/">Comparer tous les outils dans un tableau</a>
+</section>
+
 <div class="ifa-band" markdown>
 
 ## Quelle est votre situation ?
 
 Chaque rubrique répond aux questions que l'on se pose réellement, dans l'ordre où elles se posent.
 
-<div class="ifa-tiles" markdown>
-<div class="ifa-tile ifa-tile--brick" markdown>
-<div class="ifa-tile__cover" markdown>
-<span class="ifa-kicker">Dirigeant</span>
-
+<div class="prj-rows" markdown>
+<div class="prj-row prj-row--dirigeants" markdown>
+<div class="prj-row__main" markdown>
 ### [Je dirige l'entreprise](dirigeants/README.md)
+
+Les difficultés s'accumulent. Voici comment les lire, choisir une voie et préparer la suite, dans l'ordre.
 </div>
+
+<div class="prj-row__links" markdown>
 
 - [Quels signaux doivent m'alerter ?](dirigeants/signaux-alarme.md)
 - [PRJ publique, PRJ privée ou accord amiable ?](dirigeants/choisir-sa-voie.md)
 - [Comment préparer la requête ?](dirigeants/preparer-prj.md)
-</div>
-<div class="ifa-tile ifa-tile--sage" markdown>
-<div class="ifa-tile__cover" markdown>
-<span class="ifa-kicker">Créancier</span>
 
-### [Je suis créancier](creanciers/README.md)
 </div>
+</div>
+<div class="prj-row prj-row--creanciers" markdown>
+<div class="prj-row__main" markdown>
+### [Je suis créancier](creanciers/README.md)
+
+Votre débiteur est en PRJ. Contrôlez votre créance, votez et contestez le plan à temps.
+</div>
+
+<div class="prj-row__links" markdown>
 
 - [Mon débiteur est en PRJ : que faire ?](creanciers/debiteur-en-prj.md)
 - [Comment voter ou contester le plan ?](creanciers/vote-plan.md)
 - [Puis-je échapper au sursis ?](creanciers/lever-sursis.md)
-</div>
-<div class="ifa-tile ifa-tile--hunter" markdown>
-<div class="ifa-tile__cover" markdown>
-<span class="ifa-kicker">Expert-comptable, réviseur</span>
 
-### [Professionnel du chiffre](chiffre/README.md)
 </div>
+</div>
+<div class="prj-row prj-row--chiffre" markdown>
+<div class="prj-row__main" markdown>
+### [Professionnel du chiffre](chiffre/README.md)
+
+Expert-comptable, réviseur, conseiller fiscal : votre devoir d'alerte, votre rôle auprès de la chambre.
+</div>
+
+<div class="prj-row__links" markdown>
 
 - [Quand dois-je donner l'alerte ?](chiffre/alerte-xx23.md)
 - [Comment valoriser l'entreprise ?](chiffre/valorisation-meilleur-interet.md)
 - [Quels chiffres pour la requête ?](chiffre/plan-affaires-tresorerie.md)
-</div>
-<div class="ifa-tile ifa-tile--lime" markdown>
-<div class="ifa-tile__cover" markdown>
-<span class="ifa-kicker">Les règles</span>
 
-### [Comprendre la PRJ](comprendre/README.md)
 </div>
+</div>
+<div class="prj-row prj-row--comprendre" markdown>
+<div class="prj-row__main" markdown>
+### [Comprendre la PRJ](comprendre/README.md)
+
+Ce qu'est une PRJ, comment fonctionne le sursis et ce que la réforme de 2023 a changé.
+</div>
+
+<div class="prj-row__links" markdown>
 
 - [Qu'est-ce qu'une réorganisation judiciaire ?](comprendre/definition-prj.md)
 - [Comment fonctionne le sursis ?](comprendre/sursis.md)
 - [Qu'a changé la réforme de 2023 ?](comprendre/reforme-2023.md)
+
+</div>
 </div>
 </div>
 </div>
