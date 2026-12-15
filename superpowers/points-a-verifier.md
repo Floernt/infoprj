@@ -181,3 +181,11 @@ Point tranché à la lecture du texte : XX.83/14 n'exige, dans chaque classe, qu
 - `comprendre/faillite-silencieuse.md` : le texte de l'art. XX.97/1 ne dit pas où est publié le jugement de faillite ; la page indique que le Livre XX ne prévoit pas d'exception à la publication (XX.107, § 1er). À confirmer avec la pratique des greffes.
 - Même page : le régime social de la cession réalisée dans la faillite silencieuse reste présenté comme discuté (reprise de la page transfert-alternatives). Chiffres de la presse sur la hausse des demandes (12/11/2026) volontairement non repris : source non primaire.
 - `dirigeants/aide-entreprise-en-difficulte.md` : coordonnées et conditions relevées sur les sites de BECI, du 1890, de DYZO le 09/12/2026 ; le coût du programme REACTION n'est pas précisé sur la page du 1890. Le texte sur XX.58 (nouveaux financements) ne tranche pas le cas d'un prêt : à confirmer.
+
+## 15/12/2026 : pages abus de biens sociaux, caution personnelle, ASBL
+
+- **Niveau 3 du nouveau Code pénal** : « plus de trois ans à cinq ans » d'emprisonnement, lu dans le texte adopté en commission du livre Ier (DOC 55 3374/010), concordant avec des sources secondaires ; relire dans la version publiée au Moniteur du 8/04/2024 (art. 36 du livre Ier) et confirmer l'absence d'amende pour les personnes physiques.
+- **Date d'entrée en vigueur du nouveau Code pénal** : la loi du 29/02/2024 (art. 119) dit deux ans après publication ; la page et la note d'infofaillite du 26/11 retiennent le 1er septembre 2026 (report). Confirmer la loi de report.
+- **Ancien article 492bis** : mentionné comme numéro antérieur de l'abus de biens sociaux d'après la presse spécialisée ; non relu dans une version consolidée de l'ancien Code.
+- **Livre 9 du Code civil** : textes lus dans la loi du 5/06/2025 publiée au Moniteur ; pour les cautions antérieures au 1/01/2026, la page renvoie aux « règles antérieures » sans les détailler.
+- **ASBL** : le cas de l'association de fait (I.1, 1°, a) est présenté de façon prudente ; l'évaluation de l'article XX.243 n'a pas été retrouvée.
