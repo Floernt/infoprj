@@ -42,6 +42,9 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Cessation de paiement](https://infoprj.be/dirigeants/cessation-de-paiement/): Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.
 - [Aide aux entreprises en difficulté](https://infoprj.be/dirigeants/aide-entreprise-en-difficulte/): Aide à une entreprise ou un indépendant en difficulté : CEd Relance, 1890, DYZO, gratuité, financement, puis les outils du tribunal.
 - [Licenciement collectif](https://infoprj.be/dirigeants/licenciement-collectif/): Licenciement collectif en Belgique : seuils, procédure Renault, délai de 30 jours, indemnité CCT 10. Et en PRJ ou en faillite ?
+- [Abus de biens sociaux](https://infoprj.be/dirigeants/abus-de-biens-sociaux/): Abus de biens sociaux en Belgique : article 476 du nouveau Code pénal, peine de niveau 3, lien avec la faillite, la PRJ et la responsabilité civile.
+- [Caution personnelle du dirigeant](https://infoprj.be/dirigeants/caution-personnelle-dirigeant/): Caution personnelle du dirigeant : ni le sursis ni le plan de PRJ ne la protègent. Articles 9.1.42 et suivants du Code civil, XX.54, étapes à suivre.
+- [ASBL en difficulté](https://infoprj.be/dirigeants/asbl-en-difficulte/): ASBL en difficulté : réorganisation judiciaire ou faillite, aveu non obligatoire, responsabilité des administrateurs, seuil des petites ASBL.
 
 ## Je suis créancier
 
@@ -108,7 +111,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Glossaire de la réorganisation judiciaire](https://infoprj.be/glossaire/): Glossaire de la réorganisation judiciaire en Belgique - Définitions simples des termes du Livre XX (sursis, classes, cram-down, praticien, homologation)
 - [Ressources et organismes utiles](https://infoprj.be/ressources/): Ressources officielles et organismes utiles pour la réorganisation judiciaire en Belgique - Textes légaux, Regsol, tribunaux, ITAA, IRE, accompagnement
 - [À propos](https://infoprj.be/a-propos/): À propos d'infoprj.be - Guide de la réorganisation judiciaire en Belgique par Florian Ernotte, site frère d'infofaillite.be, fondé sur le Livre XX CDE
-- [Contact](https://infoprj.be/contact/): Contacter infoprj.be - Poser une question sur la réorganisation judiciaire en Belgique, signaler une imprécision, suggérer un sujet
+- [Contacter Avroy Avocat](https://infoprj.be/contact/): Contacter infoprj.be - Poser une question sur la réorganisation judiciaire en Belgique, signaler une imprécision, suggérer un sujet
 
 ## Optional
 

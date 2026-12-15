@@ -70,6 +70,9 @@ nav = [
     { "Cessation de paiement" = "dirigeants/cessation-de-paiement.md" },
     { "Aide aux entreprises en difficulté" = "dirigeants/aide-entreprise-en-difficulte.md" },
     { "Licenciement collectif" = "dirigeants/licenciement-collectif.md" },
+    { "Abus de biens sociaux" = "dirigeants/abus-de-biens-sociaux.md" },
+    { "Caution personnelle du dirigeant" = "dirigeants/caution-personnelle-dirigeant.md" },
+    { "ASBL en difficulté" = "dirigeants/asbl-en-difficulte.md" },
   ] },
   { "Je suis créancier" = [
     "creanciers/README.md",

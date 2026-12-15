@@ -85,6 +85,9 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 [**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
 [**Licenciement collectif** Seuils, procédure Renault, délai de 30 jours, indemnité : ce qui change en PRJ et en faillite.](licenciement-collectif.md){ .ifa-subtile }
+[**Abus de biens sociaux** Article 476 du nouveau Code pénal, peine de niveau 3, lien avec la faillite et la PRJ.](abus-de-biens-sociaux.md){ .ifa-subtile }
+[**Caution personnelle du dirigeant** Sursis, plan et faillite ne la protègent pas : droits de la caution, préavis de 45 jours.](caution-personnelle-dirigeant.md){ .ifa-subtile }
+[**ASBL en difficulté** PRJ ou faillite, aveu non obligatoire, responsabilité des administrateurs, seuil des petites ASBL.](asbl-en-difficulte.md){ .ifa-subtile }
 </div>
 
 ---

@@ -6,7 +6,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://infoprj.be/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/a-propos/</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/actualites/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/actualites/themes/</loc>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/chiffre/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/chiffre/alerte-xx23/</loc>
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/comprendre/accord-amiable-collectif/</loc>
@@ -174,11 +174,11 @@
   </url>
   <url>
     <loc>https://infoprj.be/contact/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/creanciers/classes-cram-down/</loc>
@@ -222,7 +222,11 @@
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/dirigeants/abus-de-biens-sociaux/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/aide-entreprise-en-difficulte/</loc>
@@ -231,6 +235,14 @@
   <url>
     <loc>https://infoprj.be/dirigeants/apres-homologation/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/dirigeants/asbl-en-difficulte/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://infoprj.be/dirigeants/caution-personnelle-dirigeant/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/dirigeants/cessation-de-paiement/</loc>
@@ -290,7 +302,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/faq/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/glossaire/</loc>
@@ -298,7 +310,7 @@
   </url>
   <url>
     <loc>https://infoprj.be/guides/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://infoprj.be/guides/creancier-prj-publique/</loc>

@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-15'
 hero:
   kicker: "Questions fréquentes"
   lede: "Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à filtrer selon que vous êtes dirigeant, créancier ou professionnel du chiffre."
@@ -163,6 +163,35 @@ En le demandant à la Région du bien, pas au SPF Finances : le SPW Finances en 
 En réorganisation judiciaire, le précompte né avant l'ouverture devient une créance sursitaire : plus de saisie pendant le sursis, et la dette est traitée par le plan.
 
 [Pour aller plus loin : le plan de paiement du précompte immobilier](../dirigeants/plan-de-paiement-precompte-immobilier.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="abus-de-biens-sociaux" data-profils="dirigeant chiffre" markdown>
+<summary>Qu'est-ce que l'abus de biens sociaux en droit belge ?</summary>
+
+C'est l'infraction du dirigeant de droit ou de fait d'une personne morale de droit privé qui, avec une intention frauduleuse et à des fins personnelles, fait des biens ou du crédit de la personne morale un usage qu'il savait significativement préjudiciable à celle-ci et à ses créanciers ou associés. Depuis le 1er septembre 2026, elle figure à l'article 476 du nouveau Code pénal, qui remplace l'ancien article 492bis, et se punit d'une peine de niveau 3.
+
+La réorganisation judiciaire ne protège pas le dirigeant contre l'action publique : le sursis protège l'entreprise contre ses créanciers sursitaires.
+
+[Pour aller plus loin : l'abus de biens sociaux en Belgique](../dirigeants/abus-de-biens-sociaux.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="caution-personnelle-dirigeant" data-profils="dirigeant creancier chiffre" markdown>
+<summary>Le dirigeant qui s'est porté caution est-il protégé par la PRJ de sa société ?</summary>
+
+Non. Le sursis ne profite ni aux codébiteurs ni aux constituants de sûretés personnelles (art. XX.54, § 2), et le plan homologué ne leur profite pas davantage. Le régime protecteur des articles 9.1.42 à 9.1.50 du Code civil écarte le dirigeant qui peut influencer substantiellement la décision de la société. Une caution à durée indéterminée peut être résiliée avec un préavis de quarante-cinq jours (art. 9.1.19).
+
+[Pour aller plus loin : la caution personnelle du dirigeant](../dirigeants/caution-personnelle-dirigeant.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="asbl-en-difficulte" data-profils="dirigeant creancier chiffre" markdown>
+<summary>Une ASBL peut-elle demander une réorganisation judiciaire ou être déclarée en faillite ?</summary>
+
+Oui, l'une et l'autre : l'ASBL est une personne morale, donc une entreprise au sens de l'article I.1, 1° du Code de droit économique. Elle n'a toutefois pas l'obligation de faire aveu de faillite (art. XX.102), et les petites ASBL échappent à l'action de l'article XX.227 contre leurs administrateurs (art. XX.227, § 5).
+
+[Pour aller plus loin : l'ASBL en difficulté](../dirigeants/asbl-en-difficulte.md){ .ifa-more }
 
 </details>
 
@@ -671,6 +700,33 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "En le demandant à la Région du bien, pas au SPF Finances : le SPW Finances en Wallonie, Bruxelles Fiscalité à Bruxelles, la Vlaamse Belastingdienst en Flandre. C'est une mesure de faveur, à motiver par des difficultés financières et à demander avant l'échéance. Bruxelles accorde au plus quatre mensualités, la Flandre douze mois ; en Wallonie, une société doit avoir déposé ses comptes annuels. Les intérêts de retard de 4 % l'an continuent de courir. En réorganisation judiciaire, le précompte né avant l'ouverture devient une créance sursitaire : plus de saisie pendant le sursis, et la dette est traitée par le plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#abus-de-biens-sociaux",
+      "name": "Qu'est-ce que l'abus de biens sociaux en droit belge ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "C'est l'infraction du dirigeant de droit ou de fait d'une personne morale de droit privé qui, avec une intention frauduleuse et à des fins personnelles, fait des biens ou du crédit de la personne morale un usage qu'il savait significativement préjudiciable à celle-ci et à ses créanciers ou associés. Depuis le 1er septembre 2026, elle figure à l'article 476 du nouveau Code pénal, qui remplace l'ancien article 492bis, et se punit d'une peine de niveau 3. La réorganisation judiciaire ne protège pas le dirigeant contre l'action publique : le sursis protège l'entreprise contre ses créanciers sursitaires."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#caution-personnelle-dirigeant",
+      "name": "Le dirigeant qui s'est porté caution est-il protégé par la PRJ de sa société ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le sursis ne profite ni aux codébiteurs ni aux constituants de sûretés personnelles (art. XX.54, § 2), et le plan homologué ne leur profite pas davantage. Le régime protecteur des articles 9.1.42 à 9.1.50 du Code civil écarte le dirigeant qui peut influencer substantiellement la décision de la société. Une caution à durée indéterminée peut être résiliée avec un préavis de quarante-cinq jours (art. 9.1.19)."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#asbl-en-difficulte",
+      "name": "Une ASBL peut-elle demander une réorganisation judiciaire ou être déclarée en faillite ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, l'une et l'autre : l'ASBL est une personne morale, donc une entreprise au sens de l'article I.1, 1° du Code de droit économique. Elle n'a toutefois pas l'obligation de faire aveu de faillite (art. XX.102), et les petites ASBL échappent à l'action de l'article XX.227 contre leurs administrateurs (art. XX.227, § 5)."
       }
     },
     {
