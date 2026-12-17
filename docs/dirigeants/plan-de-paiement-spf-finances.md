@@ -122,6 +122,7 @@ C'est le moment de choisir entre un accord, une médiation ou une réorganisatio
 ## Pour aller plus loin
 
 - [Plan de paiement ONSS : étaler les cotisations sociales](plan-de-paiement-onss.md)
+- [Dettes fiscales et marché public : seuil de 3 000 euros et attestation](attestation-onss-marche-public.md)
 - [Les signaux d'alarme](signaux-alarme.md)
 - [Accord et médiation devant la chambre des entreprises en difficulté](chambre-entreprises-difficulte.md)
 - [Quelle voie choisir pour votre entreprise en difficulté ?](choisir-sa-voie.md)

@@ -166,6 +166,17 @@ En réorganisation judiciaire, le précompte né avant l'ouverture devient une c
 
 </details>
 
+<details class="ifa-faq" id="attestation-onss-marche-public" data-profils="dirigeant chiffre" markdown>
+<summary>Une entreprise qui a des dettes ONSS ou fiscales peut-elle participer à un marché public ?</summary>
+
+Oui, si chaque dette ne dépasse pas 3 000 euros ou si elle est couverte par un plan de paiement strictement respecté. Le pouvoir adjudicateur vérifie lui-même la situation dans Télémarc, dans les vingt jours qui suivent la date limite des offres. Au-delà du seuil, l'entreprise peut régulariser une seule fois, dans les cinq jours ouvrables de la notification, ou invoquer une créance suffisante sur un pouvoir public.
+
+En réorganisation judiciaire, les dettes sursitaires ne figurent pas sur les attestations et ne sont pas prises en compte ; la PRJ reste toutefois un motif d'exclusion facultatif, contre lequel l'entreprise peut présenter des mesures correctrices.
+
+[Pour aller plus loin : l'attestation ONSS dans un marché public](../dirigeants/attestation-onss-marche-public.md){ .ifa-more }
+
+</details>
+
 <details class="ifa-faq" id="abus-de-biens-sociaux" data-profils="dirigeant chiffre" markdown>
 <summary>Qu'est-ce que l'abus de biens sociaux en droit belge ?</summary>
 
@@ -700,6 +711,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "En le demandant à la Région du bien, pas au SPF Finances : le SPW Finances en Wallonie, Bruxelles Fiscalité à Bruxelles, la Vlaamse Belastingdienst en Flandre. C'est une mesure de faveur, à motiver par des difficultés financières et à demander avant l'échéance. Bruxelles accorde au plus quatre mensualités, la Flandre douze mois ; en Wallonie, une société doit avoir déposé ses comptes annuels. Les intérêts de retard de 4 % l'an continuent de courir. En réorganisation judiciaire, le précompte né avant l'ouverture devient une créance sursitaire : plus de saisie pendant le sursis, et la dette est traitée par le plan."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#attestation-onss-marche-public",
+      "name": "Une entreprise qui a des dettes ONSS ou fiscales peut-elle participer à un marché public ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si chaque dette ne dépasse pas 3 000 euros ou si elle est couverte par un plan de paiement strictement respecté. Le pouvoir adjudicateur vérifie lui-même la situation dans Télémarc, dans les vingt jours qui suivent la date limite des offres. Au-delà du seuil, l'entreprise peut régulariser une seule fois, dans les cinq jours ouvrables de la notification, ou invoquer une créance suffisante sur un pouvoir public. En réorganisation judiciaire, les dettes sursitaires ne figurent pas sur les attestations et ne sont pas prises en compte ; la PRJ reste toutefois un motif d'exclusion facultatif, contre lequel l'entreprise peut présenter des mesures correctrices."
       }
     },
     {

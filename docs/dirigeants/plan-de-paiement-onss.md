@@ -62,7 +62,7 @@ Pour toute question, le service Recouvrement amiable de l'ONSS est joignable les
 
 **Pas de contrainte ni de frais de justice.** Tant que vous payez selon le plan, l'ONSS ne recouvre pas la dette par la force.
 
-**Les attestations restent possibles.** Le respect du plan est pris en compte pour les **attestations exigées pour les marchés publics** et pour les décisions sur les **retenues sur factures** des secteurs concernés (construction, viande, gardiennage). Seuls les plans amiables et les délais de paiement accordés par un jugement contradictoire comptent pour ces attestations. Les délais accordés seulement pour interrompre une exécution forcée n'en sont pas.
+**Les attestations restent possibles.** Le respect du plan est pris en compte pour les **attestations exigées pour les marchés publics** et pour les décisions sur les **retenues sur factures** des secteurs concernés (construction, viande, gardiennage). Seuls les plans amiables et les délais de paiement accordés par un jugement contradictoire comptent pour ces attestations. Les délais accordés seulement pour interrompre une exécution forcée n'en sont pas. Seuil de tolérance, vérification par Télémarc et effet de la PRJ : voir [l'attestation ONSS dans un marché public](attestation-onss-marche-public.md).
 
 **L'activité continue normalement**, sans le signal négatif d'un recouvrement judiciaire, que la chambre des entreprises en difficulté reçoit comme indice de difficulté (voir [les signaux d'alarme](signaux-alarme.md)).
 
@@ -111,5 +111,6 @@ Pour comparer ces voies, voir [quelle voie choisir](choisir-sa-voie.md).
 - [Les signaux d'alarme](signaux-alarme.md)
 - [Accord et médiation devant la chambre des entreprises en difficulté](chambre-entreprises-difficulte.md)
 - [Quelle voie choisir pour votre entreprise en difficulté ?](choisir-sa-voie.md)
+- [Attestation ONSS et marché public : dettes, seuil et PRJ](attestation-onss-marche-public.md)
 - [Plan de paiement amiable, formulaire de l'ONSS](https://www.socialsecurity.be/site_fr/employer/applics/paymentplan/index.htm)
 - [Recouvrement amiable, instructions administratives de l'ONSS](https://www.socialsecurity.be/employer/instructions/dmfa/fr/latest/instructions/obligations/obligations_nsso/contributionpayment_obligations_periodicity/amicable.html)

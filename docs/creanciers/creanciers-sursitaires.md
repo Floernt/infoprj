@@ -49,7 +49,7 @@ Le régime des PME leur accorde deux garde-fous. Le plan doit prévoir pour tous
 
 Dans le régime des classes, ces règles ne sont pas reprises, mais la règle de priorité absolue joue en faveur des créanciers publics. Dans la décision namuroise déjà citée, le tribunal a constaté qu'un plan qui remboursait des actionnaires créanciers et des fournisseurs stratégiques sans payer intégralement l'ONSS et le fisc, de rang antérieur grâce à leur privilège général, ne respectait pas cette règle ; il a pourtant homologué le plan, en admettant une dérogation pour des motifs raisonnables, la seule alternative étant une faillite qui aurait rapporté moins aux créanciers (art. XX.83/18, § 1er, 3°). La priorité absolue protège donc les créanciers publics, mais le tribunal peut s'en écarter.
 
-Pendant le sursis, l'ONSS et l'administration fiscale ne mentionnent pas les créances sursitaires dans les attestations qu'ils délivrent, et ces créances ne sont pas prises en compte en matière de marchés publics (art. XX.53, al. 3).
+Pendant le sursis, l'ONSS et l'administration fiscale ne mentionnent pas les créances sursitaires dans les attestations qu'ils délivrent, et ces créances ne sont pas prises en compte en matière de marchés publics (art. XX.53, al. 3). Le détail, avec le seuil de 3 000 euros et la régularisation en cinq jours ouvrables : [attestation ONSS et marché public](../dirigeants/attestation-onss-marche-public.md).
 
 ---
 
