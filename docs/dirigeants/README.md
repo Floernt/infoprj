@@ -7,17 +7,25 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-17'
 hero:
-  kicker: "Je dirige l'entreprise"
-  lede: "Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par où commencer."
+  kicker: Je dirige l'entreprise
+  lede: Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX
+    offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par
+    où commencer.
   actions:
-    - {label: "J'anticipe", href: "/dirigeants/signaux-alarme/", primary: true}
-    - {label: "Choisir ma voie", href: "/dirigeants/choisir-sa-voie/"}
+  - label: J'anticipe
+    href: /dirigeants/signaux-alarme/
+    primary: true
+  - label: Choisir ma voie
+    href: /dirigeants/choisir-sa-voie/
   facts:
-    - {value: "15 jours", label: "pour que le tribunal examine la requête (art. XX.46)"}
-    - {value: "4 mois", label: "durée maximale du sursis à l'ouverture (art. XX.46, § 2)"}
-    - {value: "12 mois", label: "durée totale maximale du sursis prorogé"}
+  - value: 15 jours
+    label: pour que le tribunal examine la requête (art. XX.46)
+  - value: 4 mois
+    label: durée maximale du sursis à l'ouverture (art. XX.46, § 2)
+  - value: 12 mois
+    label: durée totale maximale du sursis prorogé
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
 
@@ -82,6 +90,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Dispense de cotisations sociales** Indépendant qui ne peut plus payer sa caisse : conditions, délai de 12 mois, effet sur la pension.](dispense-cotisations-sociales.md){ .ifa-subtile }
 [**Plan d'apurement** SPF Finances, ONSS, caisse, fournisseurs : étaler chaque dette, et la suite quand les plans ne tiennent plus.](plan-d-apurement.md){ .ifa-subtile }
 [**Plan de paiement du précompte immobilier** Wallonie, Bruxelles, Flandre : conditions, intérêts, pièces pour une société, et la suite en PRJ.](plan-de-paiement-precompte-immobilier.md){ .ifa-subtile }
+[**Attestation ONSS et marché public** Dettes sociales et fiscales, seuil de 3 000 euros, régularisation en 5 jours, effet de la PRJ.](attestation-onss-marche-public.md){ .ifa-subtile }
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 [**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
 [**Licenciement collectif** Seuils, procédure Renault, délai de 30 jours, indemnité : ce qui change en PRJ et en faillite.](licenciement-collectif.md){ .ifa-subtile }

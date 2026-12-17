@@ -4,17 +4,25 @@ description: Contacter infoprj.be - Poser une question sur la réorganisation ju
 keywords: contact infoprj, question réorganisation judiciaire belgique, signaler erreur
   guide PRJ, contact Florian Ernotte
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-15'
 hero:
   kicker: Contact
-  lede: "Une question sur une réorganisation judiciaire, une créance ou un dossier d'entreprise en difficulté ? Décrivez votre situation : Florian Ernotte, avocat, vous répond par courriel."
+  lede: 'Une question sur une réorganisation judiciaire, une créance ou un dossier
+    d''entreprise en difficulté ? Décrivez votre situation : Florian Ernotte, avocat,
+    vous répond par courriel.'
   actions:
-    - {label: "Écrire à l'avocat", href: "#contact-cabinet", primary: true}
-    - {label: "Voir le plan", href: "#plan"}
+  - label: Écrire à l'avocat
+    href: '#contact-cabinet'
+    primary: true
+  - label: Voir le plan
+    href: '#plan'
   facts:
-    - {value: "Liège", label: "Avenue Constantin de Gerlache 41"}
-    - {value: "Cabinet ou distance", label: "rendez-vous après votre message"}
-    - {value: "Honoraires clairs", label: "convenus avant tout travail"}
+  - value: Liège
+    label: Avenue Constantin de Gerlache 41
+  - value: Cabinet ou distance
+    label: rendez-vous après votre message
+  - value: Honoraires clairs
+    label: convenus avant tout travail
 ---
 # Contacter Avroy Avocat
 

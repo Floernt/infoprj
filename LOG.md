@@ -2,6 +2,14 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-17] seo | Page de fond : attestation ONSS et marché public (François Hagege)
+
+- Sujet choisi sur données (17/12, Belgique) : Ubersuggest BE (locId 2056, fr, sans refresh) « attestation onss marché public » 30/mois, difficulté 5, courbe 20-40 stable sur 12 mois. Google Trends BE 12 mois : « attestation onss » au-dessus de « réorganisation judiciaire » (≈ 0), pics ponctuels et reprise en décembre ; ancre « marché public » ≈ 64. Écartés : dissolution judiciaire (70, couvert par infofaillite liquidation-judiciaire), concordat judiciaire, mandataire de justice, liquidation de société (10-30, couverts ou hors sujet).
+- Première page google.be lue dans Chrome : socialsecurity.be (attestations ONSS) 1er, SPF Finances (attestation marché public), instructions ONSS, onss.be ; aperçu IA citant socialsecurity.be et aanbestedingsradar.be. Aucun ne donne le seuil de 3 000 euros, la régularisation en cinq jours ouvrables, l'effet de la PRJ (XX.53) ni l'exclusion facultative de l'art. 69.
+- Droit relu sur Justel le 17/12 : loi du 17 juin 2016 relative aux marchés publics art. 67 à 70 et 92 ; AR du 18 avril 2017 (passation, secteurs classiques) art. 62 et 63 ; CDE XX.53.
+- Page : `dirigeants/attestation-onss-marche-public.md`. Maillage : nav, grille dirigeants, FAQ (51 questions), thème créanciers publics, liens depuis plan-de-paiement-onss, plan-de-paiement-spf-finances, creanciers-sursitaires.
+- Notes d'actualité de Florian non touchées (build_actualites relancé puis ses fichiers remis à l'identique).
+
 ## [2026-12-15] seo | Trois pages de fond : abus de biens sociaux, caution personnelle du dirigeant, ASBL en difficulté (François Hagege)
 
 - Sujets choisis sur données (15/12, Belgique) : Ubersuggest BE (locId 2056 vérifié, fr) « abus de biens sociaux » 50 (courbe 30-70 sur 12 mois, difficulté 5) + « abus de biens sociaux belgique » 20 (sd 5) ; « caution personnelle » 10-20 (sd 18, stable), tête « cautionnement » 720 non visée (Ubersuggest gonfle, intention générique) ; « asbl faillite » 10 (sd 18, stable). Google Trends BE 12 mois, ancre « faillite » 39 : les trois à 0 (sous le seuil, donc très en dessous de la tête). Marché FR minuscule sur ce site : « prj » 320, « procédure de réorganisation judiciaire » 50, mais ces requêtes sont déjà servies par definition-prj et prj-publique (position 55-67, problème d'autorité, pas de contenu) ; « mandataire de justice », « concordat judiciaire », « dissolution société » écartés (déjà couverts par acteurs, redressement-judiciaire-belgique, infofaillite liquidation-deficitaire).
