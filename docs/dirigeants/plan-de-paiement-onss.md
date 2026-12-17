@@ -8,7 +8,7 @@ keywords: plan de paiement onss, plan d'apurement onss, plan de paiement amiable
 public:
 - dirigeant
 - chiffre
-updated: '2026-12-03'
+updated: '2026-12-17'
 published: '2026-11-30'
 ---
 # Plan de paiement ONSS : étaler les cotisations sociales de votre entreprise

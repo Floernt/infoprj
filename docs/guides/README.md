@@ -9,17 +9,24 @@ public:
 - creancier
 - chiffre
 published: '2026-11-11'
-updated: '2026-11-30'
+updated: '2026-12-15'
 hero:
-  kicker: "Guides"
-  lede: "Une procédure déroulée dans l'ordre où vous la vivrez : ce qui se passe, ce qu'il faut préparer, ce qui vous attend ensuite, du dirigeant au créancier."
+  kicker: Guides
+  lede: 'Une procédure déroulée dans l''ordre où vous la vivrez : ce qui se passe,
+    ce qu''il faut préparer, ce qui vous attend ensuite, du dirigeant au créancier.'
   actions:
-    - {label: "La PRJ privée en six étapes", href: "/guides/prj-privee-six-etapes/", primary: true}
-    - {label: "Dirigeant : la PRJ publique", href: "/guides/dirigeant-prj-publique/"}
+  - label: La PRJ privée en six étapes
+    href: /guides/prj-privee-six-etapes/
+    primary: true
+  - label: 'Dirigeant : la PRJ publique'
+    href: /guides/dirigeant-prj-publique/
   facts:
-    - {value: "5 guides", label: "pas à pas, un par procédure ou par point de vue"}
-    - {value: "6 à 8 étapes", label: "par guide, de la première démarche à la dernière"}
-    - {value: "Gratuit", label: "rédigé par un avocat"}
+  - value: 5 guides
+    label: pas à pas, un par procédure ou par point de vue
+  - value: 6 à 8 étapes
+    label: par guide, de la première démarche à la dernière
+  - value: Gratuit
+    label: rédigé par un avocat
 ---
 # Guides pas à pas
 

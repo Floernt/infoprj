@@ -7,16 +7,22 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-15'
+updated: '2026-12-17'
 hero:
-  kicker: "Questions fréquentes"
-  lede: "Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à filtrer selon que vous êtes dirigeant, créancier ou professionnel du chiffre."
+  kicker: Questions fréquentes
+  lede: Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à
+    filtrer selon que vous êtes dirigeant, créancier ou professionnel du chiffre.
   actions:
-    - {label: "Poser ma question", href: "/contact/", primary: true}
+  - label: Poser ma question
+    href: /contact/
+    primary: true
   facts:
-    - {count: faq, label: "questions et réponses"}
-    - {value: "3 profils", label: "dirigeant, créancier, professionnel du chiffre"}
-    - {value: "Livre XX", label: "articles cités pour chaque réponse"}
+  - count: faq
+    label: questions et réponses
+  - value: 3 profils
+    label: dirigeant, créancier, professionnel du chiffre
+  - value: Livre XX
+    label: articles cités pour chaque réponse
 ---
 # Questions fréquentes sur la réorganisation judiciaire
 

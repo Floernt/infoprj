@@ -9,17 +9,25 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-10'
+updated: '2026-12-15'
 hero:
-  kicker: "Comprendre la PRJ"
-  lede: "Ce qu'est une réorganisation judiciaire, à qui elle s'adresse, quels outils l'entourent, comment fonctionne le sursis : les règles du Livre XX du Code de droit économique, expliquées clairement."
+  kicker: Comprendre la PRJ
+  lede: 'Ce qu''est une réorganisation judiciaire, à qui elle s''adresse, quels outils
+    l''entourent, comment fonctionne le sursis : les règles du Livre XX du Code de
+    droit économique, expliquées clairement.'
   actions:
-    - {label: "Qu'est-ce qu'une PRJ ?", href: "/comprendre/definition-prj/", primary: true}
-    - {label: "La boîte à outils du Livre XX", href: "/comprendre/boite-a-outils/"}
+  - label: Qu'est-ce qu'une PRJ ?
+    href: /comprendre/definition-prj/
+    primary: true
+  - label: La boîte à outils du Livre XX
+    href: /comprendre/boite-a-outils/
   facts:
-    - {value: "XX.45", label: "ouverture si la continuité est menacée, à court ou moyen terme"}
-    - {value: "2023", label: "réforme du Livre XX, en vigueur le 1er septembre"}
-    - {value: "Livre XX", label: "du Code de droit économique, article par article"}
+  - value: XX.45
+    label: ouverture si la continuité est menacée, à court ou moyen terme
+  - value: '2023'
+    label: réforme du Livre XX, en vigueur le 1er septembre
+  - value: Livre XX
+    label: du Code de droit économique, article par article
 ---
 # Comprendre la procédure de réorganisation judiciaire
 

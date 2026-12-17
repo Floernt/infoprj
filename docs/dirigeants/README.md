@@ -7,17 +7,25 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-17'
 hero:
-  kicker: "Je dirige l'entreprise"
-  lede: "Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par où commencer."
+  kicker: Je dirige l'entreprise
+  lede: Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX
+    offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par
+    où commencer.
   actions:
-    - {label: "J'anticipe", href: "/dirigeants/signaux-alarme/", primary: true}
-    - {label: "Choisir ma voie", href: "/dirigeants/choisir-sa-voie/"}
+  - label: J'anticipe
+    href: /dirigeants/signaux-alarme/
+    primary: true
+  - label: Choisir ma voie
+    href: /dirigeants/choisir-sa-voie/
   facts:
-    - {value: "15 jours", label: "pour que le tribunal examine la requête (art. XX.46)"}
-    - {value: "4 mois", label: "durée maximale du sursis à l'ouverture (art. XX.46, § 2)"}
-    - {value: "12 mois", label: "durée totale maximale du sursis prorogé"}
+  - value: 15 jours
+    label: pour que le tribunal examine la requête (art. XX.46)
+  - value: 4 mois
+    label: durée maximale du sursis à l'ouverture (art. XX.46, § 2)
+  - value: 12 mois
+    label: durée totale maximale du sursis prorogé
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
 

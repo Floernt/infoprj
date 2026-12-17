@@ -3,17 +3,24 @@ description: 'Actualités de la réorganisation judiciaire en Belgique : jurispr
   doctrine et législation commentées sur le Livre XX du Code de droit économique'
 keywords: actualité réorganisation judiciaire, jurisprudence PRJ, cram-down Belgique,
   doctrine entreprises en difficulté, Livre XX Code de droit économique
-updated: '2026-12-11'
+updated: '2026-12-15'
 hero:
-  kicker: "Actualités"
-  lede: "Décisions de jurisprudence, doctrine et réformes qui touchent la réorganisation judiciaire, commentées et reliées aux pages du guide qu'elles éclairent."
+  kicker: Actualités
+  lede: Décisions de jurisprudence, doctrine et réformes qui touchent la réorganisation
+    judiciaire, commentées et reliées aux pages du guide qu'elles éclairent.
   actions:
-    - {label: "Lire les dernières notes", href: "#2026", primary: true}
-    - {label: "Parcourir par thème", href: "/actualites/themes/"}
+  - label: Lire les dernières notes
+    href: '#2026'
+    primary: true
+  - label: Parcourir par thème
+    href: /actualites/themes/
   facts:
-    - {count: notes, label: "notes publiées"}
-    - {count: jurisprudence, label: "décisions commentées"}
-    - {count: legislation, label: "réformes décryptées"}
+  - count: notes
+    label: notes publiées
+  - count: jurisprudence
+    label: décisions commentées
+  - count: legislation
+    label: réformes décryptées
 ---
 # Actualités de la réorganisation judiciaire
 
