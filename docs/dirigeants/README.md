@@ -7,7 +7,7 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-17'
+updated: '2026-12-23'
 hero:
   kicker: Je dirige l'entreprise
   lede: Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX
@@ -93,6 +93,8 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Attestation ONSS et marché public** Dettes sociales et fiscales, seuil de 3 000 euros, régularisation en 5 jours, effet de la PRJ.](attestation-onss-marche-public.md){ .ifa-subtile }
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 [**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
+[**Factoring** Céder ses factures pour être payé plus vite : coût réel, recours du factor, effet d'une PRJ.](factoring.md){ .ifa-subtile }
+[**Chômage économique** Suspendre les contrats quand le travail manque : conditions, durée, coût pour l'employeur, formalités ONEM.](chomage-economique.md){ .ifa-subtile }
 [**Licenciement collectif** Seuils, procédure Renault, délai de 30 jours, indemnité : ce qui change en PRJ et en faillite.](licenciement-collectif.md){ .ifa-subtile }
 [**Abus de biens sociaux** Article 476 du nouveau Code pénal, peine de niveau 3, lien avec la faillite et la PRJ.](abus-de-biens-sociaux.md){ .ifa-subtile }
 [**Caution personnelle du dirigeant** Sursis, plan et faillite ne la protègent pas : droits de la caution, préavis de 45 jours.](caution-personnelle-dirigeant.md){ .ifa-subtile }

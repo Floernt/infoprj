@@ -10,7 +10,7 @@ public:
 - creancier
 - dirigeant
 published: '2026-12-06'
-updated: '2026-12-10'
+updated: '2026-12-23'
 ---
 # PRJ et travailleurs : salaire, contrat de travail et licenciement
 
@@ -41,7 +41,7 @@ Si la PRJ vise un **accord amiable**, seuls les créanciers qui le signent sont 
 
 **Oui.** Nonobstant toute clause contraire, la demande ou l'ouverture de la procédure « ne met pas fin aux contrats en cours ni aux modalités de leur exécution » (article XX.56, § 1er). Votre fonction, votre horaire et votre rémunération restent ceux de votre contrat.
 
-Pendant le sursis, l'entreprise peut suspendre certains contrats lorsque la réorganisation l'exige. Cette faculté est expressément exclue pour le contrat de travail : « Le droit du débiteur de suspendre unilatéralement l'exécution de ses obligations contractuelles ne s'applique pas aux contrats de travail » (article XX.56, § 2).
+Pendant le sursis, l'entreprise peut suspendre certains contrats lorsque la réorganisation l'exige. Cette faculté est expressément exclue pour le contrat de travail : « Le droit du débiteur de suspendre unilatéralement l'exécution de ses obligations contractuelles ne s'applique pas aux contrats de travail » (article XX.56, § 2). L'employeur qui manque de travail doit passer par le [chômage économique](../dirigeants/chomage-economique.md#prj), avec ses conditions et ses formalités.
 
 ## Peut-on être licencié pendant une PRJ ? { #licenciement }
 

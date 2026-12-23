@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-15'
+updated: '2026-12-23'
 ---
 # Le sursis
 
@@ -90,7 +90,7 @@ Les créances qui se rapportent à des prestations effectuées au profit du déb
 
 Le sursis ne protège pas tout le monde ni contre tout.
 
-Il n'affecte pas le **gage sur créances** spécifiquement gagées ; un gage sur fonds de commerce ou sur une universalité qui comprend des créances ne constitue toutefois pas un tel gage (art. XX.52). Une banque qui dispose d'un gage spécifique sur les factures d'un client déterminé peut donc continuer à encaisser ces factures.
+Il n'affecte pas le **gage sur créances** spécifiquement gagées ; un gage sur fonds de commerce ou sur une universalité qui comprend des créances ne constitue toutefois pas un tel gage (art. XX.52). Une banque qui dispose d'un gage spécifique sur les factures d'un client déterminé peut donc continuer à encaisser ces factures. Pour les factures cédées à une société d'affacturage, voir [le factoring en réorganisation judiciaire](../dirigeants/factoring.md#prj).
 
 La **compensation** entre une créance sursitaire et une créance née pendant le sursis n'est permise que si ces créances sont connexes (art. XX.55).
 
