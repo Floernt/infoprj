@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-15'
+updated: '2026-12-17'
 hero:
   kicker: Comprendre la PRJ
   lede: 'Ce qu''est une réorganisation judiciaire, à qui elle s''adresse, quels outils
