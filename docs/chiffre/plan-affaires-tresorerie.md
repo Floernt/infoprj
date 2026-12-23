@@ -7,7 +7,7 @@ keywords: budget de trésorerie PRJ, plan d'affaires réorganisation judiciaire,
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-23'
 ---
 # Plan d'affaires et budget de trésorerie
 
@@ -34,7 +34,7 @@ Le sursis initial ne peut excéder quatre mois (art. XX.46, § 2) ; il peut êtr
 
 Le budget du sursis répond à une question simple : l'entreprise peut-elle payer ses charges courantes pendant la procédure sans creuser son passif ? Les dettes sursitaires sont gelées, mais tout ce qui naît après le jugement d'ouverture doit être payé à l'échéance : salaires, ONSS courant, TVA courante, fournisseurs, loyers. Le paiement volontaire de dettes sursitaires reste possible s'il est nécessaire à la continuité (art. XX.53), et doit alors figurer dans le budget.
 
-Une structure utile distingue le disponible de départ, les encaissements (clients TVA comprise, autres recettes, TVA à récupérer), les décaissements (fournisseurs TVA comprise, rémunérations et charges sociales, loyers et leasing, TVA à payer, impôts, échéances bancaires non suspendues, éventuels paiements de dettes sursitaires) et le disponible de fin de mois, comparé aux lignes de crédit effectivement disponibles.
+Une structure utile distingue le disponible de départ, les encaissements (clients TVA comprise, autres recettes, TVA à récupérer), les décaissements (fournisseurs TVA comprise, rémunérations et charges sociales, loyers et leasing, TVA à payer, impôts, échéances bancaires non suspendues, éventuels paiements de dettes sursitaires) et le disponible de fin de mois, comparé aux lignes de crédit effectivement disponibles. Si l'entreprise cède ses factures, le budget doit tenir compte de l'avance du factor et du solde qu'il verse plus tard : voir [le coût du factoring](../dirigeants/factoring.md#cout).
 
 ---
 

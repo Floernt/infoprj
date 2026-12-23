@@ -189,3 +189,10 @@ Point tranché à la lecture du texte : XX.83/14 n'exige, dans chaque classe, qu
 - **Ancien article 492bis** : mentionné comme numéro antérieur de l'abus de biens sociaux d'après la presse spécialisée ; non relu dans une version consolidée de l'ancien Code.
 - **Livre 9 du Code civil** : textes lus dans la loi du 5/06/2025 publiée au Moniteur ; pour les cautions antérieures au 1/01/2026, la page renvoie aux « règles antérieures » sans les détailler.
 - **ASBL** : le cas de l'association de fait (I.1, 1°, a) est présenté de façon prudente ; l'évaluation de l'article XX.243 n'a pas été retrouvée.
+
+## 23/12/2026 : pages chômage économique et factoring
+
+- `dirigeants/chomage-economique.md` : le rattachement des suppléments dus pour les jours chômés pendant la PRJ aux créances de l'article XX.57 (paiement à l'échéance) est une lecture du texte, sans décision citée. L'assiette du supplément minimum de 2 euros (jours non prestés) est distinguée de celle du supplément de l'article 29 (allocations) dans l'exemple.
+- Même page : l'ONSS mentionne une réduction possible de la cotisation de responsabilisation pour les entreprises reconnues en difficulté ; non reprise, son application actuelle n'a pas été vérifiée.
+- `dirigeants/factoring.md` : sort des factures cédées avant l'ouverture (hors du patrimoine du cédant), dette de recours traitée comme antérieure, droit du factor de refuser de nouvelles factures pendant le sursis (XX.56), attaque des cessions en période suspecte (XX.111, XX.112) : raisonnement sur les textes, sans jurisprudence citée.
+- Même page : commission de 1 % et intérêt de 6 % sont des hypothèses de calcul, présentées comme telles.

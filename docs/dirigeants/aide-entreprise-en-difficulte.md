@@ -7,7 +7,7 @@ keywords: aide entreprise en difficulté, aide entreprise en difficulté belgiqu
 public:
 - dirigeant
 published: '2026-12-09'
-updated: '2026-12-09'
+updated: '2026-12-23'
 ---
 # Entreprise en difficulté : où trouver de l'aide en Belgique ?
 
@@ -51,6 +51,8 @@ Après une faillite ou un arrêt d'activité, d'autres programmes existent : le 
 | Étaler une dette sociale | Plan de paiement amiable de l'ONSS | [Plan de paiement ONSS](plan-de-paiement-onss.md) |
 | Étaler une dette fiscale | Plan de paiement du SPF Finances | [Plan de paiement SPF Finances](plan-de-paiement-spf-finances.md) |
 | Cotisations d'indépendant impossibles à payer | Dispense de cotisations sociales | [Dispense de cotisations sociales](dispense-cotisations-sociales.md) |
+| Clients qui paient trop tard | Cession des factures à un factor | [Factoring en Belgique](factoring.md) |
+| Creux d'activité passager | Suspension des contrats de travail | [Chômage économique](chomage-economique.md) |
 | Plusieurs dettes à renégocier ensemble | Étalement global | [Plan d'apurement](plan-d-apurement.md) |
 | Quelques créanciers à convaincre, sans publicité | Accord devant la chambre des entreprises en difficulté (art. XX.29/1), médiation (art. XX.29/2) | [Accord et médiation](chambre-entreprises-difficulte.md) |
 | Protection générale contre les poursuites | Réorganisation judiciaire et sursis | [Qu'est-ce qu'une PRJ ?](../comprendre/definition-prj.md) |

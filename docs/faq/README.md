@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-17'
+updated: '2026-12-23'
 hero:
   kicker: Questions fréquentes
   lede: Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à
@@ -180,6 +180,28 @@ Oui, si chaque dette ne dépasse pas 3 000 euros ou si elle est couverte par un 
 En réorganisation judiciaire, les dettes sursitaires ne figurent pas sur les attestations et ne sont pas prises en compte ; la PRJ reste toutefois un motif d'exclusion facultatif, contre lequel l'entreprise peut présenter des mesures correctrices.
 
 [Pour aller plus loin : l'attestation ONSS dans un marché public](../dirigeants/attestation-onss-marche-public.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="factoring" data-profils="dirigeant chiffre" markdown>
+<summary>Le factoring peut-il sauver la trésorerie d'une entreprise en difficulté ?</summary>
+
+Il aide une entreprise rentable dont les clients paient tard : le factor avance en général 75 à 85 % des factures cédées, contre une commission et un intérêt. Il ne règle pas des pertes répétées, et il n'apporte de l'argent frais qu'au démarrage du contrat.
+
+En réorganisation judiciaire, le contrat de factoring ne prend pas fin du seul fait de la procédure (article XX.56, § 1er, du CDE). Il faut vérifier avant le dépôt si le factor peut réduire ses avances.
+
+[Pour aller plus loin : le factoring en Belgique](../dirigeants/factoring.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="chomage-economique" data-profils="dirigeant chiffre" markdown>
+<summary>Une entreprise en difficulté peut-elle mettre son personnel en chômage économique ?</summary>
+
+Oui, si le manque de travail est dû à des causes économiques, temporaires et indépendantes de sa volonté. Pour les ouvriers, il faut les notifier et avertir l'ONEM au moins sept jours à l'avance. Pour les employés, l'entreprise doit d'abord prouver une baisse d'activité d'au moins 10 % ou une situation équivalente, et disposer d'une convention collective ou d'un plan d'entreprise.
+
+Une réorganisation judiciaire ne dispense d'aucune de ces formalités : le débiteur ne peut pas suspendre lui-même les contrats de travail (article XX.56, § 2, du CDE).
+
+[Pour aller plus loin : le chômage économique](../dirigeants/chomage-economique.md){ .ifa-more }
 
 </details>
 
@@ -726,6 +748,24 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui, si chaque dette ne dépasse pas 3 000 euros ou si elle est couverte par un plan de paiement strictement respecté. Le pouvoir adjudicateur vérifie lui-même la situation dans Télémarc, dans les vingt jours qui suivent la date limite des offres. Au-delà du seuil, l'entreprise peut régulariser une seule fois, dans les cinq jours ouvrables de la notification, ou invoquer une créance suffisante sur un pouvoir public. En réorganisation judiciaire, les dettes sursitaires ne figurent pas sur les attestations et ne sont pas prises en compte ; la PRJ reste toutefois un motif d'exclusion facultatif, contre lequel l'entreprise peut présenter des mesures correctrices."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#factoring",
+      "name": "Le factoring peut-il sauver la trésorerie d'une entreprise en difficulté ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il aide une entreprise rentable dont les clients paient tard : le factor avance en général 75 à 85 % des factures cédées, contre une commission et un intérêt. Il ne règle pas des pertes répétées, et il n'apporte de l'argent frais qu'au démarrage du contrat. En réorganisation judiciaire, le contrat de factoring ne prend pas fin du seul fait de la procédure (article XX.56, § 1er, du CDE). Il faut vérifier avant le dépôt si le factor peut réduire ses avances."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#chomage-economique",
+      "name": "Une entreprise en difficulté peut-elle mettre son personnel en chômage économique ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, si le manque de travail est dû à des causes économiques, temporaires et indépendantes de sa volonté. Pour les ouvriers, il faut les notifier et avertir l'ONEM au moins sept jours à l'avance. Pour les employés, l'entreprise doit d'abord prouver une baisse d'activité d'au moins 10 % ou une situation équivalente, et disposer d'une convention collective ou d'un plan d'entreprise. Une réorganisation judiciaire ne dispense d'aucune de ces formalités : le débiteur ne peut pas suspendre lui-même les contrats de travail (article XX.56, § 2, du CDE)."
       }
     },
     {

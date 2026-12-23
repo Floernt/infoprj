@@ -11,7 +11,7 @@ public:
 - creancier
 - chiffre
 published: '2026-12-10'
-updated: '2026-12-10'
+updated: '2026-12-23'
 ---
 # Licenciement collectif en Belgique : procédure Renault, PRJ et faillite
 
@@ -65,7 +65,7 @@ La période de quatre mois commence le lendemain de la fin du contrat ou de la p
 
 ## Peut-on licencier collectivement pendant une réorganisation judiciaire ? { #prj }
 
-**Oui, mais la PRJ ne supprime aucune obligation de la procédure Renault.** L'article XX.39/2 du Code de droit économique le dit expressément : les titres consacrés à la réorganisation et au transfert « laissent entières les obligations de consulter et d'informer les travailleurs ou leurs représentants ». Le sursis protège l'entreprise contre ses créanciers, pas contre le droit du travail. Les contrats de travail continuent (article XX.56) et ne peuvent pas être suspendus unilatéralement.
+**Oui, mais la PRJ ne supprime aucune obligation de la procédure Renault.** L'article XX.39/2 du Code de droit économique le dit expressément : les titres consacrés à la réorganisation et au transfert « laissent entières les obligations de consulter et d'informer les travailleurs ou leurs représentants ». Le sursis protège l'entreprise contre ses créanciers, pas contre le droit du travail. Les contrats de travail continuent (article XX.56) et ne peuvent pas être suspendus unilatéralement. Si le manque de travail n'est que passager, le [chômage économique](chomage-economique.md) permet d'attendre la reprise sans licencier.
 
 Le Livre XX ajoute deux règles propres à la réorganisation :
 

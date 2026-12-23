@@ -2,6 +2,15 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-23] seo | Pages de fond : chômage économique et factoring (François Hagege)
+
+- Sujets choisis sur données (23/12, Belgique) : Ubersuggest BE (locId 2056, fr, sans refresh) « chômage économique » 320/mois, difficulté 19, « chômage temporaire » 1 600/mois, difficulté 13 ; « factoring » 590/mois, difficulté 19 (volume gonflé par les recherches en néerlandais et en anglais), « affacturage » 90, difficulté 45. Google Trends BE 12 mois, ancre « faillite » 39 : factoring 2, chômage temporaire et chômage économique 0. Écartés : sonnette d'alarme (couvert), crédit de caisse, administrateur provisoire, clause de réserve de propriété, dissolution de société (infofaillite), précompte professionnel (navigationnel).
+- Première page google.be lue dans Chrome pour les deux requêtes : ONEM, SPF Emploi, sécurité sociale, Securex, UCM ; CBC, ING, CNC, ABA, mozzeno, Belfius, Tamtam, BECI, guidepme. Apports absents des pages lues : coût chiffré du chômage économique pour l'employeur et effet de la PRJ ; règles de cession, recours, sursis et période suspecte pour le factoring.
+- Droit relu le 23/12 : loi du 3 juillet 1978 art. 29, 30quinquies, 51, 51bis, 77/1 à 77/8 ; CCT n° 183 ; feuilles ONEM E22, E54, E55, T66 ; instructions ONSS ; Code civil 5.174 à 5.186 ; CDE XX.50 à XX.58, XX.105, XX.111, XX.112, XX.114 ; avis CNC 2011/23.
+- Pages : `dirigeants/chomage-economique.md`, `dirigeants/factoring.md`. Premières pages à utiliser les blocs `chiffres` et `faq` du front matter (FAQPage produite côté serveur). Maillage : nav, grille dirigeants, FAQ (53 questions), liens depuis licenciement-collectif, travailleurs-prj, aide-entreprise-en-difficulte, sursis, plan-affaires-tresorerie.
+- Montants à revoir : supplément de la CCT n° 183 (6,74 € en 2026) au 1er janvier 2027 ; supplément de l'article 29 (5,41 €) et plafond d'allocation à la prochaine indexation.
+- `main` (PR #24, formulaire de contact) intégré dans `gh-pages` avant la publication. Notes programmées de Florian non touchées.
+
 ## [2026-12-17] seo | Page de fond : attestation ONSS et marché public (François Hagege)
 
 - Sujet choisi sur données (17/12, Belgique) : Ubersuggest BE (locId 2056, fr, sans refresh) « attestation onss marché public » 30/mois, difficulté 5, courbe 20-40 stable sur 12 mois. Google Trends BE 12 mois : « attestation onss » au-dessus de « réorganisation judiciaire » (≈ 0), pics ponctuels et reprise en décembre ; ancre « marché public » ≈ 64. Écartés : dissolution judiciaire (70, couvert par infofaillite liquidation-judiciaire), concordat judiciaire, mandataire de justice, liquidation de société (10-30, couverts ou hors sujet).

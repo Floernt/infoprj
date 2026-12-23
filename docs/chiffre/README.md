@@ -7,7 +7,7 @@ keywords: expert-comptable entreprise en difficulté, réviseur PRJ, devoir d'al
 public:
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-15'
+updated: '2026-12-17'
 hero:
   kicker: Professionnel du chiffre
   lede: 'Expert-comptable, réviseur ou conseiller fiscal : vous voyez souvent les

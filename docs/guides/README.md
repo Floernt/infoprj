@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-11-11'
-updated: '2026-12-15'
+updated: '2026-12-17'
 hero:
   kicker: Guides
   lede: 'Une procédure déroulée dans l''ordre où vous la vivrez : ce qui se passe,
