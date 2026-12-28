@@ -11,7 +11,7 @@ import yaml
 
 from scripts import build_reprises, build_sitemap
 from scripts.build_actualites import zensical_problems
-from scripts.reprises import dossiers, pages
+from scripts.reprises import pages
 from scripts.reprises.dossiers import enregistrer, lien_avis, statut
 from scripts.reprises.pages import adresse_fiche, casse, constats, manques
 from tests.reprises.test_dossiers import dossiers_des_44_avis
@@ -407,12 +407,23 @@ def test_chiffres_sources_et_dates(depot):
     assert "Centrale des bilans" not in bloc(sans, "L'essentiel")
 
 
-def test_secteur_du_web_avec_lien_et_date(depot):
+def test_secteur_du_web_lie_a_la_page_du_resume(depot):
+    d = fictif(comptes={"statut": "absent"})
+    d["web"]["secteur"] = "Commerce"
+    faits = bloc(fiche(depot, d), "L'essentiel").split("Secteur d'après le web")[1]
+    assert "Commerce" in faits
+    assert "https://exemple.be/a-propos" in faits and "consulté le 26 décembre 2026" in faits
+    assert 'data-secteur="Commerce"' in liste(depot)
+
+
+def test_secteur_du_web_sans_resume_non_communique(depot):
+    # Aucun extrait n'appuie le secteur : la page d'un autre élément n'en est pas la source.
     d = fictif(comptes={"statut": "absent"})
     d["web"].update(secteur="Commerce", resume=None)
     faits = bloc(fiche(depot, d), "L'essentiel")
-    assert "Secteur d'après le web" in faits
-    assert "https://exemple.be/machines" in faits and "consulté le 26 décembre 2026" in faits
+    assert "<dt>Secteur</dt><dd>non communiqué</dd>" in faits
+    assert "Commerce" not in faits and "exemple.be" not in faits
+    assert "Commerce" not in liste(depot)
 
 
 def test_web_sans_date_de_consultation_non_publie(depot):
@@ -577,14 +588,13 @@ def test_casse(texte, genre, attendu):
      "La procédure a été clôturée avant son terme. L'avis ne dit pas ce que devient la société."),
     ("fin_inedite", "Fin de la procédure", "jugement du 24 décembre 2026", "La procédure a pris fin."),
 ])
-def test_chaque_fin_a_sa_phrase(monkeypatch, fin, intitule, cause, phrase):
-    monkeypatch.setattr(dossiers, "FINS", (*dossiers.FINS, fin))
-    monkeypatch.setattr(pages, "FINS", (*pages.FINS, fin))
+def test_chaque_fin_a_sa_phrase(fin, intitule, cause, phrase):
     d = fictif()
     d["avis"].append({**d["avis"][0], "type": fin, "publie": "2026-12-27", "page": 70002, "reference": "2026/150002",
                       "jugement": "2026-12-24", "echeance": None})
     texte = pages.fiche(d, JOUR)
     assert all(attendu in texte for attendu in (f"<b>{intitule}</b>", f"<small>{cause}</small>", phrase))
     assert "Procédure terminée" in texte
+    assert "Le délai fixé par le praticien" not in texte
     for autre in {"faillite", "dissolution"} - {fin.removeprefix("fin_")}:
         assert autre not in texte

@@ -320,7 +320,7 @@ def manques(d: dict) -> list[str]:
         m.append("Le nom du praticien de la liquidation, absent des avis lus")
     if not _siege(d):
         m.append("L'adresse du siège")
-    if not _qui_comptent(d, (*FINS, "vente_autorisee")):
+    if not (_qui_comptent(d, FINS) or _qui_comptent(d, ("vente_autorisee",))):
         m.append("Le délai fixé par le praticien pour remettre une offre")
     return m
 
@@ -333,8 +333,8 @@ def _nace(d: dict) -> str:
 
 
 def _secteur(d: dict) -> str:
-    """Secteur du code NACE ; à défaut, celui que la recherche web propose, si elle a une source."""
-    propose = d["web"].get("secteur") if _source_web(d) else None
+    """Secteur du code NACE ; à défaut, celui que la recherche web propose, si le résumé vérifié l'appuie."""
+    propose = d["web"].get("secteur") if _web(d)[0] else None
     return secteur(_nace(d)) or (propose if propose in SECTEURS else "")
 
 
@@ -371,12 +371,6 @@ def _web(d: dict) -> tuple[dict | None, list[dict]]:
     if not (resume and _net(resume.get("texte")) and url_web(resume.get("url"))):
         resume = None
     return resume, [e for e in web.get("elements") or [] if _net(e.get("texte")) and url_web(e.get("url"))]
-
-
-def _source_web(d: dict) -> dict | None:
-    """Page qui appuie le secteur proposé : celle du résumé, sinon du premier élément."""
-    resume, elements = _web(d)
-    return resume or next(iter(elements), None)
 
 
 def _consulte(bloc: dict | None) -> str:
@@ -598,9 +592,10 @@ def _essentiel(d: dict) -> str:
         division = DIVISIONS.get(nace[:2])
         faits.append(("Activité déclarée", f"{h(division)} ({code})" if division else f"{h(secteur(nace))} ({code})"))
     elif _secteur(d):
-        source = _source_web(d)
-        faits.append(("Secteur d'après le web", f"{h(_secteur(d))}<small>{_lien_web(source, _hote(source['url']))}, "
+        faits.append(("Secteur d'après le web", f"{h(_secteur(d))}<small>{_lien_web(resume, _hote(resume['url']))}, "
                                                 f"consulté le {_consulte(d['web'])}</small>"))
+    else:
+        faits.append(("Secteur", "non communiqué"))
     faits += [("Siège", h(_siege(d))), ("Numéro d'entreprise", h(d["bce"]))]
     sources = "Moniteur belge" + (f" ; {_bnb(d)}" if ex or nace else "")
     return _section("L'essentiel", texte, _faits(faits), f'<p class="ifa-rep-src">Sources : {sources}.</p>')
