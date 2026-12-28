@@ -1,12 +1,12 @@
 name: Entreprises à reprendre
 
-# Chaque lundi : lit le Moniteur et remplace la branche « donnees-reprises » par un
+# Chaque samedi après-midi, avant la recherche web de 20 h : lit le Moniteur et remplace la branche « donnees-reprises » par un
 # commit unique. La construction quotidienne (deploy.yml) publie ensuite le site.
 # Le dépôt est public : ni les journaux ni les messages ne doivent nommer de société.
 on:
   schedule:
     # En UTC ; ne s'exécute que sur la branche par défaut.
-    - cron: '0 2 * * 1'
+    - cron: '0 14 * * 6'
   workflow_dispatch:
     inputs:
       du:
@@ -50,7 +50,7 @@ jobs:
           pip install -r requirements-reprises.txt pytest
 
       # Journaux publics : ni trace, ni résumé, ni avertissement, qui citeraient les cas d'essai.
-      # Le lundi, la collecte seule : un essai de mise en page en échec ne doit pas l'arrêter.
+      # Le samedi, la collecte seule : un essai de mise en page en échec ne doit pas l'arrêter.
       - name: Tests
         run: |
           options=()
@@ -59,7 +59,7 @@ jobs:
           fi
           python -m pytest tests/reprises "${options[@]}" -q --tb=no -rN --show-capture=no -p no:warnings
 
-      # N'affiche que des références et des numéros de page. Pas le lundi : un vieux
+      # N'affiche que des références et des numéros de page. Pas le samedi : un vieux
       # numéro indisponible ne doit pas bloquer la mise à jour.
       - name: Lire le Moniteur du 13/10/2026
         if: github.event_name != 'schedule'

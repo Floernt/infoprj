@@ -33,7 +33,7 @@ def scripts(flux):
 
 def test_declencheurs():
     on = charger("reprises.yml")["on"]
-    assert on["schedule"] == [{"cron": "0 2 * * 1"}]
+    assert on["schedule"] == [{"cron": "0 14 * * 6"}]
     assert set(on["workflow_dispatch"]["inputs"]) == {"du", "passer", "max_recherches"}
     assert not any(i.get("required") for i in on["workflow_dispatch"]["inputs"].values())
     # Le déclencheur d'essai disparaît une fois la branche fusionnée.
@@ -109,7 +109,7 @@ def test_les_tests_n_affichent_aucun_nom():
 @pytest.mark.parametrize("evenement, attendu", [
     ("schedule", "--ignore=tests/reprises/test_pages.py --ignore=tests/reprises/test_workflow.py"),
     ("push", ""), ("workflow_dispatch", "")])
-def test_le_lundi_seuls_les_tests_de_la_collecte(evenement, attendu):
+def test_le_samedi_seuls_les_tests_de_la_collecte(evenement, attendu):
     """Un essai de mise en page ou de workflow en échec ne doit pas arrêter la collecte."""
     sortie = executer(etape(charger("reprises.yml"), "essai", "Tests")["run"],
                       'python() { echo "$@"; }', GITHUB_EVENT_NAME=evenement)
