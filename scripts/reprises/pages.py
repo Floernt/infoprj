@@ -333,8 +333,8 @@ def _nace(d: dict) -> str:
 
 
 def _secteur(d: dict) -> str:
-    """Secteur du code NACE ; à défaut, celui que la recherche web propose."""
-    propose = (d.get("web") or {}).get("secteur")
+    """Secteur du code NACE ; à défaut, celui que la recherche web propose, si elle a une source."""
+    propose = d["web"].get("secteur") if _source_web(d) else None
     return secteur(_nace(d)) or (propose if propose in SECTEURS else "")
 
 
@@ -363,14 +363,20 @@ def _activite(d: dict) -> str:
 
 
 def _web(d: dict) -> tuple[dict | None, list[dict]]:
-    """Résumé et éléments publiables : jamais une affirmation sans le lien de sa source."""
+    """Résumé et éléments publiables : jamais une affirmation sans le lien de sa source et la date de consultation."""
     web = d.get("web") or {}
-    if web.get("statut") != "ok":
+    if web.get("statut") != "ok" or not web.get("consulte"):
         return None, []
     resume = web.get("resume")
     if not (resume and _net(resume.get("texte")) and url_web(resume.get("url"))):
         resume = None
     return resume, [e for e in web.get("elements") or [] if _net(e.get("texte")) and url_web(e.get("url"))]
+
+
+def _source_web(d: dict) -> dict | None:
+    """Page qui appuie le secteur proposé : celle du résumé, sinon du premier élément."""
+    resume, elements = _web(d)
+    return resume or next(iter(elements), None)
 
 
 def _consulte(bloc: dict | None) -> str:
@@ -569,14 +575,18 @@ def _hote(url: str) -> str:
     return h((urlsplit(url).hostname or "").removeprefix("www."))
 
 
+def _bnb(d: dict, participe: str = "consultée") -> str:
+    le = _consulte(d.get("comptes"))
+    return "Centrale des bilans de la Banque nationale de Belgique" + (f", {participe} le {le}" if le else "")
+
+
 def _essentiel(d: dict) -> str:
     resume, _ = _web(d)
     texte = ""
     if resume:
-        consulte = _consulte(d["web"])
         texte = (f'<p class="ifa-rep-resume">{h(resume["texte"])}</p>\n<p class="ifa-rep-src ifa-rep-src--web">'
                  "D'après le web, non confirmé par l'entreprise : "
-                 f"{_lien_web(resume, _hote(resume['url']))}{f', consulté le {consulte}' if consulte else ''}.</p>")
+                 f"{_lien_web(resume, _hote(resume['url']))}, consulté le {_consulte(d['web'])}.</p>")
     faits, ex, nace = [], exercices(d), _nace(d)
     if ex and ex[-1].etp is not None:
         faits.append((f"Travailleurs ({ex[-1].nom})", f"{nombre(ex[-1].etp)} équivalents temps plein"))
@@ -588,9 +598,12 @@ def _essentiel(d: dict) -> str:
         division = DIVISIONS.get(nace[:2])
         faits.append(("Activité déclarée", f"{h(division)} ({code})" if division else f"{h(secteur(nace))} ({code})"))
     elif _secteur(d):
-        faits.append(("Secteur d'après le web", h(_secteur(d))))
+        source = _source_web(d)
+        faits.append(("Secteur d'après le web", f"{h(_secteur(d))}<small>{_lien_web(source, _hote(source['url']))}, "
+                                                f"consulté le {_consulte(d['web'])}</small>"))
     faits += [("Siège", h(_siege(d))), ("Numéro d'entreprise", h(d["bce"]))]
-    return _section("L'essentiel", texte, _faits(faits))
+    sources = "Moniteur belge" + (f" ; {_bnb(d)}" if ex or nace else "")
+    return _section("L'essentiel", texte, _faits(faits), f'<p class="ifa-rep-src">Sources : {sources}.</p>')
 
 
 def _reference(a: dict) -> str:
@@ -709,8 +722,7 @@ def _chiffres_cles(d: dict) -> str:
         '<div class="ifa-rep-tabw" tabindex="0" role="region" aria-label="Tableau des comptes"><table class="ifa-rep-table">'
         f'<thead><tr><th scope="col">En milliers d\'euros</th>{"".join(tete(e) for e in ex)}</tr></thead>'
         f"<tbody>\n{rangs}\n</tbody></table></div>",
-        '<p class="ifa-rep-src">Source : comptes annuels déposés à la Centrale des bilans de la Banque nationale '
-        "de Belgique.</p>")
+        f'<p class="ifa-rep-src">Source : comptes annuels déposés à la {_bnb(d, "consultés")}.</p>')
 
 
 def _recherche_web(d: dict) -> str:
@@ -722,10 +734,9 @@ def _recherche_web(d: dict) -> str:
     if not elements:
         return _section("Ce que dit le web", "<p>Aucune autre information publique suffisamment sûre n'a été trouvée.</p>"
                         if _web(d)[0] else "<p>Aucune information publique suffisamment sûre n'a été trouvée.</p>", note)
-    consulte = _consulte(web)
     lignes = "\n".join(
         f"<li>{h(e['texte'])}<small>{_lien_web(e, h(e.get('titre')) or _hote(e['url']))} ({_hote(e['url'])})"
-        f"{f', consulté le {consulte}' if consulte else ''}</small></li>" for e in elements)
+        f", consulté le {_consulte(web)}</small></li>" for e in elements)
     return _section("Ce que dit le web", f'<ul class="ifa-rep-web">\n{lignes}\n</ul>', note)
 
 
@@ -780,10 +791,9 @@ def _aside(d: dict, jour: date, clos: bool) -> str:
 def _sources(d: dict) -> str:
     sources = ["Moniteur belge (" + ", ".join(dict.fromkeys(
         date_fr(a["publie"]) for a in sorted(d["avis"], key=lambda a: a["publie"]))) + ")"]
-    comptes, web = d.get("comptes") or {}, d.get("web") or {}
+    web = d.get("web") or {}
     if exercices(d) or _nace(d):
-        le = _consulte(comptes)
-        sources.append("Centrale des bilans de la Banque nationale de Belgique" + (f", consultée le {le}" if le else ""))
+        sources.append(_bnb(d))
     if web.get("statut") in ("ok", "absent"):
         le = _consulte(web)
         sources.append("recherche automatisée sur le web" + (f" du {le}" if le else ""))

@@ -45,16 +45,26 @@ def _entre_marqueurs(chemin: Path, contenu: str) -> str:
     return texte[:texte.index(DEBUT)] + bloc + texte[texte.index(FIN) + len(FIN):]
 
 
+def _verifier_dates(d: dict) -> None:
+    """Dates en AAAA-MM-JJ seulement : Python lit aussi « 20261201 », pas le navigateur."""
+    comptes, web = d.get("comptes") or {}, d.get("web") or {}
+    dates = [a[c] for a in d["avis"] for c in ("publie", "jugement", "echeance")]
+    dates += [comptes.get("consulte"), web.get("consulte"), *(e["fin"] for e in comptes.get("exercices") or [])]
+    if any(x is not None and date.fromisoformat(x).isoformat() != x for x in dates):
+        raise ValueError("date non canonique")
+
+
 def _retenus(dossiers: dict[str, dict], jour: date) -> dict[str, dict]:
     """Dossiers à publier. Un dossier mal formé est écarté : il ne bloque pas les autres."""
     retenus, erreurs = {}, 0
     for bce, d in dossiers.items():
         try:
+            _verifier_dates(d)
             if publiable(d) and not a_retirer(d, jour):
                 pages.fiche(d, jour)
                 pages.ligne(d, jour)
                 retenus[bce] = d
-        except (AttributeError, IndexError, KeyError, TypeError, ValueError) as erreur:
+        except (ArithmeticError, AttributeError, IndexError, KeyError, TypeError, ValueError) as erreur:
             erreurs += 1
             numero = re.sub(r"\D", "", str(bce))
             print(f"Dossier mal formé, ignoré : {numero} ({type(erreur).__name__})", file=sys.stderr)

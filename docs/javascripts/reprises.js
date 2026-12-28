@@ -34,6 +34,8 @@
     // Une horloge en retard ne ramène jamais un dossier en arrière.
     if (jour < d.jour) jour = d.jour;
     var j = Math.round((utc(d.echeance) - utc(jour)) / JOUR), echu = j < 0;
+    // Date illisible : le texte et l'état écrits à la construction restent.
+    if (isNaN(j)) return;
     var total = (utc(d.echeance) - utc(d.debut)) / JOUR;
     d.etat = echu ? "echeance_depassee" : "en_cours";
     d.jours = j;
@@ -49,6 +51,7 @@
   function frise(el, jour) {
     var d = el.dataset, axe = el.querySelector(".ifa-rep-axe i"), auj = el.querySelector(".ifa-rep-auj");
     if (!axe || !auj) return;
+    if (isNaN(utc(d.debut)) || isNaN(utc(d.echeance))) return;
     var pos = Math.max(0, Math.min(100, 100 * (utc(jour) - utc(d.debut)) / (utc(d.echeance) - utc(d.debut))));
     axe.style.width = auj.style.left = pos + "%";
     el.classList.toggle("ifa-rep-frise--g", pos < 15);
@@ -125,7 +128,7 @@
       if (neuf && (reste.etat !== "en_cours" || age > 7)) neuf.remove();
       return {
         li: li, rang: i, texte: norm(d.texte), publie: d.publie, etp: etp, valeurBilan: bilan, libelle: d.libelle,
-        jours: reste.etat === "en_cours" ? Number(reste.jours) : null,
+        jours: reste.etat === "en_cours" && reste.jours ? Number(reste.jours) : null,
         secteur: d.secteur || INCONNU, division: d.division || "", province: d.province || INCONNU,
         taille: tranche(TAILLES, etp), bilan: tranche(BILANS, bilan), etat: TRANCHE_ETAT[reste.etat]
       };
@@ -168,7 +171,7 @@
       var p = new URLSearchParams(brut);
       F = vierge();
       F.q = p.get("q") || "";
-      if (TRIS[p.get("tri")]) F.tri = p.get("tri");
+      if (Object.prototype.hasOwnProperty.call(TRIS, p.get("tri"))) F.tri = p.get("tri");
       GROUPES.forEach(function (g) {
         if (!p.has(g)) return;
         F[g] = p.getAll(g).filter(function (v) { return OPTIONS[g].some(function (o) { return o[0] === v; }); });

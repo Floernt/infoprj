@@ -2716,6 +2716,7 @@ html { font-size: 100%; }
 .md-typeset .ifa-rep-faits div { padding: .75rem 0; border-top: 1px solid var(--ifa-line); }
 .md-typeset .ifa-rep-faits dt { font-size: .85rem; color: var(--ifa-fg-muted); }
 .md-typeset .ifa-rep-faits dd { margin: 0; font-weight: 600; color: var(--ifa-heading); overflow-wrap: anywhere; }
+.md-typeset .ifa-rep-faits small { display: block; font-size: .82rem; font-weight: 400; color: var(--ifa-fg-muted); }
 .ifa-rep-frise { position: relative; margin: 0 0 1.4rem; }
 .ifa-rep-frise:has(.ifa-rep-axe) { margin-top: 1.6rem; padding-top: 1.4rem; }
 .ifa-rep-axe { position: relative; height: 1rem; border-radius: 99px; background: var(--ifa-orange); overflow: hidden; }
@@ -2821,6 +2822,14 @@ html { font-size: 100%; }
 
 /* Impression d'une fiche */
 @media print {
+  /* Depuis le thème sombre : mêmes valeurs que le thème clair. */
+  [data-md-color-scheme="slate"]:has(.ifa-rep-fiche) {
+    --ifa-bg: #ffffff; --ifa-bg-soft: #f5fcf7; --ifa-fg: #2f2d2e; --ifa-fg-muted: #5f665e; --ifa-heading: #10261a; --ifa-line: #e3f1e8;
+    --ifa-orange: #1f7a3d; --ifa-orange-text: #16622f; --ifa-orange-soft: #edfcf2;
+    --ifa-rep-late: #9b3a1f; --ifa-rep-late-bg: #fbeee9; --ifa-rep-soon: #8a5a00; --ifa-rep-track: #dcebe1;
+    --md-default-bg-color: #ffffff; --md-default-fg-color: #2f2d2e; --md-typeset-color: #2f2d2e; --md-typeset-a-color: #16622f;
+    color-scheme: light; background: #ffffff; color: #2f2d2e;
+  }
   body:has(.ifa-rep-fiche) :is(.md-header, .md-footer, .ifa-ph__media, .ifa-crumbs, .ifa-rep-retour, .ifa-rep-cote, .ifa-rep-barre, .ifa-rep-contact, .md-top) { display: none !important; }
   body:has(.ifa-rep-fiche) .ifa-ph { margin: 0; border-radius: 0; background: none !important; color: #000; }
   body:has(.ifa-rep-fiche) .ifa-ph .ifa-pagehead__inner { min-height: 0; padding: 0 .8rem 1rem; }

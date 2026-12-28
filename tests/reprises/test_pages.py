@@ -397,6 +397,32 @@ def test_web_distingue_et_source_du_resume(depot):
     assert "Nos machines" in web and "non confirmée par l'entreprise" in web
 
 
+def test_chiffres_sources_et_dates(depot):
+    texte = html.unescape(fiche(depot, fictif()))
+    source = "Centrale des bilans de la Banque nationale de Belgique, consultée le 27 décembre 2026"
+    essentiel = bloc(texte, "L'essentiel")
+    assert source in essentiel and "Moniteur belge" in essentiel
+    assert source.replace("consultée", "consultés") in bloc(texte, "Les chiffres sur trois exercices")
+    sans = html.unescape(fiche(depot, fictif(comptes={"statut": "absent"})))
+    assert "Centrale des bilans" not in bloc(sans, "L'essentiel")
+
+
+def test_secteur_du_web_avec_lien_et_date(depot):
+    d = fictif(comptes={"statut": "absent"})
+    d["web"].update(secteur="Commerce", resume=None)
+    faits = bloc(fiche(depot, d), "L'essentiel")
+    assert "Secteur d'après le web" in faits
+    assert "https://exemple.be/machines" in faits and "consulté le 26 décembre 2026" in faits
+
+
+def test_web_sans_date_de_consultation_non_publie(depot):
+    d = fictif(comptes={"statut": "absent"})
+    d["web"].update(secteur="Commerce", consulte=None)
+    texte = fiche(depot, d)
+    assert "exemple.be" not in texte and "Secteur d'après le web" not in texte and "étiquettes" not in texte
+    assert "Commerce" not in liste(depot)
+
+
 # --- Liste --------------------------------------------------------------------
 
 def test_division_sans_libelle_seul_le_secteur_au_filtre(depot):
@@ -490,6 +516,30 @@ def test_dossier_mal_forme_ignore(depot, capsys):
     assert "Cassee" not in liste(depot)
     erreurs = capsys.readouterr().err
     assert "0999000202" in erreurs and "CASSEE" not in erreurs
+
+
+@pytest.mark.parametrize("champ, valeur", [("etp", 1e30), ("etp", 10**400), ("bilan", 10**400), ("bilan", 1e300)],
+                         ids=["etp-1e30", "etp-entier", "bilan-entier", "bilan-1e300"])
+def test_nombre_demesure_ecarte_le_seul_dossier(depot, champ, valeur):
+    casse_ = fictif(bce="0999.000.202", nom="CASSEE")
+    casse_["comptes"]["exercices"][0][champ] = valeur
+    assert construire(depot, [fictif(), casse_]) == 0
+    assert list(fiches(depot)) == ["imprimerie-verrier-0999000101.md"]
+
+
+@pytest.mark.parametrize("date_", ["20261201", "2026-W49-2"])
+@pytest.mark.parametrize("chemin", [
+    ("avis", 0, "publie"), ("avis", 0, "jugement"), ("avis", 0, "echeance"),
+    ("comptes", "consulte"), ("comptes", "exercices", 0, "fin"), ("web", "consulte")])
+def test_date_iso_non_canonique_ecarte_le_dossier(depot, chemin, date_):
+    # Python la lit, le navigateur non : la durée ne serait plus jamais recalculée.
+    casse_ = fictif(bce="0999.000.202", nom="CASSEE")
+    cible = casse_
+    for cle in chemin[:-1]:
+        cible = cible[cle]
+    cible[chemin[-1]] = date_
+    assert construire(depot, [fictif(), casse_]) == 0
+    assert list(fiches(depot)) == ["imprimerie-verrier-0999000101.md"]
 
 
 def test_ne_modifie_pas_les_dossiers():

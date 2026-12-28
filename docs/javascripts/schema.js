@@ -1,6 +1,7 @@
 /**
  * Injects JSON-LD structured data (Schema.org) for GEO/SEO.
  * - WebSite schema on all pages
+ * - Article schema on pages whose template does not already provide one
  * - FAQPage schema on pages containing FAQ sections
  * (BreadcrumbList : voir overrides/main.html)
  */
@@ -59,9 +60,15 @@
   });
 
   // 3. Article schema (page-specific)
+  // Sauf si le gabarit (overrides/main.html) l'a déjà écrit, et jamais sur les entreprises à reprendre :
+  // ces pages sont produites automatiquement, elles n'ont pas d'auteur.
+  var hasArticle = Array.prototype.some.call(document.querySelectorAll('script[type="application/ld+json"]'), function (s) {
+    return /"@type":\s*"Article"/.test(s.textContent);
+  });
+  var isReprise = document.querySelector(".ifa-ph--reprises");
   var pageTitle = document.querySelector("h1");
   var pageDescription = document.querySelector('meta[name="description"]');
-  if (pageTitle && pageDescription) {
+  if (pageTitle && pageDescription && !hasArticle && !isReprise) {
     injectSchema({
       "@context": "https://schema.org",
       "@type": "Article",
