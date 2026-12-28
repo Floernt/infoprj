@@ -79,21 +79,25 @@ def test_trois_exercices_de_deux_depots():
     assert d["comptes"] == {
         "statut": "ok", "consulte": "2027-01-04", "nace": "47110",
         "exercices": [
-            {"fin": "2025-12-31", "bilan": 111111, "fonds_propres": 22222, "ca": None,
+            {"fin": "2025-12-31", "mois": 12, "bilan": 111111, "fonds_propres": 22222, "ca": None,
              "marge_brute": 33333, "resultat": -4444, "etp": 5.5},
-            {"fin": "2024-12-31", "bilan": 120000, "fonds_propres": 26666, "ca": 99999,
+            {"fin": "2024-12-31", "mois": 12, "bilan": 120000, "fonds_propres": 26666, "ca": 99999,
              "marge_brute": 35000, "resultat": 1000.5, "etp": 6},
-            {"fin": "2023-12-31", "bilan": 90000, "fonds_propres": 25000, "ca": 80000,
+            {"fin": "2023-12-31", "mois": 12, "bilan": 90000, "fonds_propres": 25000, "ca": 80000,
              "marge_brute": 30000, "resultat": 0, "etp": 4},
         ],
     }
     assert faux.lus() == [N3, N1]
 
 
-def test_adresse_de_la_bnb():
-    d = dossier()
-    bnb.completer(d, CLE, JOUR, Faux())
-    assert d["adresse"] == {"rue": "Fictiefstraat 99", "cp": "2160", "commune": "Wommelgem", "province": "Anvers"}
+@pytest.mark.parametrize("cp_avis, remplacee", [("2160", True), (None, True), ("2000", False)])
+def test_adresse_de_la_bnb_seulement_au_meme_code_postal(cp_avis, remplacee):
+    """Un autre code postal : le siège a changé depuis le dernier dépôt, l'avis fait foi."""
+    avis = {"rue": "Fictief-straat 9", "cp": cp_avis, "commune": "WOMMEL-GEM", "province": None}
+    d = dossier(adresse=dict(avis))
+    assert bnb.completer(d, CLE, JOUR, Faux()) == "ok"
+    bnb_ = {"rue": "Fictiefstraat 99", "cp": "2160", "commune": "Wommelgem", "province": "Anvers"}
+    assert d["adresse"] == (bnb_ if remplacee else avis)
     assert d["nom"] == "Atelier Fictif" and d["forme"] == "NV"
 
 
@@ -104,7 +108,7 @@ def test_adresse_de_la_bnb():
     {"Street": "Fictive", "Number": "1", "PostalCode": "59000", "City": "Lille", "CountryCode": "FR"},
 ])
 def test_adresse_douteuse_ne_remplace_rien(adresse):
-    d = dossier()
+    d = dossier(adresse={"rue": "Fictief-straat 9", "cp": "2160", "commune": "WOMMEL-GEM", "province": "Anvers"})
     avant = copy.deepcopy(d["adresse"])
     assert bnb.completer(d, CLE, JOUR, Faux(references=depots(r3={"Address": adresse}))) == "ok"
     assert d["adresse"] == avant
@@ -131,6 +135,101 @@ def test_correctif_posterieur_de_l_exercice_precedent():
         ("2025-12-31", 111111), ("2024-12-31", 888)]
 
 
+def comptes_de(reference, n=None, nm1=None):
+    return {"ReferenceNumber": reference, "Rubrics": [
+        {"Code": "20/58", "Value": valeur, "Period": periode}
+        for periode, valeur in (("N", n), ("NM1", nm1)) if valeur is not None]}
+
+
+def periodes(debut, fin):
+    return {"ExerciseDates": {"startDate": debut, "endDate": fin}}
+
+
+def resume(d):
+    return [(e["fin"], e["bilan"]) for e in d["comptes"]["exercices"]]
+
+
+@pytest.mark.parametrize("initial, ulterieur", [
+    ("m02-a", "m02-o"), ("m02-a-p", "m02-o-p"), ("m02-f", "m120-f-p"), ("m02-f", "m91-f-p"),
+])
+def test_depot_non_statutaire_ne_masque_pas_les_comptes(initial, ulterieur):
+    autre = dict(depots()[1], ReferenceNumber="2026-00000011", DepositDate="2026-07-02", ModelType=ulterieur)
+    faux, d = Faux(references=[*depots(r3={"ModelType": initial}), autre]), dossier()
+    assert bnb.completer(d, CLE, JOUR, faux) == "ok"
+    assert resume(d)[0] == ("2025-12-31", 111111)
+    assert "2026-00000011" not in faux.lus()
+
+
+def test_depot_non_statutaire_ne_bloque_pas_la_colonne_n_1():
+    autre = dict(depots()[2], ReferenceNumber="2026-00000012", DepositDate="2026-09-01", ModelType="m120-f-p")
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, Faux(references=[*depots(), autre]))
+    assert resume(d)[1] == ("2024-12-31", 120000)
+
+
+@pytest.mark.parametrize("champs", [{"Currency": "USD"}, {"FullFillLegalValidation": False}, {}])
+def test_depot_statutaire_ulterieur_inutilisable_sans_repli(champs):
+    """Devise, validation refusée ou PDF seul : l'initial du même exercice ne le remplace pas."""
+    ulterieur = dict(depots()[1], ReferenceNumber="2026-00000013", DepositDate="2026-09-01", **champs)
+    # Sans champ particulier, le dépôt n'a pas de JSON (404).
+    json_ = comptes_de("2026-00000013", n="999") if champs else None
+    faux, d = Faux(references=[*depots(), ulterieur], **{"2026-00000013": json_}), dossier()
+    bnb.completer(d, CLE, JOUR, faux)
+    assert "2025-12-31" not in [fin for fin, _ in resume(d)]
+    assert N3 not in faux.lus()
+
+
+@pytest.mark.parametrize("champs", [{"FullFillLegalValidation": True}, {"FullFillLegalValidation": None}, {}])
+def test_validation_legale_non_refusee(champs):
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, Faux(references=depots(r3=champs)))
+    assert resume(d)[0] == ("2025-12-31", 111111)
+
+
+@pytest.mark.parametrize("debut", ["2025-01-02", "2024-12-20"])
+def test_colonne_n_1_proche_d_un_exercice_connu_ignoree(debut):
+    faux = Faux(references=depots(r3=periodes(debut, "2025-12-31")), **{N2: comptes_de(N2, n="555")})
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, faux)
+    assert resume(d) == [("2025-12-31", 111111), ("2024-12-31", 555), ("2023-12-31", 90000)]
+
+
+@pytest.mark.parametrize("debut, attendus", [
+    ("2025-01-01", ["2025-12-31", "2024-12-31"]),
+    ("2025-01-02", ["2025-12-31"]),  # finirait en 2025 : dates douteuses
+])
+def test_colonne_n_1_sans_exercice_voisin(debut, attendus):
+    seul = [depots(r3=periodes(debut, "2025-12-31"))[1]]
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, Faux(references=seul))
+    assert [fin for fin, _ in resume(d)] == attendus
+
+
+@pytest.mark.parametrize("bilan", ["0.00", None])
+def test_colonne_n_1_sans_bilan_ignoree(bilan):
+    reponse = comptes_de(N3, n="10", nm1=bilan)
+    reponse["Rubrics"].append({"Code": "9904", "Value": "0", "Period": "NM1"})
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, Faux(references=[depots()[1]], **{N3: reponse}))
+    assert resume(d) == [("2025-12-31", 10)]
+
+
+@pytest.mark.parametrize("debut, mois", [("2025-01-01", 12), ("2024-07-01", 18)])
+def test_duree_des_exercices(debut, mois):
+    references = [depots(r3=periodes(debut, "2025-12-31"))[1]]
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, Faux(references=references))
+    # La colonne N-1 n'a pas de dépôt à elle : durée inconnue.
+    assert [e["mois"] for e in d["comptes"]["exercices"]] == [mois, None]
+
+
+def test_duree_d_une_colonne_n_1_qui_a_son_depot():
+    faux = Faux(references=depots(r2=periodes("2023-07-01", "2024-12-31")))
+    d = dossier()
+    bnb.completer(d, CLE, JOUR, faux)
+    assert [(e["fin"], e["mois"]) for e in d["comptes"]["exercices"]][1] == ("2024-12-31", 18)
+
+
 def test_rubrique_absente_vaut_none_et_zero_reste_zero():
     reponse = {"ReferenceNumber": N3, "Rubrics": [
         {"Code": "9904", "Value": "0", "Period": "N"},
@@ -140,7 +239,7 @@ def test_rubrique_absente_vaut_none_et_zero_reste_zero():
     d = dossier()
     bnb.completer(d, CLE, JOUR, Faux(**{N3: reponse, N1: None}))
     assert d["comptes"]["exercices"] == [
-        {"fin": "2025-12-31", "bilan": None, "fonds_propres": None, "ca": None,
+        {"fin": "2025-12-31", "mois": 12, "bilan": None, "fonds_propres": None, "ca": None,
          "marge_brute": None, "resultat": 0, "etp": None}]
 
 

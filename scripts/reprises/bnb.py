@@ -34,6 +34,11 @@ TENTATIVES = 4
 # Schémas des sociétés et associations (complet, abrégé, micro). Ni consolidés, ni banques
 # et assureurs (autres rubriques), ni « autres documents » (-o), qui n'ont pas de comptes.
 MODELES = re.compile(r"m(0[124578]|8[127])-[af](-p)?")
+# Dépôts qui ne sont pas les comptes annuels statutaires (consolidés, « autres documents »,
+# bilan social seul, entreprise immigrante) : ils ne comptent pour aucun exercice.
+NON_STATUTAIRES = re.compile(r"m(12\d|13[56]|9\d)-.*|.*-o(-p)?")
+# En deçà, une fin d'exercice déduite contredit une fin connue.
+PROCHE = timedelta(days=31)
 # La première rubrique présente l'emporte.
 RUBRIQUES = {
     "bilan": ("20/58",), "fonds_propres": ("10/15",), "ca": ("70",), "marge_brute": ("9900",),
@@ -138,9 +143,10 @@ def _references(bce: str, cle: str, ouvrir: Callable) -> list[dict]:
 
 
 def _exploitable(depot: dict) -> bool:
-    """Comptes en euros d'un schéma dont on connaît les rubriques."""
+    """Comptes validés, en euros, d'un schéma dont on connaît les rubriques."""
     modele = depot.get("ModelType")
-    return (_sans_prefixe(depot.get("Currency")) == "EUR"
+    return (depot.get("FullFillLegalValidation") is not False
+            and _sans_prefixe(depot.get("Currency")) == "EUR"
             and isinstance(modele, str) and MODELES.fullmatch(modele) is not None)
 
 
@@ -171,18 +177,37 @@ def _rubriques(reference: str, cle: str, ouvrir: Callable) -> dict[str, dict] | 
     return valeurs
 
 
-def _exercice(fin: str, valeurs: dict) -> dict | None:
+def _mois(depot: dict) -> int:
+    """Durée de l'exercice en mois, arrondie."""
+    jours = (date.fromisoformat(depot["fin"]) - depot["debut"]).days + 1
+    return round(jours / (365.25 / 12))
+
+
+def _exercice(fin: str, mois: int | None, valeurs: dict) -> dict | None:
     exercice = {champ: next((valeurs[c] for c in codes if c in valeurs), None)
                 for champ, codes in RUBRIQUES.items()}
     if all(v is None for v in exercice.values()):
         return None
-    return {"fin": fin, **exercice}
+    return {"fin": fin, "mois": mois, **exercice}
+
+
+def _fin_precedente(depot: dict, choisis: dict[str, dict]) -> str | None:
+    """Date de fin de la colonne N-1, déduite du début de l'exercice ; None si elle est douteuse."""
+    avant = depot["debut"] - timedelta(days=1)
+    if (connu := choisis.get(avant.isoformat())) is not None:
+        # La colonne N-1 ne vaut que si cet exercice n'a pas été redéposé depuis.
+        return avant.isoformat() if _rang(connu) <= _rang(depot) else None
+    voisin = any(abs(date.fromisoformat(fin) - avant) <= PROCHE for fin in choisis)
+    if voisin or avant.year == date.fromisoformat(depot["fin"]).year:
+        return None
+    return avant.isoformat()
 
 
 def _exercices(depots: list[dict], cle: str, ouvrir: Callable) -> list[dict]:
     """Jusqu'à trois exercices, du plus récent au plus ancien."""
-    # Trié par date de dépôt : le dernier de chaque exercice reste.
-    choisis = {d["fin"]: d for d in depots}
+    # Trié par date de dépôt : le dernier dépôt statutaire de chaque exercice reste.
+    choisis = {d["fin"]: d for d in depots
+               if not NON_STATUTAIRES.fullmatch(str(d.get("ModelType")))}
     exercices: dict[str, dict] = {}
     for fin in sorted(choisis, reverse=True)[:TENTATIVES]:
         if len(exercices) >= EXERCICES:
@@ -193,12 +218,13 @@ def _exercices(depots: list[dict], cle: str, ouvrir: Callable) -> list[dict]:
         valeurs = _rubriques(depot["ReferenceNumber"], cle, ouvrir)
         if valeurs is None:
             continue
-        if exercice := _exercice(fin, valeurs["N"]):
+        if exercice := _exercice(fin, _mois(depot), valeurs["N"]):
             exercices[fin] = exercice
-        # La colonne N-1 ne vaut que si l'exercice précédent n'a pas été redéposé depuis.
-        avant = (depot["debut"] - timedelta(days=1)).isoformat()
-        if avant not in choisis or _rang(choisis[avant]) <= _rang(depot):
-            if exercice := _exercice(avant, valeurs["NM1"]):
+        if avant := _fin_precedente(depot, choisis):
+            mois = _mois(choisis[avant]) if avant in choisis else None
+            exercice = _exercice(avant, mois, valeurs["NM1"])
+            # Sans total du bilan : la première année d'une société n'a pas de précédente.
+            if exercice and exercice["bilan"]:
                 exercices[avant] = exercice
     return [exercices[fin] for fin in sorted(exercices, reverse=True)[:EXERCICES]]
 
@@ -249,7 +275,7 @@ def identite(bce: str, cle: str | None, ouvrir: Callable = appeler) -> dict | No
 
 
 def completer(d: dict, cle: str | None, jour: date, ouvrir: Callable = appeler) -> str:
-    """Remplit d["comptes"] et remplace l'adresse par celle de la BNB.
+    """Remplit d["comptes"] et remplace l'adresse par celle de la BNB, au même code postal.
 
     « ouvrir » a le contrat de « appeler ». Rend :
     - « ok » : des comptes ont été lus ;
@@ -285,6 +311,7 @@ def completer(d: dict, cle: str | None, jour: date, ouvrir: Callable = appeler) 
     if exercices:
         comptes["exercices"] = exercices
     d["comptes"] = comptes
-    if adresse:
+    # Un autre code postal que celui de l'avis : le siège a changé depuis le dernier dépôt.
+    if adresse and (d.get("adresse") or {}).get("cp") in (None, adresse["cp"]):
         d["adresse"] = adresse
     return comptes["statut"]
