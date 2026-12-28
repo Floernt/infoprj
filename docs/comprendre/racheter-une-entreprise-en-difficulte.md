@@ -11,7 +11,7 @@ published: '2026-11-30'
 ---
 # Racheter une entreprise en faillite ou en difficulté en Belgique
 
-En Belgique, on peut racheter une entreprise en difficulté de deux façons : dans une **réorganisation judiciaire**, par un **transfert sous autorité de justice** organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, en achetant des actifs au curateur. Dans les deux cas, le repreneur achète **des actifs, pas la société** : il ne reprend pas ses dettes, sauf celles des contrats qu'il choisit de reprendre. Dans le transfert, la vente est **purgeante** (article XX.92) et l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87). Le repreneur choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles.
+En Belgique, on peut racheter une entreprise en difficulté de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, en achetant des actifs au curateur. Depuis la réforme de 2023, le transfert est une **procédure distincte, à finalité de liquidation** ; il partage certains mécanismes avec la procédure de réorganisation judiciaire (PRJ) publique, comme la requête et le sursis. Dans les deux cas, le repreneur achète **des actifs, pas la société** : il ne reprend pas ses dettes, sauf celles des contrats qu'il choisit de reprendre. Dans le transfert, la vente est **purgeante** (article XX.92) et l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87). Le repreneur choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles.
 
 !!! note "Information générale"
     Cette page s'adresse au candidat repreneur. Le déroulement côté entreprise cédante est décrit dans [transfert et autres issues](transfert-alternatives.md#taj).
@@ -22,7 +22,7 @@ En Belgique, on peut racheter une entreprise en difficulté de deux façons : da
 
 | | Transfert sous autorité de justice | Rachat dans une faillite |
 |---|---|---|
-| **Cadre** | Une réorganisation judiciaire (Livre XX, articles XX.84 à XX.98) | Une faillite déclarée |
+| **Cadre** | Une procédure distincte, à finalité de liquidation (Livre XX, articles XX.84 et suivants) | Une faillite déclarée |
 | **Qui vend** | Le praticien de la liquidation, au nom du débiteur | Le curateur, sous le contrôle du juge-commissaire et du tribunal |
 | **Moment** | Pendant le sursis, l'activité tourne souvent encore | Après le jugement, l'activité est en principe arrêtée |
 | **Prix minimum** | Au moins la valeur de réalisation forcée estimée en cas de faillite | Pas de plancher légal équivalent ; le curateur cherche le meilleur prix pour la masse |
@@ -73,7 +73,7 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 ## Comment se déroule un rachat, côté repreneur ? { #etapes }
 
-1. **Repérer** l'entreprise et la procédure : réorganisation avec transfert, ou faillite. Identifier le praticien ou le curateur.
+1. **Repérer** l'entreprise et la procédure : transfert sous autorité de justice ou faillite. Identifier le praticien ou le curateur.
 2. **Obtenir l'information** : liste des actifs, contrats en cours, personnel, chiffres. Le praticien transmet les informations prévues par la convention collective.
 3. **Évaluer** les actifs et l'activité, et vérifier que votre prix dépasse la valeur de réalisation forcée.
 4. **Déposer une offre** dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
