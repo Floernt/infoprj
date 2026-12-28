@@ -15,6 +15,8 @@ from pathlib import Path
 from scripts.reprises.avis import Avis, normaliser
 
 CREATIONS = ("ouverture", "conversion")
+# Un rejet de prorogation ne fixe une échéance que s'il en porte une.
+FIXENT_ECHEANCE = (*CREATIONS, "prorogation", "rejet_prorogation")
 FINS = ("fin_faillite", "fin_dissolution")
 CHAMPS_AVIS = (
     "type", "publie", "edition", "pdf_page", "page", "reference", "jugement", "echeance", "procedure",
@@ -30,7 +32,7 @@ PROVINCES = (
 
 @dataclass
 class Statut:
-    etat: str  # en_cours, echeance_depassee, vente_autorisee, terminee
+    etat: str  # en_cours, echeance_depassee, echeance_inconnue, vente_autorisee, terminee
     echeance: str | None
     jours: int | None  # jusqu'à l'échéance, tant que rien n'a clos le dossier
     fin: str | None  # type de l'avis qui a terminé la procédure
@@ -59,12 +61,16 @@ def _nouveau_dossier(bce: str) -> dict:
 
 
 def _ajouter(d: dict, a: Avis) -> bool:
-    """Ajoute l'avis à la chronologie ; False s'il y est déjà."""
+    """Ajoute l'avis à la chronologie ; False s'il y est déjà.
+
+    Une autre échéance pour le même jugement est une correction : les deux avis restent.
+    """
     cle = (a.type, a.jugement, a.procedure)
-    if any((x["type"], x["jugement"], x["procedure"]) == cle for x in d["avis"]):
+    connues = [x["echeance"] for x in d["avis"] if (x["type"], x["jugement"], x["procedure"]) == cle]
+    if a.echeance in connues or (connues and not a.echeance):
         return False
     d["avis"].append({champ: getattr(a, champ) for champ in CHAMPS_AVIS})
-    d["avis"].sort(key=lambda x: (x["jugement"], x["publie"]))
+    d["avis"].sort(key=lambda x: (x["jugement"], x["publie"], x["edition"], x["reference"]))
     return True
 
 
@@ -112,15 +118,28 @@ def _qui_comptent(d: dict, types: tuple[str, ...]) -> list[dict]:
     return [a for a in d["avis"] if a["type"] in types and a["jugement"] >= depuis]
 
 
+def _echeance(d: dict) -> str | None:
+    """Échéance du dernier avis qui la fixe ; None s'il n'en donne pas de lisible."""
+    fixent = [a for a in _qui_comptent(d, FIXENT_ECHEANCE)
+              if a["echeance"] or a["type"] != "rejet_prorogation"]
+    if not fixent:
+        return None
+    # Pour un même jugement, l'échéance lisible passe avant, puis la dernière publication.
+    dernier = max(fixent, key=lambda a: (
+        a["jugement"], a["echeance"] is not None, a["publie"], a["edition"], a["reference"]))
+    return dernier["echeance"]
+
+
 def statut(d: dict, jour: date) -> Statut:
-    echeance = next((a["echeance"] for a in reversed(d["avis"]) if a["echeance"]), None)
+    echeance = _echeance(d)
     if fins := _qui_comptent(d, FINS):
         return Statut("terminee", echeance, None, fins[0]["type"])
     if _qui_comptent(d, ("vente_autorisee",)):
         return Statut("vente_autorisee", echeance, None, None)
-    jours = (date.fromisoformat(echeance) - jour).days if echeance else None
-    depassee = jours is not None and jours < 0
-    return Statut("echeance_depassee" if depassee else "en_cours", echeance, jours, None)
+    if not echeance:
+        return Statut("echeance_inconnue", None, None, None)
+    jours = (date.fromisoformat(echeance) - jour).days
+    return Statut("echeance_depassee" if jours < 0 else "en_cours", echeance, jours, None)
 
 
 def est_nouveau(d: dict, jour: date) -> bool:

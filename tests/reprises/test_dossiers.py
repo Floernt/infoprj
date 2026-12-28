@@ -229,3 +229,77 @@ def test_json_illisible_signale_et_ignore(tmp_path, capsys, contenu):
 
 def test_charger_dossier_absent(tmp_path):
     assert charger(tmp_path / "rien") == {}
+
+
+def ouverture(jugement, echeance, publie, **autres):
+    return replace(avis("2026/142564"), jugement=jugement, echeance=echeance, publie=publie, **autres)
+
+
+def test_ceulemans_sans_la_vente_a_une_echeance_inconnue():
+    x = {}
+    integrer(x, [a for a in tout()[0] if a.bce == "0554.830.003" and a.type != "vente_autorisee"])
+    s = statut(x["0554.830.003"], JOUR)
+    assert (s.etat, s.echeance, s.jours) == ("echeance_inconnue", None, None)
+
+
+def test_nouvelle_ouverture_sans_echeance_ne_reprend_pas_l_ancienne():
+    x = {}
+    integrer(x, [ouverture("2025-09-01", "2026-01-01", "2025-09-08", procedure="1")])
+    integrer(x, [ouverture("2026-12-20", None, "2026-12-24")])
+    s = statut(x[ROOT_KOUTER], JOUR)
+    assert (s.etat, s.echeance, s.jours) == ("echeance_inconnue", None, None)
+    assert not est_nouveau(x[ROOT_KOUTER], JOUR)
+
+
+def test_rejet_seul_sans_echeance():
+    x = {}
+    integrer(x, [ouverture("2026-12-20", None, "2026-12-24", type="rejet_prorogation")])
+    d = x[ROOT_KOUTER]
+    assert statut(d, JOUR).etat == "echeance_inconnue" and not est_nouveau(d, JOUR)
+    assert a_retirer(d, date(2027, 12, 25)) and not a_retirer(d, date(2027, 12, 24))
+
+
+@pytest.mark.parametrize("echeance,attendue", [(None, "2027-01-15"), ("2027-02-15", "2027-02-15")])
+def test_rejet_de_prorogation(echeance, attendue):
+    x = {}
+    integrer(x, [
+        ouverture("2026-09-01", "2027-01-15", "2026-09-08"),
+        ouverture("2026-12-20", echeance, "2026-12-24", type="rejet_prorogation")])
+    assert statut(x[ROOT_KOUTER], JOUR).echeance == attendue
+
+
+CORRECTIONS = {
+    "autre_echeance": (
+        ouverture("2026-09-01", "2026-12-01", "2026-09-08"),
+        ouverture("2026-09-01", "2027-02-01", "2026-09-15"), "2027-02-01", 2),
+    "echeance_completee": (
+        ouverture("2026-09-01", None, "2026-09-08"),
+        ouverture("2026-09-01", "2027-02-01", "2026-09-15"), "2027-02-01", 2),
+    "le_meme_jour": (
+        ouverture("2026-09-01", "2027-03-01", "2026-09-08", reference="2026/100001"),
+        ouverture("2026-09-01", "2027-02-01", "2026-09-08", reference="2026/100002"), "2027-02-01", 2),
+    "republication_illisible": (
+        ouverture("2026-09-01", "2027-02-01", "2026-09-08"),
+        ouverture("2026-09-01", None, "2026-09-15"), "2027-02-01", 1),
+}
+
+
+@pytest.mark.parametrize("premier,second,echeance,nombre", CORRECTIONS.values(), ids=CORRECTIONS)
+@pytest.mark.parametrize("lots", ["un_lot", "numero_par_numero", "a_rebours"])
+def test_republication(premier, second, echeance, nombre, lots):
+    par_lots = {
+        "un_lot": [[second, premier]], "numero_par_numero": [[premier], [second]],
+        "a_rebours": [[second], [premier]]}[lots]
+    x = {}
+    for lot in par_lots:
+        integrer(x, lot)
+    d = x[ROOT_KOUTER]
+    assert statut(d, JOUR).echeance == echeance
+    # Sans échéance, un avis n'est gardé que s'il est lu avant celui qui la donne.
+    if lots == "a_rebours" and None in (premier.echeance, second.echeance):
+        nombre = 1 if premier.echeance is None else 2
+    assert len(d["avis"]) == nombre
+    avant = deepcopy(d)
+    for lot in [*par_lots, [premier, second]]:
+        assert integrer(x, lot) == set()
+    assert d == avant
