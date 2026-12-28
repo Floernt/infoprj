@@ -11,3 +11,6 @@ sources/
 # Dépôt de matière première pour les actualités (seul le README est versionné)
 depot/*
 !depot/README.md
+
+# Dossiers des reprises : produits par la chaîne hebdomadaire, hors du dépôt
+data/reprises/

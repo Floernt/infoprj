@@ -241,7 +241,7 @@ def test_faillites(ref, bce, nom, jugement):
 
 def test_faillites_ignore_les_avis_de_transfert():
     assert sorted(a.reference for a in toutes_faillites()) == [
-        "2026/142527", "2026/146764", "2026/151021", "2026/154340", "2026/156281"]
+        "2026/142527", "2026/146764", "2026/147487", "2026/151021", "2026/154340", "2026/156281"]
 
 
 def test_faillite_de_personne_physique_passee_sous_silence():

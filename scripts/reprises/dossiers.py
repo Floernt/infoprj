@@ -1,0 +1,186 @@
+# -*- coding: utf-8 -*-
+"""Réunit les avis en un dossier par société et calcule son état.
+
+L'état n'est jamais enregistré : il dépend du jour où on le demande.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+from scripts.reprises.avis import Avis, normaliser
+
+CREATIONS = ("ouverture", "conversion")
+FINS = ("fin_faillite", "fin_dissolution")
+CHAMPS_AVIS = (
+    "type", "publie", "edition", "pdf_page", "page", "reference", "jugement", "echeance", "procedure",
+)
+ETAT = "etat.json"
+# Tranches de codes postaux : première valeur de chaque tranche, dans l'ordre.
+PROVINCES = (
+    (1000, "Bruxelles"), (1300, "Brabant wallon"), (1500, "Brabant flamand"), (2000, "Anvers"),
+    (3000, "Brabant flamand"), (3500, "Limbourg"), (4000, "Liège"), (5000, "Namur"), (6000, "Hainaut"),
+    (6600, "Luxembourg"), (7000, "Hainaut"), (8000, "Flandre occidentale"), (9000, "Flandre orientale"),
+)
+
+
+@dataclass
+class Statut:
+    etat: str  # en_cours, echeance_depassee, vente_autorisee, terminee
+    echeance: str | None
+    jours: int | None  # jusqu'à l'échéance, tant que rien n'a clos le dossier
+    fin: str | None  # type de l'avis qui a terminé la procédure
+
+
+def province(cp: str) -> str:
+    """Province d'un code postal belge, chaîne vide s'il n'en est pas un."""
+    if not (len(cp) == 4 and cp.isdigit()):
+        return ""
+    return next((nom for debut, nom in reversed(PROVINCES) if int(cp) >= debut), "")
+
+
+def lien_avis(a: dict) -> str:
+    annee, mois, jour = a["publie"].split("-")
+    return (f"https://www.ejustice.just.fgov.be/mopdf/{annee}/{mois}/{jour}_{a['edition']}.pdf"
+            f"#page={a['pdf_page']}")
+
+
+def _nouveau_dossier(bce: str) -> dict:
+    return {
+        "bce": bce, "nom": None, "forme": None, "tribunal": None, "activite": None,
+        "adresse": {"rue": None, "cp": None, "commune": None, "province": None},
+        "praticiens": [], "avis": [],
+        "comptes": {"statut": "en_attente"}, "web": {"statut": "en_attente"},
+    }
+
+
+def _ajouter(d: dict, a: Avis) -> bool:
+    """Ajoute l'avis à la chronologie ; False s'il y est déjà."""
+    cle = (a.type, a.jugement, a.procedure)
+    if any((x["type"], x["jugement"], x["procedure"]) == cle for x in d["avis"]):
+        return False
+    d["avis"].append({champ: getattr(a, champ) for champ in CHAMPS_AVIS})
+    d["avis"].sort(key=lambda x: (x["jugement"], x["publie"]))
+    return True
+
+
+def _identifier(d: dict, a: Avis) -> None:
+    """Reporte ce que l'avis dit de la société, sans jamais effacer ce qui est connu.
+
+    Un avis plus ancien que ceux du dossier ne fait que combler les vides.
+    """
+    dernier = d["avis"][-1]
+    recent = (a.jugement, a.publie) >= (dernier["jugement"], dernier["publie"])
+    for champ in ("nom", "forme", "tribunal", "activite", "praticiens"):
+        valeur = getattr(a, champ)
+        if valeur and (recent or not d[champ]):
+            d[champ] = valeur
+    # L'adresse change d'un bloc : pas de rue d'un siège avec le code postal d'un autre.
+    adresse = d["adresse"]
+    complete = a.rue and (recent or (not adresse["rue"] and a.cp == adresse["cp"]))
+    if a.cp and (complete or not adresse["cp"]):
+        adresse.update(rue=a.rue, cp=a.cp, commune=a.commune, province=province(a.cp))
+
+
+def integrer(dossiers: dict[str, dict], avis: list[Avis], faillites: list[Avis] = ()) -> set[str]:
+    """Verse les avis dans les dossiers et rend les numéros nouveaux ou modifiés.
+
+    `avis` vient de lire_numero, `faillites` de la fonction du même nom : une faillite
+    ordinaire ne crée pas de dossier et ne dit rien de la société qu'on retienne.
+    """
+    modifies = set()
+    # Les fins en dernier, pour que le résultat ne dépende pas de l'ordre de lecture.
+    for a in sorted(avis, key=lambda a: (a.type in FINS, a.publie, a.edition, a.reference)):
+        d = dossiers.get(a.bce) or _nouveau_dossier(a.bce)
+        if _ajouter(d, a):
+            _identifier(d, a)
+            dossiers[a.bce] = d
+            modifies.add(a.bce)
+    for a in faillites:
+        if a.bce in dossiers and _ajouter(dossiers[a.bce], a):
+            modifies.add(a.bce)
+    return modifies
+
+
+def _qui_comptent(d: dict, types: tuple[str, ...]) -> list[dict]:
+    """Avis de ces types qu'aucune ouverture ou conversion postérieure n'a dépassés."""
+    depuis = max((a["jugement"] for a in d["avis"] if a["type"] in CREATIONS), default="")
+    return [a for a in d["avis"] if a["type"] in types and a["jugement"] >= depuis]
+
+
+def statut(d: dict, jour: date) -> Statut:
+    echeance = next((a["echeance"] for a in reversed(d["avis"]) if a["echeance"]), None)
+    if fins := _qui_comptent(d, FINS):
+        return Statut("terminee", echeance, None, fins[0]["type"])
+    if _qui_comptent(d, ("vente_autorisee",)):
+        return Statut("vente_autorisee", echeance, None, None)
+    jours = (date.fromisoformat(echeance) - jour).days if echeance else None
+    depassee = jours is not None and jours < 0
+    return Statut("echeance_depassee" if depassee else "en_cours", echeance, jours, None)
+
+
+def est_nouveau(d: dict, jour: date) -> bool:
+    premier = date.fromisoformat(min(a["publie"] for a in d["avis"]))
+    return 0 <= (jour - premier).days <= 7 and statut(d, jour).etat == "en_cours"
+
+
+def publiable(d: dict) -> bool:
+    """Au moins un avis de transfert que le lecteur peut retrouver au Moniteur."""
+    return any(a["type"] not in FINS and a["edition"] and a["page"] for a in d["avis"])
+
+
+def a_retirer(d: dict, jour: date) -> bool:
+    """Douze mois après la fin, l'autorisation de vente ou, à défaut, l'échéance."""
+    if fins := _qui_comptent(d, FINS):
+        depuis = fins[0]["publie"]
+    elif ventes := _qui_comptent(d, ("vente_autorisee",)):
+        depuis = ventes[0]["jugement"]
+    else:
+        depuis = statut(d, jour).echeance or max(a["publie"] for a in d["avis"])
+    depuis = date.fromisoformat(depuis)
+    # Un 29 février n'a pas d'anniversaire : le 28 en tient lieu.
+    limite = depuis.replace(year=depuis.year + 1, day=28 if (depuis.month, depuis.day) == (2, 29) else depuis.day)
+    return jour > limite
+
+
+def lies(dossiers: dict) -> dict[str, list[str]]:
+    """Pour chaque dossier qui en a, les autres dossiers au même siège."""
+    sieges: dict[tuple[str, str], list[str]] = {}
+    for bce, d in sorted(dossiers.items()):
+        adresse = d["adresse"]
+        if adresse["cp"] and adresse["rue"]:
+            sieges.setdefault((adresse["cp"], normaliser(adresse["rue"])), []).append(bce)
+    return {bce: [autre for autre in groupe if autre != bce]
+            for groupe in sieges.values() if len(groupe) > 1 for bce in groupe}
+
+
+def charger(rep: Path) -> dict[str, dict]:
+    dossiers = {}
+    for chemin in sorted(rep.glob("*.json")):
+        if chemin.name == ETAT:
+            continue
+        try:
+            d = json.loads(chemin.read_text(encoding="utf-8"))
+            dossiers[d["bce"]] = d
+        except (OSError, ValueError, KeyError, TypeError) as erreur:
+            print(f"Dossier illisible, ignoré : {chemin.name} ({type(erreur).__name__})", file=sys.stderr)
+    return dossiers
+
+
+def _ecrire(chemin: Path, contenu: dict) -> None:
+    """Fichier temporaire puis renommage : jamais de JSON à moitié écrit."""
+    temporaire = chemin.with_suffix(".tmp")
+    texte = json.dumps(contenu, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    temporaire.write_text(texte, encoding="utf-8", newline="\n")
+    os.replace(temporaire, chemin)
+
+
+def enregistrer(rep: Path, dossiers: dict[str, dict], etat: dict) -> None:
+    rep.mkdir(parents=True, exist_ok=True)
+    for bce, d in dossiers.items():
+        _ecrire(rep / f"{bce.replace('.', '')}.json", d)
+    _ecrire(rep / ETAT, etat)
