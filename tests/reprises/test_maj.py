@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
 """Chaîne hebdomadaire : avis réels des cas d'essai, BNB, Claude et Lettermint factices."""
+import hashlib
 import json
 import sys
 import urllib.error
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -214,9 +216,9 @@ def test_recherche_web_jamais_sur_un_dossier_clos(tmp_path, monkeypatch):
 def test_recherche_web_arretee_apres_trois_echecs(tmp_path, monkeypatch):
     web = Web(monkeypatch, "en_attente")
     assert lancer(tmp_path, env={"ANTHROPIC_API_KEY": "x"}) == 0
-    assert len(web.appels) == 3
+    assert len(web.appels) == 4  # trois en cours, puis un seul essai parmi les autres
     assert {x["web"]["statut"] for x in fiches(tmp_path).values()} == {"en_attente"}
-    assert "Recherche web : 3 société(s) sans réponse ; arrêt après 3 échecs de suite." in recap(tmp_path)
+    assert "Recherche web : 4 société(s) sans réponse ; arrêt après 3 échecs de suite." in recap(tmp_path)
 
 
 def test_sdk_absent(tmp_path, monkeypatch):
@@ -249,7 +251,7 @@ def test_moniteur_indisponible_des_le_premier_jour(tmp_path, monkeypatch):
 
     monkeypatch.setattr(maj.moniteur, "numeros", numeros)
     avant = fiches(tmp_path)
-    assert lancer(tmp_path, du=None) == 0
+    assert lancer(tmp_path, du=None) == 3
     assert etat(tmp_path) == {"dernier_jour_lu": "2026-10-13", "mis_a_jour": JOUR}
     assert fiches(tmp_path) == avant
     assert "aucun nouveau jour lu" in recap(tmp_path)
@@ -265,11 +267,11 @@ def test_numeros_sans_bloc_reconnu(tmp_path, monkeypatch, capsys):
     assert "aucun bloc d’insolvabilité" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("au, code", [("2026-10-15", 2), ("2026-10-14", 0)])
+@pytest.mark.parametrize("au, code", [("2026-10-15", 2), ("2026-10-14", 3)])
 def test_quatre_jours_ouvrables_sans_numero(tmp_path, monkeypatch, au, code):
     monkeypatch.setattr(maj.moniteur, "numeros", lambda du, au, cache=None: [])
     assert lancer(tmp_path, du="2026-10-12", au=au) == code
-    assert (tmp_path / "d").exists() == (code == 0)
+    assert (tmp_path / "d").exists() == (code == 3)
 
 
 def test_seuls_les_jours_vraiment_lus_comptent(tmp_path, monkeypatch):
@@ -278,7 +280,7 @@ def test_seuls_les_jours_vraiment_lus_comptent(tmp_path, monkeypatch):
         yield
 
     monkeypatch.setattr(maj.moniteur, "numeros", numeros)
-    assert lancer(tmp_path, du="2026-10-12") == 0
+    assert lancer(tmp_path, du="2026-10-12") == 3
 
 
 def test_plus_de_30_pour_cent_de_dossiers_perdus(tmp_path, monkeypatch, capsys):
@@ -448,7 +450,8 @@ def test_courriel(tmp_path, monkeypatch, capsys):
     [(url, entetes, corps)] = envois
     assert url == "https://api.lettermint.co/v1/send"
     assert entetes["x-lettermint-token"] == "jeton-fictif"
-    assert entetes["Idempotency-Key"] == "reprises-2026-12-29"
+    empreinte = hashlib.sha256(recap(tmp_path).encode("utf-8")).hexdigest()[:12]
+    assert entetes["Idempotency-Key"] == f"reprises-2026-12-29-{empreinte}"
     corps = json.loads(corps)
     assert corps["to"] == ["a@example.be", "b@example.be"] and corps["from"] == "de@example.be"
     assert corps["text"] == recap(tmp_path) and corps["subject"]
@@ -466,7 +469,7 @@ def test_envoi_rate_n_annule_rien(tmp_path, monkeypatch, capsys, reponse):
         return reponse
 
     monkeypatch.setattr(maj, "poster", poster)
-    assert lancer(tmp_path, env=COURRIEL) == 0
+    assert lancer(tmp_path, env=COURRIEL) == 3
     assert len(fiches(tmp_path)) == 32
     sortie = capsys.readouterr()
     assert "non envoyé" in sortie.err and "secret" not in sortie.err
@@ -508,3 +511,230 @@ def test_lancement_direct():
     script = Path(maj.__file__)
     lance = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, cwd=script.parent)
     assert lance.returncode == 0
+
+
+# --- Codes de sortie ------------------------------------------------------------
+
+@pytest.mark.parametrize("au", ["2026-10-14", "2026-10-16"])
+def test_aucun_numero_un_jour_ouvrable(tmp_path, monkeypatch, capsys, au):
+    """Des 404 ne valent pas lecture : la période reste à relire et la tâche passe au rouge."""
+    assert lancer(tmp_path, au="2026-10-13") == 0
+    monkeypatch.setattr(maj.moniteur, "numeros", lambda du, au, cache=None: [])
+    capsys.readouterr()
+    assert lancer(tmp_path, du=None, au=au) == 3
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-10-13"
+    assert "Aucun numéro du Moniteur lu" in capsys.readouterr().out
+
+
+def test_fin_de_semaine_sans_numero(tmp_path, monkeypatch):
+    assert lancer(tmp_path, au="2026-10-16") == 0
+    assert lancer(tmp_path, du=None, au="2026-10-18") == 0
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-10-18"
+
+
+@pytest.mark.parametrize("env", [{"RECAP_A": "a@example.be"}, {"LETTERMINT_TOKEN": "j", "RECAP_DE": "d"}])
+def test_courriel_configure_en_partie(tmp_path, env):
+    assert lancer(tmp_path, env=env) == 3
+    assert len(fiches(tmp_path)) == 32
+
+
+def test_pannes_dans_le_journal(tmp_path, capsys):
+    assert lancer(tmp_path) == 0
+    sortie = capsys.readouterr().out
+    assert "Panne : Clé BNB absente" in sortie and "Panne : Clé Claude absente" in sortie
+
+
+def test_cle_d_idempotence_suit_le_texte(tmp_path, monkeypatch):
+    cles = []
+    monkeypatch.setattr(maj, "poster", lambda url, entetes, corps: cles.append(entetes["Idempotency-Key"]) or 202)
+    assert lancer(tmp_path, env=COURRIEL) == 0
+    assert lancer(tmp_path, env=COURRIEL, du=None) == 0
+    assert cles[0] != cles[1]
+
+
+@pytest.mark.parametrize("quand, attendu", [("avant", "Rien n’a été écrit"), ("pendant", "avait commencé")])
+def test_erreur_dit_si_l_ecriture_avait_commence(tmp_path, monkeypatch, capsys, quand, attendu):
+    def casse(*a, **k):
+        raise OSError("ROOT KOUTER")
+
+    monkeypatch.setattr(maj.dossiers, "enregistrer" if quand == "pendant" else "integrer", casse)
+    assert lancer(tmp_path) == 1
+    erreur = capsys.readouterr().err
+    assert attendu in erreur and "ROOT" not in erreur
+
+
+def test_du_trop_tardif_ramene_au_lendemain(tmp_path, monkeypatch, capsys):
+    assert lancer(tmp_path, au="2026-10-13") == 0
+    demandes = []
+    monkeypatch.setattr(maj.moniteur, "numeros",
+                        lambda du, au, cache=None: demandes.append(du) or numeros_des_cas(du, au))
+    assert lancer(tmp_path, du="2026-11-20") == 0
+    assert demandes == [date(2026, 10, 14)]
+    assert "--du ramené au 14/10/2026" in capsys.readouterr().out
+
+
+def test_exclusion_levee_puis_du_ancien(tmp_path):
+    assert lancer(tmp_path, env={"REPRISES_EXCLUSIONS": ROOT_KOUTER}) == 0
+    assert lancer(tmp_path, du=None) == 0
+    assert ROOT_KOUTER not in fiches(tmp_path)
+    assert lancer(tmp_path, du="2026-10-01") == 0
+    assert ROOT_KOUTER in fiches(tmp_path)
+
+
+def test_fiche_retiree_avec_son_lien(tmp_path):
+    assert lancer(tmp_path) == 0
+    assert lancer(tmp_path, du=None, au="2026-12-28", today="2028-06-01") == 0
+    bloc = recap(tmp_path).split("Fiches retirées")[1]
+    assert bloc.splitlines()[2].strip().startswith("https://www.ejustice.just.fgov.be/mopdf/")
+
+
+# --- Rotation -------------------------------------------------------------------
+
+def semaines(tmp_path, env, nombre, *options):
+    for n in range(nombre):
+        jour = date(2026, 12, 29) + timedelta(weeks=n)
+        assert lancer(tmp_path, *options, env=env, du=None, au="2026-12-28", today=jour.isoformat()) == 0
+
+
+def premiers_en_cours(tmp_path, nombre=3):
+    return sorted(b for b, d in fiches(tmp_path).items()
+                  if maj.dossiers.statut(d, date(2026, 12, 29)).etat == "en_cours")[:nombre]
+
+
+def durablement_en_tete(tmp_path):
+    """Les trois premiers dossiers en cours ; tous les « en cours » le restent des mois."""
+    en_cours = premiers_en_cours(tmp_path, 99)
+    for bce in en_cours:
+        d = fiches(tmp_path)[bce]
+        d["avis"] = [dict(a, echeance="2027-12-31") for a in d["avis"]]
+        fichier(tmp_path, bce).write_text(json.dumps(d), encoding="utf-8")
+    return en_cours[:3]
+
+
+def test_trois_comptes_toujours_illisibles_ne_bloquent_pas_les_autres(tmp_path, monkeypatch):
+    assert lancer(tmp_path) == 0
+    malades = durablement_en_tete(tmp_path)
+    bnb = Bnb(monkeypatch, **{"b" + b.replace(".", ""): "en_attente" for b in malades})
+    semaines(tmp_path, {"BNB_CLE": "x"}, 32)
+    restent = {b for b, d in fiches(tmp_path).items()
+               if d["comptes"]["statut"] == "en_attente" and maj.dossiers.publiable(d)}
+    assert restent == set(malades) and bnb.appels
+
+
+def test_trois_recherches_toujours_en_echec_ne_bloquent_pas_les_autres(tmp_path, monkeypatch):
+    assert lancer(tmp_path) == 0
+    malades = durablement_en_tete(tmp_path)
+    web = Web(monkeypatch)
+    monkeypatch.setattr(maj.web, "rechercher", lambda d, client, jour: (
+        {"statut": "en_attente"} if d["bce"] in malades else web(d, client, jour)))
+    semaines(tmp_path, {"ANTHROPIC_API_KEY": "x"}, 24, "--max-recherches", "5")
+    assert set(web.appels) >= {
+        b for b, d in fiches(tmp_path).items() if b not in malades and maj.dossiers.publiable(d)
+        and maj.dossiers.statut(d, date(2026, 12, 29)).etat == "en_cours"}
+
+
+def test_ordre_en_cours_d_abord_et_stable_dans_la_semaine(tmp_path, monkeypatch):
+    bnb = Bnb(monkeypatch)
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}) == 0
+    premier, bnb.appels = bnb.appels, []
+    assert lancer(tmp_path / "bis", env={"BNB_CLE": "x"}) == 0
+    assert bnb.appels == premier
+    d = fiches(tmp_path)
+    etats = [maj.dossiers.statut(d[b], date(2026, 12, 29)).etat == "en_cours" for b in premier]
+    assert etats == sorted(etats, reverse=True)
+
+
+# --- Discordance après un nom réécrit --------------------------------------------
+
+def vieillir(tmp_path, bce, **champs):
+    """Récrit la fiche avec un seul avis ancien : celui du Moniteur redevient nouveau."""
+    d = fiches(tmp_path)[bce]
+    d = dict(d, avis=[dict(d["avis"][0], jugement="2026-09-01", echeance="2027-06-01")], **champs)
+    fichier(tmp_path, bce).write_text(json.dumps(d), encoding="utf-8")
+    return d
+
+
+def test_meme_nom_ecrit_autrement(tmp_path, monkeypatch):
+    bnb = Bnb(monkeypatch)
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-10-13") == 0
+    vieillir(tmp_path, ROOT_KOUTER, nom="Root  Kouter")
+    fichier_ = fiches(tmp_path)[ROOT_KOUTER]
+    bnb.forcees["b0870878173"] = "discordance"
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-10-13", today="2026-10-14") == 0
+    assert len(fiches(tmp_path)[ROOT_KOUTER]["avis"]) == len(fichier_["avis"]) + 1
+    assert "version précédente" not in recap(tmp_path)
+
+
+def test_version_precedente_garde_la_faillite_du_lot(tmp_path, monkeypatch):
+    assert lancer(tmp_path, au="2026-10-13") == 0
+    vieillir(tmp_path, ROOT_KOUTER, nom="TOUT AUTRE NOM")
+    modele = next(a for jour, edition, texte in numeros_des_cas(date(2026, 8, 24), date(2026, 12, 28))
+                  for a in maj.faillites(texte, jour.isoformat(), edition))
+    faillite = replace(modele, bce=ROOT_KOUTER, jugement="2026-10-01", publie="2026-10-13")
+    monkeypatch.setattr(maj, "faillites", lambda texte, publie, edition: [faillite])
+    Bnb(monkeypatch, b0870878173="discordance")
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-10-13", today="2026-10-14") == 0
+    d = fiches(tmp_path)[ROOT_KOUTER]
+    assert d["nom"] == "TOUT AUTRE NOM"
+    assert [a["type"] for a in d["avis"]] == ["ouverture", "fin_faillite"]
+    assert "Procédures terminées" in recap(tmp_path)
+
+
+# --- Identification à la BNB ------------------------------------------------------
+
+def test_identite_en_panne_signalee(tmp_path, monkeypatch, capsys):
+    monkeypatch.undo()
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros_des_cas)
+    monkeypatch.setattr(maj.bnb, "appeler", lambda url, entetes: (_ for _ in ()).throw(OSError("secret")))
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-09-10") == 0
+    texte = recap(tmp_path)
+    assert "Identification BNB : 1 société(s) sans réponse" in texte
+    assert "la BNB n’a pas répondu" in texte.split("Réf. 2026/135557")[1].splitlines()[0]
+    assert "Panne : Identification BNB" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("reponse", [None, b"[]"])
+def test_societe_inconnue_a_la_bnb_n_est_pas_une_panne(tmp_path, monkeypatch, reponse):
+    monkeypatch.undo()
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros_des_cas)
+    monkeypatch.setattr(maj.bnb, "appeler", lambda url, entetes: reponse)
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-09-10") == 0
+    assert "Identification BNB" not in recap(tmp_path)
+
+
+def test_identite_arretee_apres_trois_echecs(tmp_path, monkeypatch):
+    assert lancer(tmp_path) == 0
+    for bce, d in list(fiches(tmp_path).items()):
+        fichier(tmp_path, bce).write_text(json.dumps({**d, "nom": None}), encoding="utf-8")
+    appels = []
+
+    def identite(bce, cle, ouvrir):
+        appels.append(bce)
+        try:
+            ouvrir("u/references", {})
+        except OSError:
+            return None
+
+    monkeypatch.setattr(maj.bnb, "identite", identite)
+    monkeypatch.setattr(maj.bnb, "appeler", lambda url, entetes: (_ for _ in ()).throw(OSError()))
+    Bnb(monkeypatch)
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, du=None) == 0
+    assert len(appels) == 3
+    assert "arrêt après 3 échecs de suite" in recap(tmp_path)
+
+
+def test_un_dossier_sans_nom_ne_remet_pas_le_compteur_a_zero(tmp_path, monkeypatch):
+    assert lancer(tmp_path) == 0
+    appels = []
+
+    def completer(d, cle, jour, ouvrir):
+        appels.append(d["bce"])
+        return "en_attente"
+
+    monkeypatch.setattr(maj.bnb, "completer", completer)
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, du=None) == 0
+    deuxieme, appels[:] = appels[1], []
+    d = fiches(tmp_path)[deuxieme]
+    fichier(tmp_path, deuxieme).write_text(json.dumps({**d, "nom": None}), encoding="utf-8")
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, du=None) == 0
+    assert len(appels) == 5  # échec, sans nom (ne compte ni n’efface), échec, échec, puis l’essai suivant

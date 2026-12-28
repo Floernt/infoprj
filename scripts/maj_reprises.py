@@ -8,8 +8,16 @@ Workflow:
 Ordre : avis du Moniteur, intégration, retraits et exclusions, comptes (BNB), recherche web,
 contrôles, écriture en une fois, récapitulatif.
 
-Codes de sortie : 0 mise à jour écrite (les pannes sont dans le récapitulatif) ; 1 erreur
-inattendue ; 2 refus, rien n'est écrit.
+Codes de sortie :
+    0  tout est fait (les pannes passagères sont au journal et au récapitulatif) ;
+    1  erreur inattendue ; le message dit si l'écriture des données avait commencé ;
+    2  refus, rien n'est écrit ;
+    3  données écrites, mais à regarder : aucun jour du Moniteur n'a pu être lu, ou le courriel
+       configuré (même en partie) n'est pas parti.
+
+« --du » permet de relire une période passée ; postérieur au lendemain du dernier jour lu, il
+y est ramené. Lever une exclusion ne suffit pas à faire revenir la fiche : relancer avec
+« --du » à la date de son premier avis.
 
 La sortie et les erreurs ne portent que des nombres, des dates, des références d'avis et des
 motifs, car les journaux sont publics. Les noms ne vont que dans le récapitulatif.
@@ -28,42 +36,24 @@ import os
 import re
 import sys
 import traceback
-import urllib.error
-import urllib.request
-from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
+from itertools import islice
 from pathlib import Path
 
 if __package__ in (None, ""):  # lancé par « python scripts/maj_reprises.py »
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.reprises import bnb, dossiers, moniteur, web
-from scripts.reprises.avis import Avis, Ecart, cle_valide, faillites, lire_numero
+from scripts.reprises.avis import Avis, Ecart, cle_valide, faillites, lire_numero, normaliser
+from scripts.reprises.recap import VARIABLES, Bilan, envoyer_recap, poster, recapitulatif
 
-URL_COURRIEL = "https://api.lettermint.co/v1/send"
 ECHECS_DE_SUITE = 3
 # Au-delà, l'absence de résultat ne s'explique plus par des jours sans avis.
 NUMEROS_SANS_BLOC = 4
 JOURS_SANS_NUMERO = 4
 PERTE_TOLEREE = 0.3
 CLOS = ("terminee", "vente_autorisee")
-MOTIFS = {
-    "personne_physique": "personne physique, non reprise",
-    "sans_numero": "numéro d’entreprise absent",
-    "numero_invalide": "numéro d’entreprise incorrect",
-    "forme_inconnue": "nom ou forme de la société non reconnus",
-    "intitule_inconnu": "intitulé ou rédaction non reconnus",
-    "date_incoherente": "date illisible ou incohérente",
-}
-TYPES = {
-    "ouverture": "ouverture du transfert", "conversion": "conversion en transfert",
-    "prorogation": "prorogation du sursis", "rejet_prorogation": "prorogation refusée",
-    "vente_autorisee": "vente autorisée", "fin_faillite": "faillite",
-    "fin_dissolution": "dissolution judiciaire",
-}
-
-
 class Refus(Exception):
     """Données douteuses : rien n'est écrit. Le message ne porte ni nom ni numéro."""
 
@@ -79,22 +69,6 @@ class Lecture:
     vus: int = 0
     jusqu_au: date | None = None  # dernier jour entièrement lu
     panne: str | None = None
-
-
-@dataclass
-class Bilan:
-    """Ce que le récapitulatif raconte en plus des dossiers."""
-
-    periode: str = "aucun jour à lire"
-    nouveaux: list[str] = field(default_factory=list)
-    ajouts: list[tuple[str, dict]] = field(default_factory=list)  # avis ajoutés aux dossiers connus
-    retires: list[dict] = field(default_factory=list)
-    exclus: int = 0
-    ecarts: list[tuple[Ecart, str]] = field(default_factory=list)
-    pannes: list[str] = field(default_factory=list)
-    a_verifier: list[tuple[dict, str]] = field(default_factory=list)  # dossier, explication
-    recherches: int = 0
-    cout: float | None = None
 
 
 # --- Moniteur -----------------------------------------------------------------
@@ -124,12 +98,16 @@ def lire_moniteur(du: date, au: date, cache: Path | None) -> Lecture:
     return lu
 
 
+def _jours_ouvrables(du: date, au: date) -> int:
+    return sum((du + timedelta(days=i)).weekday() < 5 for i in range((au - du).days + 1))
+
+
 def controler_lecture(lu: Lecture, du: date) -> None:
     """Un Moniteur qui change d'adresse ou de mise en page ne doit pas passer pour calme."""
     if lu.numeros >= NUMEROS_SANS_BLOC and not lu.vus:
         raise Refus(f"{lu.numeros} numéros lus et aucun bloc d’insolvabilité reconnu : "
                     "la mise en page du Moniteur a-t-elle changé ?")
-    ouvrables = sum((du + timedelta(days=i)).weekday() < 5 for i in range((lu.jusqu_au - du).days + 1))
+    ouvrables = _jours_ouvrables(du, lu.jusqu_au)
     if ouvrables >= JOURS_SANS_NUMERO and not lu.numeros:
         raise Refus(f"{ouvrables} jours ouvrables sans aucun numéro : "
                     "l’adresse du Moniteur a-t-elle changé ?")
@@ -146,11 +124,48 @@ def _reprendre(a: Avis, connu: dict) -> Avis:
     return a
 
 
-def integrer(fiches: dict, lu: Lecture, exclus: set[str], cle: str | None) -> list[tuple[Ecart, str]]:
+class Identites:
+    """« bnb.identite » avec ses pannes : comptées, et plus d'appel après trois de suite.
+
+    « identite » rend None pour une panne comme pour une société inconnue : seuls un 404 et
+    une liste de dépôts vide prouvent la seconde. Au moindre doute, c'est une panne.
+    """
+
+    def __init__(self, cle: str | None):
+        self.cle, self.connues, self.pannes = cle, {}, set()
+        self.echecs = 0
+
+    def __call__(self, bce: str) -> dict | None:
+        if bce in self.connues:
+            return self.connues.get(bce)
+        if self.echecs >= ECHECS_DE_SUITE:
+            self.pannes.add(bce)
+            return None
+        recus, erreurs = [], []
+
+        def ouvrir(url: str, entetes: dict) -> bytes | None:
+            try:
+                recus.append(bnb.appeler(url, entetes))
+            except Exception:
+                erreurs.append(True)
+                raise
+            return recus[-1]
+
+        connu = self.connues[bce] = bnb.identite(bce, self.cle, ouvrir)
+        inconnue = bool(recus) and (recus[-1] is None or recus[-1].strip() == b"[]")
+        if connu is None and (erreurs or (recus and not inconnue)):
+            self.pannes.add(bce)
+            self.echecs += 1
+        else:
+            self.echecs = 0
+        return connu
+
+
+def integrer(fiches: dict, lu: Lecture, exclus: set[str], identite: Identites,
+             bilan: Bilan) -> list[tuple[Ecart, str]]:
     """Verse la lecture dans les dossiers et rend les écarts qui restent à signaler."""
     avis = [a for a in lu.avis if a.bce not in exclus]
     connus = set(fiches) | {a.bce for a in avis}
-    identites: dict[str, dict | None] = {}
     restants = {}
     for e, lien in lu.ecarts:
         bce = e.avis.bce if e.avis else e.bce
@@ -160,12 +175,12 @@ def integrer(fiches: dict, lu: Lecture, exclus: set[str], cle: str | None) -> li
             if bce in connus:
                 avis.append(e.avis)
                 continue
-            if bce not in identites:
-                identites[bce] = bnb.identite(bce, cle, bnb.appeler)
-            if identites[bce]:
-                avis.append(_reprendre(e.avis, identites[bce]))
+            if connu := identite(bce):
+                avis.append(_reprendre(e.avis, connu))
                 connus.add(bce)
                 continue
+            if bce in identite.pannes:
+                bilan.sans_bnb.add(e.reference)
         restants[e.reference, e.motif, lien] = (e, lien)
     dossiers.integrer(fiches, avis, [a for a in lu.faillites if a.bce not in exclus])
     return list(restants.values())
@@ -173,58 +188,96 @@ def integrer(fiches: dict, lu: Lecture, exclus: set[str], cle: str | None) -> li
 
 # --- Comptes et recherche web -------------------------------------------------
 
-def _en_cours_d_abord(fiches: dict, jour: date) -> list[str]:
-    return sorted(fiches, key=lambda bce: (dossiers.statut(fiches[bce], jour).etat != "en_cours", bce))
+def _ordre(numeros: list[str], fiches: dict, jour: date) -> list[list[str]]:
+    """Deux groupes, les dossiers en cours d'abord ; dans chacun, le point de départ avance d'un rang chaque semaine.
+
+    Des dossiers durablement en échec ne restent ainsi pas en tête, où ils feraient arrêter
+    l'étape avant tous les autres.
+    """
+    semaine = (jour.toordinal() - 1) // 7  # change le lundi
+    groupes: tuple[list[str], list[str]] = ([], [])
+    for bce in sorted(numeros):
+        groupes[dossiers.statut(fiches[bce], jour).etat != "en_cours"].append(bce)
+    return [g[semaine % len(g):] + g[:semaine % len(g)] for g in groupes if g]
 
 
-def completer_comptes(fiches: dict, avant: dict, jour: date, cle: str | None, bilan: Bilan) -> set[str]:
+class Suite:
+    """Échecs d'une étape, et ce qu'elle doit encore tenter."""
+
+    def __init__(self):
+        self.de_suite = self.rates = 0
+        self.arretee = False
+
+    def echec(self) -> None:
+        self.de_suite, self.rates = self.de_suite + 1, self.rates + 1
+        self.arretee |= self.de_suite >= ECHECS_DE_SUITE
+
+    def reussite(self) -> None:
+        self.de_suite = 0
+
+    def parcourir(self, groupes: list[list[str]]):
+        """Trois échecs de suite closent un groupe ; le suivant n'a alors droit qu'à un essai.
+
+        Sans cet essai, des dossiers en cours tous en échec priveraient les autres à jamais.
+        """
+        for groupe in groupes:
+            for bce in groupe:
+                if self.de_suite >= ECHECS_DE_SUITE:
+                    break
+                yield bce
+            self.de_suite = min(self.de_suite, ECHECS_DE_SUITE - 1)
+
+
+def completer_comptes(fiches: dict, avant: dict, jour: date, cle: str | None, identite: Identites,
+                      faillites_lues: list[Avis], bilan: Bilan) -> set[str]:
     """Comptes BNB ; rend les numéros dont le nom ne concorde pas."""
     discordants: set[str] = set()
     if not cle:
         bilan.pannes.append("Clé BNB absente : comptes annuels non consultés.")
         return discordants
-    echecs = rates = 0
-    for bce in _en_cours_d_abord(fiches, jour):
+    a_lire = [bce for bce, d in fiches.items() if dossiers.statut(d, jour).etat == "en_cours"
+              or (dossiers.publiable(d) and d["comptes"]["statut"] == "en_attente")]
+    suite = Suite()
+    for bce in suite.parcourir(_ordre(a_lire, fiches, jour)):
         d = fiches[bce]
-        if dossiers.statut(d, jour).etat != "en_cours" and not (
-                dossiers.publiable(d) and d["comptes"]["statut"] == "en_attente"):
-            continue
-        if not d.get("nom") and (connu := bnb.identite(bce, cle, bnb.appeler)):
+        if not d.get("nom") and (connu := identite(bce)):
             d["nom"], d["forme"] = connu["nom"], connu["forme"] or d["forme"]
             if connu["adresse"] and d["adresse"]["cp"] in (None, connu["adresse"]["cp"]):
                 d["adresse"] = connu["adresse"]
         resultat = bnb.completer(d, cle, jour, bnb.appeler)
-        # Sans nom, « en_attente » ne dit rien de la BNB : ce n'est pas une panne.
-        rate = resultat == "en_attente" and bool(d.get("nom"))
-        echecs, rates = echecs + 1 if rate else 0, rates + rate
-        if resultat == "en_attente":
+        # Sans nom, « en_attente » ne dit rien de la BNB : le compteur ne bouge pas.
+        if resultat != "en_attente":
+            suite.reussite()
+        else:
             bilan.a_verifier.append((d, "comptes annuels non lus, à reprendre"))
-        elif resultat == "discordance":
+            if d.get("nom"):
+                suite.echec()
+        if resultat == "discordance":
             discordants.add(bce)
-            _trancher(fiches, avant, bce, bilan)
-        if echecs == ECHECS_DE_SUITE:
-            break
-    _signaler_panne(bilan, "Comptes BNB", rates, echecs)
+            _trancher(fiches, avant, bce, faillites_lues, bilan)
+    _signaler_panne(bilan, "Comptes BNB", suite.rates, suite.arretee)
     return discordants
 
 
-def _signaler_panne(bilan: Bilan, source: str, rates: int, de_suite: int) -> None:
+def _signaler_panne(bilan: Bilan, source: str, rates: int, arretee: bool) -> None:
     if rates:
-        arret = f" ; arrêt après {de_suite} échecs de suite" if de_suite == ECHECS_DE_SUITE else ""
+        arret = f" ; arrêt après {ECHECS_DE_SUITE} échecs de suite" if arretee else ""
         bilan.pannes.append(f"{source} : {rates} société(s) sans réponse{arret}.")
 
 
-def _trancher(fiches: dict, avant: dict, bce: str, bilan: Bilan) -> None:
+def _trancher(fiches: dict, avant: dict, bce: str, faillites_lues: list[Avis], bilan: Bilan) -> None:
     """Le nom à la BNB n'est pas celui de l'avis."""
     d, ancien = fiches[bce], avant.get(bce)
     if ancien is None:
         del fiches[bce]
         bilan.a_verifier.append((d, "NON PUBLIÉ : le nom à la BNB n’est pas celui de l’avis"))
-    elif d["nom"] != ancien["nom"]:
+    elif normaliser(d["nom"] or "") != normaliser(ancien["nom"] or ""):
         # Le nom vient de changer avec un nouvel avis : cet avis est peut-être celui d'une autre société.
         fiches[bce] = copy.deepcopy(ancien)
+        # Une faillite ne porte pas le nom en cause, et ne sera pas relue.
+        dossiers.integrer(fiches, [], [a for a in faillites_lues if a.bce == bce])
         ignores = "".join(f"\n  avis non pris en compte : {dossiers.lien_avis(a)}"
-                          for a in d["avis"] if a not in ancien["avis"])
+                          for a in d["avis"] if a not in fiches[bce]["avis"])
         bilan.a_verifier.append(
             (fiches[bce], "fiche gardée dans sa version précédente : un nouvel avis porte un nom "
                           "différent de celui de la BNB" + ignores))
@@ -251,127 +304,23 @@ def rechercher_web(fiches: dict, jour: date, cle: str | None, maximum: int,
         bilan.pannes.append(f"Recherche web impossible ({type(erreur).__name__}).")
         return
     candidats = [
-        bce for bce in _en_cours_d_abord(fiches, jour)
+        bce for bce in fiches
         if bce not in ignores and fiches[bce].get("nom") and fiches[bce]["web"]["statut"] == "en_attente"
         and dossiers.publiable(fiches[bce]) and dossiers.statut(fiches[bce], jour).etat not in CLOS
     ]
-    echecs = rates = 0
-    for bce in candidats[:max(maximum, 0)]:
+    suite = Suite()
+    for bce in islice(suite.parcourir(_ordre(candidats, fiches, jour)), max(maximum, 0)):
         d = fiches[bce]
         resultat = web.rechercher(d, client, jour)
         bilan.recherches += 1
         if resultat["statut"] == "en_attente":
-            echecs, rates = echecs + 1, rates + 1
+            suite.echec()
             bilan.a_verifier.append((d, "recherche sur le web non aboutie, à reprendre"))
         else:
-            echecs = 0
+            suite.reussite()
             d["web"] = resultat
-        if echecs == ECHECS_DE_SUITE:
-            break
-    _signaler_panne(bilan, "Recherche web", rates, echecs)
+    _signaler_panne(bilan, "Recherche web", suite.rates, suite.arretee)
     bilan.cout = client.dollars
-
-
-# --- Récapitulatif ------------------------------------------------------------
-
-def _fr(iso: str) -> str:
-    return f"{date.fromisoformat(iso):%d/%m/%Y}"
-
-
-def _societe(d: dict) -> str:
-    forme = f" ({d['forme']})" if d.get("forme") else ""
-    return f"{d.get('nom') or 'Nom inconnu'}{forme}, {d['bce']}"
-
-
-def _situation(d: dict, jour: date) -> str:
-    s = dossiers.statut(d, jour)
-    if s.etat == "terminee":
-        return f"procédure terminée ({TYPES[s.fin]})"
-    if s.etat == "vente_autorisee":
-        return "vente autorisée"
-    if s.etat == "echeance_inconnue":
-        return "échéance du sursis à vérifier"
-    if s.etat == "echeance_depassee":
-        return f"échéance du sursis dépassée depuis le {_fr(s.echeance)}"
-    return f"en cours, sursis jusqu’au {_fr(s.echeance)}"
-
-
-def _ligne_avis(d: dict, a: dict) -> str:
-    return (f"- {_societe(d)} : {TYPES[a['type']]}, jugement du {_fr(a['jugement'])}\n"
-            f"  {dossiers.lien_avis(a)}")
-
-
-def recapitulatif(bilan: Bilan, fiches: dict, jour: date) -> str:
-    """Texte destiné au cabinet ; les avis écartés n'y sont jamais nommés."""
-    lignes = [f"Entreprises à reprendre : mise à jour du {jour:%d/%m/%Y}",
-              f"Moniteur belge : {bilan.periode}.",
-              f"{len(fiches)} dossiers suivis, dont "
-              f"{sum(dossiers.statut(d, jour).etat == 'en_cours' for d in fiches.values())} en cours."]
-
-    def section(titre: str, contenu: list[str]) -> None:
-        if contenu:
-            lignes.extend(["", f"{titre} ({len(contenu)})", *contenu])
-
-    section("Pannes", [f"- {p}" for p in bilan.pannes])
-    nouveaux = []
-    for bce in bilan.nouveaux:
-        if d := fiches.get(bce):
-            suite = "" if dossiers.publiable(d) else " (pas de fiche publiée : aucun avis de transfert)"
-            nouveaux.append(f"- {_societe(d)} : {_situation(d, jour)}{suite}\n"
-                            f"  {dossiers.lien_avis(d['avis'][-1])}")
-    section("Nouveaux dossiers", nouveaux)
-    # La version en mémoire peut être revenue en arrière : l'avis doit encore y être.
-    ajouts = [(fiches[bce], a) for bce, a in bilan.ajouts if a in fiches.get(bce, {}).get("avis", [])]
-    section("Prorogations et autres avis",
-            [_ligne_avis(d, a) for d, a in ajouts if a["type"] not in dossiers.FINS])
-    section("Procédures terminées", [_ligne_avis(d, a) for d, a in ajouts if a["type"] in dossiers.FINS])
-    section("Fiches retirées (plus de douze mois)", [f"- {_societe(d)}" for d in bilan.retires])
-    section("À vérifier", [f"- {_societe(d)} : {explication}\n  {dossiers.lien_avis(d['avis'][-1])}"
-                           for d, explication in bilan.a_verifier])
-    section("Avis écartés, à lire au Moniteur",
-            [f"- Réf. {e.reference} : {MOTIFS.get(e.motif, e.motif)}\n  {lien}" for e, lien in bilan.ecarts])
-    if bilan.exclus:
-        lignes += ["", f"Fiches supprimées à la suite d’une exclusion : {bilan.exclus}."]
-    if bilan.cout is not None:
-        montant = f"{bilan.cout:.2f}".replace(".", ",")
-        lignes += ["", f"Recherche sur le web : {bilan.recherches} société(s), {montant} dollars."]
-    return "\n".join(lignes) + "\n"
-
-
-def poster(url: str, entetes: dict[str, str], corps: bytes) -> int:
-    requete = urllib.request.Request(url, data=corps, method="POST")
-    for nom, valeur in entetes.items():
-        # « unredirected » : le jeton ne suit pas une redirection.
-        requete.add_unredirected_header(nom, valeur)
-    with urllib.request.urlopen(requete, timeout=60) as reponse:
-        return reponse.status
-
-
-def envoyer_recap(texte: str, env: dict, ouvrir: Callable = poster, jour: date | None = None) -> bool:
-    """Courriel par Lettermint. Ni adresse, ni jeton, ni réponse dans les messages."""
-    jour = jour or date.today()
-    manquants = [nom for nom in ("LETTERMINT_TOKEN", "RECAP_DE", "RECAP_A") if not env.get(nom, "").strip()]
-    destinataires = [a.strip() for a in env.get("RECAP_A", "").split(",") if a.strip()]
-    if manquants or not destinataires:
-        print(f"Récapitulatif non envoyé : {', '.join(manquants) or 'RECAP_A'} manquant.")
-        return False
-    entetes = {
-        "x-lettermint-token": env["LETTERMINT_TOKEN"].strip(), "Idempotency-Key": f"reprises-{jour}",
-        "Content-Type": "application/json", "Accept": "application/json", "User-Agent": bnb.AGENT,
-    }
-    corps = json.dumps({
-        "from": env["RECAP_DE"].strip(), "to": destinataires,
-        "subject": f"Entreprises à reprendre : mise à jour du {jour:%d/%m/%Y}", "text": texte,
-    }).encode("utf-8")
-    try:
-        code = ouvrir(URL_COURRIEL, entetes, corps)
-    except Exception as erreur:  # un envoi raté n'annule pas la mise à jour
-        code = erreur.code if isinstance(erreur, urllib.error.HTTPError) else type(erreur).__name__
-    if code != 202:
-        print(f"Récapitulatif non envoyé ({code}).", file=sys.stderr)
-        return False
-    print("Récapitulatif envoyé.")
-    return True
 
 
 # --- Chaîne -------------------------------------------------------------------
@@ -425,8 +374,11 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
-    """Fait tout, écrit les données si les contrôles passent et rend le récapitulatif."""
+def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
+    """Fait tout et écrit les données si les contrôles passent.
+
+    Rend le récapitulatif et False si aucun jour du Moniteur n'a pu être lu.
+    """
     jour = args.today or date.today()
     exclus = lire_exclusions(env.get("REPRISES_EXCLUSIONS", ""))
     cle_bnb = env.get("BNB_CLE", "").strip() or None
@@ -434,6 +386,9 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
     if args.du is None and dernier is None:
         raise Refus("Ni etat.json ni --du : indiquez le premier jour à lire avec --du AAAA-MM-JJ.")
     du = args.du or dernier + timedelta(days=1)
+    if dernier and du > dernier + timedelta(days=1):
+        du = dernier + timedelta(days=1)
+        print(f"--du ramené au {du:%d/%m/%Y}, lendemain du dernier jour lu : aucun jour n’est sauté.")
     # Le Moniteur du jour peut ne pas être paru : son absence passerait pour un jour sans numéro.
     au = min(args.au or jour - timedelta(days=1), jour - timedelta(days=1))
 
@@ -444,14 +399,22 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
         controler_lecture(lu, du)
     if lu.panne:
         bilan.pannes.append(lu.panne)
-    if lu.jusqu_au and lu.jusqu_au >= du:
+    ouvrables = _jours_ouvrables(du, au)
+    # Des 404 partout, ou une panne dès le premier jour : rien ne prouve que la période est lue.
+    muet = bool(ouvrables) and not lu.numeros
+    if muet:
+        bilan.pannes.append(f"Aucun numéro du Moniteur lu du {du:%d/%m/%Y} au {au:%d/%m/%Y} : "
+                            "la période reste à lire.")
+    lecture_bloquee = muet or bool(lu.panne and lu.jusqu_au < du)
+    if not lecture_bloquee and lu.jusqu_au and lu.jusqu_au >= du:
         bilan.periode = f"lu du {du:%d/%m/%Y} au {lu.jusqu_au:%d/%m/%Y}, {lu.numeros} numéro(s)"
         dernier = max(dernier or lu.jusqu_au, lu.jusqu_au)
-    elif lu.panne:
+    elif du <= au:
         bilan.periode = "aucun nouveau jour lu"
     dernier = dernier or min(du - timedelta(days=1), au)
 
-    bilan.ecarts = integrer(fiches, lu, exclus, cle_bnb)
+    identite = Identites(cle_bnb)
+    bilan.ecarts = integrer(fiches, lu, exclus, identite, bilan)
     bilan.exclus = len(exclus & set(avant))
     for bce in exclus:
         fiches.pop(bce, None)
@@ -460,7 +423,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
         if bce in avant:
             bilan.retires.append(d)
 
-    discordants = completer_comptes(fiches, avant, jour, cle_bnb, bilan)
+    discordants = completer_comptes(fiches, avant, jour, cle_bnb, identite, lu.faillites, bilan)
+    _signaler_panne(bilan, "Identification BNB", len(identite.pannes), identite.echecs >= ECHECS_DE_SUITE)
     rechercher_web(fiches, jour, env.get("ANTHROPIC_API_KEY", "").strip() or None,
                    args.max_recherches, discordants, bilan)
 
@@ -476,6 +440,7 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
     # Rédigé avant d'écrire : une erreur ici ne doit pas laisser des données sans compte rendu.
     texte = recapitulatif(bilan, fiches, jour)
 
+    args.ecriture = True
     dossiers.enregistrer(args.donnees, fiches, {"dernier_jour_lu": dernier.isoformat(),
                                                 "mis_a_jour": jour.isoformat()})
     for bce in set(avant) - set(fiches):
@@ -486,31 +451,37 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> str:
           f"{len(set(avant) - set(fiches))} supprimés.")
     for e, _ in bilan.ecarts:
         print(f"Écart {e.reference} : {e.motif}")
-    print(f"Pannes : {len(bilan.pannes)}. À vérifier : {len(bilan.a_verifier)}.")
-    return texte
+    for panne in bilan.pannes:  # sans nom de société : le journal est public
+        print(f"Panne : {panne}")
+    print(f"À vérifier : {len(bilan.a_verifier)}.")
+    return texte, not lecture_bloquee
 
 
 def main(argv: list[str] | None = None, env: dict | None = None) -> int:
     args = _arguments(argv)
     env = os.environ if env is None else env
+    args.ecriture = False
     try:
-        texte = mettre_a_jour(args, env)
+        texte, lu = mettre_a_jour(args, env)
         if args.recap:
             try:
                 args.recap.write_text(texte, encoding="utf-8", newline="\n")
             except OSError as erreur:  # les données sont écrites : la mise à jour reste acquise
                 print(f"Récapitulatif non enregistré ({type(erreur).__name__}).", file=sys.stderr)
-        envoyer_recap(texte, env, poster, args.today)
+        parti = envoyer_recap(texte, env, poster, args.today)
     except Refus as refus:
         print(f"Rien n’a été écrit. {refus}", file=sys.stderr)
         return 2
     except Exception as erreur:
         # Ni message ni trace : ils peuvent contenir des données. Seul l'endroit du code est donné.
         lieu = traceback.extract_tb(erreur.__traceback__)[-1]
+        etat = ("L’écriture des données avait commencé : elles peuvent être partielles, ne rien publier."
+                if args.ecriture else "Rien n’a été écrit.")
         print(f"Échec inattendu : {type(erreur).__name__} "
-              f"({Path(lieu.filename).name}, ligne {lieu.lineno}).", file=sys.stderr)
+              f"({Path(lieu.filename).name}, ligne {lieu.lineno}). {etat}", file=sys.stderr)
         return 1
-    return 0
+    configure = any(env.get(nom, "").strip() for nom in VARIABLES)
+    return 0 if lu and (parti or not configure) else 3
 
 
 if __name__ == "__main__":
