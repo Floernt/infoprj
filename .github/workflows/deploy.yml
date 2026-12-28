@@ -31,6 +31,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Dossiers des reprises (voir reprises.yml). Branche absente : la construction
+      # échoue et le site en ligne reste tel quel, plutôt qu'une liste vide.
+      - uses: actions/checkout@v4
+        with:
+          ref: donnees-reprises
+          path: data/reprises
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
@@ -42,6 +49,7 @@ jobs:
         run: |
           python scripts/build_actualites.py --drop-future
           python scripts/build_guides.py --drop-future
+          python scripts/build_reprises.py
           python scripts/build_sitemap.py
           python scripts/build_llms.py
 

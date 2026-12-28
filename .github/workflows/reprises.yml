@@ -1,0 +1,222 @@
+name: Entreprises à reprendre
+
+# Chaque lundi : lit le Moniteur et remplace la branche « donnees-reprises » par un
+# commit unique. La construction quotidienne (deploy.yml) publie ensuite le site.
+# Le dépôt est public : ni les journaux ni les messages ne doivent nommer de société.
+on:
+  schedule:
+    # En UTC ; ne s'exécute que sur la branche par défaut.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      du:
+        description: "Premier jour à lire (AAAA-MM-JJ), obligatoire au premier lancement"
+      max_recherches:
+        description: "Nombre maximum de recherches web"
+  # Essai seulement : tests et lecture d'un numéro, sans secret ni écriture.
+  push:
+    branches:
+      - reprises
+    paths:
+      - 'scripts/reprises/**'
+      - 'scripts/maj_reprises.py'
+      - '.github/workflows/reprises.yml'
+
+env:
+  TZ: Europe/Brussels
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Installer poppler et les dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pip install -r requirements-reprises.txt pytest
+
+      - name: Tests
+        run: python -m pytest tests/reprises
+
+      # N'affiche que des références et des numéros de page.
+      - name: Lire le Moniteur du 13/10/2026
+        run: |
+          pdftotext -v || true
+          python - <<'FIN'
+          import sys
+          import time
+          from datetime import date
+
+          from scripts.reprises import moniteur
+          from scripts.reprises.avis import lire_numero
+
+
+          def echec(motif):
+              print(f"::error::{motif}")
+              sys.exit(1)
+
+
+          url = moniteur.URL.format(jour=date(2026, 10, 13), edition=1)
+          refus = contenu = None
+          for essai in range(moniteur.ESSAIS):
+              if essai:
+                  time.sleep(moniteur.ENTRE_ESSAIS)
+              try:
+                  contenu = moniteur.telecharger(url)
+                  refus = None if contenu else "erreur 404"
+              except OSError as erreur:
+                  refus = f"{type(erreur).__name__} {getattr(erreur, 'code', '')}".strip()
+              if contenu and not contenu.startswith(b"%PDF"):
+                  refus = "réponse qui n'est pas un PDF"
+              if refus is None:
+                  break
+          if refus:
+              echec(f"ACCÈS REFUSÉ : le Moniteur ne sert pas le numéro à ce serveur ({refus}).")
+
+          try:
+              texte = moniteur._lire_pdf(contenu)
+              avis, ecarts, _ = lire_numero(texte, "2026-10-13", 1)
+          except Exception as erreur:
+              echec(f"LECTURE DIFFÉRENTE : numéro reçu mais illisible ({type(erreur).__name__}).")
+
+          # Page où l'avis commence (celle des liens publiés) et page de sa référence.
+          def page(reference):
+              return next(n for n, p in enumerate(texte.split("\f"), 1) if reference in p)
+
+
+          lus = [(a.reference, a.pdf_page, page(a.reference)) for a in avis]
+          for reference, debut, fin in lus:
+              print(f"Avis {reference}, pages {debut} à {fin}")
+          for e in ecarts:
+              print(f"Écart {e.reference} : {e.motif}")
+          attendu = [("2026/142562", 228, 228), ("2026/142563", 228, 229), ("2026/142564", 229, 229)]
+          if ecarts or lus != attendu:
+              echec("LECTURE DIFFÉRENTE : numéro reçu, mais poppler ne donne pas le résultat attendu.")
+          print("Moniteur accessible et lu comme attendu.")
+          FIN
+
+  maj:
+    needs: essai
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    concurrency:
+      group: reprises
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Installer poppler et les dépendances
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pip install -r requirements-reprises.txt
+
+      - name: Lire la branche des données
+        id: donnees
+        env:
+          DU: ${{ inputs.du }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          depot="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          code=0
+          git ls-remote --exit-code --heads "$depot" refs/heads/donnees-reprises > /dev/null || code=$?
+          # 2 : la branche n'existe pas. Tout autre échec ne dit rien d'elle.
+          case $code in
+            0)
+              git clone -q --depth 1 --single-branch --branch donnees-reprises "$depot" data/reprises
+              lu=$(git -C data/reprises rev-parse HEAD)
+              ;;
+            2)
+              if [ -z "$DU" ]; then
+                echo "::error::La branche donnees-reprises n'existe pas : lancer le workflow à la main avec « du »."
+                exit 1
+              fi
+              mkdir -p data/reprises
+              lu=
+              ;;
+            *)
+              echo "::error::Dépôt inaccessible (git ls-remote, code $code) : rien n'est fait."
+              exit 1
+              ;;
+          esac
+          echo "lu=$lu" >> "$GITHUB_OUTPUT"
+
+      # Codes de sortie : 0 et 3 données écrites (3 : intervention nécessaire) ;
+      # tout autre code, rien n'est publié. Le récapitulatif part par courriel.
+      - name: Mettre à jour les dossiers
+        id: maj
+        env:
+          DU: ${{ inputs.du }}
+          MAX_RECHERCHES: ${{ inputs.max_recherches }}
+          BNB_CLE: ${{ secrets.BNB_CLE }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LETTERMINT_TOKEN: ${{ secrets.LETTERMINT_TOKEN }}
+          RECAP_DE: ${{ secrets.RECAP_DE }}
+          RECAP_A: ${{ secrets.RECAP_A }}
+          REPRISES_EXCLUSIONS: ${{ secrets.REPRISES_EXCLUSIONS }}
+        run: |
+          options=()
+          if [ -n "$DU" ]; then options+=("--du=$DU"); fi
+          if [ -n "$MAX_RECHERCHES" ]; then options+=("--max-recherches=$MAX_RECHERCHES"); fi
+          code=0
+          python scripts/maj_reprises.py "${options[@]}" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then
+            echo "::error::Mise à jour interrompue (code $code) : rien n'est publié."
+            exit 1
+          fi
+
+      # Dépôt neuf : un seul commit sans historique, les seuls JSON, et rien de ce que
+      # les étapes précédentes auraient pu glisser dans la configuration de git.
+      # Le push n'aboutit que si la branche est restée telle qu'elle a été lue.
+      - name: Publier les données
+        env:
+          LU: ${{ steps.donnees.outputs.lu }}
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [ ! -f data/reprises/etat.json ]; then
+            echo "::error::etat.json absent : rien n'est publié."
+            exit 1
+          fi
+          neuf=$(mktemp -d)
+          cp data/reprises/*.json "$neuf"/
+          cd "$neuf"
+          git init -q
+          git add -f -- *.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Données des reprises : mise à jour hebdomadaire'
+          aide='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          if ! git -c credential.helper= -c credential.helper="$aide" push -q \
+              --force-with-lease="refs/heads/donnees-reprises:$LU" \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" HEAD:refs/heads/donnees-reprises; then
+            echo "::error::Push refusé : la branche donnees-reprises a changé depuis sa lecture, ou l'écriture est interdite. Rien n'est publié ; relancer le workflow."
+            exit 1
+          fi
+
+      - name: Signaler qu'une intervention est nécessaire
+        if: steps.maj.outputs.code == '3'
+        run: |
+          echo "::error::Données publiées, mais une intervention est nécessaire : voir le récapitulatif."
+          exit 1
