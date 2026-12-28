@@ -1,0 +1,80 @@
+[
+  {
+    "ReferenceNumber": "2024-00000001",
+    "DepositDate": "2024-07-01",
+    "ExerciseDates": {
+      "startDate": "2023-01-01",
+      "endDate": "2023-12-31"
+    },
+    "ModelType": "m02-f",
+    "DepositType": "Initial",
+    "Language": "NL",
+    "Currency": "EUR",
+    "EnterpriseNumber": "0999999922",
+    "EnterpriseName": "ATELIER FICTIF",
+    "Address": {
+      "Box": null,
+      "City": "Wommelgem",
+      "CountryCode": "BE",
+      "Number": "99",
+      "PostalCode": "2160",
+      "Street": "Fictiefstraat"
+    },
+    "LegalForm": "014",
+    "LegalSituation": "000",
+    "ActivityCode": "47110",
+    "AccountingDataURL": "https://ws.cbso.nbb.be/authentic/deposit/2024-00000001/accountingData"
+  },
+  {
+    "ReferenceNumber": "2026-00000003",
+    "DepositDate": "2026-07-01",
+    "ExerciseDates": {
+      "startDate": "2025-01-01",
+      "endDate": "2025-12-31"
+    },
+    "ModelType": "m02-f",
+    "DepositType": "Initial",
+    "Language": "NL",
+    "Currency": "EUR",
+    "EnterpriseNumber": "0999999922",
+    "EnterpriseName": "ATELIER FICTIF",
+    "Address": {
+      "Box": null,
+      "City": "Wommelgem",
+      "CountryCode": "BE",
+      "Number": "99",
+      "PostalCode": "2160",
+      "Street": "Fictiefstraat"
+    },
+    "LegalForm": "014",
+    "LegalSituation": "000",
+    "ActivityCode": "47110",
+    "AccountingDataURL": "https://ws.cbso.nbb.be/authentic/deposit/2026-00000003/accountingData"
+  },
+  {
+    "ReferenceNumber": "2025-00000002",
+    "DepositDate": "2025-07-01",
+    "ExerciseDates": {
+      "startDate": "2024-01-01",
+      "endDate": "2024-12-31"
+    },
+    "ModelType": "m02-f",
+    "DepositType": "Initial",
+    "Language": "NL",
+    "Currency": "EUR",
+    "EnterpriseNumber": "0999999922",
+    "EnterpriseName": "ATELIER FICTIF",
+    "Address": {
+      "Box": null,
+      "City": "Wommelgem",
+      "CountryCode": "BE",
+      "Number": "99",
+      "PostalCode": "2160",
+      "Street": "Fictiefstraat"
+    },
+    "LegalForm": "014",
+    "LegalSituation": "000",
+    "ActivityCode": "47110",
+    "AccountingDataURL": "https://ws.cbso.nbb.be/authentic/deposit/2025-00000002/accountingData"
+  }
+]
