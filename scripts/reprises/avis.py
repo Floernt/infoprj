@@ -46,8 +46,9 @@ class Ecart:
     avis: Avis | None = None  # forme_inconnue seulement : avis complet, sans nom ni forme
 
 
+# Formes d'avant 2019 comprises : des sociétés les portent toujours.
 FORMES = (
-    r"COMM[. ]V|SCOMM|SComm|COMMV|CommV|SCS|AISBL|CVBA|SCRL|BVBA|SPRL|IVZW|ASBL|SARL|SRL|SNC|SCA|VOF|VZW|BV|SA|NV|SC|CV"
+    r"COMM[. ]VA|COMMVA|CommVA|SCRIS|SCRI|CVOA|CVOH|SPRLU|EBVBA|GCV(?![\s(]+COMM)|SCOOP|COMM[. ]V|SCOMM|SComm|COMMV|CommV|SCS|AISBL|CVBA|SCRL|BVBA|SPRL|IVZW|ASBL|SARL|SRL|SNC|SCA|VOF|VZW|BV|SA|NV|SC|CV"
 )
 
 # Ordre significatif : le premier qui convient l'emporte.
@@ -127,7 +128,7 @@ FAILLITE = re.compile(
     r"(?:Ouverture de la faillite(?:, après fin anticipée de la procédure en réorganisation judiciaire,)? de"
     r"|Opening\s*van\s*het\s*faillissement(?:(?: op aangifte|,? na )[^:]{0,100}?)?\s*van)\s*:\s*"
 )
-# La forme peut aussi précéder le nom (« SRL LES GAUCHERS RUE… ») : le nom n'est alors pas séparable de la rue.
+# La forme peut aussi précéder le nom (« SRL LES GAUCHERS RUE… »).
 FORME_EN_TETE = re.compile(rf"^({FORMES})\.?(?=\s)")
 # Annonces en prose, closes par « (2584) » : la forme précède le nom.
 FIN_ANNONCE = re.compile(r"\s*(\(\d{3,6}\))\s*")
@@ -178,6 +179,21 @@ MARQUES_NL = re.compile(
 # Un nom qui contient un mot de rue a avalé une partie de l'adresse (« PLACE » reste un nom possible).
 MOT_DE_RUE = re.compile(
     r"\b(?:rue|avenue|chauss[ée]e|boulevard|chemin)\b|(?:straat|laan|weg|plein|steenweg|dreef)\b",
+    re.IGNORECASE,
+)
+# Une adresse qui commence par sa propre rue.
+ADRESSE_AVEC_RUE = re.compile(
+    r"^[\s,.\-)]*(?:BCE\s*[\d. ]*\d)?[\s,.\-]*(?:(?:rue|avenue|chauss[ée]e|boulevard|chemin)\b"
+    r"|\S*(?:straat|laan|weg|plein|steenweg|dreef)\b)",
+    re.IGNORECASE,
+)
+# Quand la forme précède le nom, seul un de ces mots dit sûrement où commence l'adresse : une rue
+# néerlandaise, elle, peut s'écrire en plusieurs mots (« ANTOON VAN DER PLUYMSTRAAT »).
+COUPURE_DE_RUE = re.compile(r"(?<![\w’'\-])(?:rue|avenue|chauss[ée]e|boulevard)(?![\w’'\-])", re.IGNORECASE)
+# Mots qui, avant « rue » ou « avenue », font partie de la rue ou annoncent une autre adresse.
+AVANT_LA_RUE = re.compile(
+    r"\b(?:petite?|grande?|vieille|vieux|nouvelle|haute|basse|longue|courte|ancienne)$"
+    r"|\b(?:place|chemin|quai|dr[èe]ve|square|route|clos|all[ée]e|impasse|parc|galerie|zoning|cit[ée]|parvis)\b",
     re.IGNORECASE,
 )
 # Une forme juridique isolée, où qu'elle soit.
@@ -235,7 +251,7 @@ def normaliser(nom: str) -> str:
     sans_accents = "".join(
         c for c in unicodedata.normalize("NFD", nom.upper()) if not unicodedata.combining(c)
     )
-    mots = re.sub(r"[\W_]+", " ", sans_accents.replace(".", "")).replace("COMM V ", "COMMV ").split()
+    mots = re.sub(r"[\W_]+", " ", sans_accents.replace(".", "")).replace("COMM VA ", "COMMVA ").replace("COMM V ", "COMMV ").split()
     formes = set(FORMES.upper().split("|"))
     return " ".join(m for m in mots if m not in formes)
 
@@ -283,18 +299,41 @@ def _lignes(texte: str) -> tuple[list[tuple[str, int]], dict[int, int]]:
 
 
 def _identite(entete: str) -> tuple[str | None, str | None, str]:
-    """Sépare « NOM FORME ADRESSE » ; au moindre doute sur le nom, rend (None, None, entete)."""
+    """Sépare « NOM FORME ADRESSE » ou « FORME NOM ADRESSE » ; au moindre doute, (None, None, entete)."""
+    doute = None, None, entete
+    if en_tete := FORME_EN_TETE.match(entete):
+        return _forme_avant_le_nom(entete, en_tete)
     m = FORME.match(entete)
     if not m:
-        return None, None, entete
+        return doute
     nom, forme, reste = m[1].strip(" ,(-"), m[2] or m[3], entete[m.end():]
-    if not nom or FORME_EN_TETE.match(nom) or MOT_DE_RUE.search(nom):
-        return None, None, entete
+    # Un mot de rue peut appartenir au nom (« 4TH AVENUE ») si l'adresse a le sien.
+    if not nom or (MOT_DE_RUE.search(nom) and not ADRESSE_AVEC_RUE.match(reste)):
+        return doute
     # Une seconde forme, différente, avant le code postal : on ne sait pas où finit le nom.
     adresse = CODE_POSTAL.match(reste)
     autres = FORME_ISOLEE.findall(nom) + FORME_ISOLEE.findall(adresse[1] if adresse else reste)
-    if any(normaliser_forme(autre) != normaliser_forme(forme) for autre in autres):
-        return None, None, entete
+    # « GCV COMMV » dit deux fois la même forme.
+    memes = {normaliser_forme(forme)}
+    if normaliser_forme(forme).startswith("COMM"):
+        memes.add(normaliser_forme("GCV"))
+    if any(normaliser_forme(autre) not in memes for autre in autres):
+        return doute
+    return nom, forme, reste
+
+
+def _forme_avant_le_nom(entete: str, en_tete: re.Match) -> tuple[str | None, str | None, str]:
+    """« SPRL CEMRE AVENUE … » : le nom n'est gardé que si un seul mot de rue le sépare de l'adresse."""
+    doute = None, None, entete
+    forme, suite = en_tete[1], entete[en_tete.end():].lstrip(" .")
+    adresse = CODE_POSTAL.match(suite)
+    coupures = list(COUPURE_DE_RUE.finditer(adresse[1])) if adresse else []
+    if len(coupures) != 1:
+        return doute
+    nom, reste = suite[: coupures[0].start()].strip(" ,(-"), suite[coupures[0].start():]
+    if (not nom or "," in nom or AVANT_LA_RUE.search(nom) or MOT_DE_RUE.search(nom)
+            or FORME_ISOLEE.search(nom) or not re.search(r"\d", adresse[1][coupures[0].start():])):
+        return doute
     return nom, forme, reste
 
 
@@ -610,7 +649,7 @@ def _lire_faillite(
 ) -> Avis | None:
     """Une faillite ; None pour une personne physique ou au moindre doute.
 
-    Sans « NOM FORME », le nom et la rue restent vides ; sans aucune forme, rien
+    Sans nom séparable de la rue, l'un et l'autre restent vides ; sans aucune forme, rien
     ne prouve qu'il s'agit d'une société : seuls le numéro et le jugement restent.
     """
     texte, debuts = _assembler([ligne for ligne, _ in lignes])
@@ -625,9 +664,11 @@ def _lire_faillite(
     dans_le_nom = re.search(r"\bBCE\s*([\d. ]*\d)", entete)
     if not bce or NAISSANCE.search(suite) or (dans_le_nom and _bce(dans_le_nom[1]) != bce):
         return None
-    nom, forme, reste = _identite(entete)
-    if not nom and (en_tete := FORME_EN_TETE.match(entete)):
-        forme = en_tete[1]
+    # Forme en tête : pour les faillites, on ne coupe pas le nom de la rue, seule la forme est retenue.
+    if en_tete := FORME_EN_TETE.match(entete):
+        nom, forme, reste = None, en_tete[1], entete
+    else:
+        nom, forme, reste = _identite(entete)
     avis = _remplir(
         "fin_faillite", texte, debuts, lignes, imprimees, intitules[0], reference, publie, edition,
         nom, forme, reste, bce, praticiens=[],

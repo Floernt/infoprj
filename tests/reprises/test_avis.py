@@ -541,3 +541,43 @@ def test_annonce_inconnue_apres_un_long_texte_signalee():
     loi = ARTICLE * 400 + "Le tribunal a homologué le transfert sous autorité judiciaire.\n"
     avis_, ecarts, _ = lire(loi + "(305)\n")
     assert avis_ == [] and [e.motif for e in ecarts] == ["intitule_inconnu"]
+
+
+def avec_en_tete(entete):
+    return lire(BLOC_ROOT_KOUTER.replace("ROOT KOUTER (SA) AVENUE GEORGES LEMAITRE 26,\n6041 GOSSELIES.", entete))
+
+
+@pytest.mark.parametrize("entete,nom,forme,rue", [
+    # Le mot de rue appartient au nom : l'adresse qui suit la forme a le sien.
+    ("4TH AVENUE SCRL RUE DE L’EPARGNE 16, 7000 MONS.", "4TH AVENUE", "SCRL", "RUE DE L’EPARGNE 16"),
+    # Forme avant le nom : le mot de rue dit où commence l'adresse.
+    ("SPRL HENOC MEDICAL AVENUE LOUISE 207, 1050 IXELLES.", "HENOC MEDICAL", "SPRL", "AVENUE LOUISE 207"),
+    ("SPRL CEMRE AVENUE CHAMPS DE REPOS 60, 1140 EVERE.", "CEMRE", "SPRL", "AVENUE CHAMPS DE REPOS 60"),
+    ("SCRI EXEMPLE CHAUSSEE DE MONS 4, 1070 ANDERLECHT.", "EXEMPLE", "SCRI", "CHAUSSEE DE MONS 4"),
+    ("EXEMPLE CVOA KERKSTRAAT 4, 9000 GENT.", "EXEMPLE", "CVOA", "KERKSTRAAT 4"),
+    ("EXEMPLE COMM.VA KERKSTRAAT 4, 9000 GENT.", "EXEMPLE", "COMM.VA", "KERKSTRAAT 4"),
+])
+def test_formes_anciennes_et_forme_avant_le_nom(entete, nom, forme, rue):
+    avis_, ecarts, _ = avec_en_tete(entete)
+    assert ecarts == []
+    assert (avis_[0].nom, avis_[0].forme, avis_[0].rue) == (nom, forme, rue)
+
+
+@pytest.mark.parametrize("entete", [
+    "SPRL 4TH AVENUE RUE DE L’EPARGNE 16, 7000 MONS.",  # deux mots de rue
+    "SRL NOMELI PETITE RUE L’OLIVIER 17, 1030 SCHAERBEEK.",  # « PETITE RUE » est la rue
+    "SRL EXEMPLE PLACE VERTE 1, 1000 BRUXELLES.",  # rien ne dit où finit le nom
+    "BV JANSSENS ANTOON VAN DER PLUYMSTRAAT 1, 2160 WOMMELGEM.",  # rue néerlandaise en plusieurs mots
+    "SRL EXEMPLE CLOS DU PARC RUE HAUTE 1, 1000 BRUXELLES.",
+    "SPRL RUE HAUTE 1, 1000 BRUXELLES.",  # pas de nom
+    "LES ARMES DE LEON 1921 RUE DES BOUCHERS 13, 1000 BRUXELLES.",  # aucune forme
+])
+def test_coupure_incertaine_reste_un_ecart(entete):
+    avis_, ecarts, _ = avec_en_tete(entete)
+    assert avis_ == [] and [e.motif for e in ecarts] == ["forme_inconnue"]
+
+
+def test_meme_forme_dite_deux_fois():
+    avis_, ecarts, _ = avec_en_tete("EXEMPLE-HOLDING GCV COMMV ASSESTEENWEG 41, 1730 ASSE.")
+    assert ecarts == []
+    assert (avis_[0].nom, avis_[0].forme, avis_[0].rue) == ("EXEMPLE-HOLDING GCV", "COMMV", "ASSESTEENWEG 41")
