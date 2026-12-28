@@ -14,3 +14,7 @@ depot/*
 
 # Dossiers des reprises : produits par la chaîne hebdomadaire, hors du dépôt
 data/reprises/
+
+# Fiches des entreprises à reprendre, produites à la construction du site
+docs/reprises/*
+!docs/reprises/README.md

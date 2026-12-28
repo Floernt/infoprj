@@ -39,6 +39,20 @@ Les liens vers ces textes figurent sur la page [Ressources et organismes utiles]
 
 ---
 
+## Entreprises à reprendre { #entreprises-a-reprendre }
+
+La rubrique [Entreprises à reprendre](reprises/README.md) recense les transferts sous autorité de justice publiés au Moniteur belge. Elle est gratuite et mise à jour chaque semaine.
+
+**Les sources.** Les dates, le tribunal et le praticien viennent des avis du **Moniteur belge** ; chaque fiche renvoie à chacun de ses avis. Les comptes annuels et le code d'activité viennent de la **Centrale des bilans** de la Banque nationale de Belgique. Seuls les textes et les comptes publiés par ces institutions font foi.
+
+**Ce qui est automatisé.** La lecture des avis, la reprise des comptes, les calculs et la publication sont automatiques : je ne relis pas chaque fiche avant sa mise en ligne. Une **intelligence artificielle** cherche sur le web ce que fait l'entreprise. Ce qu'elle trouve est présenté à part, avec le lien de sa source, et n'est pas confirmé par l'entreprise. Une fiche ne contient ni note, ni avis sur l'intérêt d'une reprise.
+
+**Les sociétés concernées.** Seules les personnes morales sont reprises. Une fiche reste en ligne jusqu'à **douze mois** après la fin de la procédure, l'autorisation de vente ou, à défaut, l'échéance du sursis. Une fois le dossier clos, elle n'est plus proposée aux moteurs de recherche.
+
+**Rectification ou retrait.** Vous représentez une entreprise citée, ou vous y êtes nommé ? Demandez une correction ou un retrait par la [page Contact](contact.md), en indiquant le nom et le numéro de l'entreprise.
+
+---
+
 ## Auteur
 
 <img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="Florian Ernotte, avocat" width="160" style="float: right; margin: 0 0 1rem 1.5rem; border-radius: 4px;" />

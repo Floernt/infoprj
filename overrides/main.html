@@ -18,10 +18,15 @@
 {% extends "base.html" %}
 
 {% set _is_note = page and page.meta and page.meta.type and page.meta.resume %}
-{#- Page de fond (audit SEO du 30/11/2026) : ni accueil, ni note, ni À propos / Contact.
+{#- Entreprises à reprendre (scripts/build_reprises.py) : la liste, et une fiche par société (`fiche: true`).
+    Ces pages sont produites automatiquement : ni auteur, ni JSON-LD `Article`. Leur contenu est coupé aux repères
+    `reprises:fin-bandeau` (chapeau, dans le bandeau) et `reprises:formulaire` (place du formulaire). -#}
+{% set _is_fiche = page and page.meta and page.meta.fiche %}
+{% set _is_reprise = _is_fiche or (page and page.url == 'reprises/') %}
+{#- Page de fond (audit SEO du 30/11/2026) : ni accueil, ni note, ni reprise, ni À propos / Contact.
     Elle porte l'auteur en clair dans le bandeau et un JSON-LD `Article`, comme les notes :
     sujet YMYL, l'auteur doit être visible et lisible par les moteurs. -#}
-{% set _is_fond = page and page.meta and page.meta.updated and not _is_note and not page.is_homepage
+{% set _is_fond = page and page.meta and page.meta.updated and not _is_note and not _is_reprise and not page.is_homepage
    and page.url not in ['a-propos/', 'contact/'] %}
 {% set _types = {
   'jurisprudence': 'Jurisprudence',
@@ -59,6 +64,7 @@
 {% set _content = (page.content | trim) if page and page.content else "" %}
 {% set _has_h1 = _content[:3] == "<h1" %}
 {% set _h1_parts = _content | split("</h1>") %}
+{% set _reprise = (_h1_parts | last | split("<!-- reprises:fin-bandeau -->") | list) if _is_reprise else [] %}
 
 {% block fonts %}
   <link rel="preload" href="{{ 'assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
@@ -73,6 +79,7 @@
 {% endblock %}
 
 {% block extrahead %}
+  {% if page and page.meta and page.meta.robots %}<meta name="robots" content="{{ page.meta.robots }}">{% endif %}
   {#- Icônes complémentaires au favicon SVG (zensical.toml) et aperçu de partage -#}
   <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
@@ -102,9 +109,12 @@
           {"@type": "ListItem", "position": 2, "name": {{ _section.title | tojson }}, "item": {{ (config.site_url ~ _section_url) | tojson }}}
           {%- elif _is_note %},
           {"@type": "ListItem", "position": 2, "name": "Actualités", "item": {{ (config.site_url ~ 'actualites/') | tojson }}}
+          {%- elif _is_fiche %},
+          {"@type": "ListItem", "position": 2, "name": "Comprendre la PRJ", "item": {{ (config.site_url ~ 'comprendre/') | tojson }}},
+          {"@type": "ListItem", "position": 3, "name": "Entreprises à reprendre", "item": {{ (config.site_url ~ 'reprises/') | tojson }}}
           {%- endif %}
           {%- if not (_section and _section_url == page.url) %},
-          {"@type": "ListItem", "position": {{ 3 if (_section or _is_note) else 2 }}, "name": {{ (page.meta.title if (page.meta and page.meta.title) else page.title) | tojson }}, "item": {{ page.canonical_url | tojson }}}
+          {"@type": "ListItem", "position": {{ 4 if _is_fiche else (3 if (_section or _is_note) else 2) }}, "name": {{ (page.meta.title if (page.meta and page.meta.title) else page.title) | tojson }}, "item": {{ page.canonical_url | tojson }}}
           {%- endif %}
         ]
       }
@@ -145,23 +155,6 @@
       }
     </script>
   {% endif %}
-  {% if _is_fond %}
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": {{ (page.meta.title if page.meta.title else (page.title | striptags))|tojson }},
-        {% if page.meta.description %}"description": {{ page.meta.description|tojson }},{% endif %}
-        {% if page.meta.published %}"datePublished": {{ (page.meta.published|string)|tojson }},{% endif %}
-        "dateModified": {{ (page.meta.updated|string)|tojson }},
-        "inLanguage": "fr-BE",
-        "mainEntityOfPage": {{ page.canonical_url|tojson }},
-        "author": {"@type": "Person", "name": "Florian Ernotte", "jobTitle": "Avocat", "url": {{ (config.site_url ~ 'a-propos/') | tojson }}, "sameAs": ["https://florianernotte.be"]},
-        "image": {{ (config.site_url ~ 'assets/og-image.png') | tojson }},
-        "publisher": {"@type": "Organization", "name": "Info-PRJ", "url": "https://infoprj.be", "logo": {"@type": "ImageObject", "url": {{ (config.site_url ~ 'assets/icon-512.png') | tojson }}}}
-      }
-    </script>
-  {% endif %}
 {% endblock %}
 
 {% block tabs %}{% endblock %}
@@ -178,7 +171,7 @@
   {% elif _slug == 'guides' %}{% set _img = 'statue-chrome-alpha' %}{% set _flip = false %}{% set _kind = 'bust' %}
   {% else %}{% set _img = 'statue-justice-vert' %}{% set _flip = true %}{% set _kind = 'full' %}
   {% endif %}
-  {% set _photo = 'actualites' if (_is_note or _slug == 'actualites') else (_slug if _slug in ['dirigeants', 'creanciers', 'chiffre', 'comprendre', 'guides', 'faq', 'contact'] else 'accueil') %}
+  {% set _photo = 'actualites' if (_is_note or _slug == 'actualites') else (_slug if _slug in ['dirigeants', 'creanciers', 'chiffre', 'comprendre', 'guides', 'faq', 'contact'] else ('comprendre' if _is_reprise else 'accueil')) %}
   {% if _slug == 'dirigeants' %}{% set _ghost = 'Diriger' %}{% elif _slug == 'creanciers' %}{% set _ghost = 'Créance' %}{% elif _slug == 'chiffre' %}{% set _ghost = 'Chiffres' %}{% elif _slug == 'comprendre' %}{% set _ghost = 'Comprendre' %}{% elif _slug == 'guides' %}{% set _ghost = 'Guides' %}{% elif _slug == 'actualites' %}{% set _ghost = 'Actualité' %}{% elif _slug == 'faq' %}{% set _ghost = 'Questions' %}{% elif _slug == 'contact' %}{% set _ghost = 'Contact' %}{% else %}{% set _ghost = '' %}{% endif %}
   <section class="ifa-pagehead ifa-ph ifa-ph--{{ _slug if _slug else 'page' }}{% if _hero %} ifa-ph--hub{% endif %}{% if _flip %} ifa-ph--flip{% endif %} ifa-ph--{{ _kind }}">
     <div class="md-grid ifa-pagehead__inner">
@@ -190,6 +183,11 @@
         {% elif _is_note %}
           <span aria-hidden="true">/</span>
           <a href="{{ 'actualites/' | url }}">Actualités</a>
+        {% elif _is_fiche %}
+          <span aria-hidden="true">/</span>
+          <a href="{{ 'comprendre/' | url }}">Comprendre la PRJ</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ 'reprises/' | url }}">Entreprises à reprendre</a>
         {% endif %}
       </nav>
       {% if _hero %}
@@ -221,6 +219,7 @@
           <h1>{{ page.meta.title if (page.meta and page.meta.title) else page.title }}</h1>
         {% endif %}
       {% endif %}
+      {% if _reprise | length > 1 %}{{ _reprise | first }}{% endif %}
       {#- Profil de lecteur concerné (front matter `public`) -#}
       {% if page.meta and page.meta.public and not _hero %}
         <div class="ifa-public">
@@ -230,7 +229,7 @@
           {% endfor %}
         </div>
       {% endif %}
-      {% if page.meta and page.meta.updated and not _is_note and not _hero %}
+      {% if page.meta and page.meta.updated and not _is_note and not _is_reprise and not _hero %}
         {% set _min = ((((page.content | striptags | split(' ')) | list | length) // 210) + 1) %}
         <div class="ifa-pagehead__meta">Mise à jour le {{ format_fr(page.meta.updated) }}{% if _is_fond %} · Par <a href="{{ 'a-propos/' | url }}">Florian Ernotte</a>, avocat{% endif %}{% if _is_fond and _min > 1 %} · {{ _min }} min de lecture{% endif %}</div>
       {% endif %}
@@ -263,7 +262,12 @@
     </div>
   {% endif %}
   {% include "partials/tete-article.html" %}
-  {% if _has_h1 %}
+  {% if _is_fiche %}
+    {% set _fiche = _reprise | last | split("<!-- reprises:formulaire -->") | list %}
+    {{ _fiche | first }}{% include "partials/contact.html" %}{{ _fiche | last }}
+  {% elif _is_reprise %}
+    {{ _reprise | last }}
+  {% elif _has_h1 %}
     {%- for part in _h1_parts -%}
       {%- if not loop.first -%}
         {%- if loop.index > 2 %}</h1>{% endif -%}
@@ -275,6 +279,6 @@
   {% endif %}
   {% include "partials/fin-article.html" %}
   {% include "partials/feedback.html" %}
-  {% if page.url != "contact/" %}{% include "partials/contact.html" %}{% endif %}
+  {% if page.url != "contact/" and not _is_fiche %}{% include "partials/contact.html" %}{% endif %}
   {% include "partials/comments.html" %}
 {% endblock %}
