@@ -839,3 +839,21 @@ def test_conversion_avec_echeance():
 def test_intertitre_prefixe_ou_sur_deux_lignes(intertitre):
     avant = intertitre + "\na homologué le transfert sous autorité judiciaire.\n" + ARTICLE * 100
     refusee(lire(avant + COURS + RVC + "\n(9999)\n"))
+
+
+@pytest.mark.parametrize("ajout", [
+    ", par Paul DUPONT, dont le siège", ", en la personne de Paul DUPONT, dont le siège",
+    ", gérant Paul DUPONT, dont le siège", ", gérante Anne DUPONT, dont le siège", ", en liquidation, dont le siège"])
+def test_mots_avales_dans_le_nom(ajout):
+    refusee(prose(remplacer(RVC, ", dont le siège", ajout)))
+
+
+def test_mots_avales_seulement_entiers():
+    avis_, ecarts, _ = prose(remplacer(RVC, "RVC CONSEILS", "PARC GERANTIA"))
+    assert ecarts == [] and avis_[0].nom.startswith("PARC GERANTIA")
+
+
+@pytest.mark.parametrize("qualite", ["dirigeant de la société", "dirigeante", "magistrat délégué"])
+def test_dirigeant_ou_magistrat_jamais_praticien(qualite):
+    [a], _, _ = prose(remplacer(RVC, "Me Pierre THIRY, avocat,", f"M. Jean EXEMPLE, {qualite},"))
+    assert a.praticiens == []

@@ -254,14 +254,15 @@ DESIGNATION = re.compile(
 FIN_DE_DESIGNATION = re.compile(rf"{_FIN_DE_PHRASE}| - |l[’']objet|Juge |Pour extrait|\(Signé\)")
 TITRE = r"(?:Me|Maître|Madame|Monsieur|M\.) "
 # Une phrase qui nomme aussi un juge, un greffier ou un dirigeant ne livre que son premier praticien.
-AUTRE_QUALITE = re.compile(r"\b(?:juge|greffi|gérant|administrat)|\ben qualité d", re.IGNORECASE)
+AUTRE_QUALITE = re.compile(r"\b(?:juge|magistrat|greffi|gérant|dirigeant|administrat)|\ben qualité d", re.IGNORECASE)
 PHRASE_DE_DESIGNATION = re.compile(
     rf"{_FIN_DE_PHRASE}| - |l[’']objet|Juge (?:délégué|commissaire)\s*:|Pour extrait|\(Signé\)"
 )
 # Un nom ou une rue qui contient un de ces mots a avalé autre chose. « J. MARICHAL » reste un nom.
 TEXTE_AVALE = re.compile(
     r"\b(?:Me|Maître|Mme|Monsieur|Madame|Mr|Mter)\b|(?<![\w.])M\.\s*[A-ZÉ][a-zé]"
-    r"|(?i:représent|vertegenwoordig|\bde heer\b|\bmevrouw\b|\bayant pour\b|\banciennement\b|\bdont\b|\bsiège\b)"
+    r"|(?i:représent|vertegenwoordig|\bde heer\b|\bmevrouw\b|\bayant pour\b|\banciennement\b|\bdont\b|\bsiège\b"
+    r"|\bpar\b|\ben la personne\b|\bgérante?\b|\ben liquidation\b)"
 )
 # Intertitre complet, sur une ligne ou deux.
 INTERTITRE = re.compile(
