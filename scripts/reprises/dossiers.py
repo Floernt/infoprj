@@ -17,7 +17,7 @@ from scripts.reprises.avis import Avis, normaliser
 CREATIONS = ("ouverture", "conversion")
 # Un rejet de prorogation ne fixe une échéance que s'il en porte une.
 FIXENT_ECHEANCE = (*CREATIONS, "prorogation", "rejet_prorogation")
-FINS = ("fin_faillite", "fin_dissolution")
+FINS = ("fin_faillite", "fin_dissolution", "fin_cloture")
 CHAMPS_AVIS = (
     "type", "publie", "edition", "pdf_page", "page", "reference", "jugement", "echeance", "procedure",
 )

@@ -437,3 +437,107 @@ def test_echeance_impossible():
     avis_, ecarts, _ = lire(BLOC_ROOT_KOUTER.replace("25/12/2026", "25/19/2026"))
     assert [(a.jugement, a.echeance) for a in avis_] == [("2026-09-25", None)]
     assert [(e.motif, e.bce) for e in ecarts] == [("date_incoherente", "0870.878.173")]
+
+
+# Rédactions rencontrées sur une année entière de Moniteur (cas d'essai à part : hors des 44 avis).
+
+
+def annee(jour):
+    texte = (CAS / "annee" / f"{jour}_1.txt").read_text(encoding="utf-8")
+    avis_, ecarts, _ = lire_numero(texte, jour, 1)
+    return {a.reference: a for a in avis_}, [(e.reference, e.motif, e.bce) for e in ecarts]
+
+
+def test_annonce_conversion_brabant_wallon():
+    avis_, ecarts = annee("2025-12-31")
+    assert ecarts == []
+    a, b = avis_["(3142)"], avis_["(3143)"]
+    assert (a.type, a.nom, a.forme, a.bce) == ("conversion", "IOTA PRODUCTION", "SA", "0471.482.554")
+    assert (a.jugement, a.echeance, a.procedure) == ("2025-12-18", None, None)
+    assert (a.rue, a.cp, a.commune) == ("clos des Pommiers 7", "1310", "La Hulpe")
+    assert a.tribunal == "Tribunal de l’entreprise du Brabant wallon"
+    assert a.praticiens == [{"nom": "Marc-Alain SPEIDEL", "ville": "Lasne"}]
+    assert (b.nom, b.bce, b.cp, b.commune) == ("TAIO FACILITIES", "0840.819.259", "1310", "La Hulpe")
+
+
+def test_numero_a_neuf_chiffres_la_cle_reste_exigee():
+    texte = (CAS / "annee" / "2025-12-31_1.txt").read_text(encoding="utf-8")
+    avis_, ecarts, _ = lire_numero(texte.replace("471.482.554", "471.482.555"), "2025-12-31", 1)
+    assert [a.reference for a in avis_] == ["(3143)"]
+    assert [(e.motif, e.bce) for e in ecarts] == [("numero_invalide", None)]
+
+
+def test_annonce_prolongation_namur():
+    avis_, ecarts = annee("2026-02-24")
+    a = avis_["(397)"]
+    assert ecarts == []
+    assert (a.type, a.nom, a.forme, a.bce) == ("prorogation", "BUROGEST OFFICE PARK", "SA", "0887.609.485")
+    assert (a.jugement, a.echeance, a.procedure) == ("2026-02-17", "2026-03-01", "Q/25/00045")
+    assert (a.rue, a.cp, a.commune) == ("avenue des Dessous de Live 2", "5101", "LOYERS")
+    assert a.praticiens == [{"nom": "Jean-Sébastien Lenaerts", "ville": "Bruxelles"}]
+
+
+def test_annonce_fin_de_prj_et_ouverture_du_transfert():
+    avis_, ecarts = annee("2026-05-12")
+    a = avis_["(1249)"]
+    assert ecarts == []
+    assert (a.type, a.bce, a.jugement, a.echeance) == ("ouverture", "0554.830.003", "2026-04-30", "2026-08-30")
+    assert a.nom == "CABINET D’ETUDE EN GESTION, EXPERTISE COMPTABLE ET CONSEIL FISCAL CEULEMANS & PARTNERS"
+    assert (a.rue, a.cp, a.commune) == ("rue des Trois Rois 5", "4607", "Dalhem")
+    # Le domicile d'un co-praticien n'est pas repris.
+    assert a.praticiens == [{"nom": "Pascal LAMBERT", "ville": "Liège"}, {"nom": "Régine MERCIER", "ville": None}]
+
+
+def test_annonce_ouverture_namur():
+    avis_, ecarts = annee("2026-07-02")
+    a = avis_["(1640)"]
+    assert ecarts == []
+    assert (a.type, a.nom, a.forme, a.bce) == (
+        "ouverture", "RVC CONSEILS ET REALISATIONS INFORMATIQUES", "SA", "0421.449.162")
+    assert (a.jugement, a.echeance, a.commune) == ("2026-06-16", "2026-08-16", "Fernelmont")
+    assert a.praticiens == [{"nom": "Pierre THIRY", "ville": "Liège"}]
+
+
+@pytest.mark.parametrize("jour,ref", [("2026-04-02", "(831)"), ("2026-04-28", "(1085)")])
+def test_annonce_ouverture_sans_numero(jour, ref):
+    assert annee(jour) == ({}, [(ref, "sans_numero", None)])
+
+
+@pytest.mark.parametrize("jour,ref", [("2025-12-29", "(3129)"), ("2026-03-04", "(491)")])
+def test_annonce_sans_nom_du_debiteur_reste_signalee(jour, ref):
+    assert annee(jour) == ({}, [(ref, "intitule_inconnu", None)])
+
+
+def test_cloture_anticipee():  # coupée par un saut de page
+    avis_, ecarts = annee("2026-03-18")
+    a = avis_["2026/111044"]
+    assert ecarts == []
+    assert (a.type, a.nom, a.forme, a.bce) == ("fin_cloture", "LEROI INDUSTRIES", "SA", "0429.906.275")
+    assert (a.jugement, a.procedure, a.commune) == ("2026-03-10", "20250091", "HASSELT")
+
+
+def test_prj_sans_cloture_du_transfert_reste_ignoree_ou_signalee():
+    texte = (CAS / "annee" / "2026-03-18_1.txt").read_text(encoding="utf-8")
+    avis_, ecarts, _ = lire_numero(texte.replace("Clôture anticipative", "Clôture"), "2026-03-18", 1)
+    assert avis_ == [] and [e.motif for e in ecarts] == ["intitule_inconnu"]
+
+
+def test_erratum_non_colle_a_la_faillite_suivante():
+    # L'erratum d'une fin de transfert reste signalé sous son propre numéro, pas sous la faillite qui suit.
+    texte = (CAS / "annee" / "2026-05-07_1.txt").read_text(encoding="utf-8")
+    assert annee("2026-05-07") == ({}, [("(1186)", "intitule_inconnu", None)])
+    assert [a.nom for a in faillites(texte, "2026-05-07", 1)] == ["VERSEAU FINTECH SOLUTIONS"]
+
+
+ARTICLE = "Artikel van de wet over de ruimtelijke ordening.\n"
+
+
+def test_long_texte_qui_cite_le_transfert_loin_de_la_fin_ignore():
+    loi = "La réorganisation judiciaire ou de transfert sous autorité judiciaire.\n" + ARTICLE * 400
+    assert lire(loi + "(305)\n") == ([], [], 0)
+
+
+def test_annonce_inconnue_apres_un_long_texte_signalee():
+    loi = ARTICLE * 400 + "Le tribunal a homologué le transfert sous autorité judiciaire.\n"
+    avis_, ecarts, _ = lire(loi + "(305)\n")
+    assert avis_ == [] and [e.motif for e in ecarts] == ["intitule_inconnu"]

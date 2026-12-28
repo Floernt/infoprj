@@ -33,7 +33,7 @@ TYPES = {
     "ouverture": "ouverture du transfert", "conversion": "conversion en transfert",
     "prorogation": "prorogation du sursis", "rejet_prorogation": "prorogation refusée",
     "vente_autorisee": "vente autorisée", "fin_faillite": "faillite",
-    "fin_dissolution": "dissolution judiciaire",
+    "fin_dissolution": "dissolution judiciaire", "fin_cloture": "clôture anticipée du transfert",
 }
 
 

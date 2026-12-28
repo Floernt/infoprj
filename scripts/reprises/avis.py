@@ -65,6 +65,10 @@ INTITULES = [
     ("prorogation",
      r"Prorogation du sursis de la réorganisation judiciaire de"
      r"|Verlenging van de procedure van de gerechtelijke reorganisatie van"),
+    # Intertitre commun à d'autres avis : seule la clôture du transfert, dite dans le corps, nous concerne.
+    ("fin_cloture",
+     r"Réorganisation judiciaire de"
+     r"(?=\s*:.*Clôture anticipative de la procédure en transfert sous autorité judiciaire)"),
 ]
 # Ces trois types existent aussi pour les autres objectifs de la réorganisation.
 SELON_OBJECTIF = {"conversion", "prorogation", "rejet_prorogation"}
@@ -128,8 +132,11 @@ FORME_EN_TETE = re.compile(rf"^({FORMES})\.?(?=\s)")
 # Annonces en prose, closes par « (2584) » : la forme précède le nom.
 FIN_ANNONCE = re.compile(r"\s*(\(\d{3,6}\))\s*")
 ANNONCE = re.compile(
-    r"(Tribunal de l[’']entreprise[^.]*?)\s+Par jugement prononcé le (\d{1,2}(?:er)? [^\W\d]+ \d{4})"
+    r"(Tribunal de l[’']entreprise[^.]*?)\s+(?:Par jugement (?:prononcé le|du) (\d{1,2}(?:er)? [^\W\d]+ \d{4})"
+    r"|(?=Autorisation de transfert sous autorité judiciaire))"
 )
+# Une annonce est courte : au-delà, le bloc a ramassé des textes sans rapport.
+LONGUEUR_ANNONCE = 6000
 PROROGE = re.compile(r"a prorogé jusqu[’']au (\d{1,2}(?:er)? [^\W\d]+ \d{4}),? le sursis")
 AUTORISE = re.compile(r"a autorisé (?:les praticiens|le praticien) de la liquidation\b.*?"
                       r"à procéder à l[’']exécution du transfert")
@@ -139,6 +146,23 @@ SOCIETE = re.compile(
     r"((?:(?!dont le siège|au profit|B\.?C\.?E).)+?),\s*B\.?C\.?E\.?\s*(?:n°\s*)?(\d[\d. ]*\d),"
     r"\s*dont le siège est établi à (\d{4}) ([^,]+), (.+?)(?=, désigné|\.? Juge |\.$|$)"
 )
+OUVERTE = re.compile(r"[Dd]éclaré ouverte la procédure de transfert sous autorité judiciaire")
+MODIFIE = re.compile(r"modification de l[’']objectif de la procédure de réorganisation judiciaire"
+                     r".*?a autorisé le transfert sous autorité judiciaire")
+PROLONGE = re.compile(r"transfert sous autorité judiciaire\s*[–-]\s*prolongation sursis\s*:")
+_NOM = r"((?:(?!dont le siège|au profit|B\.?C\.?E).)+?)"
+# « de la SA X, dont le siège est … , inscrite à la B.C.E. sous le numéro … »
+SOCIETE_AU_SIEGE = re.compile(
+    rf"(?:judiciaire[^:]{{0,160}}? de la|introduite par la)\s+({FORMES})\s+{_NOM}(?:, en abrégé\s*:\s*«[^»]*»)?,?"
+    r"\s+dont le siège(?: social)? est (?:établi|situé|sis)\s+(.+?),?\s+(?:inscrite à la )?B\.C\.E\.\s*"
+    r"(?:sous le )?(?:n°|numéro)\s*(\d[\d. ]*\d)"
+)
+# « prolongation sursis : SA X, 5101 LOYERS, rue … Numéro d'entreprise : … »
+SOCIETE_PROLONGEE = re.compile(
+    rf"prolongation sursis\s*:\s*({FORMES})\s+{_NOM}, (\d{{4}}) ([^,]+), (.+?)\.?"
+    r"\s+Numéro d[’']entreprise\s*:\s*(\d[\d. ]*\d)"
+)
+DEBITEUR_NOMME = re.compile(rf"judiciaire[^:]{{0,160}}? de la ({FORMES}) \w")
 PRATICIENS_EN_PROSE = re.compile(r"Praticiens? de la liquidation\s*:\s*(.*?)(?=Pour extrait|$)")
 # Annonce du tribunal de Gand : vente autorisée.
 ANNONCE_NL = re.compile(
@@ -393,11 +417,47 @@ def _remplir(
     )
 
 
+def _siege(adresse: str) -> tuple[str | None, str | None, str | None]:
+    """(rue, code postal, commune) de « à 4607 Dalhem, rue … » ou de « rue …, à 1310 La Hulpe »."""
+    adresse = adresse.strip(" ,.")
+    if m := re.match(r"(?:à )?(\d{4}) ([^,]+), (.+)$", adresse):
+        return m[3], m[1], m[2].strip()
+    if m := re.match(r"(.+?), à (\d{4}) ([^,]+)$", adresse):
+        return m[1], m[2], m[3].strip()
+    return None, None, None
+
+
+def _praticiens_designes(annonce: str) -> list[dict]:
+    """Praticiens d'un jugement raconté ; la ville n'est gardée que pour une adresse d'avocat."""
+    debut = re.search(r"[Pp]raticiens? de la liquidation", annonce)
+    if not debut:
+        return []
+    section = re.split(r"Pour extrait|\(Signé\)", COURRIEL.sub("§", annonce[debut.start():]))[0]
+    noms = list(re.finditer(
+        rf"(?:\bMe |\bMaître |\bMadame |\bMonsieur |\bM\. |liquidation : )"
+        rf"({MOT_DE_NOM}(?:\s+{MOT_DE_NOM})*)", section,
+    ))
+    praticiens = {}
+    for rang, m in enumerate(noms):
+        suite = section[m.end(): noms[rang + 1].start() if rang + 1 < len(noms) else None]
+        ville = None
+        if re.match(r",?\s*avocate?\b", suite):
+            ville = re.search(r"\b\d{4} ([^\W\d_][^,\d().§]*)", suite)
+        nom = m[1].strip(" ,.")
+        praticiens.setdefault(nom, {"nom": nom, "ville": ville[1].strip() if ville else None})
+    return list(praticiens.values())
+
+
 def _lire_annonce(
     lignes: list[tuple[str, int]], imprimees: dict[int, int], reference: str,
     publie: str, edition: int,
 ) -> Avis | Ecart | None:
-    """Une annonce en prose : prorogation du sursis ou vente autorisée dans un transfert."""
+    """Une annonce en prose : un jugement de transfert raconté, sans référence du Moniteur."""
+    longueur, premiere = 0, len(lignes)
+    while premiere and longueur + len(lignes[premiere - 1][0]) <= LONGUEUR_ANNONCE:
+        premiere -= 1
+        longueur += len(lignes[premiere][0]) + 1
+    lignes = lignes[premiere:]
     texte, debuts = _assembler([ligne for ligne, _ in lignes])
     inconnu = Ecart(reference, "intitule_inconnu", None)
     neerlandaise = None
@@ -417,32 +477,57 @@ def _lire_annonce(
     if not debut:
         return inconnu
     annonce = texte[debut.start():]
-    proroge, autorise = PROROGE.search(annonce), AUTORISE.search(annonce)
-    societe = SOCIETE.search(annonce)
-    if bool(proroge) == bool(autorise) or not societe or not TRANSFERT.search(annonce):
+    proroge, prolonge = PROROGE.search(annonce), PROLONGE.search(annonce)
+    reconnus = [type_ for type_, lu in (
+        ("prorogation", proroge or prolonge), ("vente_autorisee", AUTORISE.search(annonce)),
+        ("conversion", MODIFIE.search(annonce)), ("ouverture", OUVERTE.search(annonce)),
+    ) if lu]
+    if len(reconnus) != 1 or not TRANSFERT.search(annonce):
         return inconnu
-    bce = _bce(societe[3])
+    type_ = reconnus[0]
+    if societe := SOCIETE.search(annonce):
+        forme, nom, numero, cp, commune, rue = societe.groups()
+    elif societe := SOCIETE_AU_SIEGE.search(annonce):
+        forme, nom, adresse, numero = societe.groups()
+        rue, cp, commune = _siege(adresse)
+    elif societe := SOCIETE_PROLONGEE.search(annonce):
+        forme, nom, cp, commune, rue, numero = societe.groups()
+    else:
+        sans_numero = DEBITEUR_NOMME.search(annonce) and not re.search(r"B\.?C\.?E|Numéro d[’']entreprise", annonce)
+        return Ecart(reference, "sans_numero", None) if sans_numero else inconnu
+    # Le zéro de tête est parfois omis ; la clé reste exigée.
+    chiffres = re.sub(r"\D", "", numero)
+    bce = _bce("0" + chiffres if len(chiffres) == 9 and chiffres[0] != "0" else chiffres)
     if not bce:
         return Ecart(reference, "numero_invalide", None)
-    jugement = _iso(debut[2])
+    jugement = _iso(debut[2]) if debut[2] else _date(annonce, "Date du jugement")
     if not jugement:
         return Ecart(reference, "date_incoherente", bce)
+    if proroge:
+        echeance = _iso(proroge[1]) or ""
+    elif prolonge:
+        echeance = _date(annonce, "Date d[’']échéance du sursis")
+    else:
+        fixee = re.search(r"pour se terminer le ", annonce)
+        echeance = (_iso(annonce[fixee.end():]) or "") if fixee else None
     praticiens = []
     mandat = PRATICIENS_EN_PROSE.search(annonce)
-    if mandat:
+    if mandat and (proroge or type_ == "vente_autorisee"):
         ville = re.search(r"à (\d{4}) ([^,\d.]+)", mandat[1])
         praticiens = [
-            {"nom": nom, "ville": ville[2].strip() if ville else None}
-            for nom in re.findall(r"\bMe ([^,]+?)(?= et Me |,)", mandat[1])
+            {"nom": m, "ville": ville[2].strip() if ville else None}
+            for m in re.findall(r"\bMe ([^,]+?)(?= et Me |,)", mandat[1])
         ]
+    else:
+        praticiens = _praticiens_designes(annonce)
+    procedure = re.search(r"Référence\s*:\s*([\w\-/]+)", annonce)
     pdf_page = lignes[bisect_right(debuts, debut.start()) - 1][1]
     return Avis(
-        type="prorogation" if proroge else "vente_autorisee",
-        publie=publie, edition=edition, pdf_page=pdf_page, page=imprimees.get(pdf_page),
-        reference=reference, tribunal=debut[1], nom=societe[2].strip(), forme=societe[1], bce=bce,
-        rue=societe[6].strip(" ."), cp=societe[4], commune=societe[5].strip(),
-        praticiens=praticiens, jugement=jugement,
-        echeance=(_iso(proroge[1]) or "") if proroge else None,
+        type=type_, publie=publie, edition=edition, pdf_page=pdf_page, page=imprimees.get(pdf_page),
+        reference=reference, tribunal=debut[1], nom=nom.strip(), forme=forme, bce=bce,
+        rue=rue.strip(" .") if rue else None, cp=cp, commune=commune.strip() if commune else None,
+        praticiens=praticiens, jugement=jugement, echeance=echeance,
+        procedure=procedure[1] if procedure else None,
     )
 
 
@@ -475,6 +560,9 @@ def _lire_vente_nl(
     )
 
 
+SIGNATURE = re.compile(r"Pour extrait|Voor eensluidend|\(Signé\)|\(Get\.\)")
+
+
 def _blocs(lignes: list[tuple[str, int]]):
     """Découpe en (lignes, référence, est une annonce en prose)."""
     debut = 0
@@ -484,7 +572,9 @@ def _blocs(lignes: list[tuple[str, int]]):
         if annonce:
             avant = recoller([l for l, _ in lignes[debut:i]])
             # Un « (1000) » au milieu d'un avis à référence ne le coupe pas.
-            if not ANNONCE.search(avant) and (INTITULE.search(avant) or FAILLITE.search(avant)):
+            # Sauf si ce qui précède est signé : c'est alors une annonce, un erratum par exemple.
+            signe = SIGNATURE.search(avant) and not (i + 1 < len(lignes) and FIN_AVIS.fullmatch(lignes[i + 1][0]))
+            if not signe and not ANNONCE.search(avant) and (INTITULE.search(avant) or FAILLITE.search(avant)):
                 continue
         if fin or annonce:
             yield lignes[debut:i], (fin or annonce)[1], annonce is not None

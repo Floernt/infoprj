@@ -303,3 +303,24 @@ def test_republication(premier, second, echeance, nombre, lots):
     for lot in [*par_lots, [premier, second]]:
         assert integrer(x, lot) == set()
     assert d == avant
+
+
+def test_cloture_anticipee_termine_le_dossier():
+    ouverture = replace(avis("2026/142564"), jugement="2026-09-25")
+    cloture = replace(ouverture, type="fin_cloture", reference="2026/999999", jugement="2026-11-01",
+                      publie="2026-11-10", echeance=None)
+    dossiers = {}
+    integrer(dossiers, [cloture, ouverture])
+    d = dossiers[ouverture.bce]
+    s = statut(d, date(2026, 12, 28))
+    assert (s.etat, s.fin) == ("terminee", "fin_cloture")
+
+
+def test_echeance_anterieure_au_jugement_dossier_sans_echeance():
+    # « 30 janvier 2026 » dans un jugement du 27/11/2026 : l'année n'est jamais devinée.
+    a = avis("(2849)")
+    ancien = replace(a, reference="(2655)", jugement="2026-08-21", echeance="2026-11-30", publie="2026-11-13")
+    dossiers = {}
+    integrer(dossiers, [ancien, a])
+    s = statut(dossiers[a.bce], date(2026, 12, 28))
+    assert (s.etat, s.echeance) == ("echeance_inconnue", None)
