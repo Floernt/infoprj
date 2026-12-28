@@ -112,7 +112,7 @@ def test_sans_aucune_cle(tmp_path, capsys):
     d = fiches(tmp_path)
     assert len(d) == 32
     assert {(x["comptes"]["statut"], x["web"]["statut"]) for x in d.values()} == {("en_attente", "en_attente")}
-    assert etat(tmp_path) == {"dernier_jour_lu": "2026-12-28", "mis_a_jour": JOUR}
+    assert etat(tmp_path) == {"dernier_jour_lu": "2026-12-28", "dossiers": 32, "mis_a_jour": JOUR}
     texte = recap(tmp_path)
     assert "Clé BNB absente" in texte and "Clé Claude absente" in texte
     assert "Récapitulatif non envoyé : LETTERMINT_TOKEN, RECAP_DE, RECAP_A manquant." in capsys.readouterr().out
@@ -252,7 +252,7 @@ def test_moniteur_indisponible_des_le_premier_jour(tmp_path, monkeypatch):
     monkeypatch.setattr(maj.moniteur, "numeros", numeros)
     avant = fiches(tmp_path)
     assert lancer(tmp_path, du=None) == 3
-    assert etat(tmp_path) == {"dernier_jour_lu": "2026-10-13", "mis_a_jour": JOUR}
+    assert etat(tmp_path) == {"dernier_jour_lu": "2026-10-13", "dossiers": len(avant), "mis_a_jour": JOUR}
     assert fiches(tmp_path) == avant
     assert "aucun nouveau jour lu" in recap(tmp_path)
 
@@ -809,3 +809,142 @@ def test_version_precedente_garde_le_retrait(tmp_path, monkeypatch):
     Bnb(monkeypatch, b0870878173="discordance")
     assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-10-13", today="2026-10-14") == 0
     assert [a["type"] for a in fiches(tmp_path)[ROOT_KOUTER]["avis"]] == ["ouverture", "retrait_faillite"]
+
+
+# --- Jours sans numéro ------------------------------------------------------------
+
+BLOC = "Ondernemingsnummer: 0600.969.834\n2026/100001\n"
+
+
+def calendrier(monkeypatch, sans=(), illisibles=(), texte=BLOC):
+    """Un numéro par jour de semaine, sauf 404 (`sans`) ou panne ; rend les périodes demandées."""
+    demandes = []
+    sans, illisibles = ({date.fromisoformat(j) for j in x} for x in (sans, illisibles))
+
+    def numeros(du, au, cache=None):
+        demandes.append((du.isoformat(), au.isoformat()))
+        for i in range((au - du).days + 1):
+            jour = du + timedelta(days=i)
+            if jour in illisibles:
+                raise SourceIndisponible(jour, "essai") from UnicodeDecodeError("utf-8", b"x", 0, 1, "essai")
+            if jour.weekday() < 5 and jour not in sans:
+                yield jour, 1, texte
+
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros)
+    return demandes
+
+
+def test_404_en_fin_de_periode_relus_la_semaine_suivante(tmp_path, monkeypatch):
+    calendrier(monkeypatch, sans=["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"])
+    assert lancer(tmp_path, du="2026-12-14", today="2026-12-28") == 0
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-21"
+    texte = recap(tmp_path)
+    assert "lu du 14/12/2026 au 21/12/2026" in texte
+    assert "Aucun numéro du 22/12/2026 au 27/12/2026 : ces jours seront relus la prochaine fois." in texte
+    demandes = calendrier(monkeypatch, sans=["2026-12-25", "2027-01-01"])
+    assert lancer(tmp_path, du=None, today="2027-01-04") == 0
+    assert demandes == [("2026-12-22", "2027-01-03")]
+    # Noël, isolé en milieu de période, compte comme lu ; le Nouvel An, en fin de période, sera relu.
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-31"
+    assert "7 numéro(s), sans numéro : 25/12/2026" in recap(tmp_path)
+    demandes = calendrier(monkeypatch, sans=["2027-01-01"])
+    assert lancer(tmp_path, du=None, today="2027-01-11") == 0
+    assert demandes == [("2027-01-01", "2027-01-10")]
+    assert etat(tmp_path)["dernier_jour_lu"] == "2027-01-10"
+
+
+def test_404_puis_panne(tmp_path, monkeypatch):
+    calendrier(monkeypatch, sans=["2026-12-16"], illisibles=["2026-12-17"])
+    assert lancer(tmp_path, du="2026-12-14", today="2026-12-28") == 0
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-15"
+
+
+def test_404_en_fin_de_relecture_ne_recule_pas(tmp_path, monkeypatch):
+    calendrier(monkeypatch)
+    assert lancer(tmp_path, du="2026-12-14", today="2026-12-28") == 0
+    calendrier(monkeypatch, sans=["2026-12-17", "2026-12-18"])
+    assert lancer(tmp_path, du="2026-12-14", au="2026-12-18", today="2026-12-28") == 0
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-27"
+
+
+# --- Jour sauté à la demande --------------------------------------------------------
+
+def test_jour_illisible_saute_a_la_demande(tmp_path, monkeypatch, capsys):
+    demandes = calendrier(monkeypatch, illisibles=["2026-12-16"])
+    assert lancer(tmp_path, du="2026-12-14", today="2026-12-28") == 0
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-15"
+    assert lancer(tmp_path, du=None, today="2026-12-28") == 3  # arrêtée au même jour
+    demandes.clear()
+    assert lancer(tmp_path, "--passer", "2026-12-16", "--passer", "2026-06-01", du=None, today="2026-12-28") == 0
+    assert demandes == [("2026-12-17", "2026-12-27")]
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-27"
+    texte = recap(tmp_path)
+    assert "Moniteur du 16/12/2026 non lu : jour sauté à la demande (--passer), ses avis sont à lire à la main." in texte
+    sortie = capsys.readouterr().out
+    assert "16/12/2026 non lu" in sortie and "--passer 01/06/2026 ignoré : hors de la période à lire." in sortie
+
+
+def test_jours_sautes_au_milieu_et_en_fin(tmp_path, monkeypatch):
+    demandes = calendrier(monkeypatch, sans=["2026-12-25"], illisibles=["2026-12-16", "2026-12-24"])
+    assert lancer(tmp_path, "--passer=2026-12-16", "--passer=2026-12-24", du="2026-12-14", today="2026-12-28") == 0
+    assert demandes == [("2026-12-14", "2026-12-15"), ("2026-12-17", "2026-12-23"), ("2026-12-25", "2026-12-27")]
+    # Le jour sauté est acquis : il ne sera pas redemandé ; le 404 qui le suit le sera.
+    assert etat(tmp_path)["dernier_jour_lu"] == "2026-12-24"
+
+
+def test_seul_jour_de_la_periode_saute(tmp_path, monkeypatch):
+    demandes = calendrier(monkeypatch)
+    assert lancer(tmp_path, "--passer=2026-12-28", du="2026-12-28", today="2026-12-29") == 0
+    assert demandes == [] and etat(tmp_path)["dernier_jour_lu"] == "2026-12-28"
+
+
+# --- Page imprimée ------------------------------------------------------------------
+
+def test_entete_change_signale_code_3(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(maj.moniteur, "numeros", lambda du, au, cache=None: (
+        (j, e, t.replace("MONITEUR BELGE", "MONITEUR")) for j, e, t in numeros_des_cas(du, au)))
+    assert lancer(tmp_path, au="2026-10-13") == 3
+    assert "Aucun avis lu ne porte de page imprimée" in recap(tmp_path)
+    assert "Panne : Aucun avis lu ne porte de page imprimée" in capsys.readouterr().out
+    assert maj.dossiers.publiable(fiches(tmp_path)[ROOT_KOUTER])
+
+
+# --- Garde-fou sur les données reçues -------------------------------------------------
+
+def test_dossiers_disparus_de_la_branche(tmp_path, capsys):
+    assert lancer(tmp_path) == 0
+    assert etat(tmp_path)["dossiers"] == 32
+    presents = sorted(p for p in (tmp_path / "d").glob("*.json") if p.name != "etat.json")
+    for p in presents[:9]:
+        p.unlink()
+    assert lancer(tmp_path, du=None) == 0  # 9 sur 32 : toléré
+    for p in presents[9:17]:
+        p.unlink()
+    avant = octets(tmp_path)
+    capsys.readouterr()
+    assert lancer(tmp_path, du=None) == 2
+    assert octets(tmp_path) == avant
+    assert "8 dossiers sur 23" in capsys.readouterr().err
+
+
+def test_exclusions_et_retraits_ne_sont_pas_des_pertes(tmp_path):
+    assert lancer(tmp_path) == 0
+    exclus = " ".join(sorted(fiches(tmp_path))[:12])
+    assert lancer(tmp_path, du=None, env={"REPRISES_EXCLUSIONS": exclus}) == 0
+    assert len(fiches(tmp_path)) == etat(tmp_path)["dossiers"] == 20
+
+
+def test_etat_sans_nombre_de_dossiers_pas_de_controle(tmp_path):
+    assert lancer(tmp_path) == 0
+    (tmp_path / "d" / "etat.json").write_text('{"dernier_jour_lu": "2026-12-28"}', encoding="utf-8")
+    for p in sorted((tmp_path / "d").glob("0*.json"))[:25]:
+        p.unlink()
+    assert lancer(tmp_path, du=None) == 0
+
+
+def test_client_claude_borne(monkeypatch):
+    recus = {}
+    monkeypatch.undo()
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **o: recus.update(o)))
+    maj.creer_client("cle-x")
+    assert recus == {"api_key": "cle-x", "timeout": 600, "max_retries": 1}

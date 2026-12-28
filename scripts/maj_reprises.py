@@ -3,7 +3,8 @@
 
 Workflow:
     python scripts/maj_reprises.py [--donnees data/reprises] [--du AAAA-MM-JJ] [--au AAAA-MM-JJ]
-        [--cache dossier] [--max-recherches 10] [--recap fichier] [--today AAAA-MM-JJ]
+        [--passer AAAA-MM-JJ] [--cache dossier] [--max-recherches 10] [--recap fichier]
+        [--today AAAA-MM-JJ]
 
 Ordre : avis du Moniteur, intégration, retraits et exclusions, comptes (BNB), recherche web,
 contrôles, écriture en une fois, récapitulatif.
@@ -12,12 +13,16 @@ Codes de sortie :
     0  tout est fait (les pannes passagères sont au journal et au récapitulatif) ;
     1  erreur inattendue ; le message dit si l'écriture des données avait commencé ;
     2  refus, rien n'est écrit ;
-    3  données écrites, mais à regarder : aucun jour du Moniteur n'a pu être lu, ou le courriel
-       configuré (même en partie) n'est pas parti.
+    3  données écrites, mais à regarder : aucun jour du Moniteur n'a pu être lu, aucun avis lu ne
+       porte de page imprimée (en-tête changé ?), ou le courriel configuré (même en partie) n'est
+       pas parti.
 
 « --du » permet de relire une période passée ; postérieur au lendemain du dernier jour lu, il
 y est ramené. Lever une exclusion ne suffit pas à faire revenir la fiche : relancer avec
 « --du » à la date de son premier avis.
+
+Un numéro illisible arrête la lecture au même jour chaque semaine : « --passer » (répétable)
+saute ce jour, tenu alors pour lu. Ses avis sont à lire à la main.
 
 La sortie et les erreurs ne portent que des nombres, des dates, des références d'avis et des
 motifs, car les journaux sont publics. Les noms ne vont que dans le récapitulatif.
@@ -53,6 +58,9 @@ ECHECS_DE_SUITE = 3
 NUMEROS_SANS_BLOC = 4
 JOURS_SANS_NUMERO = 4
 PERTE_TOLEREE = 0.3
+# Une recherche web dure des minutes ; deux essais bornent une panne de Claude à moins d'une heure et demie.
+DELAI_CLAUDE = 600
+REESSAIS_CLAUDE = 1
 CLOS = ("terminee", "vente_autorisee")
 class Refus(Exception):
     """Données douteuses : rien n'est écrit. Le message ne porte ni nom ni numéro."""
@@ -67,7 +75,10 @@ class Lecture:
     ecarts: list[tuple[Ecart, str]] = field(default_factory=list)  # écart, lien vers le numéro
     numeros: int = 0
     vus: int = 0
-    jusqu_au: date | None = None  # dernier jour entièrement lu
+    jours: set[date] = field(default_factory=set)  # jours qui ont donné au moins un numéro
+    jusqu_au: date | None = None  # dernier jour acquis
+    sans_numero: list[date] = field(default_factory=list)  # 404 en milieu de période : fériés
+    a_relire: tuple[date, date] | None = None  # 404 en fin de période
     panne: str | None = None
 
 
@@ -81,34 +92,63 @@ def _lien_ecart(texte: str, jour: date, edition: int, reference: str) -> str:
     return lien if page else lien.split("#")[0]
 
 
-def lire_moniteur(du: date, au: date, cache: Path | None) -> Lecture:
+def _troncons(du: date, au: date, passer: set[date]):
+    """La période sans les jours à sauter."""
+    for saute in sorted(j for j in passer if du <= j <= au):
+        if du < saute:
+            yield du, saute - timedelta(days=1)
+        du = saute + timedelta(days=1)
+    if du <= au:
+        yield du, au
+
+
+def _sans_lecture(lu: Lecture, du: date, passer: set[date]) -> None:
+    """Un 404 en fin de période ne prouve rien : ces jours restent à lire.
+
+    Suivi d'un numéro, c'est un jour férié. Rien n'est décidé ici si aucun numéro n'a été lu.
+    """
+    if not lu.jours:
+        return
+    dernier = max(lu.jours)
+    vides = [j for j in _jours_ouvrables(du, lu.jusqu_au, passer) if j not in lu.jours]
+    lu.sans_numero = [j for j in vides if j < dernier]
+    if fin := [j for j in vides if j > dernier]:
+        lu.a_relire = (fin[0], lu.jusqu_au)
+        lu.jusqu_au = max([dernier, *(j for j in passer if dernier < j < fin[0])])
+
+
+def lire_moniteur(du: date, au: date, cache: Path | None, passer: set[date]) -> Lecture:
     lu = Lecture(jusqu_au=au)
     try:
-        for jour, edition, texte in moniteur.numeros(du, au, cache):
+        numeros = (n for troncon in _troncons(du, au, passer) for n in moniteur.numeros(*troncon, cache))
+        for jour, edition, texte in numeros:
             avis, ecarts, vus = lire_numero(texte, jour.isoformat(), edition)
             lu.avis += avis
             rapportees, doutes = retraits(texte, jour.isoformat(), edition)
             lu.faillites += faillites(texte, jour.isoformat(), edition) + rapportees
             lu.ecarts += [(e, _lien_ecart(texte, jour, edition, e.reference)) for e in ecarts + doutes]
             lu.numeros += 1
+            lu.jours.add(jour)
             lu.vus += vus
     except moniteur.SourceIndisponible as erreur:
         lu.jusqu_au = erreur.jour - timedelta(days=1)
         lu.panne = (f"Moniteur du {erreur.jour:%d/%m/%Y} illisible "
                     f"({type(erreur.__cause__ or erreur).__name__}) : à relire la prochaine fois.")
+    _sans_lecture(lu, du, passer)
     return lu
 
 
-def _jours_ouvrables(du: date, au: date) -> int:
-    return sum((du + timedelta(days=i)).weekday() < 5 for i in range((au - du).days + 1))
+def _jours_ouvrables(du: date, au: date, passer: set[date]) -> list[date]:
+    jours = (du + timedelta(days=i) for i in range((au - du).days + 1))
+    return [j for j in jours if j.weekday() < 5 and j not in passer]
 
 
-def controler_lecture(lu: Lecture, du: date) -> None:
+def controler_lecture(lu: Lecture, du: date, passer: set[date]) -> None:
     """Un Moniteur qui change d'adresse ou de mise en page ne doit pas passer pour calme."""
     if lu.numeros >= NUMEROS_SANS_BLOC and not lu.vus:
         raise Refus(f"{lu.numeros} numéros lus et aucun bloc d’insolvabilité reconnu : "
                     "la mise en page du Moniteur a-t-elle changé ?")
-    ouvrables = _jours_ouvrables(du, lu.jusqu_au)
+    ouvrables = len(_jours_ouvrables(du, lu.jusqu_au, passer))
     if ouvrables >= JOURS_SANS_NUMERO and not lu.numeros:
         raise Refus(f"{ouvrables} jours ouvrables sans aucun numéro : "
                     "l’adresse du Moniteur a-t-elle changé ?")
@@ -301,7 +341,7 @@ def creer_client(cle: str):
     """Le SDK n'est chargé que si la recherche web a une clé."""
     import anthropic
 
-    return anthropic.Anthropic(api_key=cle)
+    return anthropic.Anthropic(api_key=cle, timeout=DELAI_CLAUDE, max_retries=REESSAIS_CLAUDE)
 
 
 def rechercher_web(fiches: dict, jour: date, cle: str | None, maximum: int,
@@ -348,8 +388,8 @@ def lire_exclusions(valeur: str) -> set[str]:
     return exclus
 
 
-def charger(donnees: Path) -> tuple[dict, date | None]:
-    """Dossiers et dernier jour lu. Un fichier illisible arrête tout : il serait recréé appauvri."""
+def charger(donnees: Path) -> tuple[dict, date | None, int | None]:
+    """Dossiers, dernier jour lu et nombre de dossiers alors enregistrés. Un fichier illisible arrête tout : il serait recréé appauvri."""
     presents = {p.stem for p in donnees.glob("*.json") if p.name != dossiers.ETAT}
     with contextlib.redirect_stderr(io.StringIO()):  # « charger » nomme les fichiers
         fiches = dossiers.charger(donnees)
@@ -358,12 +398,15 @@ def charger(donnees: Path) -> tuple[dict, date | None]:
         raise Refus(f"{len(illisibles)} fichier(s) de dossier illisible(s) ou mal nommé(s).")
     chemin = donnees / dossiers.ETAT
     if not chemin.exists():
-        return fiches, None
+        return fiches, None, None
     try:
-        dernier = date.fromisoformat(json.loads(chemin.read_text(encoding="utf-8"))["dernier_jour_lu"])
+        etat = json.loads(chemin.read_text(encoding="utf-8"))
+        dernier, nombre = date.fromisoformat(etat["dernier_jour_lu"]), etat.get("dossiers")
+        if nombre is not None and type(nombre) is not int:
+            raise ValueError
     except (OSError, ValueError, KeyError, TypeError):
         raise Refus("etat.json est illisible.") from None
-    return fiches, dernier
+    return fiches, dernier, nombre
 
 
 def _date(texte: str) -> date:
@@ -378,8 +421,12 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
     parser.add_argument("--donnees", type=Path, default=Path("data/reprises"), help="Dossiers JSON.")
     parser.add_argument("--du", type=_date, help="Premier jour (défaut : après le dernier jour lu).")
     parser.add_argument("--au", type=_date, help="Dernier jour (défaut et maximum : la veille).")
+    parser.add_argument("--passer", type=_date, action="append", default=[], metavar="AAAA-MM-JJ",
+                        help="Jour au numéro illisible, à sauter ; répétable. Écrit au récapitulatif.")
     parser.add_argument("--cache", type=Path, help="Dossier des numéros déjà convertis.")
-    parser.add_argument("--max-recherches", type=int, default=10, help="Recherches web au plus.")
+    parser.add_argument("--max-recherches", type=int, default=10,
+                        help="Recherches web au plus. En dessous de 4, trois échecs suffisent à épuiser le "
+                             "nombre : des dossiers peuvent attendre très longtemps.")
     parser.add_argument("--recap", type=Path, help="Fichier où écrire le récapitulatif.")
     parser.add_argument("--today", type=_date, help="Date de référence (défaut : aujourd'hui).")
     return parser.parse_args(argv)
@@ -388,12 +435,12 @@ def _arguments(argv: list[str] | None) -> argparse.Namespace:
 def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     """Fait tout et écrit les données si les contrôles passent.
 
-    Rend le récapitulatif et False si aucun jour du Moniteur n'a pu être lu.
+    Rend le récapitulatif et False si la lecture du Moniteur demande une intervention.
     """
     jour = args.today or date.today()
     exclus = lire_exclusions(env.get("REPRISES_EXCLUSIONS", ""))
     cle_bnb = env.get("BNB_CLE", "").strip() or None
-    avant, dernier = charger(args.donnees)
+    avant, dernier, enregistres = charger(args.donnees)
     if args.du is None and dernier is None:
         raise Refus("Ni etat.json ni --du : indiquez le premier jour à lire avec --du AAAA-MM-JJ.")
     du = args.du or dernier + timedelta(days=1)
@@ -404,13 +451,29 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     au = min(args.au or jour - timedelta(days=1), jour - timedelta(days=1))
 
     bilan = Bilan()
+    passer = {j for j in args.passer if du <= j <= au and j.weekday() < 5}
+    for j in sorted(set(args.passer) - passer):
+        print(f"--passer {j:%d/%m/%Y} ignoré : hors de la période à lire.")
     fiches = copy.deepcopy(avant)
-    lu = lire_moniteur(du, au, args.cache) if du <= au else Lecture()
+    lu = lire_moniteur(du, au, args.cache, passer) if du <= au else Lecture()
     if du <= au:
-        controler_lecture(lu, du)
+        controler_lecture(lu, du, passer)
+    for j in sorted(j for j in passer if j <= lu.jusqu_au):
+        bilan.pannes.append(f"Moniteur du {j:%d/%m/%Y} non lu : jour sauté à la demande (--passer), "
+                            "ses avis sont à lire à la main.")
     if lu.panne:
         bilan.pannes.append(lu.panne)
-    ouvrables = _jours_ouvrables(du, au)
+    if lu.a_relire:
+        debut, fin = lu.a_relire
+        bilan.pannes.append(f"Aucun numéro du {debut:%d/%m/%Y} au {fin:%d/%m/%Y} : "
+                            "ces jours seront relus la prochaine fois.")
+    # Le lien n'en dépend pas, mais un en-tête non reconnu peut se glisser dans un avis.
+    lus = lu.avis + lu.faillites
+    sans_page = bool(lus) and not any(a.page for a in lus)
+    if sans_page:
+        bilan.pannes.append("Aucun avis lu ne porte de page imprimée : l’en-tête du Moniteur a-t-il changé ? "
+                            "Relire les nouvelles fiches.")
+    ouvrables = _jours_ouvrables(du, au, passer)
     # Des 404 partout, ou une panne dès le premier jour : rien ne prouve que la période est lue.
     muet = bool(ouvrables) and not lu.numeros
     if muet:
@@ -419,6 +482,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     lecture_bloquee = muet or bool(lu.panne and lu.jusqu_au < du)
     if not lecture_bloquee and lu.jusqu_au and lu.jusqu_au >= du:
         bilan.periode = f"lu du {du:%d/%m/%Y} au {lu.jusqu_au:%d/%m/%Y}, {lu.numeros} numéro(s)"
+        if lu.sans_numero:
+            bilan.periode += ", sans numéro : " + ", ".join(f"{j:%d/%m/%Y}" for j in lu.sans_numero)
         dernier = max(dernier or lu.jusqu_au, lu.jusqu_au)
     elif du <= au:
         bilan.periode = "aucun nouveau jour lu"
@@ -439,11 +504,13 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     rechercher_web(fiches, jour, env.get("ANTHROPIC_API_KEY", "").strip() or None,
                    args.max_recherches, discordants, bilan)
 
-    prevus = exclus | {d["bce"] for d in bilan.retires}
-    attendus = set(avant) - prevus
-    perdus = attendus - set(fiches)
-    if len(perdus) > PERTE_TOLEREE * len(attendus):
-        raise Refus(f"{len(perdus)} dossiers sur {len(attendus)} disparaîtraient : mise à jour suspecte.")
+    # Comparé au nombre enregistré : des fichiers absents de la branche ne se voient pas autrement.
+    if enregistres is not None:
+        attendus = enregistres - len((exclus | {d["bce"] for d in bilan.retires}) & set(avant))
+        perdus = attendus - len(set(avant) & set(fiches))
+        if perdus > PERTE_TOLEREE * attendus:
+            raise Refus(f"{perdus} dossiers sur {attendus} ont disparu : données suspectes. Si c’est voulu, "
+                        "retirer « dossiers » d’etat.json.")
 
     bilan.nouveaux = sorted(set(fiches) - set(avant))
     bilan.ajouts = [(bce, a) for bce, d in sorted(fiches.items()) if bce in avant
@@ -452,8 +519,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     texte = recapitulatif(bilan, fiches, jour)
 
     args.ecriture = True
-    dossiers.enregistrer(args.donnees, fiches, {"dernier_jour_lu": dernier.isoformat(),
-                                                "mis_a_jour": jour.isoformat()})
+    dossiers.enregistrer(args.donnees, fiches, {
+        "dernier_jour_lu": dernier.isoformat(), "mis_a_jour": jour.isoformat(), "dossiers": len(fiches)})
     for bce in set(avant) - set(fiches):
         (args.donnees / f"{bce.replace('.', '')}.json").unlink(missing_ok=True)
 
@@ -465,7 +532,7 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     for panne in bilan.pannes:  # sans nom de société : le journal est public
         print(f"Panne : {panne}")
     print(f"À vérifier : {len(bilan.a_verifier)}.")
-    return texte, not lecture_bloquee
+    return texte, not (lecture_bloquee or sans_page)
 
 
 def main(argv: list[str] | None = None, env: dict | None = None) -> int:
