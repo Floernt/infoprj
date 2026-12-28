@@ -422,7 +422,8 @@ def reponse(arret, *contenu, **compte):
 
 
 def verdict(numero=1, **champs):
-    return {"numero": numero, "soutenue": True, "societe": True, "personne": False, "defavorable": False, **champs}
+    return {"numero": numero, "soutenue": True, "societe": True, "apport": True, "personne": False,
+            "defavorable": False, **champs}
 
 
 def verdicts(*liste, arret="end_turn", **compte):
@@ -570,7 +571,7 @@ def chercher(*reponses, elements=(element(),), d=None, page=PAGE, **champs):
 
 
 @pytest.mark.parametrize("faute", [
-    {"soutenue": False}, {"societe": False}, {"personne": True}, {"defavorable": True},
+    {"soutenue": False}, {"societe": False}, {"apport": False}, {"personne": True}, {"defavorable": True},
     {"soutenue": "true"}, {"defavorable": None}])
 def test_un_seul_verdict_contraire_suffit(faute):
     resultat, _ = chercher(verdicts(verdict(**faute)), secteur=SECTEURS[1])

@@ -19,7 +19,7 @@ JOUR = date(2026, 12, 28)
 NUMERO = "0999000129"
 SOURCE = "<html><head><title>T</title></head><body><script>x()</script>" + "".join(
     f"<p>{ligne}</p>" for ligne in PAGE.split("\n")) + "</body></html>"
-OUI = {"soutenue": True, "societe": True, "personne": False, "defavorable": False}
+OUI = {"soutenue": True, "societe": True, "apport": True, "personne": False, "defavorable": False}
 
 
 def societe(**champs):
@@ -127,7 +127,8 @@ def test_texte_des_pages():
                           "<b>bois</b> &amp; ch&acirc;ssis<br>Li\nège</p>") == "Menuiserie\nPortes en bois & châssis\nLi ège"
 
 
-@pytest.mark.parametrize("url", ["file:///etc/passwd", "https://www.facebook.com/x", "ftp://a.example/b"])
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "https://www.facebook.com/x",
+                                 "https://busibee.be/fr/x", "ftp://a.example/b"])
 def test_adresse_refusee(poste, url):
     assert lancer(poste, "ouvrir", url) == 1
 
@@ -209,3 +210,20 @@ def test_publier_un_commit_unique(poste, monkeypatch, capsys):
     assert git("ls-tree", "--name-only", "recherches-reprises", dans=distant) == f"{NUMERO}.json"
     assert "2026-12-27" in git("show", f"recherches-reprises:{NUMERO}.json", dans=distant)
     assert git("status", "--porcelain", dans=local) == ""
+
+
+def test_format_des_verdicts_sans_reponse_suggeree():
+    assert all(f'"{question}": …' in tache.FORMAT_VERDICTS for question in tache.web.QUESTIONS)
+    assert '": true' not in tache.FORMAT_VERDICTS and '": false' not in tache.FORMAT_VERDICTS
+
+
+def test_acces_verifie_sans_rien_envoyer(poste, monkeypatch, capsys):
+    distant, local = poste / "distant.git", poste / "local"
+    git("init", "-q", "--bare", str(distant), dans=poste)
+    git("init", "-q", str(local), dans=poste)
+    git("-c", "user.name=a", "-c", "user.email=a@example.org", "commit", "-q", "--allow-empty", "-m", "a", dans=local)
+    monkeypatch.chdir(local)
+    assert lancer(poste, "acces", "--depot", str(distant)) == 0
+    assert git("for-each-ref", dans=distant) == ""
+    assert lancer(poste, "acces", "--depot", str(poste / "absent.git")) == 1
+    assert "git push a échoué" in capsys.readouterr().err

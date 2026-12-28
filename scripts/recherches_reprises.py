@@ -2,6 +2,7 @@
 """Outils de la tâche cloud du samedi : recherche web sur les entreprises à reprendre.
 
 Workflow:
+    python scripts/recherches_reprises.py acces
     python scripts/recherches_reprises.py a-faire [--max 20]
     python scripts/recherches_reprises.py ouvrir ADRESSE
     python scripts/recherches_reprises.py controler NUMERO
@@ -18,6 +19,7 @@ La tâche cherche et rédige ; ce script ouvre les pages, applique les règles f
 4. ses réponses vont dans ``<travail>/<numéro>.verdicts.json`` ({"verdicts": [...]}) ;
 5. « enregistrer » ne garde que les phrases confirmées.
 
+« acces », à lancer d'abord, vérifie sans rien envoyer que « publier » en aura le droit.
 « publier » remplace la branche « recherches-reprises » par un commit unique, sans historique.
 ``build_reprises.py`` y applique à nouveau les règles avant de publier le site.
 
@@ -55,6 +57,11 @@ AUTEUR = ("-c", "user.name=reprises", "-c", "user.email=reprises@users.noreply.g
 MUETS = {"script", "style", "noscript", "template", "svg", "head"}
 EN_LIGNE = {"a", "abbr", "b", "bdi", "bdo", "cite", "code", "em", "font", "i", "mark", "q", "s", "small", "span",
             "strong", "sub", "sup", "time", "u", "wbr"}
+
+
+# Sans valeur d’exemple : un verdict tout fait orienterait la réponse.
+FORMAT_VERDICTS = ("Un objet par phrase. Réponds seulement par ce JSON, où chaque … devient true ou false :\n"
+                   '{"verdicts": [{"numero": 1, ' + ", ".join(f'"{q}": …' for q in web.QUESTIONS) + "}]}")
 
 
 class Refus(Exception):
@@ -222,7 +229,7 @@ def controler(args: argparse.Namespace) -> str:
     tete = f"{gardees} phrase(s) gardée(s) sur {proposees}."
     if not gardees:
         return f"{tete} Pas de contre-vérification : lancer « enregistrer »."
-    return f"{tete} Consigne de la contre-vérification :\n\n{web.consigne_verification(garde, d)}"
+    return f"{tete} Consigne de la contre-vérification :\n\n{web.consigne_verification(garde, d)}\n\n{FORMAT_VERDICTS}"
 
 
 def enregistrer(args: argparse.Namespace) -> str:
@@ -249,6 +256,12 @@ def _git(*commande: str, env: dict | None = None) -> str:
     if fait.returncode:
         raise Refus(f"git {commande[0]} a échoué : {fait.stderr.strip()[-600:]}")
     return fait.stdout.strip()
+
+
+def acces(args: argparse.Namespace) -> str:
+    """Envoi à blanc : GitHub y répond comme à un vrai envoi, mais rien n'est écrit."""
+    _git("push", "-q", "--dry-run", "--force", args.depot, f"HEAD:refs/heads/{BRANCHE}")
+    return "Accès en écriture : oui."
 
 
 def publier(args: argparse.Namespace) -> str:
@@ -290,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--travail", type=Path, default=Path("data/travail-recherches"), help="Fichiers de travail.")
     parser.add_argument("--today", type=date.fromisoformat, default=date.today(), help="Date de référence.")
     etapes = parser.add_subparsers(dest="etape", required=True)
+    etapes.add_parser("acces").add_argument("--depot", default="origin")
     etapes.add_parser("a-faire").add_argument("--max", type=int, default=20)
     etapes.add_parser("ouvrir").add_argument("adresse")
     etapes.add_parser("controler").add_argument("numero")
@@ -298,7 +312,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    faire = {"a-faire": a_faire, "ouvrir": lambda a: ouvrir(a.adresse, a.travail), "controler": controler,
+    faire = {"acces": acces, "a-faire": a_faire, "ouvrir": lambda a: ouvrir(a.adresse, a.travail), "controler": controler,
              "enregistrer": enregistrer, "publier": publier}[args.etape]
     try:
         print(faire(args))
