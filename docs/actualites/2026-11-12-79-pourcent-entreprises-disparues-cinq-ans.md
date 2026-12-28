@@ -17,15 +17,25 @@ description: 79 % des entreprises en PRJ (2009-2017) disparues dans les cinq ans
 keywords: taux de réussite réorganisation judiciaire, PRJ statistiques, entreprises
   disparues après PRJ, échec réorganisation judiciaire, recours tardif PRJ, transfert
   sous autorité judiciaire
-updated: '2026-12-11'
+updated: '2026-12-28'
 ---
 # 79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre
 
-Un chiffre circule depuis 2023 : 79,12 % des entreprises qui avaient introduit une procédure de réorganisation judiciaire entre 2009 et 2017 n'étaient plus en activité cinq ans après l'introduction de leur demande. Pris isolément, ce chiffre peut décourager un dirigeant qui envisage la procédure. Il mérite une lecture plus attentive.
+Un chiffre circule depuis 2023 : 79,12 % des entreprises qui avaient introduit une procédure de réorganisation judiciaire entre 2009 et 2017 n'étaient plus en activité cinq ans après l'introduction de leur demande. Pris isolément, ce chiffre peut décourager un dirigeant qui envisage la procédure. Il mérite toutefois une lecture plus attentive.
 
 ## Ce que dit la statistique
 
-Les disparitions se concentrent au début. Entre 50 et 60 % des entreprises disparues ne sont plus en activité dans l'année qui suit la demande, environ 25 % disparaissent la deuxième année et environ 10 % la troisième. Pour situer l'ampleur du phénomène, les chiffres disponibles retracent par ailleurs l'évolution du nombre de jugements d'ouverture de PRJ en Belgique : 1.538 en 2012, 634 en 2019, 505 en 2020, 472 en 2021 et 517 en 2022. Leur source primaire n'est pas précisée, et les années 2020 et 2021 sont à lire avec prudence en raison des mesures de soutien liées à la crise sanitaire (voir [La PRJ en chiffres](../chiffres.md)).
+Les disparitions se concentrent au début. Entre 50 et 60 % des entreprises disparues ne sont plus en activité dans l'année qui suit la demande, environ 25 % disparaissent la deuxième année et environ 10 % la troisième.
+
+Pour situer l'ampleur du phénomène, les chiffres disponibles retracent par ailleurs l'évolution du nombre de jugements d'ouverture de PRJ en Belgique :
+
+- 1.538 en 2012,
+- 634 en 2019,
+- 505 en 2020,
+- 472 en 2021 et
+- 517 en 2022.
+
+Leur source primaire n'est pas précisée, et les années 2020 et 2021 sont à lire avec prudence en raison des mesures de soutien liées à la crise sanitaire (voir [La PRJ en chiffres](../chiffres.md)).
 
 ## Les nuances nécessaires
 

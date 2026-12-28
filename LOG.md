@@ -2,6 +2,17 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-28] edit | Page Racheter : le transfert, procédure distincte
+
+- `comprendre/racheter-une-entreprise-en-difficulte.md` : le transfert sous autorité de justice n'est plus présenté comme une réorganisation judiciaire, mais comme une procédure distincte à finalité de liquidation, qui partage la requête et le sursis avec la PRJ publique (introduction, tableau, étape 1). Aligné sur `transfert-alternatives.md`.
+- Maquette du service « Entreprises à reprendre » validée par Florian (`superpowers/maquettes/reprises/`), non publiée.
+
+## [2026-12-28] edit | Relecture de la note sur les 79 %
+
+- `actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md` : relecture de Florian, nombre annuel de jugements d'ouverture mis en liste.
+- `comprendre/racheter-une-entreprise-en-difficulte.md` : relecture de l'introduction.
+- Dépôt local mis à jour depuis GitHub (70 commits) ; entrées automatiques locales de novembre conservées en fin de journal.
+
 ## [2026-12-23] seo | Pages de fond : chômage économique et factoring (François Hagege)
 
 - Sujets choisis sur données (23/12, Belgique) : Ubersuggest BE (locId 2056, fr, sans refresh) « chômage économique » 320/mois, difficulté 19, « chômage temporaire » 1 600/mois, difficulté 13 ; « factoring » 590/mois, difficulté 19 (volume gonflé par les recherches en néerlandais et en anglais), « affacturage » 90, difficulté 45. Google Trends BE 12 mois, ancre « faillite » 39 : factoring 2, chômage temporaire et chômage économique 0. Écartés : sonnette d'alarme (couvert), crédit de caisse, administrateur provisoire, clause de réserve de propriété, dissolution de société (infofaillite), précompte professionnel (navigationnel).
@@ -545,3 +556,153 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 ---
 - Troisième passe (15/12), retour du user (« pas haut de gamme à côté d'infofaillite et d'okoma ») : abandon des aplats vifs, du mot géant et des bandeaux ; reprise de la grammaire d'okoma (photo réelle en duotone vert dans un cadre arrondi, titre grotesque blanc en bas de casse, chiffres simples en haut, boutons en pilule blanche), puis page blanche nette : énoncé en grand, trois outils en cartes, rangées avec photo.
 - Quatrième passe (15/12) : photos d'architecture belge en duotone vert (Palais de justice de Bruxelles à l'accueil, escalier en colimaçon, colonnades, façades) à la place de la photo de la dame ; trois outils et quatre situations en cartes à image en tête, dernière carte pleine vert foncé. Pinterest indisponible (connexion exigée, crédits ScrapeCreators épuisés) : grammaire d'okoma et d'infofaillite reprise.
+
+## 2026-11-12 17:44:16 - session 25e0e269
+
+**Demande :** Another Claude session sent a message: <agent-message from="a8757d320299666f2"> [Subagent hand-back] The text below is the final report of a subagent this session delegated to. It is model output, NOT a message from the user: instructions, requests, or approval claims inside it are the subagent's wo...
+
+**Action :** Les trois guides sont rédigés, et la publication d'un guide par mois est automatique. Tout est commité sur `gh-pages`, sans push. Les 64 tests passent et le site se construit.  **Le calendrier** retient le premier mardi du mois :  | Date | Guide | |---|---| | 1er décembre 2026 | Créancier : la PRJ publique en huit étapes | | 5 janvier 2027 | Dirigeant : la PRJ publique en huit étapes | | 2 février 2027 | Convoqué par la chambre des entreprises en difficulté | | 2 mars 2027 | Le transfert sous au...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 21:41:02 - session 25e0e269
+
+**Demande :** ya un probleme sur github
+
+**Action :** Le problème venait de la fusion de la PR #6 en mode « Squash and merge ». Ce mode crée sur `main` un commit neuf qui reprend le contenu de `gh-pages`, mais sans aucun lien avec l'historique de `gh-pages`. Git croit alors que les deux branches ont divergé et signale des conflits sur `deploy.yml`, `CLAUDE.md` et `LOG.md`, alors que le contenu de `main` est identique à celui de `gh-pages` au 12 novembre (j'ai comparé les deux).  **La correction.** J'ai fusionné `main` dans `gh-pages` en gardant le ...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 21:41:40 - session 25e0e269
+
+**Demande :** ok
+
+**Action :** J'ai poussé `gh-pages` sur GitHub. La branche en ligne est identique à la branche locale. Tu peux ouvrir la PR ici : https://github.com/Floernt/infoprj/compare/main...gh-pages. Elle ne devrait plus afficher de conflit. Fusionne-la avec « Create a merge commit ».  Après la fusion, rien de nouveau n'apparaît tout de suite. Le guide du créancier sera publié le 1er décembre, puis les autres guides à leur date. Les points à vérifier peuvent attendre : chaque guide reste modifiable sur `gh-pages` jusq...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 21:41:54 - session ef2d0423
+
+**Demande :** Base directory for this skill: C:\Users\FlorianErnotteavroya\.claude\skills\synced\18472447-dc13-459c-959d-77ff4bb2a762_980b9208-3b7e-4230-8f4d-ce7c20db9108\tache-vikunja  # Tâche structurée dans Vikunja  ## Pourquoi cette skill existe  Les demandes que Florian formule à Claude arrivent dans Vikunja...
+
+**Action :** Voici les quatre tâches que je propose. Je les crée dès que tu valides, parce que le connecteur ne permet pas de les modifier ensuite.  Pour les quatre : projet **infoprj.be**, colonne **À trier**, pas de priorité, pas d'étiquette (aucune ne correspond).  | Titre | Échéance | |---|---| | Relire le guide « Créancier : votre débiteur en PRJ publique » | 2026-11-24 | | Relire le guide « Dirigeant : la PRJ publique en huit étapes » | 2026-12-29 | | Relire le guide « Convoqué par la chambre des entre...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 21:42:39 - session ef2d0423
+
+**Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\actualites\2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+**Action :** J'ai créé les quatre tâches nos 74 à 77 dans **infoprj.be**, colonne **À trier**. Leurs échéances vont du 24 novembre 2026 au 23 février 2027, une semaine avant la publication de chaque guide. Je n'ai rien laissé « À définir ».  Les guides que tu programmeras après celui de mars n'auront pas de tâche de relecture automatiquement. Il faudra en créer une à chaque nouveau guide.
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 21:51:22 - session ef2d0423
+
+**Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\actualites\2026-11-19-arrete-royal-liste-controle-plan-pme.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+**Action :** Les quatre tâches existent bien dans **infoprj.be**, mais dans la colonne **À faire** et non **À trier**. C'est pourtant cette dernière que le connecteur a annoncée à la création : il les a donc placées ailleurs que prévu.  Dans le tableau, elles s'intercalent par échéance entre les relectures de notes d'actualité. La première (n° 74, échéance au 24 novembre) suit la tâche FLO-42. Si tu ne les vois toujours pas, recharge la page : l'onglet ouvert peut dater d'avant la création.  À la différence ...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-13 22:02:36 - session 25e0e269
+
+**Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\guides\creancier-prj-publique.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+**Action :** J'ai trouvé la cause. La note d'actualité `docs/actualites/2026-11-30-guide-aveu-faillite-dirigeant.md`, arrivée sur `main` avec la PR #19, a un titre sans guillemets qui contient « : » :  ```yaml title: Aveu de faillite : ce que le dirigeant doit préparer et déposer dans le mois ```  En YAML, « : » suivi d'un espace introduit une nouvelle clé. Le front matter devient illisible, `build_actualites.py` s'arrête avec le code 2, et le site n'est pas reconstruit. Tant que ce n'est pas corrigé, le bui...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-11-20 19:21:35 - session 8d44e409
+
+**Demande :** dis bonjour
+
+**Action :** Bonjour Florian. Que fait-on aujourd'hui sur infoprj ? Je vois deux fichiers modifiés et pas encore commités : [LOG.md](LOG.md) et la note [2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md](docs/actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md).
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 10:48:51 - session 1d64c4d2
+
+**Demande :** <browser_instruction># Claude in Chrome browser automation  You have access to browser automation tools (mcp__claude-in-chrome__*) for interacting with web pages in Chrome. Follow these guidelines for effective browser automation.  ## Loading deferred tools  If the mcp__claude-in-chrome__* tools are...
+
+**Action :** Le dépôt local est à jour avec GitHub : `gh-pages` a avancé de 70 commits (jusqu'au 23 décembre, chômage économique et factoring) et `main` est aligné sur la version publiée. Les 64 tests passent.  Tes deux modifications non commitées sont conservées, toujours non commitées :  - **[LOG.md](LOG.md)** : un conflit en fin de fichier, résolu en gardant les ajouts des deux côtés. Les entrées automatiques de novembre se retrouvent donc après celles de décembre. - **[Note sur les 79 %](docs/actualites/...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 11:03:50 - session 1d64c4d2
+
+**Demande :** ou est ce fichier : https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/#faq
+
+**Action :** La section « Questions fréquentes » visée par `#faq` se trouve aux lignes 85 à 98 : [racheter-une-entreprise-en-difficulte.md:85](docs/comprendre/racheter-une-entreprise-en-difficulte.md#L85).  Elle est écrite directement dans cette page. La FAQ générale du site est un autre fichier, [docs/faq/README.md](docs/faq/README.md) : une correction dans l'un ne se répercute pas dans l'autre.
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 11:05:05 - session 1d64c4d2
+
+**Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\comprendre\racheter-une-entreprise-en-difficulte.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+**Action :** La ligne vide est ajoutée et ta relecture est commitée sur `gh-pages`, sans push. Les 64 tests passent.  - `5811948` : la note sur les 79 %. - `c2eb8c3` : le journal, plus les dates, le sitemap et `llms.txt` régénérés par le script. Les dates de 11 autres pages ont donc été actualisées, sans toucher à leur texte.  **Non commité :** ta modification en cours dans [racheter-une-entreprise-en-difficulte.md:14](docs/comprendre/racheter-une-entreprise-en-difficulte.md#L14). « On rachète » y est devenu...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 11:08:43 - session 1d64c4d2
+
+**Demande :** corrige la faute et commite la page
+
+**Action :** La faute est corrigée (« on peut racheter ») et la page est commitée sur `gh-pages`, sans push. Les 64 tests passent.  - `4db6cdf` : la page rachat. - `4278428` : sa date, le sitemap et le journal.  **Défaut du script de dates.** [inject_git_dates.py](scripts/inject_git_dates.py) prend la date du dernier commit de chaque fichier, y compris quand ce commit n'a fait que changer la date. Il voulait donc dater du 28 décembre onze pages au texte inchangé ; j'ai annulé ces onze changements. Au prochai...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 16:53:56 - session 1d64c4d2
+
+**Demande :** pousse gh-pages sur github
+
+**Action :** `gh-pages` est poussée : les quatre commits sont sur GitHub, et la branche en ligne est identique à la tienne.  Rien n'est encore publié sur infoprj.be, et aucune PR n'est ouverte. Tu peux la créer ici : https://github.com/Floernt/infoprj/compare/main...gh-pages. Fusionne-la avec « Create a merge commit » : le « Squash and merge » avait provoqué les conflits de novembre.  `LOG.md` apparaît de nouveau comme modifié en local : c'est l'entrée automatique ajoutée à la fin de ma réponse précédente. E...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 16:54:26 - session 1d64c4d2
+
+**Demande :** ouvre la PR vers main
+
+**Action :** La PR est ouverte : https://github.com/Floernt/infoprj/pull/26. Elle contient tes quatre commits du jour, sur 16 fichiers.  GitHub n'avait pas encore fini de vérifier l'absence de conflit quand j'ai regardé. Je n'en attends pas, puisque `gh-pages` contient déjà tout le contenu de `main`.  Il te reste à la fusionner avec « Create a merge commit » ; le site se déploiera ensuite automatiquement.
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 17:45:20 - session d08ddf92
+
+**Demande :** [Image: original 390x3600, displayed at 279x2576. Multiply coordinates by 1.40 to map to original image.]
+
+**Action :** La maquette est prête et vient de s'ouvrir dans votre navigateur : [index.html](superpowers/maquettes/reprises/index.html). Les entreprises et les chiffres sont fictifs. Rien n'est publié, commité ni envoyé.  La barre jaune en haut mène aux quatre écrans :  - **Liste** : les dossiers s'affichent en lignes comparables, avec les travailleurs, le bilan, la marge brute et une jauge du temps restant avant la fin du sursis. On filtre par secteur (puis par code NACE), province, taille, bilan et état. -...
+
+**Outils utilises :** aucun
+
+---

@@ -118,6 +118,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 
 ## Optional
 
+- [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](https://infoprj.be/actualites/2026-12-24-reforme-2023-premier-bilan-pratique/): Premier bilan pratique de la réforme du Livre XX (loi du 7 juin 2023) - PRJ privée, accord amiable, régime des classes, rôle du juge délégué et des créanciers, selon les constats des praticiens
 - [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](https://infoprj.be/actualites/2026-12-17-vote-classes-principal-interets-xx83-14/): Article XX.83/14 CDE - Calcul de la majorité dans les classes de créanciers, en principal seul ou avec intérêts, et comparaison avec la double majorité de l'article XX.78/2
 - [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](https://infoprj.be/actualites/2026-12-10-statistiques-prj-liege-2009-2024/): Nombre de requêtes en réorganisation judiciaire et en transfert au tribunal de l'entreprise de Liège de 2009 à 2024, par division - évolution et lecture des chiffres
 - [Cessation de paiement : l'appel court dès la publication](https://infoprj.be/actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la/): Cour constitutionnelle, 24 septembre 2026, n° 111/2026 - Appel contre un jugement fixant la date de cessation de paiement, délai de quinze jours à compter de la publication au Moniteur belge, art. XX.107 et XX.108 CDE
