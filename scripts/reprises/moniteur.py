@@ -2,8 +2,9 @@
 """Télécharge les numéros du Moniteur belge et les rend en texte.
 
 Une journée incomplète ne doit jamais paraître complète : seul un 404 la clôt.
-Tout autre échec (réseau, page d'erreur, PDF tronqué, conversion vide) est
-retenté, puis signalé par SourceIndisponible.
+Tout autre échec est signalé par SourceIndisponible : après trois essais pour un
+téléchargement (réseau, page d'erreur, PDF tronqué), tout de suite pour la
+conversion d'un PDF bien reçu (échec, délai, texte vide ou illisible).
 """
 from __future__ import annotations
 
@@ -24,6 +25,9 @@ AGENT = "Mozilla/5.0 (compatible; lecture-moniteur/1.0)"
 ESSAIS = 3
 ENTRE_ESSAIS = 30
 ENTRE_REQUETES = 2
+DELAI_CONVERSION = 300
+# pdftotext laisse parfois des octets invalides : tolérés jusqu'à 1 % des caractères.
+PART_ILLISIBLE = 0.01
 
 
 class SourceIndisponible(Exception):
@@ -48,21 +52,36 @@ def telecharger(url: str) -> bytes | None:
         raise OSError(f"réponse incomplète : {erreur!r}") from erreur
 
 
+def _decoder(octets: bytes) -> str:
+    """UTF-8, chaque séquence invalide devenant « \ufffd » ; sauts de page et fins de ligne intacts."""
+    texte = octets.decode("utf-8", errors="replace")
+    if texte.count("\ufffd") > len(texte) * PART_ILLISIBLE:
+        raise ValueError("texte illisible : trop d'octets invalides")
+    return texte
+
+
 def convertir(pdf: Path) -> str:
     """Texte du PDF, sauts de page et fins de ligne tels que pdftotext les écrit."""
-    lu = subprocess.run(["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), "-"], capture_output=True)
+    commande = ["pdftotext", "-raw", "-enc", "UTF-8", str(pdf), "-"]
+    try:
+        lu = subprocess.run(commande, capture_output=True, timeout=DELAI_CONVERSION)
+    except subprocess.TimeoutExpired as erreur:
+        raise OSError(f"pdftotext, plus de {DELAI_CONVERSION} secondes") from erreur
     if lu.returncode:
         raise OSError(f"pdftotext, code {lu.returncode} : {lu.stderr.decode(errors='replace')[:200]}")
-    texte = lu.stdout.decode("utf-8")
+    texte = _decoder(lu.stdout)
     if not texte.strip():
         raise ValueError("pdftotext n'a rendu aucun texte")
     return texte
 
 
-def _lire_pdf(contenu: bytes) -> str:
-    """Vérifie que la réponse est un PDF entier, puis le convertit par un fichier temporaire."""
+def _verifier_pdf(contenu: bytes) -> None:
     if not contenu.startswith(b"%PDF") or b"%%EOF" not in contenu[-1024:]:
         raise ValueError("la réponse n'est pas un PDF complet")
+
+
+def _lire_pdf(contenu: bytes) -> str:
+    """Convertit le PDF par un fichier temporaire."""
     with tempfile.TemporaryDirectory() as dossier:
         chemin = Path(dossier) / "numero.pdf"
         chemin.write_bytes(contenu)
@@ -90,7 +109,8 @@ def numeros(
     """
     deja_demande = False
 
-    def demander(url: str) -> str | None:
+    def demander(url: str) -> bytes | None:
+        """Un PDF entier, ou None sur un 404 ; seul le téléchargement est retenté."""
         nonlocal deja_demande
         for essai in range(1, ESSAIS + 1):
             if essai > 1:
@@ -100,7 +120,9 @@ def numeros(
             deja_demande = True
             try:
                 contenu = ouvrir(url)
-                return None if contenu is None else _lire_pdf(contenu)
+                if contenu is not None:
+                    _verifier_pdf(contenu)
+                return contenu
             except (OSError, ValueError):
                 if essai == ESSAIS:
                     raise
@@ -112,17 +134,19 @@ def numeros(
             fichier = None
             if cache:
                 fichier = cache / f"{jour}{'' if edition == 1 else f'_{edition}'}.txt"
-            if fichier and fichier.is_file():
-                texte = fichier.read_bytes().decode("utf-8")
-            else:
-                try:
-                    texte = demander(URL.format(jour=jour, edition=edition))
-                except (OSError, ValueError) as erreur:
-                    raise SourceIndisponible(jour, f"édition {edition}, {erreur}") from erreur
-                if texte is None:
-                    break
-                if fichier:
-                    _garder(fichier, texte)
+            en_cache = fichier is not None and fichier.is_file()
+            try:
+                if en_cache:
+                    texte = _decoder(fichier.read_bytes())
+                else:
+                    contenu = demander(URL.format(jour=jour, edition=edition))
+                    if contenu is None:
+                        break
+                    texte = _lire_pdf(contenu)
+            except (OSError, ValueError) as erreur:
+                raise SourceIndisponible(jour, f"édition {edition}, {erreur}") from erreur
+            if fichier and not en_cache:
+                _garder(fichier, texte)
             yield jour, edition, texte
             edition += 1
         jour += timedelta(days=1)

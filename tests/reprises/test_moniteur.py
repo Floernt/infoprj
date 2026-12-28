@@ -131,7 +131,9 @@ def test_conversion_en_echec(monkeypatch, tmp_path):
     reseau = Reseau({"2026/10/13_1": pdf("un")})
     with pytest.raises(SourceIndisponible):
         lire(reseau, cache=tmp_path)
-    assert len(vus) == 3 and not any(chemin.exists() for chemin in vus)
+    assert len(vus) == 1 and not vus[0].exists()
+    # Le PDF était bon : il n'est ni redemandé ni attendu.
+    assert reseau.journal == ["2026/10/13_1"]
     assert list(tmp_path.iterdir()) == []
 
 
@@ -189,11 +191,69 @@ def test_telecharger_distingue_le_404(monkeypatch):
             telecharger(BASE)
 
 
-@pytest.mark.parametrize("code, sortie", [(1, b"texte"), (0, b""), (0, b" \r\n\f"), (0, b"\xff")])
+@pytest.mark.parametrize("code, sortie", [(1, b"texte"), (0, b""), (0, b" \r\n\f"), (0, b"\xff" * 50 + b"texte")])
 def test_convertir_refuse(monkeypatch, code, sortie):
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, code, sortie, b""))
     with pytest.raises((OSError, ValueError)):
         convertir(Path("x.pdf"))
+
+
+def rendre(monkeypatch, sortie):
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, sortie, b""))
+
+
+# Un substitut encodé, invalide en UTF-8, au milieu d'un texte sain.
+MAL_ENCODE = b"a" * 400 + b"\r\n\f\xed\xa0\x80\r\nfin\f"
+
+
+def test_convertir_tolere_quelques_octets_invalides(monkeypatch):
+    rendre(monkeypatch, MAL_ENCODE)
+    assert convertir(Path("x.pdf")) == "a" * 400 + "\r\n\f\ufffd\ufffd\ufffd\r\nfin\f"
+
+
+@pytest.mark.parametrize("invalides, accepte", [(10, True), (11, False)])
+def test_convertir_seuil_des_illisibles(monkeypatch, invalides, accepte):
+    rendre(monkeypatch, b"a" * (1000 - invalides) + b"\xff" * invalides)
+    if accepte:
+        assert convertir(Path("x.pdf")).count("\ufffd") == invalides
+    else:
+        with pytest.raises(ValueError, match="illisible"):
+            convertir(Path("x.pdf"))
+
+
+def test_texte_mal_encode_garde_puis_relu_a_l_identique(monkeypatch, tmp_path):
+    rendre(monkeypatch, MAL_ENCODE)
+    # La vraie conversion, et non la factice de la fixture.
+    monkeypatch.setattr(moniteur, "convertir", convertir)
+    lu = lire(Reseau({"2026/10/13_1": pdf("un")}), cache=tmp_path)
+    assert lu[0][2].count("\ufffd") == 3
+    assert lire(Reseau({}), cache=tmp_path) == lu
+
+
+def test_cache_mal_encode_tolere(tmp_path):
+    (tmp_path / "2026-10-13.txt").write_bytes(MAL_ENCODE)
+    (texte,) = [t for _, _, t in lire(Reseau({}), cache=tmp_path)]
+    assert texte == "a" * 400 + "\r\n\f\ufffd\ufffd\ufffd\r\nfin\f"
+
+
+def test_cache_illisible(tmp_path):
+    (tmp_path / "2026-10-13.txt").write_bytes(b"\xff" * 100)
+    with pytest.raises(SourceIndisponible) as erreur:
+        lire(Reseau({}), cache=tmp_path)
+    assert erreur.value.jour == MARDI
+
+
+def test_convertir_trop_long(monkeypatch):
+    delais = []
+
+    def bloque(commande, **options):
+        delais.append(options["timeout"])
+        raise subprocess.TimeoutExpired(commande, options["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", bloque)
+    with pytest.raises(OSError, match="pdftotext"):
+        convertir(Path("x.pdf"))
+    assert delais == [moniteur.DELAI_CONVERSION]
 
 
 @pytest.mark.skipif(not shutil.which("pdftotext"), reason="pdftotext absent")
