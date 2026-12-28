@@ -9,8 +9,8 @@ pied de page en sortiraient. Ce script écrit donc ``overrides/sitemap.xml``
 en dur, à partir de tous les fichiers ``docs/**/*.md`` :
     - URL construite depuis ``site_url`` (zensical.toml) ;
     - ``<lastmod>`` repris de la clé ``updated`` du front matter ;
-    - notes d'actualité et guides programmés (``date`` future) et pages
-      ``draft: true`` exclus.
+    - notes d'actualité et guides programmés (``date`` future), pages
+      ``draft: true`` et pages ``robots: noindex`` exclus.
 
 Appelé automatiquement à la fin de ``inject_git_dates.py``.
 """
@@ -63,6 +63,11 @@ def is_draft(file: Path) -> bool:
     return bool(match and (yaml.safe_load(match.group(1)) or {}).get("draft") is True)
 
 
+def is_noindex(file: Path) -> bool:
+    """Page que son front matter retire des moteurs (dossier de reprise clos)."""
+    return "noindex" in (front_value(file, "robots") or "")
+
+
 def is_scheduled(rel: str, file: Path, today: str) -> bool:
     """Note d'actualité ou guide dont la date de publication n'est pas encore atteinte."""
     is_guide = rel.startswith(GUIDES_PREFIX) and rel != f"{GUIDES_PREFIX}README.md"
@@ -83,7 +88,7 @@ def render_sitemap(repo_root: Path, today: str | None = None) -> str:
     ]
     for file in sorted(docs.rglob("*.md")):
         rel = file.relative_to(docs).as_posix()
-        if is_draft(file) or is_scheduled(rel, file, today):
+        if is_draft(file) or is_noindex(file) or is_scheduled(rel, file, today):
             continue
         lines.append("  <url>")
         lines.append(f"    <loc>{page_url(base, rel)}</loc>")

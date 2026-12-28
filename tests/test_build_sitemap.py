@@ -72,3 +72,13 @@ def test_render_skips_draft_pages(tmp_path: Path) -> None:
         "---\ndraft: true\n---\n# Brouillon\n", encoding="utf-8"
     )
     assert "brouillon" not in render_sitemap(site)
+
+
+def test_render_skips_noindex_pages(tmp_path: Path) -> None:
+    site = _site(tmp_path)
+    fiche = site / "docs" / "reprises" / "close.md"
+    fiche.parent.mkdir(parents=True)
+    fiche.write_text("---\nrobots: noindex\n---\n# Close\n", encoding="utf-8")
+    assert "reprises/close" not in render_sitemap(site)
+    fiche.write_text("---\ntitle: Ouverte\n---\n# Ouverte\n", encoding="utf-8")
+    assert "reprises/close" in render_sitemap(site)
