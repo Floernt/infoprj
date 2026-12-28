@@ -47,11 +47,14 @@ jobs:
           sudo apt-get install -y poppler-utils
           pip install -r requirements-reprises.txt pytest
 
+      # Journaux publics : ni trace, ni résumé, ni avertissement, qui citeraient les cas d'essai.
       - name: Tests
-        run: python -m pytest tests/reprises
+        run: python -m pytest tests/reprises -q --tb=no -rN --show-capture=no -p no:warnings
 
-      # N'affiche que des références et des numéros de page.
+      # N'affiche que des références et des numéros de page. Pas le lundi : un vieux
+      # numéro indisponible ne doit pas bloquer la mise à jour.
       - name: Lire le Moniteur du 13/10/2026
+        if: github.event_name != 'schedule'
         run: |
           pdftotext -v || true
           python - <<'FIN'
@@ -75,11 +78,14 @@ jobs:
                   time.sleep(moniteur.ENTRE_ESSAIS)
               try:
                   contenu = moniteur.telecharger(url)
-                  refus = None if contenu else "erreur 404"
+                  refus = "erreur 404"
+                  if contenu is not None:
+                      moniteur._verifier_pdf(contenu)
+                      refus = None
               except OSError as erreur:
                   refus = f"{type(erreur).__name__} {getattr(erreur, 'code', '')}".strip()
-              if contenu and not contenu.startswith(b"%PDF"):
-                  refus = "réponse qui n'est pas un PDF"
+              except ValueError:
+                  refus = "réponse qui n'est pas un PDF complet"
               if refus is None:
                   break
           if refus:
@@ -111,7 +117,7 @@ jobs:
     needs: essai
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     permissions:
       contents: write
     concurrency:
@@ -132,8 +138,9 @@ jobs:
           sudo apt-get install -y poppler-utils
           pip install -r requirements-reprises.txt
 
+      # Le commit lu passe par un fichier : une sortie ou un « env » l'afficherait dans le
+      # journal public, et il permet de retrouver ce que le push remplace.
       - name: Lire la branche des données
-        id: donnees
         env:
           DU: ${{ inputs.du }}
           GIT_TERMINAL_PROMPT: '0'
@@ -160,7 +167,8 @@ jobs:
               exit 1
               ;;
           esac
-          echo "lu=$lu" >> "$GITHUB_OUTPUT"
+          # Fichier vide : branche absente.
+          printf '%s' "$lu" > "$RUNNER_TEMP/lu"
 
       # Codes de sortie : 0 et 3 données écrites (3 : intervention nécessaire) ;
       # tout autre code, rien n'est publié. Le récapitulatif part par courriel.
@@ -192,7 +200,6 @@ jobs:
       # Le push n'aboutit que si la branche est restée telle qu'elle a été lue.
       - name: Publier les données
         env:
-          LU: ${{ steps.donnees.outputs.lu }}
           GH_TOKEN: ${{ github.token }}
           GIT_TERMINAL_PROMPT: '0'
         run: |
@@ -200,6 +207,11 @@ jobs:
             echo "::error::etat.json absent : rien n'est publié."
             exit 1
           fi
+          if [ ! -f "$RUNNER_TEMP/lu" ]; then
+            echo "::error::Commit lu inconnu : rien n'est publié."
+            exit 1
+          fi
+          LU=$(cat "$RUNNER_TEMP/lu")
           neuf=$(mktemp -d)
           cp data/reprises/*.json "$neuf"/
           cd "$neuf"
@@ -208,10 +220,13 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'Données des reprises : mise à jour hebdomadaire'
           aide='!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          # La sortie de git peut citer des commits : gardée à part, et masquée en cas d'échec.
+          journal="$RUNNER_TEMP/push.log"
           if ! git -c credential.helper= -c credential.helper="$aide" push -q \
               --force-with-lease="refs/heads/donnees-reprises:$LU" \
-              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" HEAD:refs/heads/donnees-reprises; then
-            echo "::error::Push refusé : la branche donnees-reprises a changé depuis sa lecture, ou l'écriture est interdite. Rien n'est publié ; relancer le workflow."
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" HEAD:refs/heads/donnees-reprises > "$journal" 2>&1; then
+            sed -E 's/[0-9a-f]{7,}/***/g' "$journal"
+            echo "::error::Push refusé : la branche donnees-reprises a changé depuis sa lecture, ou l'écriture est interdite. Rien n'est publié et le récapitulatif déjà envoyé ne s’applique pas ; relancer le workflow."
             exit 1
           fi
 
