@@ -49,6 +49,7 @@ def _verifier_dates(d: dict) -> None:
     """Dates en AAAA-MM-JJ seulement : Python lit aussi « 20261201 », pas le navigateur."""
     comptes, web = d.get("comptes") or {}, d.get("web") or {}
     dates = [a[c] for a in d["avis"] for c in ("publie", "jugement", "echeance")]
+    dates += [a.get("vise") for a in d["avis"]]
     dates += [comptes.get("consulte"), web.get("consulte"), *(e["fin"] for e in comptes.get("exercices") or [])]
     if any(x is not None and date.fromisoformat(x).isoformat() != x for x in dates):
         raise ValueError("date non canonique")
@@ -61,7 +62,7 @@ def _retenus(dossiers: dict[str, dict], jour: date) -> dict[str, dict]:
         try:
             _verifier_dates(d)
             if publiable(d) and not a_retirer(d, jour):
-                pages.fiche(d, jour)
+                pages.fiche(d, jour, None)
                 pages.ligne(d, jour)
                 retenus[bce] = d
         except (ArithmeticError, AttributeError, IndexError, KeyError, TypeError, ValueError) as erreur:
@@ -73,26 +74,27 @@ def _retenus(dossiers: dict[str, dict], jour: date) -> dict[str, dict]:
     return retenus
 
 
-def _mis_a_jour(donnees: Path) -> str | None:
+def _lu_jusqu_au(donnees: Path) -> str | None:
+    """Dernier jour lu au Moniteur : une exécution sans lecture ne rafraîchit rien."""
     try:
-        valeur = json.loads((donnees / ETAT).read_text(encoding="utf-8"))["mis_a_jour"]
+        valeur = json.loads((donnees / ETAT).read_text(encoding="utf-8"))["dernier_jour_lu"]
         return date.fromisoformat(valeur[:10]).isoformat()
     except (OSError, ValueError, KeyError, TypeError):
         return None
 
 
-def _pages(racine: Path, dossiers: dict[str, dict], jour: date, mis_a_jour: str | None) -> dict[Path, str]:
+def _pages(racine: Path, dossiers: dict[str, dict], jour: date, lu: str | None) -> dict[Path, str]:
     situes = {bce: d for bce, d in dossiers.items()
               if all(isinstance((d.get("adresse") or {}).get(c), str) for c in ("cp", "rue"))}
     voisins = lies(situes)
     tous = list(dossiers.values())
     contenu = {
-        racine / LISTE: _entre_marqueurs(racine / LISTE, pages.liste(tous, jour, mis_a_jour)),
-        racine / RACHETER: _entre_marqueurs(racine / RACHETER, pages.encart(tous, jour)),
+        racine / LISTE: _entre_marqueurs(racine / LISTE, pages.liste(tous, jour, lu)),
+        racine / RACHETER: _entre_marqueurs(racine / RACHETER, pages.encart(tous, jour, lu)),
     }
     for bce, d in dossiers.items():
         contenu[racine / "docs" / pages.adresse_fiche(d)] = pages.fiche(
-            d, jour, [dossiers[v] for v in voisins.get(bce, [])])
+            d, jour, lu, [dossiers[v] for v in voisins.get(bce, [])])
     return contenu
 
 
@@ -113,7 +115,7 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
         return 2
     try:
         retenus = _retenus(dossiers, jour)
-        contenu = _pages(racine, retenus, jour, _mis_a_jour(donnees))
+        contenu = _pages(racine, retenus, jour, _lu_jusqu_au(donnees))
     except (OSError, ValueError) as erreur:
         print(f"Rien n'est modifié : {erreur}", file=sys.stderr)
         return 2

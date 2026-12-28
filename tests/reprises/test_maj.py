@@ -738,3 +738,74 @@ def test_un_dossier_sans_nom_ne_remet_pas_le_compteur_a_zero(tmp_path, monkeypat
     fichier(tmp_path, deuxieme).write_text(json.dumps({**d, "nom": None}), encoding="utf-8")
     assert lancer(tmp_path, env={"BNB_CLE": "x"}, du=None) == 0
     assert len(appels) == 5  # échec, sans nom (ne compte ni n’efface), échec, échec, puis l’essai suivant
+
+
+# --- Faillites rapportées --------------------------------------------------------
+
+RETRAITS = CAS / "retraits"
+
+
+def numeros_avec(cas, bce_lu, remplacements=()):
+    """Les cas ordinaires, puis des avis de retrait dont le numéro devient celui d'un dossier."""
+    def numeros(du, au, cache=None):
+        yield from numeros_des_cas(du, au)
+        if du <= date(2026, 12, 28) <= au:
+            for nom in cas:
+                texte = (RETRAITS / f"{nom}.txt").read_text(encoding="utf-8").replace(bce_lu, ROOT_KOUTER)
+                for ancien, nouveau in remplacements:
+                    texte = texte.replace(ancien, nouveau)
+                yield date(2026, 12, 28), 2, texte
+    return numeros
+
+
+DATES = (("20 januari 2026", "10 november 2026"), ("22 januari 2026", "12 november 2026"),
+         ("19 februari 2026", "10 december 2026"))
+
+
+def test_faillite_rapportee_annule_la_fin(tmp_path, monkeypatch):
+    monkeypatch.setattr(maj.moniteur, "numeros",
+                        numeros_avec(["2026-01-29_1", "2026-03-02_1"], "0849.746.130", DATES))
+    assert lancer(tmp_path, au="2026-10-13") == 0
+    assert lancer(tmp_path, du=None) == 0
+    d = fiches(tmp_path)[ROOT_KOUTER]
+    assert [a["type"] for a in d["avis"]] == ["ouverture", "fin_faillite", "retrait_faillite"]
+    assert maj.dossiers.statut(d, date(2026, 12, 20)).etat == "en_cours"
+    texte = recap(tmp_path)
+    assert "0870.878.173 : faillite rapportée, jugement du 10/12/2026" in texte.split("Prorogations et autres avis")[1]
+    assert "une autre reste" not in texte
+    avant = octets(tmp_path)
+    assert lancer(tmp_path, du="2026-10-14") == 0
+    assert octets(tmp_path) == avant
+
+
+def test_autre_faillite_qui_demeure_signalee(tmp_path, monkeypatch):
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros_avec(
+        ["2026-01-26_1", "2026-01-29_1", "2026-03-02_1"], "0849.746.130", DATES))
+    assert lancer(tmp_path) == 0
+    d = fiches(tmp_path)[ROOT_KOUTER]
+    assert maj.dossiers.statut(d, date(2026, 12, 20)).fin == "fin_faillite"
+    assert ("0870.878.173 : une faillite est rapportée, une autre reste au dossier"
+            in recap(tmp_path).split("À vérifier")[1])
+
+
+def test_retrait_en_prose_signale_pour_un_dossier_suivi(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros_avec(["2026-06-03_1", "2026-12-03_2"], "0874.112.629"))
+    assert lancer(tmp_path) == 0
+    texte = recap(tmp_path)
+    # L'autre société, sans dossier, est ignorée comme une faillite ordinaire.
+    assert "Réf. (1409) : faillite peut-être rapportée ou annulée" in texte and "(2828)" not in texte
+    sortie = capsys.readouterr().out
+    assert "Écart (1409) : retrait_inconnu" in sortie and "0870" not in sortie
+    assert lancer(tmp_path, env={"REPRISES_EXCLUSIONS": ROOT_KOUTER}) == 0
+    assert "(1409)" not in recap(tmp_path)
+
+
+def test_version_precedente_garde_le_retrait(tmp_path, monkeypatch):
+    assert lancer(tmp_path, au="2026-10-13") == 0
+    vieillir(tmp_path, ROOT_KOUTER, nom="TOUT AUTRE NOM")
+    [retrait], _ = maj.retraits((RETRAITS / "2026-03-02_1.txt").read_text(encoding="utf-8"), "2026-03-02", 1)
+    monkeypatch.setattr(maj, "retraits", lambda texte, publie, edition: ([replace(
+        retrait, bce=ROOT_KOUTER, jugement="2026-10-01", publie="2026-10-13", vise="2026-09-10")], []))
+    Bnb(monkeypatch, b0870878173="discordance")
+    assert lancer(tmp_path, env={"BNB_CLE": "x"}, au="2026-10-13", today="2026-10-14") == 0
+    assert [a["type"] for a in fiches(tmp_path)[ROOT_KOUTER]["avis"]] == ["ouverture", "retrait_faillite"]

@@ -19,14 +19,7 @@ CREATIONS = ("ouverture", "conversion")
 FIXENT_ECHEANCE = (*CREATIONS, "prorogation", "rejet_prorogation")
 
 
-class _Fins(tuple):
-    """Tout type « fin_… » est une fin, même celui qu'on n'a pas encore prévu."""
-
-    def __contains__(self, type_: object) -> bool:
-        return str(type_).startswith("fin_")
-
-
-FINS = _Fins(("fin_faillite", "fin_dissolution", "fin_cloture"))
+RETRAIT = "retrait_faillite"
 CHAMPS_AVIS = (
     "type", "publie", "edition", "pdf_page", "page", "reference", "jugement", "echeance", "procedure",
 )
@@ -37,6 +30,11 @@ PROVINCES = (
     (3000, "Brabant flamand"), (3500, "Limbourg"), (4000, "Liège"), (5000, "Namur"), (6000, "Hainaut"),
     (6600, "Luxembourg"), (7000, "Hainaut"), (8000, "Flandre occidentale"), (9000, "Flandre orientale"),
 )
+
+
+def est_fin(type_: str) -> bool:
+    """Tout type « fin_… » est une fin, même celui qu'on n'a pas encore prévu."""
+    return str(type_).startswith("fin_")
 
 
 @dataclass
@@ -78,7 +76,7 @@ def _ajouter(d: dict, a: Avis) -> bool:
     connues = [x["echeance"] for x in d["avis"] if (x["type"], x["jugement"], x["procedure"]) == cle]
     if a.echeance in connues or (connues and not a.echeance):
         return False
-    d["avis"].append({champ: getattr(a, champ) for champ in CHAMPS_AVIS})
+    d["avis"].append({champ: getattr(a, champ) for champ in CHAMPS_AVIS} | ({"vise": a.vise} if a.vise else {}))
     d["avis"].sort(key=lambda x: (x["jugement"], x["publie"], x["edition"], x["reference"]))
     return True
 
@@ -104,12 +102,13 @@ def _identifier(d: dict, a: Avis) -> None:
 def integrer(dossiers: dict[str, dict], avis: list[Avis], faillites: list[Avis] = ()) -> set[str]:
     """Verse les avis dans les dossiers et rend les numéros nouveaux ou modifiés.
 
-    `avis` vient de lire_numero, `faillites` de la fonction du même nom : une faillite
-    ordinaire ne crée pas de dossier et ne dit rien de la société qu'on retienne.
+    `avis` vient de lire_numero, `faillites` des fonctions « faillites » et « retraits » : une
+    faillite ordinaire ou son retrait ne crée pas de dossier et ne dit rien de la société qu'on
+    retienne.
     """
     modifies = set()
     # Les fins en dernier, pour que le résultat ne dépende pas de l'ordre de lecture.
-    for a in sorted(avis, key=lambda a: (a.type in FINS, a.publie, a.edition, a.reference)):
+    for a in sorted(avis, key=lambda a: (est_fin(a.type), a.publie, a.edition, a.reference)):
         d = dossiers.get(a.bce) or _nouveau_dossier(a.bce)
         if _ajouter(d, a):
             _identifier(d, a)
@@ -121,15 +120,40 @@ def integrer(dossiers: dict[str, dict], avis: list[Avis], faillites: list[Avis] 
     return modifies
 
 
-def _qui_comptent(d: dict, types: tuple[str, ...]) -> list[dict]:
-    """Avis de ces types qu'aucune ouverture ou conversion postérieure n'a dépassés."""
+def rapportees(d: dict) -> list[dict]:
+    """Faillites annulées par un retrait qui cite leur date.
+
+    Une société peut être déclarée deux fois en faillite et une seule être rapportée : une
+    faillite d'une autre date, même antérieure au retrait, compte toujours.
+    """
+    retraits = [a for a in d["avis"] if a["type"] == RETRAIT]
+    return [a for a in d["avis"] if a["type"] == "fin_faillite"
+            and any(a["jugement"] == r["vise"] < r["jugement"] for r in retraits)]
+
+
+def _actuels(d: dict) -> list[dict]:
+    """Avis qu'aucune ouverture ou conversion postérieure n'a dépassés, sans les faillites rapportées."""
     depuis = max((a["jugement"] for a in d["avis"] if a["type"] in CREATIONS), default="")
-    return [a for a in d["avis"] if a["type"] in types and a["jugement"] >= depuis]
+    annulees = rapportees(d)
+    return [a for a in d["avis"] if a["jugement"] >= depuis and a not in annulees]
+
+
+def qui_comptent(d: dict, *types: str) -> list[dict]:
+    return [a for a in _actuels(d) if a["type"] in types]
+
+
+def fins(d: dict) -> list[dict]:
+    return [a for a in _actuels(d) if est_fin(a["type"])]
+
+
+def avis_de_transfert(d: dict) -> list[dict]:
+    """Avis qui parlent du transfert lui-même : ni une fin, ni le retrait d'une faillite."""
+    return [a for a in d["avis"] if not est_fin(a["type"]) and a["type"] != RETRAIT]
 
 
 def _echeance(d: dict) -> str | None:
     """Échéance du dernier avis qui la fixe ; None s'il n'en donne pas de lisible."""
-    fixent = [a for a in _qui_comptent(d, FIXENT_ECHEANCE)
+    fixent = [a for a in qui_comptent(d, *FIXENT_ECHEANCE)
               if a["echeance"] or a["type"] != "rejet_prorogation"]
     if not fixent:
         return None
@@ -141,9 +165,9 @@ def _echeance(d: dict) -> str | None:
 
 def statut(d: dict, jour: date) -> Statut:
     echeance = _echeance(d)
-    if fins := _qui_comptent(d, FINS):
-        return Statut("terminee", echeance, None, fins[0]["type"])
-    if _qui_comptent(d, ("vente_autorisee",)):
+    if closes := fins(d):
+        return Statut("terminee", echeance, None, closes[0]["type"])
+    if qui_comptent(d, "vente_autorisee"):
         return Statut("vente_autorisee", echeance, None, None)
     if not echeance:
         return Statut("echeance_inconnue", None, None, None)
@@ -152,20 +176,20 @@ def statut(d: dict, jour: date) -> Statut:
 
 
 def est_nouveau(d: dict, jour: date) -> bool:
-    premier = date.fromisoformat(min(a["publie"] for a in d["avis"]))
+    premier = date.fromisoformat(min(a["publie"] for a in avis_de_transfert(d) or d["avis"]))
     return 0 <= (jour - premier).days <= 7 and statut(d, jour).etat == "en_cours"
 
 
 def publiable(d: dict) -> bool:
     """Au moins un avis de transfert que le lecteur peut retrouver au Moniteur."""
-    return any(a["type"] not in FINS and a["edition"] and a["page"] for a in d["avis"])
+    return any(a["edition"] and a["pdf_page"] for a in avis_de_transfert(d))
 
 
 def a_retirer(d: dict, jour: date) -> bool:
     """Douze mois après la fin, l'autorisation de vente ou, à défaut, l'échéance."""
-    if fins := _qui_comptent(d, FINS):
-        depuis = fins[0]["publie"]
-    elif ventes := _qui_comptent(d, ("vente_autorisee",)):
+    if closes := fins(d):
+        depuis = closes[0]["publie"]
+    elif ventes := qui_comptent(d, "vente_autorisee"):
         depuis = ventes[0]["jugement"]
     else:
         depuis = statut(d, jour).echeance or max(a["publie"] for a in d["avis"])

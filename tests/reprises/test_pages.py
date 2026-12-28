@@ -174,7 +174,7 @@ def test_meme_siege_limite_aux_dossiers_qui_ont_une_fiche(depot):
     a = fictif()
     b = fictif(bce="0999.000.202", nom="VOISINE")
     sans_fiche = fictif(bce="0999.000.303", nom="SANS FICHE")
-    sans_fiche["avis"][0]["page"] = None
+    sans_fiche["avis"][0]["pdf_page"] = None
     assert construire(depot, [a, b, sans_fiche]) == 0
     texte = fiches(depot)["imprimerie-verrier-0999000101.md"]
     section = bloc(texte, "Autres procédures au même siège")
@@ -454,12 +454,72 @@ def test_nouveau_et_tri_sans_javascript(depot):
     assert "Echue" in lignes[1] and "Nouveau" not in lignes[1]
 
 
-def test_date_de_mise_a_jour_absente(depot):
-    construire(depot, [fictif()])
-    assert "Dernière mise à jour : 28 décembre 2026" in liste(depot)
+def test_fraicheur_selon_le_dernier_jour_lu(depot):
+    """Le script peut tourner sans que le Moniteur ait été lu : seule la lecture compte."""
+    d = fictif()
+    d["avis"][0]["echeance"] = "2026-12-26"
+    assert construire(depot, [d, fictif(bce="0999.000.202", nom="OUVERTE")]) == 0  # exécution du 28, lu jusqu'au 27
+    lus = "lus jusqu'au 27 décembre 2026"
+    assert f"Avis du Moniteur belge {lus}." in liste(depot) and "Dernière mise à jour" not in liste(depot)
+    assert f"avis du Moniteur belge {lus}</p>" in (depot / RACHETER).read_text(encoding="utf-8")
+    echue = fiches(depot)["imprimerie-verrier-0999000101.md"]
+    assert ("et aucun avis plus récent n'a été trouvé au Moniteur belge, lu jusqu'au 27 décembre 2026. "
+            "Interrogez") in echue
     (depot / "data/reprises/etat.json").unlink()
     assert build_reprises.main(["--today", "2026-12-28"], repo_root=depot) == 0
-    assert "Dernière mise à jour" not in liste(depot)
+    textes = [liste(depot), (depot / RACHETER).read_text(encoding="utf-8"), *fiches(depot).values()]
+    assert not [t for t in textes if "jusqu'au 27" in t or "Dernière mise à jour" in t]
+    assert "n'a été trouvé. Interrogez" in fiches(depot)["imprimerie-verrier-0999000101.md"]
+
+
+# --- Faillite rapportée ---------------------------------------------------------
+
+def avec_retrait(echeance="2027-04-14", *autres):
+    d = fictif()
+    base = d["avis"][0] = {**d["avis"][0], "jugement": "2026-10-01", "publie": "2026-10-08", "echeance": echeance}
+    d["avis"] += [
+        {**base, "type": "fin_faillite", "jugement": "2026-11-05", "publie": "2026-11-12", "echeance": None,
+         "reference": "2026/150002", "pdf_page": 20},
+        {**base, "type": "retrait_faillite", "jugement": "2026-12-10", "publie": "2026-12-17", "echeance": None,
+         "reference": "2026/150003", "pdf_page": 30, "vise": "2026-11-05"}, *autres]
+    return d
+
+
+def test_faillite_rapportee_dite_sur_la_fiche(depot):
+    texte = fiche(depot, avec_retrait())
+    assert ("La faillite déclarée le 5 novembre 2026 a été rapportée, c'est-à-dire retirée, par un jugement du "
+            "10 décembre 2026.") in texte
+    assert "déclarée en faillite" not in texte and "Procédure terminée" not in texte and "Encore 107 jours" in texte
+    assert "robots" not in meta(texte)
+    procedure = bloc(texte, "La procédure")
+    assert "<b>Faillite, rapportée par la suite</b>" in procedure and "Fin de la procédure" not in procedure
+    assert "<b>Faillite rapportée</b>" in procedure
+    assert "Jugement du 10 décembre 2026, faillite du 5 novembre 2026" in procedure
+    assert "2026/12/17_1.pdf#page=30" in procedure
+
+
+def test_faillite_rapportee_apres_l_echeance(depot):
+    texte = fiche(depot, avec_retrait("2026-12-01"))
+    assert "a été rapportée" in texte and "aucun avis plus récent" not in texte
+    assert "Le sursis a pris fin le 1er décembre 2026. Interrogez" in texte
+
+
+def test_nouvelle_faillite_apres_le_retrait(depot):
+    d = avec_retrait()
+    d["avis"].append({**d["avis"][1], "jugement": "2026-12-21", "publie": "2026-12-24", "reference": "2026/150004"})
+    texte = fiche(depot, d)
+    assert "La procédure a pris fin : l'entreprise a été déclarée en faillite." in texte
+    assert "c'est-à-dire retirée" not in texte and "faillite du 21 décembre 2026" in texte
+    assert texte.count("Faillite, rapportée par la suite") == 1
+
+
+def test_faillite_et_retrait_anterieurs_au_transfert(depot):
+    d = avec_retrait()
+    d["avis"].append({**d["avis"][0], "jugement": "2026-12-18", "publie": "2026-12-24", "reference": "2026/150005"})
+    d["avis"] = d["avis"][1:]
+    texte = fiche(depot, d)
+    assert "c'est-à-dire retirée" not in texte and "Encore 107 jours" in texte
+    assert "Publié le 24 décembre 2026" in liste(depot) and "Nouveau" in liste(depot)
 
 
 # --- Écriture -----------------------------------------------------------------
@@ -592,7 +652,7 @@ def test_chaque_fin_a_sa_phrase(fin, intitule, cause, phrase):
     d = fictif()
     d["avis"].append({**d["avis"][0], "type": fin, "publie": "2026-12-27", "page": 70002, "reference": "2026/150002",
                       "jugement": "2026-12-24", "echeance": None})
-    texte = pages.fiche(d, JOUR)
+    texte = pages.fiche(d, JOUR, None)
     assert all(attendu in texte for attendu in (f"<b>{intitule}</b>", f"<small>{cause}</small>", phrase))
     assert "Procédure terminée" in texte
     assert "Le délai fixé par le praticien" not in texte

@@ -21,7 +21,7 @@ import yaml
 
 from scripts.reprises.bnb import SECTEURS, secteur
 from scripts.reprises.dossiers import (
-    CREATIONS, FINS, _qui_comptent, est_nouveau, lien_avis, statut,
+    CREATIONS, RETRAIT, avis_de_transfert, est_fin, est_nouveau, fins, lien_avis, qui_comptent, rapportees, statut,
 )
 
 DIVISIONS = yaml.safe_load(
@@ -37,6 +37,7 @@ AVIS = {
     "fin_faillite": "Fin de la procédure : faillite",
     "fin_dissolution": "Fin de la procédure : dissolution",
     "fin_cloture": "Clôture anticipée de la procédure",
+    RETRAIT: "Faillite rapportée",
 }
 # Par type d'avis de fin : cause en deux mots, phrase de la fiche. Un type absent d'ici reçoit FIN_NEUTRE.
 CAUSES = {
@@ -271,7 +272,7 @@ def _dix_huit_mois_apres(iso: str) -> date:
 def constats(d: dict, jour: date) -> list[str]:
     """Faits calculés sur les avis et les comptes : ni note, ni avis sur l'opportunité."""
     c = []
-    if refus := _qui_comptent(d, ("rejet_prorogation",)):
+    if refus := qui_comptent(d, "rejet_prorogation"):
         c.append(f"La prorogation du sursis a été refusée par un jugement du {date_fr(refus[-1]['jugement'])}.")
     ex = exercices(d)
     if not ex:
@@ -320,7 +321,7 @@ def manques(d: dict) -> list[str]:
         m.append("Le nom du praticien de la liquidation, absent des avis lus")
     if not _siege(d):
         m.append("L'adresse du siège")
-    if not (_qui_comptent(d, FINS) or _qui_comptent(d, ("vente_autorisee",))):
+    if not (fins(d) or qui_comptent(d, "vente_autorisee")):
         m.append("Le délai fixé par le praticien pour remettre une offre")
     return m
 
@@ -380,11 +381,13 @@ def _consulte(bloc: dict | None) -> str:
 def _debut(d: dict) -> dict:
     """Avis qui ouvre la procédure ; à défaut, le plus ancien connu."""
     creations = [a for a in d["avis"] if a["type"] in CREATIONS]
-    return max(creations, key=lambda a: a["jugement"]) if creations else min(d["avis"], key=lambda a: a["jugement"])
+    if creations:
+        return max(creations, key=lambda a: a["jugement"])
+    return min(avis_de_transfert(d) or d["avis"], key=lambda a: a["jugement"])
 
 
 def publie(d: dict) -> str:
-    return min(a["publie"] for a in d["avis"])
+    return min(a["publie"] for a in avis_de_transfert(d) or d["avis"])
 
 
 # --- Temps restant ------------------------------------------------------------
@@ -409,10 +412,10 @@ def _reste(d: dict, jour: date, balise: str = "div") -> str:
         sous = "La date publiée au Moniteur est illisible ou incohérente. À demander au praticien."
     elif s.etat == "vente_autorisee":
         classe, titre = "ifa-rep-clos", "Vente autorisée"
-        sous = f"le {date_fr(_qui_comptent(d, ('vente_autorisee',))[-1]['jugement'])}"
+        sous = f"le {date_fr(qui_comptent(d, 'vente_autorisee')[-1]['jugement'])}"
     else:
         classe, titre = "ifa-rep-clos", "Procédure terminée"
-        sous = f"{CAUSES.get(s.fin, FIN_NEUTRE)[0]} du {date_fr(_qui_comptent(d, (s.fin,))[0]['jugement'])}"
+        sous = f"{CAUSES.get(s.fin, FIN_NEUTRE)[0]} du {date_fr(qui_comptent(d, s.fin)[0]['jugement'])}"
     if s.etat in ("en_cours", "echeance_depassee"):
         attributs += (f' data-echeance="{s.echeance}" data-debut="{_debut(d)["jugement"]}"'
                       f' data-jour="{jour.isoformat()}"')
@@ -509,15 +512,15 @@ def _compte_ouverts(n: int) -> str:
     return f"{n} dossier{'s' if n > 1 else ''} ouvert{'s' if n > 1 else ''}" if n else "Aucun dossier ouvert"
 
 
-def liste(dossiers: list[dict], jour: date, mis_a_jour: str | None) -> str:
-    """Contenu de docs/reprises/README.md entre ses marqueurs."""
+def liste(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
+    """Contenu de docs/reprises/README.md entre ses marqueurs ; `lu_jusqu_au` : dernier jour lu au Moniteur."""
     if not dossiers:
         return ('<div class="ifa-rep-chapeau">\n<p>Aucun dossier n\'est publié pour le moment. La liste est mise à jour '
                 f"chaque semaine.</p>\n</div>\n{FIN_BANDEAU}")
     n = len(_ouverts(dossiers, jour))
     neufs = sum(est_nouveau(d, jour) for d in dossiers)
     dont = f", dont {neufs} publié{'s' if neufs > 1 else ''} dans les sept jours précédents" if neufs else ""
-    maj = f" Dernière mise à jour : {date_fr(mis_a_jour)}." if mis_a_jour else ""
+    lu = f" Avis du Moniteur belge lus jusqu'au {date_fr(lu_jusqu_au)}." if lu_jusqu_au else ""
     ordre = sorted(_recents(dossiers), key=lambda d: RANG[statut(d, jour).etat])
     rangees = "\n".join(ligne(d, jour) for d in ordre)
     return (
@@ -525,18 +528,19 @@ def liste(dossiers: list[dict], jour: date, mis_a_jour: str | None) -> str:
         f"<p>{_compte_ouverts(n)} au {date_fr(jour.isoformat())}{dont}. Ces entreprises cherchent un repreneur dans "
         "un transfert sous autorité de justice. Chaque fiche réunit les avis officiels, les comptes déposés et les "
         "points à vérifier avant d'offrir.</p>\n"
-        f'<p class="ifa-rep-maj">Mise à jour chaque semaine.{maj}</p>\n</div>\n{FIN_BANDEAU}\n'
+        f'<p class="ifa-rep-maj">Mise à jour chaque semaine.{lu}</p>\n</div>\n{FIN_BANDEAU}\n'
         '<div class="ifa-rep-liste" data-rep-liste>\n'
         '<div class="ifa-rep-cols" aria-hidden="true"><span>Entreprise</span><span>Travailleurs</span>'
         "<span>Total du bilan</span><span>Marge brute</span><span>Temps restant</span></div>\n"
         f'<ul class="ifa-rep-rows">\n{rangees}\n</ul>\n</div>')
 
 
-def encart(dossiers: list[dict], jour: date) -> str:
+def encart(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
     """Trois derniers dossiers ouverts, pour la page Racheter ; vide s'il n'y en a pas."""
     ouverts = _ouverts(dossiers, jour)
     if not ouverts:
         return ""
+    lu = f", avis du Moniteur belge lus jusqu'au {date_fr(lu_jusqu_au)}" if lu_jusqu_au else ""
     elements = "\n".join(
         f'<li><div><a href="../../reprises/{_dossier_web(d)}">{h(nom_complet(d))}</a>'
         f"<small>{h(_activite(d)) or 'Activité non précisée dans les avis'}</small>"
@@ -544,8 +548,8 @@ def encart(dossiers: list[dict], jour: date) -> str:
     return (
         '<aside class="ifa-rep-encart" aria-labelledby="ifa-rep-encart">\n'
         '<h2 id="ifa-rep-encart">Entreprises à reprendre en ce moment</h2>\n'
-        f'<p class="ifa-rep-muted">{_compte_ouverts(len(ouverts))} au {date_fr(jour.isoformat())}, '
-        f"mis à jour chaque semaine</p>\n<ul>\n{elements}\n</ul>\n"
+        f'<p class="ifa-rep-muted">{_compte_ouverts(len(ouverts))} au {date_fr(jour.isoformat())}{lu}</p>'
+        f"\n<ul>\n{elements}\n</ul>\n"
         '<a class="ifa-rep-btn" href="../../reprises/">Voir tous les dossiers</a>\n</aside>')
 
 
@@ -613,10 +617,14 @@ def _reference(a: dict) -> str:
     return ", ".join(morceaux)
 
 
-def _avis(a: dict) -> str:
-    intitule = AVIS.get(a["type"], "Fin de la procédure" if a["type"] in FINS else "Avis au Moniteur belge")
+def _avis(a: dict, rapportee: bool = False) -> str:
+    intitule = AVIS.get(a["type"], "Fin de la procédure" if est_fin(a["type"]) else "Avis au Moniteur belge")
+    if rapportee:
+        intitule = "Faillite, rapportée par la suite"
     detail = f"Jugement du {date_fr(a['jugement'])}"
-    if a["type"] not in FINS and a["echeance"]:
+    if a["type"] == RETRAIT:
+        detail += f", faillite du {date_fr(a['vise'])}"
+    if not est_fin(a["type"]) and a["echeance"]:
         detail += f", sursis jusqu'au {date_fr(a['echeance'])}"
     lien = _lien_avis(a)
     if lien:
@@ -646,13 +654,13 @@ def _frise(d: dict, jour: date) -> str:
 
 
 def _procedure(d: dict, jour: date) -> str:
-    noms = _praticiens(d)
+    noms, annulees = _praticiens(d), rapportees(d)
     faits = _faits([
         (f"Praticien{'s' if len(noms) > 1 else ''} de la liquidation",
          "<br>".join(h(n) for n in noms) or "non mentionné dans les avis lus"),
         ("Tribunal", h(d.get("tribunal")))])
     return _section("La procédure", _frise(d, jour), faits,
-                    '<ul class="ifa-rep-avis">\n' + "\n".join(_avis(a) for a in d["avis"]) + "\n</ul>")
+                    '<ul class="ifa-rep-avis">\n' + "\n".join(_avis(a, a in annulees) for a in d["avis"]) + "\n</ul>")
 
 
 def _graphe(titre: str, ex: list[Exercice], champ: str, format_) -> str:
@@ -746,10 +754,16 @@ def _a_verifier(d: dict, jour: date, clos: bool) -> str:
     return _section("À vérifier avant d'offrir", releves, f'<ul class="ifa-rep-verif">\n{points}\n</ul>')
 
 
-def _bandeau_etat(d: dict, jour: date) -> str:
+def _bandeau_etat(d: dict, jour: date, lu_jusqu_au: str | None) -> str:
     s = statut(d, jour)
+    # Une faillite rapportée ne se dit que si rien d'autre n'a clos la procédure.
+    retraits = qui_comptent(d, RETRAIT) if s.etat != "terminee" else []
+    retrait = "".join(
+        f'<p class="ifa-rep-etat">La faillite déclarée le {date_fr(a["vise"])} a été rapportée, c\'est-à-dire retirée, '
+        f"par un jugement du {date_fr(a['jugement'])}. L'avis figure ci-dessous. Interrogez le praticien avant toute "
+        "démarche.</p>" for a in retraits[-1:])
     if s.etat == "vente_autorisee":
-        vente = date_fr(_qui_comptent(d, ("vente_autorisee",))[-1]["jugement"])
+        vente = date_fr(qui_comptent(d, "vente_autorisee")[-1]["jugement"])
         texte = (f"Le tribunal a autorisé une vente par un jugement du {vente}. Aucune offre n'est plus prise en "
                  "considération pour cette vente (article XX.87, § 5).")
     elif s.etat == "terminee":
@@ -760,9 +774,12 @@ def _bandeau_etat(d: dict, jour: date) -> str:
     else:
         # Prêt dès la construction : reprises.js le montre le jour où l'échéance passe.
         cache = " hidden" if s.etat == "en_cours" else ""
-        return (f'<p class="ifa-rep-etat" data-rep-echue{cache}>Le sursis a pris fin le {date_fr(s.echeance)} et aucun '
-                "avis plus récent n'a été trouvé. Interrogez le praticien avant toute démarche.</p>")
-    return f'<p class="ifa-rep-etat">{texte}</p>'
+        # Le retrait d'une faillite est un avis plus récent : la phrase ne vaut alors plus.
+        lu = f" au Moniteur belge, lu jusqu'au {date_fr(lu_jusqu_au)}" if lu_jusqu_au else ""
+        silence = "" if retraits else f" et aucun avis plus récent n'a été trouvé{lu}"
+        return (f'{retrait}<p class="ifa-rep-etat" data-rep-echue{cache}>Le sursis a pris fin le {date_fr(s.echeance)}'
+                f"{silence}. Interrogez le praticien avant toute démarche.</p>")
+    return f'{retrait}<p class="ifa-rep-etat">{texte}</p>'
 
 
 def _aside(d: dict, jour: date, clos: bool) -> str:
@@ -806,7 +823,7 @@ def _maj(d: dict) -> str:
     return max(date.fromisoformat(x).isoformat() for x in dates)
 
 
-def fiche(d: dict, jour: date, voisins: list[dict] = ()) -> str:
+def fiche(d: dict, jour: date, lu_jusqu_au: str | None, voisins: list[dict] = ()) -> str:
     """Page complète d'une société, front matter compris."""
     clos = statut(d, jour).etat in CLOS
     nom, commune, bce = nom_complet(d), _adresse(d, "commune"), _net(d["bce"])
@@ -835,7 +852,7 @@ def fiche(d: dict, jour: date, voisins: list[dict] = ()) -> str:
     corps = "\n".join(filter(None, (
         f"<h1>{h(nom)}</h1>", f'<div class="ifa-rep-chapeau"><p>{activite}{h(a_commune)}</p></div>', FIN_BANDEAU,
         '<a class="ifa-rep-retour" href="../" data-rep-retour>Retour à la liste</a>',
-        '<div class="ifa-rep-fiche">\n<div class="ifa-rep-corps">', _bandeau_etat(d, jour), _essentiel(d),
+        '<div class="ifa-rep-fiche">\n<div class="ifa-rep-corps">', _bandeau_etat(d, jour, lu_jusqu_au), _essentiel(d),
         _procedure(d, jour), siege, _chiffres_cles(d), _recherche_web(d), _a_verifier(d, jour, clos), absents,
         FORMULAIRE, _sources(d), "</div>", _aside(d, jour, clos), "</div>")))
     return f"---\n{yaml.safe_dump(entete, allow_unicode=True, sort_keys=False, width=1000)}---\n{corps}\n"

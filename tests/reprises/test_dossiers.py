@@ -8,9 +8,9 @@ from datetime import date
 import pytest
 
 from scripts.reprises.dossiers import (
-    FINS, a_retirer, charger, enregistrer, est_nouveau, integrer, lien_avis, lies, province, publiable, statut,
+    a_retirer, charger, enregistrer, est_nouveau, integrer, lien_avis, est_fin, lies, province, publiable, statut,
 )
-from scripts.reprises.recap import _situation
+from scripts.reprises.recap import _libelle, _situation
 from tests.reprises.test_avis import avis, faillite, tout, toutes_faillites
 
 JOUR = date(2026, 12, 28)
@@ -174,9 +174,13 @@ def test_fin_seule_non_publiable(d):
     assert not publiable(d[CNL]) and publiable(d[ROOT_KOUTER])
 
 
-def test_sans_page_non_publiable():
+def test_publiable_des_que_le_lien_mene_a_l_avis():
+    """Le lien n'utilise que la page du PDF : une page imprimée illisible ne masque rien."""
     x = {}
     integrer(x, [replace(avis("2026/142564"), page=None)])
+    assert publiable(x[ROOT_KOUTER])
+    x = {}
+    integrer(x, [replace(avis("2026/142564"), pdf_page=None)])
     assert not publiable(x[ROOT_KOUTER])
 
 
@@ -334,8 +338,9 @@ def test_toute_fin_inventee_termine_le_dossier():
     integrer(x, [fin, vente])
     s = statut(x[vente.bce], JOUR)
     assert (s.etat, s.fin) == ("terminee", "fin_inventee")
-    assert "fin_inventee" in FINS
+    assert est_fin("fin_inventee")
     seul = {}
     integrer(seul, [fin])
     assert not publiable(seul[fin.bce])
     assert "fin de procédure" in _situation(seul[fin.bce], JOUR)
+    assert (_libelle("fin_inventee"), _libelle("type_inventee")) == ("fin de procédure", "avis au Moniteur belge")

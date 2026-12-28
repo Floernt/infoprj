@@ -45,7 +45,7 @@ if __package__ in (None, ""):  # lancé par « python scripts/maj_reprises.py »
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.reprises import bnb, dossiers, moniteur, web
-from scripts.reprises.avis import Avis, Ecart, cle_valide, faillites, lire_numero, normaliser
+from scripts.reprises.avis import Avis, Ecart, cle_valide, faillites, lire_numero, normaliser, retraits
 from scripts.reprises.recap import VARIABLES, Bilan, envoyer_recap, poster, recapitulatif
 
 ECHECS_DE_SUITE = 3
@@ -63,7 +63,7 @@ class Lecture:
     """Ce qui a été lu au Moniteur."""
 
     avis: list[Avis] = field(default_factory=list)
-    faillites: list[Avis] = field(default_factory=list)
+    faillites: list[Avis] = field(default_factory=list)  # et leurs retraits
     ecarts: list[tuple[Ecart, str]] = field(default_factory=list)  # écart, lien vers le numéro
     numeros: int = 0
     vus: int = 0
@@ -87,8 +87,9 @@ def lire_moniteur(du: date, au: date, cache: Path | None) -> Lecture:
         for jour, edition, texte in moniteur.numeros(du, au, cache):
             avis, ecarts, vus = lire_numero(texte, jour.isoformat(), edition)
             lu.avis += avis
-            lu.faillites += faillites(texte, jour.isoformat(), edition)
-            lu.ecarts += [(e, _lien_ecart(texte, jour, edition, e.reference)) for e in ecarts]
+            rapportees, doutes = retraits(texte, jour.isoformat(), edition)
+            lu.faillites += faillites(texte, jour.isoformat(), edition) + rapportees
+            lu.ecarts += [(e, _lien_ecart(texte, jour, edition, e.reference)) for e in ecarts + doutes]
             lu.numeros += 1
             lu.vus += vus
     except moniteur.SourceIndisponible as erreur:
@@ -166,10 +167,13 @@ def integrer(fiches: dict, lu: Lecture, exclus: set[str], identite: Identites,
     """Verse la lecture dans les dossiers et rend les écarts qui restent à signaler."""
     avis = [a for a in lu.avis if a.bce not in exclus]
     connus = set(fiches) | {a.bce for a in avis}
-    restants = {}
+    restants, douteux = {}, []
     for e, lien in lu.ecarts:
         bce = e.avis.bce if e.avis else e.bce
         if bce in exclus:
+            continue
+        if e.motif == "retrait_inconnu":
+            douteux.append((e, lien))
             continue
         if e.motif == "forme_inconnue" and e.avis:
             if bce in connus:
@@ -183,6 +187,13 @@ def integrer(fiches: dict, lu: Lecture, exclus: set[str], identite: Identites,
                 bilan.sans_bnb.add(e.reference)
         restants[e.reference, e.motif, lien] = (e, lien)
     dossiers.integrer(fiches, avis, [a for a in lu.faillites if a.bce not in exclus])
+    # Comme une faillite ordinaire, un retrait n'intéresse que les dossiers suivis.
+    restants |= {(e.reference, e.motif, lien): (e, lien) for e, lien in douteux if e.bce in fiches}
+    for bce in sorted({a.bce for a in lu.faillites if a.type == dossiers.RETRAIT} & set(fiches)):
+        d = fiches[bce]
+        dernier = max(a["jugement"] for a in d["avis"] if a["type"] == dossiers.RETRAIT)
+        if any(a["jugement"] < dernier for a in dossiers.qui_comptent(d, "fin_faillite")):
+            bilan.a_verifier.append((d, "une faillite est rapportée, une autre reste au dossier"))
     return list(restants.values())
 
 

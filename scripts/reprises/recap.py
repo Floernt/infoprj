@@ -28,13 +28,19 @@ MOTIFS = {
     "forme_inconnue": "nom ou forme de la société non reconnus",
     "intitule_inconnu": "intitulé ou rédaction non reconnus",
     "date_incoherente": "date illisible ou incohérente",
+    "retrait_inconnu": "faillite peut-être rapportée ou annulée, rédaction non reconnue",
 }
 TYPES = {
     "ouverture": "ouverture du transfert", "conversion": "conversion en transfert",
     "prorogation": "prorogation du sursis", "rejet_prorogation": "prorogation refusée",
     "vente_autorisee": "vente autorisée", "fin_faillite": "faillite",
     "fin_dissolution": "dissolution judiciaire", "fin_cloture": "clôture anticipée du transfert",
+    dossiers.RETRAIT: "faillite rapportée",
 }
+
+
+def _libelle(type_: str) -> str:
+    return TYPES.get(type_, "fin de procédure" if dossiers.est_fin(type_) else "avis au Moniteur belge")
 
 
 @dataclass
@@ -66,7 +72,7 @@ def _societe(d: dict) -> str:
 def _situation(d: dict, jour: date) -> str:
     s = dossiers.statut(d, jour)
     if s.etat == "terminee":
-        return f"procédure terminée ({TYPES.get(s.fin, 'fin de procédure')})"
+        return f"procédure terminée ({_libelle(s.fin)})"
     if s.etat == "vente_autorisee":
         return "vente autorisée"
     if s.etat == "echeance_inconnue":
@@ -77,7 +83,7 @@ def _situation(d: dict, jour: date) -> str:
 
 
 def _ligne_avis(d: dict, a: dict) -> str:
-    return (f"- {_societe(d)} : {TYPES.get(a['type'], 'fin de procédure')}, jugement du {_fr(a['jugement'])}\n"
+    return (f"- {_societe(d)} : {_libelle(a['type'])}, jugement du {_fr(a['jugement'])}\n"
             f"  {dossiers.lien_avis(a)}")
 
 
@@ -108,8 +114,8 @@ def recapitulatif(bilan: Bilan, fiches: dict, jour: date) -> str:
     # La version en mémoire peut être revenue en arrière : l'avis doit encore y être.
     ajouts = [(fiches[bce], a) for bce, a in bilan.ajouts if a in fiches.get(bce, {}).get("avis", [])]
     section("Prorogations et autres avis",
-            [_ligne_avis(d, a) for d, a in ajouts if a["type"] not in dossiers.FINS])
-    section("Procédures terminées", [_ligne_avis(d, a) for d, a in ajouts if a["type"] in dossiers.FINS])
+            [_ligne_avis(d, a) for d, a in ajouts if not dossiers.est_fin(a["type"])])
+    section("Procédures terminées", [_ligne_avis(d, a) for d, a in ajouts if dossiers.est_fin(a["type"])])
     section("Fiches retirées (plus de douze mois)",
             [f"- {_societe(d)}\n  {dossiers.lien_avis(d['avis'][-1])}" for d in bilan.retires])
     section("À vérifier", [f"- {_societe(d)} : {explication}\n  {dossiers.lien_avis(d['avis'][-1])}"

@@ -35,12 +35,14 @@ class Avis:
     jugement: str | None = None
     echeance: str | None = None
     procedure: str | None = None
+    vise: str | None = None  # retrait_faillite seulement : date de la faillite rapportée
 
 
 @dataclass
 class Ecart:
     reference: str
-    # personne_physique, sans_numero, numero_invalide, forme_inconnue, intitule_inconnu, date_incoherente
+    # personne_physique, sans_numero, numero_invalide, forme_inconnue, intitule_inconnu, date_incoherente,
+    # retrait_inconnu
     motif: str
     bce: str | None
     avis: Avis | None = None  # forme_inconnue seulement : avis complet, sans nom ni forme
@@ -135,6 +137,21 @@ FAILLITE = re.compile(
     r"(?:Ouverture de la faillite(?:, après fin anticipée de la procédure en réorganisation judiciaire,)? de"
     r"|Opening\s*van\s*het\s*faillissement(?:(?: op aangifte|,? na )[^:]{0,100}?)?\s*van)\s*:\s*"
 )
+# Faillite rapportée : la formule entière, du titre à la décision, ou rien.
+FAILLITE_VISEE = re.compile(r"\b(?:Faillite de|Faillissement van)\s*:\s*")
+RAPPORTEE = re.compile(
+    r"(?:déclarée le (?P<vise_fr>[^.]+)\.\s*Référence\s*:\s*[\w\-/]+\.\s*Date du jugement\s*:\s*(?P<jugement_fr>[^.]+)\."
+    r"\s*Numéro d[’']entreprise\s*:\s*\d[\d. ]*\d\s+est rapportée\b"
+    r"|Geopend op (?P<vise_nl>[^.]+)\.\s*Referentie\s*:\s*[\w\-/]+\.\s*Datum vonnis\s*:\s*(?P<jugement_nl>[^.]+)\."
+    r"\s*Ondernemingsnummer\s*:\s*\d[\d. ]*\d\s+Het faillissement werd ingetrokken\b)"
+)
+# Autres rédactions (arrêts, annonces en prose) : signalées, jamais lues.
+FAILLITE_EN_CAUSE = re.compile(
+    r"\brapport(?:e|ée?|er)\b|ingetrokken|intrekk|\btrekt\b|rétract|réform|vernietig|teniet|néant|annul|hervorm",
+    re.IGNORECASE,
+)
+MOT_FAILLITE = re.compile(r"faillite|faillissement", re.IGNORECASE)
+NUMERO_ISOLE = re.compile(r"(?<![\d.])(?:[01]\d{3}|\d{3})[. ]?\d{3}[. ]?\d{3}(?!\.?\d)")
 # La forme peut aussi précéder le nom (« SRL LES GAUCHERS RUE… »).
 FORME_EN_TETE = re.compile(rf"^({FORMES})\.?(?=\s)")
 # Annonces en prose, closes par « (2584) » : la forme précède le nom.
@@ -843,3 +860,48 @@ def faillites(texte: str, publie: str, edition: int) -> list[Avis]:
         if not en_prose
     )
     return [avis for avis in lues if avis]
+
+
+def _lire_retrait(
+    lignes: list[tuple[str, int]], imprimees: dict[int, int], reference: str,
+    publie: str, edition: int,
+) -> Avis | list[Ecart]:
+    """Une faillite rapportée ; à défaut, un écart par société d'un avis qui semble en rapporter une."""
+    texte, debuts = _assembler([ligne for ligne, _ in lignes])
+    if not (MOT_FAILLITE.search(texte) and FAILLITE_EN_CAUSE.search(texte)) or NAISSANCE.search(texte):
+        return []
+    titres = list(FAILLITE_VISEE.finditer(texte))
+    numeros = {re.sub(r"\D", "", m[1]) for m in NUMERO.finditer(texte) if m[1]}
+    # Un seul titre et un seul numéro : celui d'un autre avis collé à celui-ci ne peut pas servir.
+    if len(titres) == len(numeros) == 1 and not FAILLITE.search(texte):
+        formule = RAPPORTEE.search(texte, titres[0].end())
+        bce = _bce(next(iter(numeros)))
+        if formule and bce:
+            vise = _iso(formule["vise_fr"] or formule["vise_nl"])
+            jugement = _iso(formule["jugement_fr"] or formule["jugement_nl"])
+            if vise and jugement and vise < jugement <= publie:
+                avis = _remplir(
+                    "retrait_faillite", texte, debuts, lignes, imprimees, titres[0], reference, publie, edition,
+                    None, None, "", bce, praticiens=[],
+                )
+                avis.jugement, avis.vise, avis.echeance = jugement, vise, None
+                return avis
+    # Le zéro de tête est parfois omis.
+    chiffres = (re.sub(r"\D", "", n).zfill(10) for n in NUMERO_ISOLE.findall(texte))
+    return [Ecart(reference, "retrait_inconnu", bce) for bce in sorted({_bce(n) for n in chiffres} - {None})]
+
+
+def retraits(texte: str, publie: str, edition: int) -> tuple[list[Avis], list[Ecart]]:
+    """Faillites rapportées de sociétés, et avis qui en rapportent peut-être une.
+
+    Ces écarts portent tout numéro cité, créanciers compris : ils ne valent que pour un dossier suivi.
+    """
+    lignes, imprimees = _lignes(texte)
+    lus, doutes = [], []
+    for bloc, reference, _ in _blocs(lignes):
+        lu = _lire_retrait(bloc, imprimees, reference, publie, edition)
+        if isinstance(lu, Avis):
+            lus.append(lu)
+        else:
+            doutes += lu
+    return lus, doutes
