@@ -95,8 +95,10 @@ OBJECTIF = re.compile(
 )
 TRIBUNAL = re.compile(r"Tribunal de l[’']entreprise|Ondernemingsrechtbank|Unternehmensgericht")
 
+# L'ordre des deux titres change d'une année à l'autre (2025 : français d'abord ; 2026 : néerlandais).
 ENTETE = re.compile(
-    r"^(?:[ \t]*(\d+)[ \t]*\n)?[ \t]*(?:(\d+)[ \t]+)?BELGISCH STAATSBLAD\b[^\n]*?MONITEUR BELGE"
+    r"^(?:[ \t]*(\d+)[ \t]*\n)?[ \t]*(?:(\d+)[ \t]+)?"
+    r"(?:BELGISCH STAATSBLAD\b[^\n]*?MONITEUR BELGE|MONITEUR BELGE\b[^\n]*?BELGISCH STAATSBLAD)"
     r"(?:[ \t]*\n?[ \t]*(\d+)(?=[ \t]*$))?[ \t]*$",
     re.MULTILINE,
 )

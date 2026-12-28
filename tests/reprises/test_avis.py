@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.reprises.avis import cle_valide, faillites, lire_numero, normaliser, recoller
+from scripts.reprises.avis import _lignes, cle_valide, faillites, lire_numero, normaliser, recoller
 
 CAS = Path(__file__).parent / "avis"
 
@@ -581,3 +581,35 @@ def test_meme_forme_dite_deux_fois():
     avis_, ecarts, _ = avec_en_tete("EXEMPLE-HOLDING GCV COMMV ASSESTEENWEG 41, 1730 ASSE.")
     assert ecarts == []
     assert (avis_[0].nom, avis_[0].forme, avis_[0].rue) == ("EXEMPLE-HOLDING GCV", "COMMV", "ASSESTEENWEG 41")
+
+
+# L'ordre des langues dans l'en-tête de page change d'une année à l'autre.
+def test_entete_dans_l_ordre_de_2025():
+    texte = (CAS / "entetes" / "2025-12-31_1.txt").read_text(encoding="utf-8")
+    lignes, imprimees = _lignes(texte)
+    assert imprimees == {1: 99360, 2: 99361}
+    assert not [ligne for ligne, _ in lignes if "MONITEUR BELGE" in ligne or ligne in ("99360", "99361")]
+    avis_, ecarts, _ = lire_numero(texte, "2025-12-31", 1)
+    assert ecarts == []
+    assert [(a.nom, a.forme, a.pdf_page, a.page) for a in avis_] == [("WDB RETAIL", "BV", 1, 99360)]
+    lues = {a.reference: a for a in faillites(texte, "2025-12-31", 1)}
+    # L'avis à cheval sur les deux pages : l'en-tête ne s'est pas glissé dans ses champs.
+    assert (lues["2025/154783"].nom, lues["2025/154783"].pdf_page, lues["2025/154783"].page) == ("BIBEST", 1, 99360)
+    assert lues["2025/154783"].jugement == "2025-12-23"
+
+
+def inverser_entetes(texte):
+    return re.sub(
+        r"(BELGISCH STAATSBLAD|MONITEUR BELGE)( [^\n]*? )(BELGISCH STAATSBLAD|MONITEUR BELGE)", r"\3\2\1", texte
+    )
+
+
+@pytest.mark.parametrize("chemin", sorted(CAS.rglob("*.txt")), ids=lambda c: f"{c.parent.name}/{c.stem}")
+def test_meme_lecture_dans_les_deux_ordres(chemin):
+    texte = chemin.read_text(encoding="utf-8")
+    inverse = inverser_entetes(texte)
+    assert (inverse != texte) == ("MONITEUR BELGE" in texte)
+    publie, edition = chemin.stem.split("_")
+    assert lire_numero(inverse, publie, int(edition)) == lire_numero(texte, publie, int(edition))
+    assert faillites(inverse, publie, int(edition)) == faillites(texte, publie, int(edition))
+    assert _lignes(inverse) == _lignes(texte)
