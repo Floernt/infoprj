@@ -17,7 +17,16 @@ from scripts.reprises.avis import Avis, normaliser
 CREATIONS = ("ouverture", "conversion")
 # Un rejet de prorogation ne fixe une échéance que s'il en porte une.
 FIXENT_ECHEANCE = (*CREATIONS, "prorogation", "rejet_prorogation")
-FINS = ("fin_faillite", "fin_dissolution", "fin_cloture")
+
+
+class _Fins(tuple):
+    """Tout type « fin_… » est une fin, même celui qu'on n'a pas encore prévu."""
+
+    def __contains__(self, type_: object) -> bool:
+        return str(type_).startswith("fin_")
+
+
+FINS = _Fins(("fin_faillite", "fin_dissolution", "fin_cloture"))
 CHAMPS_AVIS = (
     "type", "publie", "edition", "pdf_page", "page", "reference", "jugement", "echeance", "procedure",
 )

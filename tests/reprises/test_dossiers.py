@@ -8,8 +8,9 @@ from datetime import date
 import pytest
 
 from scripts.reprises.dossiers import (
-    a_retirer, charger, enregistrer, est_nouveau, integrer, lien_avis, lies, province, publiable, statut,
+    FINS, a_retirer, charger, enregistrer, est_nouveau, integrer, lien_avis, lies, province, publiable, statut,
 )
+from scripts.reprises.recap import _situation
 from tests.reprises.test_avis import avis, faillite, tout, toutes_faillites
 
 JOUR = date(2026, 12, 28)
@@ -324,3 +325,17 @@ def test_echeance_anterieure_au_jugement_dossier_sans_echeance():
     integrer(dossiers, [ancien, a])
     s = statut(dossiers[a.bce], date(2026, 12, 28))
     assert (s.etat, s.echeance) == ("echeance_inconnue", None)
+
+
+def test_toute_fin_inventee_termine_le_dossier():
+    x = {}
+    vente = avis("(2396)")
+    fin = replace(vente, type="fin_inventee", jugement="2026-12-01", publie="2026-12-08", echeance=None)
+    integrer(x, [fin, vente])
+    s = statut(x[vente.bce], JOUR)
+    assert (s.etat, s.fin) == ("terminee", "fin_inventee")
+    assert "fin_inventee" in FINS
+    seul = {}
+    integrer(seul, [fin])
+    assert not publiable(seul[fin.bce])
+    assert "fin de procédure" in _situation(seul[fin.bce], JOUR)

@@ -66,7 +66,7 @@ def _societe(d: dict) -> str:
 def _situation(d: dict, jour: date) -> str:
     s = dossiers.statut(d, jour)
     if s.etat == "terminee":
-        return f"procédure terminée ({TYPES[s.fin]})"
+        return f"procédure terminée ({TYPES.get(s.fin, 'fin de procédure')})"
     if s.etat == "vente_autorisee":
         return "vente autorisée"
     if s.etat == "echeance_inconnue":
@@ -77,7 +77,7 @@ def _situation(d: dict, jour: date) -> str:
 
 
 def _ligne_avis(d: dict, a: dict) -> str:
-    return (f"- {_societe(d)} : {TYPES[a['type']]}, jugement du {_fr(a['jugement'])}\n"
+    return (f"- {_societe(d)} : {TYPES.get(a['type'], 'fin de procédure')}, jugement du {_fr(a['jugement'])}\n"
             f"  {dossiers.lien_avis(a)}")
 
 

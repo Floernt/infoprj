@@ -212,7 +212,7 @@ RUBRIQUES = re.compile(
 VETO = re.compile(
     r"\b(?:fin anticipée|mis fin|met fin|fin (?:à|de|du)\b|faillite|liquidation judiciaire|dissolution"
     r"|clôtur|n[’']y avoir lieu|rejet|refus|débout|irrecevable|non fondée|retir|rétract|tierce opposition"
-    r"|appel\b|réform[ée]e?\b|annul|révo|accord (?:amiable|collectif))",
+    r"|appel\b|réform[ée]e?\b|annul|révo|infirm|néant|un terme|accord (?:amiable|collectif))",
     re.IGNORECASE,
 )
 MARQUES_PROSE = (
@@ -222,6 +222,7 @@ MARQUES_PROSE = (
                rf".*?a autorisé le {_TRANSFERT}"),
     re.compile(rf"[Dd]éclaré ouverte la procédure de {_TRANSFERT}"),
 )
+CREATIONS_EN_PROSE = ("ouverture", "conversion")
 # Le nom d'un acquéreur et son numéro ne comptent pas : ils ne sont jamais lus.
 ACQUEREUR = re.compile(r"au profit d(?:e|u|[’']).*?(?=conformément au projet|Juge |$)")
 # Débiteur nommé sans siège ni numéro.
@@ -235,6 +236,23 @@ DESIGNATION = re.compile(
 # La proposition qui désigne s'arrête à la phrase, à l'élément de liste ou à la rubrique suivante.
 FIN_DE_DESIGNATION = re.compile(rf"{_FIN_DE_PHRASE}| - |l[’']objet|Juge |Pour extrait|\(Signé\)")
 TITRE = r"(?:Me|Maître|Madame|Monsieur|M\.) "
+# Une phrase qui nomme aussi un juge, un greffier ou un dirigeant ne livre que son premier praticien.
+AUTRE_QUALITE = re.compile(r"\b(?:juge|greffi|gérant|administrat)|\ben qualité d", re.IGNORECASE)
+PHRASE_DE_DESIGNATION = re.compile(
+    rf"{_FIN_DE_PHRASE}| - |l[’']objet|Juge (?:délégué|commissaire)\s*:|Pour extrait|\(Signé\)"
+)
+# Un nom ou une rue qui contient un de ces mots a avalé autre chose. « J. MARICHAL » reste un nom.
+TEXTE_AVALE = re.compile(
+    r"\b(?:Me|Maître|Mme|Monsieur|Madame|Mr|Mter)\b|(?<![\w.])M\.\s*[A-ZÉ][a-zé]"
+    r"|(?i:représent|vertegenwoordig|\bde heer\b|\bmevrouw\b|\bayant pour\b|\banciennement\b|\bdont\b|\bsiège\b)"
+)
+# Intertitre complet, sur une ligne ou deux.
+INTERTITRE = re.compile(
+    r"(?:(?:Nederlandstalige|Franstalige|Nederlandse|Franse|Duitstalige)\s+)?"
+    r"(?:Tribunal de l[’']entreprise|Ondernemingsrechtbank|Unternehmensgericht)"
+    r"(?:\s+[^,;:()\d.]{1,40}?)?(?:,\s*(?:division(?: de)?|afdeling)\s+[^,;:()\d.]{1,30})?\.?",
+    re.IGNORECASE,
+)
 # Annonce du tribunal de Gand : vente autorisée.
 ANNONCE_NL = re.compile(
     r"(Ondernemingsrechtbank[^:]*?)\s+Procedure gerechtelijke reorganisatie onder gerechtelijk gezag van\s*:\s*"
@@ -572,6 +590,13 @@ def _praticiens_designes(annonce: str) -> list[dict]:
             continue
         noms = [premier, *re.compile(rf"\bet {TITRE}({MOT_DE_NOM}(?:\s+{MOT_DE_NOM})*)").finditer(
             proposition, premier.end())]
+        phrase = PHRASE_DE_DESIGNATION.split(annonce[designation.end():])[0]
+        if autre := AUTRE_QUALITE.search(phrase, premier.end()):
+            suivant = re.compile(rf"\bet {TITRE}").search(phrase, premier.end())
+            # La qualité suit le premier nom lui-même : on ne garde personne.
+            if not suivant or autre.start() < suivant.start():
+                continue
+            noms = noms[:1]
         # Sous la rubrique, l'adresse « à 4000 Liège » vaut pour tous les noms.
         commune = rubrique and re.search(r"à (\d{4}) ([^,\d.§()]+)", proposition)
         for rang, m in enumerate(noms):
@@ -583,6 +608,17 @@ def _praticiens_designes(annonce: str) -> list[dict]:
             nom = m[1].strip(" ,.")
             praticiens.setdefault(nom, {"nom": nom, "ville": ville.strip(" .-") if ville else None})
     return list(praticiens.values())
+
+
+def _intertitres(lignes: list[str], debuts: list[int]) -> list[int]:
+    """Positions des lignes, seules ou par deux, réduites au nom d'un tribunal."""
+    return [
+        debuts[i] for i, ligne in enumerate(lignes)
+        if (TRIBUNAL.match(ligne) and len(ligne) <= 90 and not ligne.endswith((",", ";", ":")))
+        or INTERTITRE.fullmatch(ligne)
+        or (i + 1 < len(lignes) and not TRIBUNAL.match(lignes[i + 1])
+            and INTERTITRE.fullmatch(f"{ligne} {lignes[i + 1]}"))
+    ]
 
 
 def _lire_annonce(
@@ -604,10 +640,7 @@ def _lire_annonce(
         neerlandaise = None
     tete = neerlandaise or debut
     # Intertitres : une ligne réduite au nom d'un tribunal. Un texte de loi en cite au fil de ses phrases.
-    cours = [
-        debuts[i] for i, (ligne, _) in enumerate(lignes)
-        if TRIBUNAL.match(ligne.strip()) and len(ligne.strip()) <= 90 and not ligne.strip().endswith((",", ";", ":"))
-    ]
+    cours = _intertitres([ligne.strip() for ligne, _ in lignes], debuts)
 
     def sous_un_tribunal(position: int) -> bool:
         return any(position - LONGUEUR_ANNONCE <= cour < position for cour in cours)
@@ -657,7 +690,7 @@ def _lire_annonce(
         return Ecart(reference, "sans_numero", None) if sans_numero else inconnu
     forme, nom, numero = lu["forme"], lu["nom"], lu["numero"]
     rue, cp, commune = _siege(lu["adresse"])
-    if not cp or FORME_ISOLEE.search(nom):
+    if not cp or FORME_ISOLEE.search(nom) or TEXTE_AVALE.search(nom) or TEXTE_AVALE.search(lu["adresse"]):
         return inconnu
     # Le zéro de tête est parfois omis ; la clé reste exigée.
     chiffres = re.sub(r"\D", "", numero)
@@ -672,10 +705,12 @@ def _lire_annonce(
         echeance = _date(annonce, "Date d[’']échéance du sursis") or ""
     elif type_ == "prorogation":
         echeance = _iso(lu["echeance"]) or ""
-    elif type_ == "ouverture":
-        # Une rédaction non reconnue donne "" : signalée, jamais publiée.
-        fixee = re.search(r"pour se terminer le ", annonce)
-        echeance = (_iso(annonce[fixee.end():]) or "") if fixee else ""
+    elif type_ in CREATIONS_EN_PROSE:
+        # Une rédaction non reconnue donne "" : signalée, jamais publiée. Une conversion peut n'en fixer aucune.
+        if fixee := re.search(r"pour se terminer le ", annonce):
+            echeance = _iso(annonce[fixee.end():]) or ""
+        elif type_ == "ouverture" or re.search(r"sursis|échéance|se terminer|expir|jusqu[’']au", annonce):
+            echeance = ""
     procedure = re.search(r"Référence\s*:\s*([\w\-/]+)", annonce)
     pdf_page = lignes[bisect_right(debuts, debut.start()) - 1][1]
     return Avis(
@@ -694,6 +729,8 @@ def _lire_vente_nl(
     """Annonce de Gand ; None si elle ne suit pas le gabarit."""
     annonce = texte[debut.start():]
     societe = SOCIETE_NL.match(texte, debut.end())
+    if societe and any(TEXTE_AVALE.search(societe[champ]) for champ in ("nom", "rue", "commune")):
+        return None
     numeros = {re.sub(r"\D", "", m[1]) for m in NUMERO.finditer(annonce) if m[1]}
     if not societe or len(numeros) > 1 or VETO_NL.search(annonce) or FORME_ISOLEE.search(societe["nom"]):
         return None

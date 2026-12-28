@@ -759,3 +759,83 @@ def test_normaliser_toutes_les_formes(nom, attendu):
 def test_nom_coupe_reste_un_ecart(entete):
     avis_, ecarts, _ = avec_en_tete(entete)
     assert avis_ == [] and [e.motif for e in ecarts] == ["forme_inconnue"]
+
+
+JUGE = "Jean EXEMPLE en qualité de juge délégué."
+
+
+def noms(corps):
+    avis_, _, _ = prose(corps)
+    return [p["nom"] for p in avis_[0].praticiens]
+
+
+@pytest.mark.parametrize("corps,ancre,attendu", [
+    (RVC, "à 4000 Liège (x@example.be)", "Pierre THIRY"),
+    (IOTA, "523 (x@example.be)", "Marc-Alain SPEIDEL"),
+])
+@pytest.mark.parametrize("lien", [", et M. ", " et Monsieur "])
+def test_juge_de_la_meme_phrase_jamais_praticien(corps, ancre, attendu, lien):
+    assert noms(remplacer(corps, ancre, ancre + lien + JUGE.rstrip("."))) == [attendu]
+
+
+@pytest.mark.parametrize("ajout", [
+    "Me Paul DUPONT, greffier,", "M. Paul DUPONT, gérant de la débitrice,", "M. Paul DUPONT, administrateur,",
+])
+def test_dirigeant_ou_greffier_de_la_meme_phrase_jamais_praticien(ajout):
+    corps = remplacer(RVC, "à 4000 Liège (x@example.be)", "à 4000 Liège, et " + ajout)
+    assert noms(corps) == ["Pierre THIRY"]
+
+
+def test_premier_nom_douteux_aucun_praticien():
+    corps = remplacer(RVC, "Me Pierre THIRY, avocat,", "M. Jean EXEMPLE en qualité de juge délégué,")
+    assert noms(corps) == []
+
+
+def test_plusieurs_praticiens_gardes():
+    assert noms(NORTH) == ["Pierre LEGRAS", "François LIGOT"]
+    assert noms(CEGEC) == ["Pascal LAMBERT", "Régine MERCIER"]
+
+
+@pytest.mark.parametrize("ancien,nouveau", [
+    (", dont le siège", ", représentée par Monsieur Paul DUPONT, dont le siège"),
+    (", dont le siège", ", ayant pour conseil Me Paul DUPONT, dont le siège"),
+    (", dont le siège", ", anciennement dénommée EXEMPLE, dont le siège"),
+    (", inscrite", ", dont l’administrateur est Monsieur Paul DUPONT, inscrite"),
+    (", inscrite", ", Mme Anne DUPONT, inscrite"),
+    (", inscrite", ", siège d’exploitation à 4000 Liège, inscrite"),
+    (", dont le siège", " de M. Paul DUPONT, dont le siège"),
+])
+def test_texte_avale_dans_le_nom_ou_la_rue(ancien, nouveau):
+    refusee(prose(remplacer(RVC, ancien, nouveau)))
+
+
+@pytest.mark.parametrize("nom", ["FONDERIES J. MARICHAL", "C.L.J. CONSTRUCT"])
+def test_initiales_d_un_nom_gardees(nom):
+    avis_, ecarts, _ = prose(remplacer(RVC, "RVC CONSEILS ET REALISATIONS INFORMATIQUES", nom))
+    assert ecarts == [] and avis_[0].nom == nom
+
+
+@pytest.mark.parametrize("ajout", [
+    "Le jugement est infirmé.", "Il a été mis à néant.", "Il a mis un terme au transfert.",
+])
+def test_veto_infirmation_neant_terme(ajout):
+    refusee(prose(RVC + " " + ajout))
+
+
+def test_conversion_avec_echeance():
+    avis_, ecarts, _ = prose(IOTA + " Le sursis est accordé pour se terminer le 12 mars 2027.")
+    assert ecarts == [] and avis_[0].echeance == "2027-03-12"
+    avis_, ecarts, _ = prose(IOTA + " Le sursis est accordé jusqu’au 12 mars 2027.")
+    assert [a.echeance for a in avis_] == [None] and [e.motif for e in ecarts] == ["date_incoherente"]
+
+
+@pytest.mark.parametrize("intertitre", [
+    "Nederlandstalige Ondernemingsrechtbank Brussel",
+    "Franstalige ondernemingsrechtbank Brussel",
+    "Nederlandstalige\nOndernemingsrechtbank Brussel",
+    "TRIBUNAL DE L’ENTREPRISE\nfrancophone de Bruxelles",
+    "Tribunal de l’entreprise de Liège,\ndivision Namur",
+])
+def test_intertitre_prefixe_ou_sur_deux_lignes(intertitre):
+    avant = intertitre + "\na homologué le transfert sous autorité judiciaire.\n" + ARTICLE * 100
+    refusee(lire(avant + COURS + RVC + "\n(9999)\n"))
