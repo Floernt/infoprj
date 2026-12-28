@@ -1,11 +1,20 @@
 # -*- coding: utf-8 -*-
 """Exécution sur GitHub : ce qui peut se vérifier à la lecture des deux workflows."""
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 DOSSIER = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+
+
+# Sous Windows, le « bash » du PATH peut être celui de WSL, sans distribution : celui de Git sert d'abord.
+GIT_BASH = Path(os.environ.get("ProgramFiles", "")) / "Git" / "bin" / "bash.exe"
+BASH = str(GIT_BASH) if os.name == "nt" and GIT_BASH.is_file() else shutil.which("bash")
 
 
 def charger(nom):
@@ -25,11 +34,21 @@ def scripts(flux):
 def test_declencheurs():
     on = charger("reprises.yml")["on"]
     assert on["schedule"] == [{"cron": "0 2 * * 1"}]
-    assert set(on["workflow_dispatch"]["inputs"]) == {"du", "max_recherches"}
+    assert set(on["workflow_dispatch"]["inputs"]) == {"du", "passer", "max_recherches"}
     assert not any(i.get("required") for i in on["workflow_dispatch"]["inputs"].values())
-    assert on["push"]["branches"] == ["reprises"]
-    assert set(on["push"]["paths"]) == {
-        "scripts/reprises/**", "scripts/maj_reprises.py", ".github/workflows/reprises.yml"}
+    # Le déclencheur d'essai disparaît une fois la branche fusionnée.
+    if "push" in on:
+        assert on["push"]["branches"] == ["reprises"]
+        assert set(on["push"]["paths"]) == {
+            "scripts/reprises/**", "scripts/maj_reprises.py", ".github/workflows/reprises.yml"}
+
+
+def executer(run, faux, **env):
+    """Lance le script d'une étape comme GitHub (« bash -e »), les programmes étant remplacés par `faux`."""
+    if not BASH:
+        pytest.skip("bash absent")
+    return subprocess.run([BASH, "-e", "-c", faux + "\n" + run], capture_output=True, encoding="utf-8",
+                          env={**os.environ, **env})
 
 
 def test_un_essai_par_push_ne_peut_rien_ecrire():
@@ -82,8 +101,57 @@ def etape(flux, job, nom):
 
 def test_les_tests_n_affichent_aucun_nom():
     run = etape(charger("reprises.yml"), "essai", "Tests")["run"]
-    assert run.split() == ("python -m pytest tests/reprises -q --tb=no -rN --show-capture=no "
-                           "-p no:warnings").split()
+    [commande] = [ligne for ligne in run.splitlines() if "pytest" in ligne]
+    assert commande.split() == ('python -m pytest tests/reprises "${options[@]}" -q --tb=no -rN '
+                                "--show-capture=no -p no:warnings").split()
+
+
+@pytest.mark.parametrize("evenement, attendu", [
+    ("schedule", "--ignore=tests/reprises/test_pages.py --ignore=tests/reprises/test_workflow.py"),
+    ("push", ""), ("workflow_dispatch", "")])
+def test_le_lundi_seuls_les_tests_de_la_collecte(evenement, attendu):
+    """Un essai de mise en page ou de workflow en échec ne doit pas arrêter la collecte."""
+    sortie = executer(etape(charger("reprises.yml"), "essai", "Tests")["run"],
+                      'python() { echo "$@"; }', GITHUB_EVENT_NAME=evenement)
+    assert sortie.returncode == 0
+    assert sortie.stdout.split() == ("-m pytest tests/reprises " + attendu + " -q --tb=no -rN --show-capture=no "
+                                     "-p no:warnings").split()
+
+
+@pytest.mark.parametrize("passer, options", [
+    ("", []), ("2026-05-07", ["--passer=2026-05-07"]),
+    ("2026-05-07, 2026-05-08", ["--passer=2026-05-07", "--passer=2026-05-08"]), ("* $(id)", ["--passer=*", "--passer=$(id)"])])
+def test_jours_a_passer_transmis_un_par_un(passer, options, tmp_path):
+    sortie_github = tmp_path / "sortie"
+    sortie = executer(etape(charger("reprises.yml"), "maj", "Mettre à jour les dossiers")["run"],
+                      'python() { printf "%s\\n" "$@"; return 3; }',
+                      DU="", MAX_RECHERCHES="", PASSER=passer, GITHUB_OUTPUT=sortie_github.as_posix())
+    assert sortie.returncode == 0 and sortie.stdout.split("\n")[1:-1] == options
+    assert sortie_github.read_text(encoding="utf-8") == "code=3\n"
+
+
+def test_la_construction_n_imprime_aucune_adresse(tmp_path):
+    run = etape(charger("deploy.yml"), "build", "Build site")["run"]
+    bavard = ("echo '/reprises/exemple-0999000101/'; echo 'docs/reprises/exemple.md: souci'; "
+              "echo 'numéro 0999.000.101'; echo 'erreur ordinaire' >&2; ")
+    reussite = executer(run, f"zensical() {{ {bavard} }}", RUNNER_TEMP=tmp_path.as_posix())
+    assert (reussite.returncode, reussite.stdout, reussite.stderr) == (0, "", "")
+    echec = executer(run, f"zensical() {{ {bavard} return 7; }}", RUNNER_TEMP=tmp_path.as_posix())
+    assert echec.returncode == 7 and "erreur ordinaire" in echec.stdout and "::error::" in echec.stdout
+    assert "exemple" not in echec.stdout + echec.stderr and "0999" not in echec.stdout + echec.stderr
+    muet = executer(run, "zensical() { echo reprises/exemple; return 1; }", RUNNER_TEMP=tmp_path.as_posix())
+    assert muet.returncode == 1 and "exemple" not in muet.stdout
+
+
+def test_l_archive_du_site_n_enumere_pas_ses_fichiers(tmp_path):
+    flux = charger("deploy.yml")
+    # upload-pages-artifact liste chaque fichier (tar -v) : l'archive est faite ici, puis déposée sous le même nom.
+    assert not any("upload-pages-artifact" in e.get("uses", "") for e in etapes(flux))
+    depot = next(e for e in etapes(flux) if e.get("uses", "").startswith("actions/upload-artifact@"))
+    assert depot["with"] == {"name": "github-pages", "path": "${{ runner.temp }}/artifact.tar",
+                             "retention-days": 1, "if-no-files-found": "error"}
+    archive = etape(flux, "build", "Archiver le site")["run"]
+    assert re.search(r"-cf \"\$RUNNER_TEMP/artifact.tar\"", archive) and "v" not in re.findall(r" -(\w+) ", archive)[0]
 
 
 def test_controle_de_lecture_hors_horaire():
@@ -130,5 +198,5 @@ def test_le_site_est_construit_avec_les_donnees():
     # Le premier checkout nettoie l'espace de travail : les données viennent après.
     assert build.index(donnees[0]) == 1
     commandes = "\n".join(scripts(flux))
-    assert commandes.index("build_reprises.py") < commandes.index("build_sitemap.py")
+    assert commandes.index("build_reprises.py") < commandes.index("build_sitemap.py --reprises")
     assert "continue-on-error" not in (DOSSIER / "deploy.yml").read_text(encoding="utf-8")

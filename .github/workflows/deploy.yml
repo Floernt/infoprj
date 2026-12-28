@@ -50,16 +50,33 @@ jobs:
           python scripts/build_actualites.py --drop-future
           python scripts/build_guides.py --drop-future
           python scripts/build_reprises.py
-          python scripts/build_sitemap.py
+          python scripts/build_sitemap.py --reprises
           python scripts/build_llms.py
 
+      # Journaux publics : la construction imprime l'adresse de chaque page, donc le nom et le
+      # numéro des sociétés. En cas d'échec, seule la fin s'affiche, sans ces lignes.
       - name: Build site
-        run: zensical build --clean
+        run: |
+          journal="$RUNNER_TEMP/zensical.log"
+          code=0
+          zensical build --clean > "$journal" 2>&1 || code=$?
+          if [ "$code" != 0 ]; then
+            grep -a -v -E 'reprises/|[0-9]{10}|[0-9]{4}\.[0-9]{3}\.[0-9]{3}' "$journal" | tail -n 40 || true
+            echo "::error::Construction du site en échec (code $code) : rien n'est publié."
+            exit "$code"
+          fi
+
+      # Ce que fait actions/upload-pages-artifact, sans la liste des fichiers qu'il écrit au journal.
+      - name: Archiver le site
+        run: tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          path: site/
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build

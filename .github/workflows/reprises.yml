@@ -11,6 +11,8 @@ on:
     inputs:
       du:
         description: "Premier jour à lire (AAAA-MM-JJ), obligatoire au premier lancement"
+      passer:
+        description: "Jours au numéro illisible à sauter (AAAA-MM-JJ, séparés par des espaces)"
       max_recherches:
         description: "Nombre maximum de recherches web"
   # Essai seulement : tests et lecture d'un numéro, sans secret ni écriture.
@@ -48,8 +50,14 @@ jobs:
           pip install -r requirements-reprises.txt pytest
 
       # Journaux publics : ni trace, ni résumé, ni avertissement, qui citeraient les cas d'essai.
+      # Le lundi, la collecte seule : un essai de mise en page en échec ne doit pas l'arrêter.
       - name: Tests
-        run: python -m pytest tests/reprises -q --tb=no -rN --show-capture=no -p no:warnings
+        run: |
+          options=()
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            options=(--ignore=tests/reprises/test_pages.py --ignore=tests/reprises/test_workflow.py)
+          fi
+          python -m pytest tests/reprises "${options[@]}" -q --tb=no -rN --show-capture=no -p no:warnings
 
       # N'affiche que des références et des numéros de page. Pas le lundi : un vieux
       # numéro indisponible ne doit pas bloquer la mise à jour.
@@ -176,6 +184,7 @@ jobs:
         id: maj
         env:
           DU: ${{ inputs.du }}
+          PASSER: ${{ inputs.passer }}
           MAX_RECHERCHES: ${{ inputs.max_recherches }}
           BNB_CLE: ${{ secrets.BNB_CLE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -187,6 +196,8 @@ jobs:
           options=()
           if [ -n "$DU" ]; then options+=("--du=$DU"); fi
           if [ -n "$MAX_RECHERCHES" ]; then options+=("--max-recherches=$MAX_RECHERCHES"); fi
+          read -r -a jours <<< "${PASSER//,/ }"
+          for jour in "${jours[@]}"; do options+=("--passer=$jour"); done
           code=0
           python scripts/maj_reprises.py "${options[@]}" || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
