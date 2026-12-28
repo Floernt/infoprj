@@ -67,6 +67,18 @@ Procédure identique à infofaillite :
 
 Règles : ne jamais éditer à la main le contenu entre `<!-- actualites:auto:start -->` et `<!-- actualites:auto:end -->` ; dates du front matter toujours entre guillemets, aucune valeur vide ; une note datée dans le futur n'apparaît nulle part avant sa date (le workflow reconstruit le site chaque matin à 05:00 UTC avec `--drop-future`).
 
+## Entreprises à reprendre (service automatique)
+
+Liste hebdomadaire des sociétés en transfert sous autorité de justice, sans relecture (décision de Florian). Spec et plan : `superpowers/specs/2026-12-28-entreprises-a-reprendre.md`, `superpowers/plans/2026-12-28-entreprises-a-reprendre-lot-2.md`.
+
+- **Chaîne** : [reprises.yml](.github/workflows/reprises.yml) (lundi, 02:00 UTC) lance [scripts/maj_reprises.py](scripts/maj_reprises.py), qui lit les PDF du Moniteur, puis les comptes de la BNB et le web, et écrit un JSON par société dans la branche `donnees-reprises` (un seul commit, sans historique). [deploy.yml](.github/workflows/deploy.yml) la lit à chaque construction ; [scripts/build_reprises.py](scripts/build_reprises.py) en tire la liste, les fiches et l'encart de la page Racheter.
+- **Modules** : [scripts/reprises/](scripts/reprises/) (`avis` lecture des avis, `dossiers` statuts, `moniteur`, `bnb`, `web`, `recap`, `pages`).
+- **Ne jamais éditer ni commiter** les fiches produites dans `docs/reprises/`, ni le contenu entre marqueurs `reprises:auto`.
+- **Règle de lecture** : au moindre doute, un avis devient un « écart » signalé dans le récapitulatif, jamais une fiche. Une rédaction nouvelle s'ajoute à `avis.py` avec un cas d'essai tiré du vrai texte, adresses électroniques remplacées et particuliers retirés.
+- **Codes de sortie** de `maj_reprises.py` : 0 fait ; 1 erreur inattendue ; 2 rien d'écrit ; 3 écrit, mais une intervention est nécessaire.
+- **Dépôt public** : ni nom de société, ni numéro exclu, ni clé dans les journaux. Les sociétés à exclure sont dans le secret `REPRISES_EXCLUSIONS`.
+- L'en-tête du Moniteur change d'ordre selon l'année (français d'abord en 2025, néerlandais en 2026) : les deux sont lus.
+
 ## Conventions éditoriales
 
 - **Langue** : français de Belgique, clair et accessible ; ligne éditoriale dans [docs/a-propos.md](docs/a-propos.md).
