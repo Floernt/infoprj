@@ -2,6 +2,11 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-28] edit | Page Racheter : le transfert, procédure distincte
+
+- `comprendre/racheter-une-entreprise-en-difficulte.md` : le transfert sous autorité de justice n'est plus présenté comme une réorganisation judiciaire, mais comme une procédure distincte à finalité de liquidation, qui partage la requête et le sursis avec la PRJ publique (introduction, tableau, étape 1). Aligné sur `transfert-alternatives.md`.
+- Maquette du service « Entreprises à reprendre » validée par Florian (`superpowers/maquettes/reprises/`), non publiée.
+
 ## [2026-12-28] edit | Relecture de la note sur les 79 %
 
 - `actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md` : relecture de Florian, nombre annuel de jugements d'ouverture mis en liste.
@@ -657,6 +662,46 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 **Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\comprendre\racheter-une-entreprise-en-difficulte.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
 
 **Action :** La ligne vide est ajoutée et ta relecture est commitée sur `gh-pages`, sans push. Les 64 tests passent.  - `5811948` : la note sur les 79 %. - `c2eb8c3` : le journal, plus les dates, le sitemap et `llms.txt` régénérés par le script. Les dates de 11 autres pages ont donc été actualisées, sans toucher à leur texte.  **Non commité :** ta modification en cours dans [racheter-une-entreprise-en-difficulte.md:14](docs/comprendre/racheter-une-entreprise-en-difficulte.md#L14). « On rachète » y est devenu...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 11:08:43 - session 1d64c4d2
+
+**Demande :** corrige la faute et commite la page
+
+**Action :** La faute est corrigée (« on peut racheter ») et la page est commitée sur `gh-pages`, sans push. Les 64 tests passent.  - `4db6cdf` : la page rachat. - `4278428` : sa date, le sitemap et le journal.  **Défaut du script de dates.** [inject_git_dates.py](scripts/inject_git_dates.py) prend la date du dernier commit de chaque fichier, y compris quand ce commit n'a fait que changer la date. Il voulait donc dater du 28 décembre onze pages au texte inchangé ; j'ai annulé ces onze changements. Au prochai...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 16:53:56 - session 1d64c4d2
+
+**Demande :** pousse gh-pages sur github
+
+**Action :** `gh-pages` est poussée : les quatre commits sont sur GitHub, et la branche en ligne est identique à la tienne.  Rien n'est encore publié sur infoprj.be, et aucune PR n'est ouverte. Tu peux la créer ici : https://github.com/Floernt/infoprj/compare/main...gh-pages. Fusionne-la avec « Create a merge commit » : le « Squash and merge » avait provoqué les conflits de novembre.  `LOG.md` apparaît de nouveau comme modifié en local : c'est l'entrée automatique ajoutée à la fin de ma réponse précédente. E...
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 16:54:26 - session 1d64c4d2
+
+**Demande :** ouvre la PR vers main
+
+**Action :** La PR est ouverte : https://github.com/Floernt/infoprj/pull/26. Elle contient tes quatre commits du jour, sur 16 fichiers.  GitHub n'avait pas encore fini de vérifier l'absence de conflit quand j'ai regardé. Je n'en attends pas, puisque `gh-pages` contient déjà tout le contenu de `main`.  Il te reste à la fusionner avec « Create a merge commit » ; le site se déploiera ensuite automatiquement.
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 17:45:20 - session d08ddf92
+
+**Demande :** [Image: original 390x3600, displayed at 279x2576. Multiply coordinates by 1.40 to map to original image.]
+
+**Action :** La maquette est prête et vient de s'ouvrir dans votre navigateur : [index.html](superpowers/maquettes/reprises/index.html). Les entreprises et les chiffres sont fictifs. Rien n'est publié, commité ni envoyé.  La barre jaune en haut mène aux quatre écrans :  - **Liste** : les dossiers s'affichent en lignes comparables, avec les travailleurs, le bilan, la marge brute et une jauge du temps restant avant la fin du sursis. On filtre par secteur (puis par code NACE), province, taille, bilan et état. -...
 
 **Outils utilises :** aucun
 
