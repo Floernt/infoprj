@@ -5,6 +5,7 @@
 ## [2026-12-28] edit | Relecture de la note sur les 79 %
 
 - `actualites/2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md` : relecture de Florian, nombre annuel de jugements d'ouverture mis en liste.
+- `comprendre/racheter-une-entreprise-en-difficulte.md` : relecture de l'introduction.
 - Dépôt local mis à jour depuis GitHub (70 commits) ; entrées automatiques locales de novembre conservées en fin de journal.
 
 ## [2026-12-23] seo | Pages de fond : chômage économique et factoring (François Hagege)
@@ -646,6 +647,16 @@ Suppression des dossiers non suivis devenus inutiles : clone `infofaillite/` (se
 **Demande :** ou est ce fichier : https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/#faq
 
 **Action :** La section « Questions fréquentes » visée par `#faq` se trouve aux lignes 85 à 98 : [racheter-une-entreprise-en-difficulte.md:85](docs/comprendre/racheter-une-entreprise-en-difficulte.md#L85).  Elle est écrite directement dans cette page. La FAQ générale du site est un autre fichier, [docs/faq/README.md](docs/faq/README.md) : une correction dans l'un ne se répercute pas dans l'autre.
+
+**Outils utilises :** aucun
+
+---
+
+## 2026-12-28 11:05:05 - session 1d64c4d2
+
+**Demande :** <ide_opened_file>The user opened the file c:\Users\FlorianErnotteavroya\infoprj\docs\comprendre\racheter-une-entreprise-en-difficulte.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+**Action :** La ligne vide est ajoutée et ta relecture est commitée sur `gh-pages`, sans push. Les 64 tests passent.  - `5811948` : la note sur les 79 %. - `c2eb8c3` : le journal, plus les dates, le sitemap et `llms.txt` régénérés par le script. Les dates de 11 autres pages ont donc été actualisées, sans toucher à leur texte.  **Non commité :** ta modification en cours dans [racheter-une-entreprise-en-difficulte.md:14](docs/comprendre/racheter-une-entreprise-en-difficulte.md#L14). « On rachète » y est devenu...
 
 **Outils utilises :** aucun
 
