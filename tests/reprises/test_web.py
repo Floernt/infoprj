@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Sociétés, personnes et pages fictives ; les réponses ont la forme des objets du SDK."""
+import json
 import subprocess
 import sys
+import time
 from datetime import date
 from types import SimpleNamespace as Objet
 
@@ -46,9 +48,10 @@ def sans_numero(page=PAGE):
 
 # --- controler : conditions du plan ---
 
-def test_element_accepte_sans_son_extrait():
+def test_element_accepte():
     assert controler(element()) == {"secteur": None, "resume": None, "elements": [
-        {"texte": "L’entreprise fabrique des portes et des châssis en bois.", "url": URL, "titre": "Verlinette"}]}
+        {"texte": "L’entreprise fabrique des portes et des châssis en bois.", "url": URL, "titre": "verlinette.example",
+         "extrait": EXTRAIT, "contexte": " ".join(PAGE.split())}]}
 
 
 def test_page_non_ouverte():
@@ -59,6 +62,12 @@ def test_page_non_ouverte():
     "Verlinette fabrique des portes et des fenêtres en bois", "châssis en bois", "bois" + " " * 30, "", None])
 def test_extrait_absent_ou_trop_court(extrait):
     assert not garde(element(extrait=extrait))
+
+
+def test_extrait_trop_long():
+    page = f"{EXTRAIT}, {'des volets, ' * 30} 0999.000.129"
+    assert garde(element(extrait=page[:300]), page=page)
+    assert not garde(element(extrait=page[:301]), page=page)
 
 
 def test_extrait_aux_espaces_normalises():
@@ -102,12 +111,14 @@ def test_longueur():
     "Le FONDATEUR fabrique des portes.", "Sa cofondatrice dessine.", "Le directeur commercial vend.",
     "La direction revient à M. Untel.", "Elle appartient à Mme Unetelle.", "Le zaakvoerder fabrique.",
     "De bestuurders verkopen.", "The managing director sells.", "Its founders sell doors.", "Le CEO vend.",
-    "Elle a été créée par Untel.", "La famille Untel y travaille.", "Elle appartient à J. Untel.",
-    "Zoltan Unetelle fabrique des portes.", "Zoltan fabrique des portes.", "Son épouse y travaille.", "Elle travaille avec Zoltan van der Untel.",
+    "Elle a été créée par Untel.", "Le chef Zoltan y cuisine.", "Le responsable, Zoltan, vous accueille.",
+    "Elle est tenue par deux frères.", "Elle est dirigée depuis 2010 par une femme de Liège.",
+    "Elle est reprise de père en fils.", "Haar vader begon de zaak.", "It is run by two brothers.", "La famille Untel y travaille.", "Elle appartient à J. Untel.",
+    "Son épouse y travaille.",
 ])
 def test_personne(texte):
-    # Le nom figure dans l'extrait : seul le contrôle des personnes peut écarter l'élément.
-    extrait = f"{EXTRAIT} avec M. J. Untel, Mme Unetelle et Zoltan van der Untel"
+    # Noms et nombres figurent dans l'extrait : seul le contrôle des personnes peut écarter l'élément.
+    extrait = f"{EXTRAIT}, 2010, avec M. J. Untel, Mme Unetelle et Zoltan à Liège"
     assert not garde(element(texte=texte, extrait=extrait), page=PAGE.replace(EXTRAIT, extrait))
 
 
@@ -116,26 +127,47 @@ def test_personne(texte):
     "Des poursuites sont en cours.", "Elle est soupçonnée de fraude fiscale.", "Un litige l’oppose à un client.",
     "Un PROCÈS est en cours.", "Une enquête est ouverte.", "De rechtbank veroordeelde het bedrijf.",
     "Een klacht werd ingediend.", "A lawsuit is pending.", "Elle est en faillite.", "Ses dettes sont lourdes.",
-    "L’entreprise n’existe plus.", "Elle a été dissoute.", "La police est venue.", "Elle emploie des gens au noir.",
-    "Elle pollue la rivière.", "Het faillissement werd uitgesproken.", "It went bankrupt.", "Elle connaît une réorganisation judiciaire.",
+    "L’entreprise n’existe plus.", "Elle a été dissoute.", "Elle emploie des gens au noir.",
+    "Elle cherche un repreneur.", "Elle a déposé le bilan.", "Elle va fermer ses portes.", "Elle ferme ses magasins.",
+    "Elle a arrêté ses activités en 2024.", "L’entreprise est à vendre.", "Elle a été reprise par un concurrent.",
+    "Elle est en procédure de réorganisation.", "Elle a des problèmes financiers.",
+    "Elle est en crise et perd de l’argent.", "Elle est sous administration provisoire.", "Elle supprime 30 emplois.",
+    "Elle ne paie plus ses fournisseurs.", "De ondernemingsrechtbank besliste.", "Het bedrijf zit in WCO.",
+    "Het bedrijf sluit de deuren.", "Het bedrijf zoekt overnemer.", "It is in judicial reorganization.",
+    "It filed for Chapter 11.", "The sale was court ordered.", "It closes its doors.",
+    "Het faillissement werd uitgesproken.", "It went bankrupt.", "Elle connaît une réorganisation judiciaire.",
 ])
 def test_litige_ou_insolvabilite(texte):
-    assert not garde(element(texte=texte))
-
-
-def test_extrait_qui_parle_d_un_litige():
-    extrait = "Verlinette fabrique des portes et a été condamnée en appel"
-    assert not garde(element(extrait=extrait), page=PAGE.replace(EXTRAIT, extrait))
+    # Nombres, sigles et noms propres figurent dans l'extrait : seul le filtre des mots peut écarter l'élément.
+    extrait = f"{EXTRAIT}, 2024, 30, 11, WCO, Chapter"
+    assert not garde(element(texte=texte, extrait=extrait), page=PAGE.replace(EXTRAIT, extrait))
 
 
 @pytest.mark.parametrize("texte", [
     "Elle offre des services administratifs.", "Elle vend en direct aux particuliers.", "Elle poursuit son activité.",
     "Elle assure des processus sur mesure.", "Elle pose des panneaux de 3 m² en bois.",
-    "L’entreprise est active à Liège.", "Elle loue des courts de tennis.",
+    "L’entreprise est active à Liège.", "Elle loue des courts de tennis.", "Elle n’a cessé de croître.",
+    "Elle isole contre les pertes de chaleur.", "Elle gère des polices d’assurance.",
+    "Elle organise une liquidation totale du stock.", "Elle propose un trial de sept jours.",
+    "Elle automatise het hele proces.", "Zij doet onderzoek naar hout.", "Elle distribue Land Rover.",
+    "Elle est active au Grand-Duché de Luxembourg.",
 ])
 def test_mots_anodins(texte):
-    extrait = f"{EXTRAIT} sur 3 m²"
+    extrait = f"{EXTRAIT} sur 3 m², Land Rover, Grand-Duché de Luxembourg"
     assert garde(element(texte=texte, extrait=extrait), page=PAGE.replace(EXTRAIT, extrait))
+
+
+def test_debut_de_phrase_en_majuscule_dans_l_extrait():
+    extrait = "Verlinette : L’Entreprise Fabrique des portes et des châssis"
+    e = element(extrait=extrait, texte="Fabrique des portes. L’entreprise fabrique aussi des châssis.")
+    assert garde(e, page=PAGE.replace(EXTRAIT, extrait))
+
+
+def test_extrait_qui_contient_un_mot_defavorable():
+    """Le filtre porte sur la phrase : « proces », en néerlandais, n'est qu'un procédé."""
+    extrait = "Verlinette beheert het hele proces en onderzoek"
+    e = element(extrait=extrait, texte="Elle gère toute la fabrication.")
+    assert garde(e, page=PAGE.replace(EXTRAIT, extrait))
 
 
 def test_page_qui_donne_des_instructions():
@@ -153,24 +185,19 @@ def test_secteur():
     assert controler(element(), secteur=["x"])["secteur"] is None
 
 
-def test_secteur_sans_aucune_phrase_sourcee():
-    assert controler(secteur=SECTEURS[1])["secteur"] is None
-
-
 # --- controler : décisions complémentaires ---
 
 def test_resume_suit_les_memes_regles():
     texte = "Fabricant de portes en bois."
-    assert controler(resume=element(texte=texte))["resume"] == {"texte": texte, "url": URL}
+    assert controler(resume=element(texte=texte))["resume"]["texte"] == texte
     for faute in ({"url": "https://ailleurs.example/"}, {"extrait": "x" * 30}, {"texte": "Le gérant vend."},
                   {"texte": "Un litige est en cours."}, {"texte": "p" * 301}):
         assert controler(resume=element(**faute))["resume"] is None
     assert controler(resume=element(), page=sans_numero().replace("4000 Liège", "5000 Namur"))["resume"] is None
 
 
-@pytest.mark.parametrize("titre", [
-    "Untel, gérant de Verlinette", "Verlinette condamnée", "V" * 121, "", None, "Verlinette <b>", "Verlinette et Zorglub"])
-def test_titre_refuse_remplace_par_le_site(titre):
+@pytest.mark.parametrize("titre", ["Verlinette", "Untel, gérant", "", None])
+def test_titre_toujours_nom_du_site(titre):
     assert controler(element(titre=titre))["elements"][0]["titre"] == "verlinette.example"
 
 
@@ -219,6 +246,51 @@ def test_nom_qui_contient_la_commune():
     assert garde(e, page=f"{extrait}. Siège à Liège", d=d)
 
 
+@pytest.mark.parametrize("nom_long", ["Verlinette Frères", "Verlinette & Fils", "Verlinette Namur", "Verlinette et Fils"])
+def test_nom_plus_long(nom_long):
+    page = sans_numero().replace("Verlinette", nom_long)
+    assert not garde(element(extrait=EXTRAIT.replace("Verlinette", nom_long)), page=page)
+
+
+def test_homonyme_dont_l_adresse_cite_notre_commune():
+    for adresse in ("Verlinette Namur, chaussée de Liège 12, 5000 Namur", "Verlinette, chaussée de Liège 12, 5000 Namur"):
+        assert not garde(element(), page=f"{EXTRAIT}. {adresse}")
+
+
+def test_nom_suivi_de_sa_commune_ou_de_sa_rue():
+    assert garde(element(), page=f"{EXTRAIT}\nVerlinette Liège Rue du Moulin 12, 4000 Liège")
+    assert garde(element(), page=f"{EXTRAIT}\nVerlinette Rue du Moulin 12 4000 Liège")
+
+
+def test_extrait_sans_le_nom():
+    """Admis sur le site de la société seulement : son nom dans l'adresse, ou son numéro et nul autre."""
+    phrase = "Nous fabriquons des portes et des châssis en bois"
+    e = element(extrait=phrase)
+    avec, sans = f"{phrase}. Verlinette SRL, 4000 Liège. ", dossier()
+    assert garde(e, page=avec)
+    ailleurs = "https://annuaire.example/liege"
+    def lu(page):
+        proposition = {"resume": None, "secteur": None, "elements": [{**e, "url": ailleurs}]}
+        return web.controler(proposition, {ailleurs: page}, sans)["elements"] != []
+    assert not lu(avec)
+    assert lu(avec + "0999.000.129")
+    assert not lu(avec + f"0999.000.129. Zorglub SA {AUTRE_NUMERO}")
+
+
+def test_page_d_une_maison_mere():
+    extrait = "Le groupe emploie 12 000 personnes dans 40 pays"
+    page = f"{extrait}. Zorglub SA {AUTRE_NUMERO}. Filiales : Verlinette SRL, 4000 Liège, 0999.000.129"
+    mere = "https://zorglub.example/"
+    proposition = {"resume": None, "secteur": None, "elements": [
+        element(url=mere, extrait=extrait, texte="Elle emploie 12 000 personnes dans 40 pays.")]}
+    assert web.controler(proposition, {mere: page}, dossier())["elements"] == []
+
+
+def test_extrait_a_cheval_sur_deux_fiches():
+    extrait = f"Verlinette, portes. Zorglub, {AUTRE_NUMERO}, carrelage et sanitaires"
+    assert not garde(element(extrait=extrait, texte="Elle vend du carrelage."), page=f"{extrait}. {PAGE}")
+
+
 def test_sans_commune():
     adresse = {"rue": None, "cp": None, "commune": None, "province": None}
     assert not garde(element(), page=sans_numero(), d=dossier(adresse=adresse))
@@ -243,7 +315,10 @@ def test_societe_seulement_citee_par_une_autre():
     """Un fournisseur qui cite la société parmi ses clients ne parle pas d'elle."""
     extrait = "Zorglub vend du carrelage et des sanitaires"
     e = element(extrait=extrait, texte="Elle vend du carrelage.")
-    assert not garde(e, page=f"{extrait}. Nos clients : Verlinette (Liège)")
+    page = f"{extrait}. Nos clients : Verlinette (Liège)"
+    site = "https://zorglub.example/"
+    proposition = {"resume": None, "secteur": None, "elements": [{**e, "url": site}]}
+    assert web.controler(proposition, {site: page}, dossier())["elements"] == []
 
 
 def test_commune_loin_du_nom():
@@ -259,28 +334,26 @@ def test_page_d_une_autre_societe():
 def test_annuaire_de_plusieurs_societes():
     voisin = "Le voisin vend du carrelage et des sanitaires"
     page = f"{PAGE}\nZorglub SA, {AUTRE_NUMERO}. {voisin}."
-    assert not garde(element(texte="Elle vend du carrelage.", extrait=voisin), page=page)
-    assert garde(element(), page=page)
+    annuaire = "https://annuaire.example/"
+    def lu(e):
+        proposition = {"resume": None, "secteur": None, "elements": [{**e, "url": annuaire}]}
+        return web.controler(proposition, {annuaire: page}, dossier())["elements"] != []
+    assert not lu(element(texte="Elle vend du carrelage.", extrait=voisin))
+    assert lu(element())
 
 
 @pytest.mark.parametrize("texte", [
     "Elle emploie 45 personnes.", "Elle existe depuis 1978.", "Elle distribue la marque Zorglub.",
-    "Elle exporte vers la France.", "Elle compte vingt magasins.", "Elle a deux ateliers.",
+    "Elle exporte vers la France.",
 ])
 def test_nombre_ou_nom_propre_absent_de_l_extrait(texte):
     assert not garde(element(texte=texte))
 
 
-def test_nombre_en_lettres_traduit():
-    extrait = "Verlinette heeft drie winkels en 2 ateliers voor KMO's"
-    e = element(extrait=extrait, texte="Elle a trois magasins et deux ateliers pour les PME.")
-    assert garde(e, page=f"{extrait}. 0999.000.129")
-
-
 def test_nombre_et_lieu_traduits():
-    extrait = "Verlinette heeft 1.250 klanten in Antwerpen en Gent"
+    extrait = "Verlinette heeft 1.250 klanten in Antwerpen, Gent, Aalst en Doornik voor KMO's"
     page = f"{extrait}. 0999.000.129"
-    assert garde(element(extrait=extrait, texte="Elle compte 1 250 clients à Anvers et à Gand."), page=page)
+    assert garde(element(extrait=extrait, texte="Elle compte 1 250 PME clientes à Anvers, Gand, Alost et Tournai."), page=page)
 
 
 @pytest.mark.parametrize("texte", [
@@ -288,6 +361,13 @@ def test_nombre_et_lieu_traduits():
     "Voir [ceci](x).", "Des portes con\xaddamnées."])
 def test_adresse_ou_balise_dans_le_texte(texte):
     assert not garde(element(texte=texte, extrait=f"{EXTRAIT}. {texte}"), page=f"{EXTRAIT}. {texte} 0999.000.129")
+
+
+def test_longue_page_lue_en_temps_raisonnable():
+    page = "Portes Bois. Châssis 4000 Verlinette. " * 1600 + PAGE
+    debut = time.perf_counter()
+    controler(*[element(texte=f"Elle fabrique {mot}.") for mot in "abcdef"], page=page)
+    assert time.perf_counter() - debut < 5
 
 
 def test_six_elements_au_plus_sans_doublon():
@@ -341,6 +421,16 @@ def reponse(arret, *contenu, **compte):
     return Objet(stop_reason=arret, content=list(contenu), usage=usage(**compte))
 
 
+def verdict(numero=1, **champs):
+    return {"numero": numero, "soutenue": True, "societe": True, "personne": False, "defavorable": False, **champs}
+
+
+def verdicts(*liste, arret="end_turn", **compte):
+    """Réponse de la contre-vérification ; la réflexion précède le texte."""
+    return reponse(arret, Objet(type="thinking", thinking="", signature="s"),
+                   Objet(type="text", text=json.dumps({"verdicts": list(liste)}), citations=None), **compte)
+
+
 class Client:
     """Rend les réponses dans l'ordre et retient les appels ; une exception est levée."""
 
@@ -358,11 +448,11 @@ class Client:
 
 def test_pause_puis_fiche():
     pause = reponse("pause_turn", Objet(type="thinking", thinking="", signature="s"), resultats(), page_lue())
-    client = Client(pause, reponse("tool_use", fiche(element(), secteur=SECTEURS[1])))
+    client = Client(pause, reponse("tool_use", fiche(element(), secteur=SECTEURS[1])), verdicts(verdict()))
     assert web.rechercher(dossier(), client, JOUR) == {
         "statut": "ok", "consulte": "2027-01-04", "secteur": SECTEURS[1], "resume": None,
-        "elements": [{"texte": element()["texte"], "url": URL, "titre": "Verlinette"}]}
-    premier, second = client.appels
+        "elements": [{"texte": element()["texte"], "url": URL, "titre": "verlinette.example"}]}
+    premier, second, _ = client.appels
     assert len(premier["messages"]) == 1
     assert second["messages"][0] == premier["messages"][0]
     # La réponse interrompue est renvoyée telle quelle, sans message ajouté.
@@ -434,7 +524,7 @@ def test_reponse_sans_fiche():
 
 def test_quatre_reprises_au_plus():
     pause = reponse("pause_turn", page_lue())
-    client = Client(*[pause] * 4, reponse("tool_use", fiche(element())))
+    client = Client(*[pause] * 4, reponse("tool_use", fiche(element())), verdicts(verdict()))
     assert web.rechercher(dossier(), client, JOUR)["statut"] == "ok"
     client = Client(*[pause] * 9)
     assert web.rechercher(dossier(), client, JOUR) == {"statut": "en_attente"}
@@ -446,6 +536,7 @@ def test_rien_de_retenu():
                     [page_en_erreur("url_not_accessible"), fiche(element())]):
         client = Client(reponse("tool_use", *contenu))
         assert web.rechercher(dossier(), client, JOUR) == {"statut": "absent", "consulte": "2027-01-04"}
+        assert len(client.appels) == 1  # rien à contre-vérifier
 
 
 @pytest.mark.parametrize("erreur", [page_en_erreur("unavailable"), recherche_en_erreur("too_many_requests")])
@@ -453,7 +544,7 @@ def test_outil_en_panne(erreur):
     """Une recherche empêchée n'est pas une recherche sans résultat."""
     client = Client(reponse("tool_use", erreur, fiche()))
     assert web.rechercher(dossier(), client, JOUR) == {"statut": "en_attente"}
-    client = Client(reponse("tool_use", erreur, page_lue(), fiche(element())))
+    client = Client(reponse("tool_use", erreur, page_lue(), fiche(element())), verdicts(verdict()))
     assert web.rechercher(dossier(), client, JOUR)["statut"] == "ok"
 
 
@@ -467,8 +558,68 @@ def test_seule_la_page_lue_fait_foi():
 def test_redirection():
     """L'adresse qui compte est celle de la page rendue."""
     arrivee = "https://verlinette.example/fr"
-    client = Client(reponse("tool_use", page_lue(url=arrivee), fiche(element(), element(url=arrivee))))
+    client = Client(reponse("tool_use", page_lue(url=arrivee), fiche(element(), element(url=arrivee))), verdicts(verdict()))
     assert [e["url"] for e in web.rechercher(dossier(), client, JOUR)["elements"]] == [arrivee]
+
+
+# --- contre-vérification ---
+
+def chercher(*reponses, elements=(element(),), d=None, page=PAGE, **champs):
+    client = Client(reponse("tool_use", page_lue(texte=page), fiche(*elements, **champs)), *reponses)
+    return web.rechercher(d or dossier(), client, JOUR), client
+
+
+@pytest.mark.parametrize("faute", [
+    {"soutenue": False}, {"societe": False}, {"personne": True}, {"defavorable": True},
+    {"soutenue": "true"}, {"defavorable": None}])
+def test_un_seul_verdict_contraire_suffit(faute):
+    resultat, _ = chercher(verdicts(verdict(**faute)), secteur=SECTEURS[1])
+    assert resultat == {"statut": "absent", "consulte": "2027-01-04"}
+
+
+def test_chaque_phrase_a_son_verdict():
+    elements = [element(texte=f"Elle fabrique {quoi}.") for quoi in ("des portes", "des armes", "des châssis")]
+    resultat, _ = chercher(verdicts(verdict(4), verdict(2), verdict(1, soutenue=False), verdict(3, soutenue=False)),
+                           elements=elements, resume=element(texte="Fabricant de portes."))
+    assert resultat["resume"] is None
+    assert [e["texte"] for e in resultat["elements"]] == ["Elle fabrique des portes.", "Elle fabrique des châssis."]
+    assert all(set(e) == {"texte", "url", "titre"} for e in resultat["elements"])
+
+
+def test_resume_confirme():
+    resultat, _ = chercher(verdicts(verdict()), elements=(), resume=element(texte="Fabricant de portes."))
+    assert resultat["resume"] == {"texte": "Fabricant de portes.", "url": URL} and resultat["elements"] == []
+
+
+@pytest.mark.parametrize("liste", [
+    [], [verdict(2)], [verdict(), verdict()], [verdict(), verdict(soutenue=False)], ["oui"], [{"numero": 1}]])
+def test_verdict_manquant_en_double_ou_illisible(liste):
+    assert chercher(verdicts(*liste))[0]["statut"] == "absent"
+
+
+@pytest.mark.parametrize("echec", [
+    *[verdicts(verdict(), arret=a) for a in ("refusal", "max_tokens", "schema_enforcement_failed", "pause_turn")],
+    reponse("end_turn"), reponse("end_turn", Objet(type="text", text='{"verdicts": [', citations=None)),
+    RuntimeError("panne")])
+def test_contre_verification_en_echec(echec):
+    assert chercher(echec)[0] == {"statut": "en_attente"}
+
+
+def test_contenu_de_la_contre_verification():
+    page = f"Début lointain. {'x' * 400} {PAGE} {'y' * 400} Fin lointaine."
+    d = dossier(praticiens=[{"nom": "Zoltan Untel"}], tribunal="Tribunal X")
+    _, client = chercher(verdicts(verdict()), d=d, page=page)
+    appel = client.appels[1]
+    assert "tools" not in appel and len(appel["messages"]) == 1
+    format_ = appel["output_config"]["format"]
+    assert format_["type"] == "json_schema"
+    verdict_ = format_["schema"]["properties"]["verdicts"]["items"]
+    assert set(verdict_["required"]) == set(verdict()) and verdict_["additionalProperties"] is False
+    message = appel["messages"][0]["content"]
+    for transmis in ("VERLINETTE", "0999.000.129", "Liège", "Menuiserie", EXTRAIT, element()["texte"], "Nos menuisiers"):
+        assert transmis in message
+    for tu in ("Untel", "Tribunal X", "lointain", URL, "titre"):
+        assert tu not in message
 
 
 # --- coût ---
@@ -485,12 +636,13 @@ def test_compteur_additionne_toutes_les_reprises():
     client = web.Compteur(Client(
         reponse("pause_turn", page_lue(), entree=100_000, recherches=3),
         reponse("tool_use", fiche(element()), entree=100_000, sortie=1000),
+        verdicts(verdict(), entree=10_000, sortie=1000),
         reponse("refusal", entree=50_000), RuntimeError()))
     assert web.rechercher(dossier(), client, JOUR)["statut"] == "ok"
-    assert client.dollars == pytest.approx(0.4 + 0.03 + 0.4 + 0.02)
+    assert client.dollars == pytest.approx(0.4 + 0.03 + 0.4 + 0.02 + 0.04 + 0.02)
     assert web.rechercher(dossier(), client, JOUR)["statut"] == "en_attente"
     assert web.rechercher(dossier(), client, JOUR)["statut"] == "en_attente"
-    assert client.dollars == pytest.approx(0.85 + 0.2)
+    assert client.dollars == pytest.approx(0.91 + 0.2)
 
 
 def test_module_sans_le_sdk():
