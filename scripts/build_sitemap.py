@@ -1,7 +1,7 @@
 """Génère un sitemap statique couvrant toutes les pages de docs/.
 
 Workflow:
-    python scripts/build_sitemap.py [--check]
+    python scripts/build_sitemap.py [--check] [--reprises]
 
 Avec un `nav` explicite, la variable `pages` du gabarit sitemap de Zensical
 ne contient que les pages du menu : les notes d'actualité et les pages du
@@ -10,7 +10,9 @@ en dur, à partir de tous les fichiers ``docs/**/*.md`` :
     - URL construite depuis ``site_url`` (zensical.toml) ;
     - ``<lastmod>`` repris de la clé ``updated`` du front matter ;
     - notes d'actualité et guides programmés (``date`` future), pages
-      ``draft: true`` et pages ``robots: noindex`` exclus.
+      ``draft: true`` et pages ``robots: noindex`` exclus ;
+    - fiches de ``docs/reprises/`` exclues, sauf avec ``--reprises`` : le fichier
+      est versionné et le dépôt public, seul le déploiement les y met.
 
 Appelé automatiquement à la fin de ``inject_git_dates.py``.
 """
@@ -28,6 +30,7 @@ import yaml
 _FRONT_MATTER_RE = re.compile(r"\A---\s*\n(.*?\n)---\s*\n", re.DOTALL)
 NOTES_PREFIX = "actualites/20"
 GUIDES_PREFIX = "guides/"
+REPRISES_PREFIX = "reprises/"
 
 HEADER = """{#-
   Fichier généré par scripts/build_sitemap.py : ne pas éditer à la main.
@@ -77,7 +80,7 @@ def is_scheduled(rel: str, file: Path, today: str) -> bool:
     return bool(published) and published > today
 
 
-def render_sitemap(repo_root: Path, today: str | None = None) -> str:
+def render_sitemap(repo_root: Path, today: str | None = None, reprises: bool = False) -> str:
     today = today or date.today().isoformat()
     config = tomllib.loads((repo_root / "zensical.toml").read_text(encoding="utf-8"))
     base = config["project"]["site_url"]
@@ -88,6 +91,8 @@ def render_sitemap(repo_root: Path, today: str | None = None) -> str:
     ]
     for file in sorted(docs.rglob("*.md")):
         rel = file.relative_to(docs).as_posix()
+        if rel.startswith(REPRISES_PREFIX) and rel != f"{REPRISES_PREFIX}README.md" and not reprises:
+            continue
         if is_draft(file) or is_noindex(file) or is_scheduled(rel, file, today):
             continue
         lines.append("  <url>")
@@ -112,11 +117,16 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
         metavar="AAAA-MM-JJ",
         help="Date de référence pour exclure les notes programmées (défaut : aujourd'hui).",
     )
+    parser.add_argument(
+        "--reprises",
+        action="store_true",
+        help="Inclure les fiches des entreprises à reprendre (déploiement seulement, jamais avant un commit).",
+    )
     args = parser.parse_args(argv)
 
     repo_root = repo_root or Path.cwd()
     target = repo_root / "overrides" / "sitemap.xml"
-    content = render_sitemap(repo_root, args.today)
+    content = render_sitemap(repo_root, args.today, args.reprises)
     current = target.read_text(encoding="utf-8") if target.exists() else None
     if current == content:
         print("Sitemap à jour.")

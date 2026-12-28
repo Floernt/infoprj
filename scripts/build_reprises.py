@@ -3,10 +3,13 @@
 
 Workflow:
     python scripts/build_reprises.py [--donnees DOSSIER] [--today AAAA-MM-JJ] [--check]
+    python scripts/build_reprises.py --vider [--check]
 
 Écrit une fiche par société dans ``docs/reprises/`` (ignorée par Git), la liste
 entre les marqueurs de ``docs/reprises/README.md`` et l'encart de la page
 « Racheter une entreprise ». Les fiches des dossiers disparus sont supprimées.
+« --vider » défait tout cela après un aperçu local, avant tout commit : fiches
+supprimées, blocs entre marqueurs remis à leur état versionné.
 
 Codes de retour : 0 si tout est à jour ; 1 avec ``--check`` si une page est à
 régénérer ; 2 sans rien modifier si les données ou les marqueurs manquent.
@@ -98,24 +101,31 @@ def _pages(racine: Path, dossiers: dict[str, dict], jour: date, lu: str | None) 
     return contenu
 
 
+def _pages_vides(racine: Path) -> dict[Path, str]:
+    return {racine / LISTE: _entre_marqueurs(racine / LISTE, pages.liste([], date.today(), None)),
+            racine / RACHETER: _entre_marqueurs(racine / RACHETER, "")}
+
+
 def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
     parser = argparse.ArgumentParser(description="Génère les pages « Entreprises à reprendre ».")
     parser.add_argument("--donnees", type=Path, metavar="DOSSIER", help="Dossiers JSON (défaut : data/reprises).")
     parser.add_argument("--today", type=date.fromisoformat, metavar="AAAA-MM-JJ",
                         help="Date de référence (défaut : aujourd'hui).")
     parser.add_argument("--check", action="store_true", help="Ne rien écrire ; exit 1 si une page est à régénérer.")
+    parser.add_argument("--vider", action="store_true",
+                        help="Retirer les pages produites (à faire avant tout commit qui suit un aperçu local).")
     args = parser.parse_args(argv)
 
     racine = repo_root or Path.cwd()
     donnees = args.donnees or racine / "data" / "reprises"
     jour = args.today or date.today()
-    dossiers = charger(donnees) if donnees.is_dir() else {}
-    if not dossiers:
+    dossiers = charger(donnees) if donnees.is_dir() and not args.vider else {}
+    if not dossiers and not args.vider:
         print(f"Aucun dossier lisible dans {donnees} : rien n'est modifié.", file=sys.stderr)
         return 2
     try:
         retenus = _retenus(dossiers, jour)
-        contenu = _pages(racine, retenus, jour, _lu_jusqu_au(donnees))
+        contenu = _pages_vides(racine) if args.vider else _pages(racine, retenus, jour, _lu_jusqu_au(donnees))
     except (OSError, ValueError) as erreur:
         print(f"Rien n'est modifié : {erreur}", file=sys.stderr)
         return 2

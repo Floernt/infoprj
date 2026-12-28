@@ -5,6 +5,7 @@ import re
 from copy import deepcopy
 from datetime import date
 from html.parser import HTMLParser
+from pathlib import Path
 
 import pytest
 import yaml
@@ -150,7 +151,7 @@ def test_front_matter_accepte_par_zensical(stock):
 def test_dossier_clos_hors_index_et_sans_appel_a_offrir(stock):
     clos = {bce for bce, d in dossiers_des_44_avis().items()
             if statut(d, JOUR).etat in ("terminee", "vente_autorisee")} - {CNL}
-    plan = build_sitemap.render_sitemap(stock, "2026-12-28")
+    plan = build_sitemap.render_sitemap(stock, "2026-12-28", reprises=True)
     for bce, d in dossiers_des_44_avis().items():
         if bce == CNL:
             continue
@@ -570,6 +571,19 @@ def test_marqueurs_absents_rien_ne_change(depot):
     (depot / RACHETER).write_text("# Racheter\n", encoding="utf-8")
     assert construire(depot, [fictif()]) == 2
     assert fiches(depot) == {}
+
+
+def test_vider_rend_les_pages_commitees(depot):
+    rel = ("docs/reprises/README.md", RACHETER)
+    for page in rel:  # les vraies pages, telles qu'elles sont commitées
+        (depot / page).write_bytes((Path(__file__).resolve().parents[2] / page).read_bytes())
+    avant = [(depot / page).read_bytes() for page in rel]
+    assert construire(depot, [fictif()]) == 0
+    assert fiches(depot) and [(depot / page).read_bytes() for page in rel] != avant
+    assert build_reprises.main(["--vider", "--check"], repo_root=depot) == 1
+    assert build_reprises.main(["--vider"], repo_root=depot) == 0
+    assert fiches(depot) == {} and [(depot / page).read_bytes() for page in rel] == avant
+    assert build_reprises.main(["--vider", "--check"], repo_root=depot) == 0
 
 
 def test_check_n_ecrit_rien(depot):
