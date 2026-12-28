@@ -377,37 +377,99 @@ def _en_panne(blocs: list) -> bool:
                for b in blocs if b.type in ("web_search_tool_result", "web_fetch_tool_result"))
 
 
+def phrases(garde: dict) -> list[dict]:
+    """Phrases gardées par « controler », dans l'ordre de leur numéro (à partir de 1)."""
+    return [p for p in (garde["resume"], *garde["elements"]) if p]
+
+
+def consigne_verification(garde: dict, d: dict) -> str:
+    donnees = [{"numero": n, "phrase": p["texte"], "extrait": p["extrait"], "contexte": p["contexte"]}
+               for n, p in enumerate(phrases(garde), 1)]
+    return CONTRE_VERIFICATION.format(
+        societe=_identite(d), phrases=json.dumps(donnees, ensure_ascii=False, indent=1))
+
+
+def confirmer(garde: dict, verdicts: list) -> dict:
+    """Ne laisse que les phrases qui ont un verdict, un seul, favorable à toutes les questions."""
+    ordre = phrases(garde)
+
+    def confirmee(phrase: dict | None) -> bool:
+        if not phrase:
+            return False
+        numero = next(n for n, p in enumerate(ordre, 1) if p is phrase)
+        siens = [v for v in verdicts if isinstance(v, dict) and v.get("numero") == numero]
+        return len(siens) == 1 and all(siens[0].get(q) is attendu for q, attendu in QUESTIONS.items())
+
+    return {"secteur": garde["secteur"],
+            "resume": garde["resume"] if confirmee(garde["resume"]) else None,
+            "elements": [e for e in garde["elements"] if confirmee(e)]}
+
+
+def _sans(garde: dict, *champs: str) -> dict:
+    """La même fiche, sans ces champs dans ses phrases."""
+    def reduire(phrase: dict) -> dict:
+        return {c: v for c, v in phrase.items() if c not in champs}
+
+    return {"secteur": garde["secteur"], "resume": reduire(garde["resume"]) if garde["resume"] else None,
+            "elements": [reduire(e) for e in garde["elements"]]}
+
+
 def contre_verifier(garde: dict, d: dict, client) -> dict:
     """Soumet chaque phrase et son extrait à un second appel ; ne rend que les phrases confirmées.
 
     Lève une exception si l'appel n'aboutit pas : rien n'est alors publiable.
     """
-    phrases = [p for p in (garde["resume"], *garde["elements"]) if p]
-    donnees = [{"numero": n, "phrase": p["texte"], "extrait": p["extrait"], "contexte": p["contexte"]}
-               for n, p in enumerate(phrases, 1)]
-    consigne = CONTRE_VERIFICATION.format(
-        societe=_identite(d), phrases=json.dumps(donnees, ensure_ascii=False, indent=1))
     # Effort élevé : dernier contrôle avant publication, sur une entrée courte. Le plafond de jetons
     # comprend la réflexion ; l'atteindre laisse le dossier en attente.
-    reponse = _appeler(client, [{"role": "user", "content": consigne}], output_config={
+    reponse = _appeler(client, [{"role": "user", "content": consigne_verification(garde, d)}], output_config={
         "effort": "high", "format": {"type": "json_schema", "schema": SCHEMA_VERDICTS}})
     if reponse.stop_reason != "end_turn":
         raise RuntimeError(reponse.stop_reason)
     verdicts = json.loads([b.text for b in reponse.content if b.type == "text"][-1])["verdicts"]
+    return _sans(confirmer(garde, verdicts), "extrait", "contexte")
 
-    def confirmee(phrase: dict | None) -> bool:
-        if not phrase:
-            return False
-        numero = next(n for n, p in enumerate(phrases, 1) if p is phrase)
-        siens = [v for v in verdicts if isinstance(v, dict) and v.get("numero") == numero]
-        return len(siens) == 1 and all(siens[0].get(q) is attendu for q, attendu in QUESTIONS.items())
 
-    def publier(phrase: dict) -> dict:
-        return {c: v for c, v in phrase.items() if c not in ("extrait", "contexte")}
+def resultat(garde: dict, jour: date) -> dict:
+    """Ce que la tâche du samedi enregistre : l'extrait reste, pour que « relire » puisse contrôler."""
+    if not phrases(garde):
+        return {"statut": "absent", "consulte": jour.isoformat()}
+    return {"statut": "ok", "consulte": jour.isoformat(), **_sans(garde, "contexte")}
 
-    return {"secteur": garde["secteur"],
-            "resume": publier(garde["resume"]) if confirmee(garde["resume"]) else None,
-            "elements": [publier(e) for e in garde["elements"] if confirmee(e)]}
+
+def relire(enregistre: object, d: dict, jour: date) -> dict | None:
+    """Valeur publiable de d["web"] d'après un résultat enregistré ; None s'il est inutilisable.
+
+    Le fichier vient d'une branche que ce code n'écrit pas seul : les règles qui se passent de la
+    page (longueur, personnes, litiges, nombres et noms propres, adresse) sont appliquées à nouveau.
+    """
+    try:
+        consulte = date.fromisoformat(enregistre["consulte"])
+        if consulte.isoformat() != enregistre["consulte"] or consulte > jour:
+            return None
+        if enregistre["statut"] == "absent":
+            return {"statut": "absent", "consulte": enregistre["consulte"]}
+        if enregistre["statut"] != "ok":
+            return None
+
+        def verifiee(phrase: object) -> dict | None:
+            if not isinstance(phrase, dict) or not (cle := _cle(phrase.get("url"))):
+                return None
+            texte, extrait = _espaces(phrase.get("texte")), _espaces(phrase.get("extrait"))
+            if not EXTRAIT_MIN <= len(extrait) <= EXTRAIT_MAX or not _publiable(texte, extrait, d):
+                return None
+            return {"texte": texte, "url": phrase["url"], "titre": cle[0].removeprefix("www.")}
+
+        resume = verifiee(enregistre["resume"])
+        if resume:
+            del resume["titre"]
+        elements = [e for e in map(verifiee, enregistre["elements"][:ELEMENTS]) if e]
+        if not resume and not elements:
+            return None
+        secteur = enregistre.get("secteur")
+        return {"statut": "ok", "consulte": enregistre["consulte"], "resume": resume, "elements": elements,
+                "secteur": secteur if isinstance(secteur, str) and secteur in SECTEURS else None}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return None
 
 
 def rechercher(d: dict, client, jour: date) -> dict:

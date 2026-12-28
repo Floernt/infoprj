@@ -114,7 +114,7 @@ def test_sans_aucune_cle(tmp_path, capsys):
     assert {(x["comptes"]["statut"], x["web"]["statut"]) for x in d.values()} == {("en_attente", "en_attente")}
     assert etat(tmp_path) == {"dernier_jour_lu": "2026-12-28", "dossiers": 32, "mis_a_jour": JOUR}
     texte = recap(tmp_path)
-    assert "Clé BNB absente" in texte and "Clé Claude absente" in texte
+    assert "Clé BNB absente" in texte and "Claude" not in texte
     assert "Récapitulatif non envoyé : LETTERMINT_TOKEN, RECAP_DE, RECAP_A manquant." in capsys.readouterr().out
 
 
@@ -541,7 +541,7 @@ def test_courriel_configure_en_partie(tmp_path, env):
 def test_pannes_dans_le_journal(tmp_path, capsys):
     assert lancer(tmp_path) == 0
     sortie = capsys.readouterr().out
-    assert "Panne : Clé BNB absente" in sortie and "Panne : Clé Claude absente" in sortie
+    assert "Panne : Clé BNB absente" in sortie and "Claude" not in sortie
 
 
 def test_cle_d_idempotence_suit_le_texte(tmp_path, monkeypatch):

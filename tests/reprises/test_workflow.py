@@ -199,4 +199,6 @@ def test_le_site_est_construit_avec_les_donnees():
     assert build.index(donnees[0]) == 1
     commandes = "\n".join(scripts(flux))
     assert commandes.index("build_reprises.py") < commandes.index("build_sitemap.py --reprises")
+    recherches = etape(flux, "build", "Lire les recherches web")
+    assert build.index(recherches) == 2 and "data/recherches" in recherches["run"]
     assert "continue-on-error" not in (DOSSIER / "deploy.yml").read_text(encoding="utf-8")

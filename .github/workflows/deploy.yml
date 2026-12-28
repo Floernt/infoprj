@@ -38,6 +38,24 @@ jobs:
           ref: donnees-reprises
           path: data/reprises
 
+      # Recherche web du samedi (recherches_reprises.py). Branche absente (code 2) : les
+      # fiches paraissent sans elle. Tout autre échec arrête la construction.
+      - name: Lire les recherches web
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          depot="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          code=0
+          git ls-remote --exit-code --heads "$depot" refs/heads/recherches-reprises > /dev/null || code=$?
+          case $code in
+            0) git clone -q --depth 1 --single-branch --branch recherches-reprises "$depot" data/recherches ;;
+            2) echo "Pas encore de recherche web." ;;
+            *)
+              echo "::error::Dépôt inaccessible (git ls-remote, code $code)."
+              exit 1
+              ;;
+          esac
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'

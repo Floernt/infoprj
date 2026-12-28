@@ -346,8 +346,7 @@ def creer_client(cle: str):
 
 def rechercher_web(fiches: dict, jour: date, cle: str | None, maximum: int,
                    ignores: set[str], bilan: Bilan) -> None:
-    if not cle:
-        bilan.pannes.append("Clé Claude absente : pas de recherche sur le web.")
+    if not cle:  # cas normal : la tâche cloud du samedi s'en charge (recherches_reprises.py)
         return
     try:
         client = web.Compteur(creer_client(cle))
