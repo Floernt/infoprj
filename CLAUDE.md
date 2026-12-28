@@ -75,7 +75,11 @@ Liste hebdomadaire des sociétés en transfert sous autorité de justice, sans r
 - **Modules** : [scripts/reprises/](scripts/reprises/) (`avis` lecture des avis, `dossiers` statuts, `moniteur`, `bnb`, `web`, `recap`, `pages`).
 - **Ne jamais éditer ni commiter** les fiches produites dans `docs/reprises/`, ni le contenu entre marqueurs `reprises:auto`.
 - **Règle de lecture** : au moindre doute, un avis devient un « écart » signalé dans le récapitulatif, jamais une fiche. Une rédaction nouvelle s'ajoute à `avis.py` avec un cas d'essai tiré du vrai texte, adresses électroniques remplacées et particuliers retirés.
+- **Faillite rapportée** : un retrait n'annule que la faillite dont il cite la date ; une société peut être déclarée deux fois en faillite et une seule être rapportée. Les autres rédactions (arrêts) sont signalées pour les dossiers suivis.
 - **Codes de sortie** de `maj_reprises.py` : 0 fait ; 1 erreur inattendue ; 2 rien d'écrit ; 3 écrit, mais une intervention est nécessaire.
+- **Retirer une société** : ajouter son numéro au secret `REPRISES_EXCLUSIONS`, lancer `reprises.yml` à la main, puis `deploy.yml`. Le numéro ne s'écrit nulle part ailleurs.
+- **Numéro du Moniteur illisible** : la lecture s'arrête au même jour chaque semaine (récapitulatif, « à relire »). Relancer `reprises.yml` avec `passer: AAAA-MM-JJ` (`--passer`), puis lire ce numéro à la main.
+- **Aperçu local** : `build_reprises.py` écrit des noms de sociétés dans des pages versionnées. Lancer `python scripts/build_reprises.py --vider` avant tout commit. `build_sitemap.py` n'inclut les fiches qu'avec `--reprises`, réservé à `deploy.yml`.
 - **Dépôt public** : ni nom de société, ni numéro exclu, ni clé dans les journaux. Les sociétés à exclure sont dans le secret `REPRISES_EXCLUSIONS`.
 - L'en-tête du Moniteur change d'ordre selon l'année (français d'abord en 2025, néerlandais en 2026) : les deux sont lus.
 
