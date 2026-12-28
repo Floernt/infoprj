@@ -46,10 +46,15 @@ class Ecart:
     avis: Avis | None = None  # forme_inconnue seulement : avis complet, sans nom ni forme
 
 
-# Formes d'avant 2019 comprises : des sociétés les portent toujours.
-FORMES = (
-    r"COMM[. ]VA|COMMVA|CommVA|SCRIS|SCRI|CVOA|CVOH|SPRLU|EBVBA|GCV(?![\s(]+COMM)|SCOOP|COMM[. ]V|SCOMM|SComm|COMMV|CommV|SCS|AISBL|CVBA|SCRL|BVBA|SPRL|IVZW|ASBL|SARL|SRL|SNC|SCA|VOF|VZW|BV|SA|NV|SC|CV"
+# Formes d'avant 2019 comprises : des sociétés les portent toujours. L'ordre compte : la plus
+# longue d'abord.
+LISTE_FORMES = (
+    "COMM.VA", "COMM VA", "COMMVA", "CommVA", "SCRIS", "SCRI", "CVOA", "CVOH", "SPRLU", "EBVBA", "GCV",
+    "SCOOP", "COMM.V", "COMM V", "SCOMM", "SComm", "COMMV", "CommV", "SCS", "AISBL", "CVBA", "SCRL", "BVBA",
+    "SPRL", "IVZW", "ASBL", "SARL", "SRL", "SNC", "SCA", "VOF", "VZW", "BV", "SA", "NV", "SC", "CV",
 )
+# « GCV COMMV » : la forme est alors COMMV.
+FORMES = "|".join(re.escape(f) for f in LISTE_FORMES).replace("|GCV|", r"|GCV(?![\s(]+COMM)|")
 
 # Ordre significatif : le premier qui convient l'emporte.
 INTITULES = [
@@ -149,32 +154,101 @@ SOCIETE = re.compile(
     r"((?:(?!dont le siège|au profit|B\.?C\.?E).)+?),\s*B\.?C\.?E\.?\s*(?:n°\s*)?(\d[\d. ]*\d),"
     r"\s*dont le siège est établi à (\d{4}) ([^,]+), (.+?)(?=, désigné|\.? Juge |\.$|$)"
 )
-OUVERTE = re.compile(r"[Dd]éclaré ouverte la procédure de transfert sous autorité judiciaire")
-MODIFIE = re.compile(r"modification de l[’']objectif de la procédure de réorganisation judiciaire"
-                     r".*?a autorisé le transfert sous autorité judiciaire")
-PROLONGE = re.compile(r"transfert sous autorité judiciaire\s*[–-]\s*prolongation sursis\s*:")
-_NOM = r"((?:(?!dont le siège|au profit|B\.?C\.?E).)+?)"
-# « de la SA X, dont le siège est … , inscrite à la B.C.E. sous le numéro … »
-SOCIETE_AU_SIEGE = re.compile(
-    rf"(?:judiciaire[^:]{{0,160}}? de la|introduite par la)\s+({FORMES})\s+{_NOM}(?:, en abrégé\s*:\s*«[^»]*»)?,?"
-    r"\s+dont le siège(?: social)? est (?:établi|situé|sis)\s+(.+?),?\s+(?:inscrite à la )?B\.C\.E\.\s*"
-    r"(?:sous le )?(?:n°|numéro)\s*(\d[\d. ]*\d)"
+# Annonces en prose : la proposition principale du jugement daté doit suivre l'un de ces gabarits,
+# d'un seul tenant. Tout le reste, s'il parle de transfert, est un écart.
+_FIN_DE_PHRASE = r"(?<=\w{2})\. (?=[A-ZÉ])"
+_SUITE = rf"(?:(?!{_FIN_DE_PHRASE})[^;:])"  # ni fin de phrase, ni point-virgule, ni deux-points
+_NOM = rf"(?:(?!dont le siège|au profit|B\.?C\.?E|{_FIN_DE_PHRASE})[^;:])+?"
+_BCE_N = r"B\.?C\.?E\.?\s*(?:sous le )?(?:(?:n°|numéro)\s*)?(?P<numero>\d[\d. ]*\d)"
+_SIEGE = r"dont le siège(?: social)? est (?:établi|situé|sis) "
+_DATE = r"\d{1,2}(?:er)? [^\W\d]+ \d{4}"
+_TRANSFERT = r"transfert sous autorité judiciaire"
+_NOMME = (rf"(?P<forme>{FORMES}) (?P<nom>{_NOM})(?:, en abrégé\s*:\s*«[^»]*»)?,?")
+# Les deux ordres rencontrés : numéro puis siège, siège puis numéro.
+DEBITEURS = (
+    rf"{_NOMME} {_BCE_N},? {_SIEGE}(?P<adresse>{_SUITE}+?)",
+    rf"{_NOMME} {_SIEGE}(?P<adresse>{_SUITE}+?),? (?:inscrite à la )?{_BCE_N}",
 )
-# « prolongation sursis : SA X, 5101 LOYERS, rue … Numéro d'entreprise : … »
-SOCIETE_PROLONGEE = re.compile(
-    rf"prolongation sursis\s*:\s*({FORMES})\s+{_NOM}, (\d{{4}}) ([^,]+), (.+?)\.?"
-    r"\s+Numéro d[’']entreprise\s*:\s*(\d[\d. ]*\d)"
+_PRATICIENS = r"(?:le praticien|les praticiens) de la liquidation"
+# Ce qui sépare la date du jugement de son verbe : le tribunal, nommé en entier, et rien d'autre.
+SUJET = (
+    r"(?:\s*\(R\.?G\.?[^)]*\))?,? (?:le|la \w+ [Cc]hambre du) tribunal de l[’']entreprise"
+    r"(?: francophone| néerlandophone)? (?:du Hainaut|du Brabant wallon|de Liège|de Bruxelles|d[’']Eupen)"
+    r"(?:, division(?: de)? [A-ZÉ][\w\-]+)?,?(?: a,)? "
 )
-DEBITEUR_NOMME = re.compile(rf"judiciaire[^:]{{0,160}}? de la ({FORMES}) \w")
-PRATICIENS_EN_PROSE = re.compile(r"Praticiens? de la liquidation\s*:\s*(.*?)(?=Pour extrait|$)")
+# (type, ce qui précède le débiteur, ce qui le suit)
+GABARITS = [
+    (type_, re.compile(SUJET + avant + debiteur + apres))
+    for type_, avant, apres in (
+        ("conversion",
+         r"a autorisé la modification de l[’']objectif de la procédure de réorganisation judiciaire"
+         r" introduite par la ",
+         rf"\.? Le tribunal a autorisé le {_TRANSFERT}"),
+        ("ouverture",
+         rf"a déclaré ouverte la procédure de {_TRANSFERT}(?:, conformément aux articles XX\.\d+"
+         r"(?: et suivants)? du Code de droit économique,?)? de la ",
+         r"(?= et lui a |\.(?: |$))"),
+        ("ouverture",
+         r"dans le cadre de la procédure de réorganisation judiciaire de la ",
+         rf",? ouverte le {_DATE} ?: - Déclaré ouverte la procédure de {_TRANSFERT}"),
+        ("vente_autorisee",
+         rf"a autorisé {_PRATICIENS} de la ",
+         rf",? désignée?s? par jugement du [\d./]+[^,.;:]*? dans le cadre d[’']une procédure de {_TRANSFERT},"
+         r" à procéder à l[’']exécution du transfert"),
+        ("prorogation",
+         rf"a prorogé jusqu[’']au (?P<echeance>{_DATE}),? le sursis accordé, dans le cadre de la procédure de "
+         rf"{_TRANSFERT}(?: ouverte,? par jugement du {_DATE},?)?,? à ?: ",
+         r"(?=\.(?: |$)| Juge )"),
+    )
+    for debiteur in DEBITEURS
+]
+# Avis à rubriques, sans phrase de jugement.
+RUBRIQUES = re.compile(
+    rf"\s*Autorisation de {_TRANSFERT}\s*[–-]\s*prolongation sursis\s*:\s*(?P<forme>{FORMES}) (?P<nom>{_NOM}),"
+    rf" (?P<adresse>\d{{4}} {_SUITE}+?)\.? Numéro d[’']entreprise\s*:\s*(?P<numero>\d[\d. ]*\d)\.?"
+    r" Date du jugement\s*:"
+)
+# Fin, refus, faillite, clôture, rétractation, recours, accord : l'annonce entière est écartée.
+VETO = re.compile(
+    r"\b(?:fin anticipée|mis fin|met fin|fin (?:à|de|du)\b|faillite|liquidation judiciaire|dissolution"
+    r"|clôtur|n[’']y avoir lieu|rejet|refus|débout|irrecevable|non fondée|retir|rétract|tierce opposition"
+    r"|appel\b|réform[ée]e?\b|annul|révo|accord (?:amiable|collectif))",
+    re.IGNORECASE,
+)
+MARQUES_PROSE = (
+    re.compile(r"a prorogé jusqu[’']au"),
+    re.compile(rf"a autorisé {_PRATICIENS}\b.*?à procéder à l[’']exécution du transfert"),
+    re.compile(r"modification de l[’']objectif de la procédure de réorganisation judiciaire"
+               rf".*?a autorisé le {_TRANSFERT}"),
+    re.compile(rf"[Dd]éclaré ouverte la procédure de {_TRANSFERT}"),
+)
+# Le nom d'un acquéreur et son numéro ne comptent pas : ils ne sont jamais lus.
+ACQUEREUR = re.compile(r"au profit d(?:e|u|[’']).*?(?=conformément au projet|Juge |$)")
+# Débiteur nommé sans siège ni numéro.
+DEBITEUR_NOMME = re.compile(rf"judiciaire[^:]{{0,160}}? de la (?:{FORMES}) \w")
+PRATICIENS_EN_PROSE = re.compile(r"Praticiens? de la liquidation\s*:\s*")
+DESIGNATION = re.compile(
+    r"praticiens? de la liquidation(?: \([^)]*\))?(?: chargés? d[’']organiser et de réaliser le transfert"
+    r"(?: au nom et pour (?:le )?compte de la débitrice(?: de l[’']ensemble des actifs et activités ou,"
+    r" le cas échéant, de seulement une partie de ceux-ci)?)?)?, (?=(?:Me|Maître|Madame|Monsieur|M\.) )"
+)
+# La proposition qui désigne s'arrête à la phrase, à l'élément de liste ou à la rubrique suivante.
+FIN_DE_DESIGNATION = re.compile(rf"{_FIN_DE_PHRASE}| - |l[’']objet|Juge |Pour extrait|\(Signé\)")
+TITRE = r"(?:Me|Maître|Madame|Monsieur|M\.) "
 # Annonce du tribunal de Gand : vente autorisée.
 ANNONCE_NL = re.compile(
     r"(Ondernemingsrechtbank[^:]*?)\s+Procedure gerechtelijke reorganisatie onder gerechtelijk gezag van\s*:\s*"
 )
 SOCIETE_NL = re.compile(
-    rf"({FORMES})\s+((?:(?!met zetel).)+?)\s+met zetel te (\d{{4}}) ([^,]+), (.+?)\.?\s+Referentie\s*:\s*([\w/]+)"
+    rf"(?P<forme>{FORMES})\s+(?P<nom>(?:(?!met zetel|{_FIN_DE_PHRASE})[^;:])+?)\s+met zetel te "
+    r"(?P<cp>\d{4}) (?P<commune>[^,.;:]+), (?P<rue>[^;:]+?)\.?\s+Referentie\s*:\s*(?P<procedure>[\w/]+)\.?"
+    r"\s+Datum vonnis dat de verkoop toestaat\s*:\s*(?P<jugement>[\d/]+)\.?"
+    r"\s+Ondernemingsnummer\s*:\s*(?P<numero>\d[\d. ]*\d)"
 )
-VENTE_NL = re.compile(r"Datum vonnis dat de verkoop toestaat\s*:\s*")
+VETO_NL = re.compile(
+    r"faillissement|vereffening van|verwerp|geweigerd|herroep|hoger beroep|derdenverzet|afsluit|beëindig|intrek",
+    re.IGNORECASE,
+)
 MARQUES_NL = re.compile(
     r"gerechtelijke reorganisatie onder gerechtelijk gezag|verkoop toestaat", re.IGNORECASE
 )
@@ -196,6 +270,17 @@ COUPURE_DE_RUE = re.compile(r"(?<![\w’'\-])(?:rue|avenue|chauss[ée]e|boulevar
 AVANT_LA_RUE = re.compile(
     r"\b(?:petite?|grande?|vieille|vieux|nouvelle|haute|basse|longue|courte|ancienne)$"
     r"|\b(?:place|chemin|quai|dr[èe]ve|square|route|clos|all[ée]e|impasse|parc|galerie|zoning|cit[ée]|parvis)\b",
+    re.IGNORECASE,
+)
+# Un nom qui finit par un de ces mots a été coupé en plein milieu.
+MOT_DE_LIAISON = re.compile(
+    r"(?:\b(?:de|du|des|la|le|les|au|aux|à|en|et|ou|sur|sous|chez|pour|par|avec|the|of|van|der|den|het)|&|\b[ld][’'])$",
+    re.IGNORECASE,
+)
+# Un second mot de voie après la coupure : on ne sait pas où commence la rue.
+AUTRE_VOIE = re.compile(
+    r"\b(?:rue|avenue|chauss[ée]e|boulevard|chemin|place|square|quai|dr[èe]ve|route|clos|all[ée]e|impasse|parc|galerie"
+    r"|parvis|sentier|voie)\b|(?:straat|laan|weg|plein|steenweg|dreef)\b",
     re.IGNORECASE,
 )
 # Une forme juridique isolée, où qu'elle soit.
@@ -253,8 +338,9 @@ def normaliser(nom: str) -> str:
     sans_accents = "".join(
         c for c in unicodedata.normalize("NFD", nom.upper()) if not unicodedata.combining(c)
     )
-    mots = re.sub(r"[\W_]+", " ", sans_accents.replace(".", "")).replace("COMM VA ", "COMMVA ").replace("COMM V ", "COMMV ").split()
-    formes = set(FORMES.upper().split("|"))
+    mots = re.sub(r"[\W_]+", " ", sans_accents.replace(".", "")).split()
+    mots = re.sub(r"\bCOMM (VA|V)\b", r"COMM\1", " ".join(mots)).split()
+    formes = {f.upper().replace(".", "").replace(" ", "") for f in LISTE_FORMES}
     return " ".join(m for m in mots if m not in formes)
 
 
@@ -321,6 +407,8 @@ def _identite(entete: str) -> tuple[str | None, str | None, str]:
         memes.add(normaliser_forme("GCV"))
     if any(normaliser_forme(autre) not in memes for autre in autres):
         return doute
+    if normaliser_forme("GCV") in memes:
+        nom = re.sub(r"[\s,]+GCV$", "", nom)
     return nom, forme, reste
 
 
@@ -334,7 +422,9 @@ def _forme_avant_le_nom(entete: str, en_tete: re.Match) -> tuple[str | None, str
         return doute
     nom, reste = suite[: coupures[0].start()].strip(" ,(-"), suite[coupures[0].start():]
     if (not nom or "," in nom or AVANT_LA_RUE.search(nom) or MOT_DE_RUE.search(nom)
-            or FORME_ISOLEE.search(nom) or not re.search(r"\d", adresse[1][coupures[0].start():])):
+            or FORME_ISOLEE.search(nom) or MOT_DE_LIAISON.search(nom)
+            or AUTRE_VOIE.search(adresse[1], coupures[0].end())
+            or not re.search(r"\d", adresse[1][coupures[0].start():])):
         return doute
     return nom, forme, reste
 
@@ -469,23 +559,29 @@ def _siege(adresse: str) -> tuple[str | None, str | None, str | None]:
 
 
 def _praticiens_designes(annonce: str) -> list[dict]:
-    """Praticiens d'un jugement raconté ; la ville n'est gardée que pour une adresse d'avocat."""
-    debut = re.search(r"[Pp]raticiens? de la liquidation", annonce)
-    if not debut:
-        return []
-    section = re.split(r"Pour extrait|\(Signé\)", COURRIEL.sub("§", annonce[debut.start():]))[0]
-    noms = list(re.finditer(
-        rf"(?:\bMe |\bMaître |\bMadame |\bMonsieur |\bM\. |liquidation : )"
-        rf"({MOT_DE_NOM}(?:\s+{MOT_DE_NOM})*)", section,
-    ))
+    """Seulement les noms qui suivent la désignation, dans sa proposition."""
+    annonce = COURRIEL.sub("§", annonce)
+    rubrique = PRATICIENS_EN_PROSE.search(annonce)
+    designations = [rubrique] if rubrique else list(DESIGNATION.finditer(annonce))
+    designations += re.finditer(r"co-praticien de la liquidation, ", annonce)
     praticiens = {}
-    for rang, m in enumerate(noms):
-        suite = section[m.end(): noms[rang + 1].start() if rang + 1 < len(noms) else None]
-        ville = None
-        if re.match(r",?\s*avocate?\b", suite):
-            ville = re.search(r"\b\d{4} ([^\W\d_][^,\d().§]*)", suite)
-        nom = m[1].strip(" ,.")
-        praticiens.setdefault(nom, {"nom": nom, "ville": ville[1].strip() if ville else None})
+    for designation in designations:
+        proposition = FIN_DE_DESIGNATION.split(annonce[designation.end():])[0]
+        premier = re.match(rf"(?:{TITRE})?({MOT_DE_NOM}(?:\s+{MOT_DE_NOM})*)", proposition)
+        if not premier:
+            continue
+        noms = [premier, *re.compile(rf"\bet {TITRE}({MOT_DE_NOM}(?:\s+{MOT_DE_NOM})*)").finditer(
+            proposition, premier.end())]
+        # Sous la rubrique, l'adresse « à 4000 Liège » vaut pour tous les noms.
+        commune = rubrique and re.search(r"à (\d{4}) ([^,\d.§()]+)", proposition)
+        for rang, m in enumerate(noms):
+            suite = proposition[m.end(): noms[rang + 1].start() if rang + 1 < len(noms) else None]
+            ville = commune[2] if commune else None
+            if not ville and re.match(r",?\s*avocate?s?\b", suite):
+                adresse = re.search(r"\b\d{4} ([^\W\d_][^,\d().§]*)", suite)
+                ville = adresse[1] if adresse else None
+            nom = m[1].strip(" ,.")
+            praticiens.setdefault(nom, {"nom": nom, "ville": ville.strip(" .-") if ville else None})
     return list(praticiens.values())
 
 
@@ -494,48 +590,75 @@ def _lire_annonce(
     publie: str, edition: int,
 ) -> Avis | Ecart | None:
     """Une annonce en prose : un jugement de transfert raconté, sans référence du Moniteur."""
-    longueur, premiere = 0, len(lignes)
-    while premiere and longueur + len(lignes[premiere - 1][0]) <= LONGUEUR_ANNONCE:
-        premiere -= 1
-        longueur += len(lignes[premiere][0]) + 1
-    lignes = lignes[premiere:]
     texte, debuts = _assembler([ligne for ligne, _ in lignes])
     inconnu = Ecart(reference, "intitule_inconnu", None)
+    mentions = [m.start() for m in TRANSFERT.finditer(texte)]
     neerlandaise = None
     for neerlandaise in ANNONCE_NL.finditer(texte):
         pass
-    if neerlandaise:
-        return _lire_vente_nl(
-            texte, debuts, neerlandaise, lignes, imprimees, reference, publie, edition
-        ) or inconnu
-    if not TRANSFERT.search(texte):
-        # Seulement la fin du bloc : un long texte de loi peut citer ces mots.
-        return inconnu if MARQUES_NL.search(texte[-1500:]) else None
     debut = None
     # La dernière annonce du bloc : ce qui précède peut être tout autre chose.
     for debut in ANNONCE.finditer(texte):
         pass
-    if not debut:
+    if neerlandaise and debut and debut.start() > neerlandaise.start():
+        neerlandaise = None
+    tete = neerlandaise or debut
+    # Intertitres : une ligne réduite au nom d'un tribunal. Un texte de loi en cite au fil de ses phrases.
+    cours = [
+        debuts[i] for i, (ligne, _) in enumerate(lignes)
+        if TRIBUNAL.match(ligne.strip()) and len(ligne.strip()) <= 90 and not ligne.strip().endswith((",", ";", ":"))
+    ]
+
+    def sous_un_tribunal(position: int) -> bool:
+        return any(position - LONGUEUR_ANNONCE <= cour < position for cour in cours)
+
+    if not tete:
+        # La fin du bloc, ou un avis placé sous le nom d'un tribunal ; pas un texte de loi.
+        proches = any(p >= len(texte) - LONGUEUR_ANNONCE or sous_un_tribunal(p) for p in mentions)
+        return inconnu if proches or MARQUES_NL.search(texte[-1500:]) else None
+    # Un transfert évoqué avant l'annonce lue : un autre avis que l'on ne sait pas lire.
+    if any(p < tete.start() and sous_un_tribunal(p) for p in mentions):
         return inconnu
-    annonce = texte[debut.start():]
-    proroge, prolonge = PROROGE.search(annonce), PROLONGE.search(annonce)
-    reconnus = [type_ for type_, lu in (
-        ("prorogation", proroge or prolonge), ("vente_autorisee", AUTORISE.search(annonce)),
-        ("conversion", MODIFIE.search(annonce)), ("ouverture", OUVERTE.search(annonce)),
-    ) if lu]
-    if len(reconnus) != 1 or not TRANSFERT.search(annonce):
+    annonce = texte[tete.start():]
+    if neerlandaise:
+        if not MARQUES_NL.search(annonce):
+            return inconnu if mentions else None
+    elif not TRANSFERT.search(annonce):
+        return None
+    if len(annonce) > LONGUEUR_ANNONCE or any(cour > tete.start() for cour in cours):
         return inconnu
-    type_ = reconnus[0]
-    if societe := SOCIETE.search(annonce):
-        forme, nom, numero, cp, commune, rue = societe.groups()
-    elif societe := SOCIETE_AU_SIEGE.search(annonce):
-        forme, nom, adresse, numero = societe.groups()
-        rue, cp, commune = _siege(adresse)
-    elif societe := SOCIETE_PROLONGEE.search(annonce):
-        forme, nom, cp, commune, rue, numero = societe.groups()
+    if neerlandaise:
+        return _lire_vente_nl(
+            texte, debuts, neerlandaise, lignes, imprimees, reference, publie, edition
+        ) or inconnu
+
+    sans_acquereur = ACQUEREUR.sub("", annonce)
+    numeros = {re.sub(r"\D", "", n).zfill(10)
+               for n in re.findall(rf"(?:B\.?C\.?E\.?|Numéro d[’']entreprise)\D{{0,20}}?(\d[\d. ]*\d)", sans_acquereur)}
+    societes = {
+        normaliser(m[1]) for m in re.finditer(
+            rf"\b(?:{FORMES}) ((?:(?!\b(?:{FORMES}) |dont le siège)[^;:])+?)(?:, en abrégé\s*:\s*«[^»]*»)?"
+            rf"(?:,? B\.?C\.?E\.?[^,]*)?,? dont le siège", sans_acquereur)
+    }
+    if (len(numeros) > 1 or len(societes) > 1 or annonce.count("Par jugement") > 1 or VETO.search(annonce)
+            or sum(bool(marque.search(annonce)) for marque in MARQUES_PROSE) > 1):
+        return inconnu
+    rubriques = RUBRIQUES.match(texte, debut.end())
+    if rubriques:
+        type_, lu = "prorogation", rubriques
     else:
-        sans_numero = DEBITEUR_NOMME.search(annonce) and not re.search(r"B\.?C\.?E|Numéro d[’']entreprise", annonce)
+        type_, lu = next(
+            ((type_, m) for type_, gabarit in GABARITS if (m := gabarit.match(texte, debut.end()))),
+            (None, None),
+        )
+    if not lu:
+        sans_numero = (DEBITEUR_NOMME.search(annonce) and MARQUES_PROSE[3].search(annonce)
+                       and not re.search(r"B\.?C\.?E|Numéro d[’']entreprise", annonce))
         return Ecart(reference, "sans_numero", None) if sans_numero else inconnu
+    forme, nom, numero = lu["forme"], lu["nom"], lu["numero"]
+    rue, cp, commune = _siege(lu["adresse"])
+    if not cp or FORME_ISOLEE.search(nom):
+        return inconnu
     # Le zéro de tête est parfois omis ; la clé reste exigée.
     chiffres = re.sub(r"\D", "", numero)
     bce = _bce("0" + chiffres if len(chiffres) == 9 and chiffres[0] != "0" else chiffres)
@@ -544,30 +667,22 @@ def _lire_annonce(
     jugement = _iso(debut[2]) if debut[2] else _date(annonce, "Date du jugement")
     if not jugement:
         return Ecart(reference, "date_incoherente", bce)
-    if proroge:
-        echeance = _iso(proroge[1]) or ""
-    elif prolonge:
-        echeance = _date(annonce, "Date d[’']échéance du sursis")
-    else:
+    echeance = None
+    if rubriques:
+        echeance = _date(annonce, "Date d[’']échéance du sursis") or ""
+    elif type_ == "prorogation":
+        echeance = _iso(lu["echeance"]) or ""
+    elif type_ == "ouverture":
+        # Une rédaction non reconnue donne "" : signalée, jamais publiée.
         fixee = re.search(r"pour se terminer le ", annonce)
-        echeance = (_iso(annonce[fixee.end():]) or "") if fixee else None
-    praticiens = []
-    mandat = PRATICIENS_EN_PROSE.search(annonce)
-    if mandat and (proroge or type_ == "vente_autorisee"):
-        ville = re.search(r"à (\d{4}) ([^,\d.]+)", mandat[1])
-        praticiens = [
-            {"nom": m, "ville": ville[2].strip() if ville else None}
-            for m in re.findall(r"\bMe ([^,]+?)(?= et Me |,)", mandat[1])
-        ]
-    else:
-        praticiens = _praticiens_designes(annonce)
+        echeance = (_iso(annonce[fixee.end():]) or "") if fixee else ""
     procedure = re.search(r"Référence\s*:\s*([\w\-/]+)", annonce)
     pdf_page = lignes[bisect_right(debuts, debut.start()) - 1][1]
     return Avis(
         type=type_, publie=publie, edition=edition, pdf_page=pdf_page, page=imprimees.get(pdf_page),
         reference=reference, tribunal=debut[1], nom=nom.strip(), forme=forme, bce=bce,
         rue=rue.strip(" .") if rue else None, cp=cp, commune=commune.strip() if commune else None,
-        praticiens=praticiens, jugement=jugement, echeance=echeance,
+        praticiens=_praticiens_designes(annonce), jugement=jugement, echeance=echeance,
         procedure=procedure[1] if procedure else None,
     )
 
@@ -576,15 +691,16 @@ def _lire_vente_nl(
     texte: str, debuts: list[int], debut: re.Match, lignes: list[tuple[str, int]],
     imprimees: dict[int, int], reference: str, publie: str, edition: int,
 ) -> Avis | Ecart | None:
-    """Annonce de Gand ; None si elle n'est pas comprise."""
+    """Annonce de Gand ; None si elle ne suit pas le gabarit."""
     annonce = texte[debut.start():]
-    societe, vente, numero = SOCIETE_NL.search(annonce), VENTE_NL.search(annonce), NUMERO.search(annonce)
-    if not societe or not vente or not numero:
+    societe = SOCIETE_NL.match(texte, debut.end())
+    numeros = {re.sub(r"\D", "", m[1]) for m in NUMERO.finditer(annonce) if m[1]}
+    if not societe or len(numeros) > 1 or VETO_NL.search(annonce) or FORME_ISOLEE.search(societe["nom"]):
         return None
-    bce = _bce(numero[1])
+    bce = _bce(societe["numero"])
     if not bce:
         return Ecart(reference, "numero_invalide", None)
-    jugement = _iso(annonce[vente.end():])
+    jugement = _iso(societe["jugement"])
     if not jugement:
         return Ecart(reference, "date_incoherente", bce)
     praticiens = [
@@ -595,9 +711,9 @@ def _lire_vente_nl(
     return Avis(
         type="vente_autorisee", publie=publie, edition=edition, pdf_page=pdf_page,
         page=imprimees.get(pdf_page), reference=reference, tribunal=debut[1],
-        nom=societe[2].strip(), forme=societe[1], bce=bce, rue=societe[5].strip(" ."),
-        cp=societe[3], commune=societe[4].strip(), praticiens=praticiens, jugement=jugement,
-        procedure=societe[6],
+        nom=societe["nom"].strip(), forme=societe["forme"], bce=bce, rue=societe["rue"].strip(" ."),
+        cp=societe["cp"], commune=societe["commune"].strip(), praticiens=praticiens, jugement=jugement,
+        procedure=societe["procedure"],
     )
 
 

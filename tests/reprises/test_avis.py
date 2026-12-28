@@ -580,7 +580,7 @@ def test_coupure_incertaine_reste_un_ecart(entete):
 def test_meme_forme_dite_deux_fois():
     avis_, ecarts, _ = avec_en_tete("EXEMPLE-HOLDING GCV COMMV ASSESTEENWEG 41, 1730 ASSE.")
     assert ecarts == []
-    assert (avis_[0].nom, avis_[0].forme, avis_[0].rue) == ("EXEMPLE-HOLDING GCV", "COMMV", "ASSESTEENWEG 41")
+    assert (avis_[0].nom, avis_[0].forme, avis_[0].rue) == ("EXEMPLE-HOLDING", "COMMV", "ASSESTEENWEG 41")
 
 
 # L'ordre des langues dans l'en-tête de page change d'une année à l'autre.
@@ -613,3 +613,149 @@ def test_meme_lecture_dans_les_deux_ordres(chemin):
     assert lire_numero(inverse, publie, int(edition)) == lire_numero(texte, publie, int(edition))
     assert faillites(inverse, publie, int(edition)) == faillites(texte, publie, int(edition))
     assert _lignes(inverse) == _lignes(texte)
+
+
+# Annonces en prose : lues seulement si la proposition principale suit un gabarit connu.
+
+COURS = "Tribunal de l’entreprise de Liège, division Namur\n"
+
+
+def prose(corps, ref="(9999)"):
+    return lire(COURS + corps + "\n" + ref + "\n")
+
+
+def texte_annee(jour, ref):
+    """La seule annonce `ref` d'un cas d'essai, sur une ligne."""
+    texte = (CAS / "annee" / f"{jour}_1.txt").read_text(encoding="utf-8")
+    texte = recoller(texte.replace("\f", "\n").split("\n"))
+    avant = texte[: texte.index(" " + ref)]
+    return avant[avant.rindex("Par jugement"):]
+
+
+def refusee(resultat, motif="intitule_inconnu"):
+    avis_, ecarts, _ = resultat
+    assert avis_ == [] and [e.motif for e in ecarts] == [motif]
+
+
+RVC = texte_annee("2026-07-02", "(1640)")
+CEGEC = texte_annee("2026-05-12", "(1249)")
+IOTA = texte_annee("2025-12-31", "(3142)")
+NORTH = recoller(bloc_annonce("2026-11-05_2.txt", "(2585)").split("\n"))
+NORTH = NORTH[NORTH.index("Par jugement"):].removesuffix(" (2585)")
+
+
+def test_gabarits_relus_seuls():
+    for corps, bce in [(RVC, "0421.449.162"), (CEGEC, "0554.830.003"), (IOTA, "0471.482.554"), (NORTH, "0725.446.568")]:
+        avis_, ecarts, _ = prose(corps)
+        assert ecarts == [] and [a.bce for a in avis_] == [bce]
+
+
+def remplacer(texte, ancien, nouveau):
+    assert ancien in texte
+    return texte.replace(ancien, nouveau, 1)
+
+
+REQUERANTE = ("à la requête de la SA IOTA PRODUCTION, dont le siège est établi à 1310 La Hulpe, clos des Pommiers 7, "
+              "inscrite à la B.C.E. sous le n° 0471.482.554, ")
+
+
+@pytest.mark.parametrize("corps", [
+    # Une autre société avant le débiteur.
+    remplacer(RVC, "conformément aux", REQUERANTE + "conformément aux"),
+    # Débiteur sans numéro : ne pas prendre celui d'un autre.
+    remplacer(remplacer(RVC, ", inscrite à la B.C.E. sous le n° 0421.449.162", ""), "pour se terminer le 16 août 2026.",
+              "pour se terminer le 16 août 2026. La SRL THIRY AVOCATS, B.C.E. n° 0471.482.554, est désignée."),
+    # Débiteur mal formé suivi d'une société bien formée.
+    remplacer(IOTA, "dont le siège est sis", "établie") + " La SRL TAIO, dont le siège est sis rue Haute 1, à 1000 Bruxelles, B.C.E. n° 0840.819.259.",
+    # Deux numéros distincts.
+    RVC + " La SRL THIRY AVOCATS, B.C.E. n° 0471.482.554, intervient.",
+    # Deux sociétés avec siège.
+    RVC + " La SRL THIRY AVOCATS, dont le siège est à Liège, intervient.",
+    # Adresse illisible.
+    remplacer(RVC, "à 5380 Fernelmont, rue du Grand Champs 4", "à Fernelmont"),
+    # Une phrase finit entre le nom et le siège.
+    remplacer(RVC, ", dont le siège", " est en difficulté. Son associée, dont le siège"),
+    remplacer(RVC, "RVC CONSEILS ET", "RVC CONSEILS SRL ET"),
+])
+def test_societe_douteuse_non_publiee(corps):
+    avis_, ecarts, _ = prose(corps)
+    assert avis_ == [] and len(ecarts) == 1
+
+
+RAPPEL = "déclaré ouverte la procédure de transfert sous autorité judiciaire de la SA EXEMPLE"
+SOCIETE_X = "de la SA EXEMPLE, dont le siège est établi à 5000 Namur, rue Haute 1, inscrite à la B.C.E. sous le n° 0421.449.162"
+DEBUT = "Par jugement du 3 septembre 2026, le tribunal de l’entreprise de Liège, division Namur, "
+
+
+@pytest.mark.parametrize("corps", [
+    DEBUT + f"a ordonné la fin anticipée du transfert {SOCIETE_X}, le tribunal ayant, le 16 juin 2026, {RAPPEL}.",
+    DEBUT + f"a déclaré la faillite {SOCIETE_X}. Il avait {RAPPEL}.",
+    DEBUT + f"a dit n’y avoir lieu à ce que soit {RAPPEL} {SOCIETE_X}.",
+    remplacer(CEGEC, "- Déclaré ouverte", "- Rejeté la demande tendant à ce que soit déclaré ouverte"),
+    DEBUT + f"a autorisé la modification de l’objectif de la procédure de réorganisation judiciaire introduite par la SA "
+    "EXEMPLE, dont le siège est sis rue Haute 1, à 5000 Namur, B.C.E. n° 0421.449.162. Le tribunal a homologué "
+    "l’accord amiable et rappelé que le jugement du 2 mars 2026 a autorisé le transfert sous autorité judiciaire.",
+    remplacer(RVC, "Cette décision", "Sur tierce opposition, le jugement est rétracté. Cette décision"),
+    RVC + " Appel a été formé contre ce jugement.",
+    remplacer(NORTH, "a prorogé", "a refusé de proroger"),
+])
+def test_rappel_ou_fin_non_publie(corps):
+    avis_, ecarts, _ = prose(corps)
+    assert avis_ == [] and [e.motif for e in ecarts] == ["intitule_inconnu"]
+
+
+@pytest.mark.parametrize("ajout", [
+    " Juge délégué : M. Jean EXEMPLE.",
+    " Une offre de Monsieur Paul DUPONT est annexée.",
+])
+def test_juge_et_tiers_jamais_praticiens(ajout):
+    for corps in (RVC, IOTA, CEGEC, NORTH):
+        avis_, _, _ = prose(corps + ajout)
+        noms = [p["nom"] for p in avis_[0].praticiens]
+        assert noms and not {"Jean EXEMPLE", "Paul DUPONT"} & set(noms)
+
+
+def test_sans_designation_aucun_praticien():
+    corps = RVC[: RVC.index(" Cette décision")] + " Juge délégué : M. Jean EXEMPLE. Une offre de Monsieur Paul DUPONT est annexée."
+    avis_, _, _ = prose(corps)
+    assert avis_[0].praticiens == []
+
+
+def test_echeance_non_reconnue_signalee():
+    avis_, ecarts, _ = prose(remplacer(RVC, "pour se terminer le 16 août 2026", "expirant le 16 août 2026"))
+    assert [a.echeance for a in avis_] == [None]
+    assert [(e.motif, e.bce) for e in ecarts] == [("date_incoherente", "0421.449.162")]
+
+
+def test_annonce_au_debut_d_un_long_bloc_signalee():
+    refusee(prose(RVC + "\n" + ARTICLE * 400))
+
+
+def test_deux_annonces_dans_un_bloc_signalees():
+    refusee(prose(RVC + "\n" + COURS + IOTA))
+    refusee(prose("a déclaré le transfert sous autorité judiciaire.\n" + COURS + RVC))
+
+
+def test_annonce_de_gand_hors_gabarit():
+    t = bloc_fin("2026-10-16_2.txt", "(2396)")
+    assert len(lire(t)[0]) == 1
+    refusee(lire(t.replace("met zetel te", "en haar vereffening van NV ANDERE met zetel te")))
+    refusee(lire(t.replace("Datum vonnis dat de verkoop toestaat", "Faillissement. Datum vonnis dat de verkoop toestaat")))
+
+
+@pytest.mark.parametrize("nom,attendu", [("Exemple GCV", "EXEMPLE"), ("Exemple COMM VA", "EXEMPLE"),
+                                         ("Exemple COMM.V", "EXEMPLE"), ("GCV Exemple", "EXEMPLE")])
+def test_normaliser_toutes_les_formes(nom, attendu):
+    assert normaliser(nom) == attendu
+
+
+@pytest.mark.parametrize("entete", [
+    "SPRL SOCIETE D’ETUDES ET DE REALISATIONS DE LA RUE HAUTE 12, 1000 BRUXELLES.",
+    "SRL BOULANGERIE DE LA RUE HAUTE 12, 1000 BRUXELLES.",
+    "SRL FIFTH AVENUE KERKSTRAAT 3, 9000 GENT.",
+    "SRL FIFTH AVENUE PLACE FLAGEY 3, 1050 IXELLES.",
+    "SRL LA TABLE DU BOULEVARD KERKSTRAAT 5, 9000 GENT.",
+])
+def test_nom_coupe_reste_un_ecart(entete):
+    avis_, ecarts, _ = avec_en_tete(entete)
+    assert avis_ == [] and [e.motif for e in ecarts] == ["forme_inconnue"]
