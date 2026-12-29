@@ -2,6 +2,12 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-29] feat | Entreprises à reprendre : mise en service
+
+- Nouvelle rubrique `reprises/` : liste des sociétés en transfert sous autorité de justice (secteur, province, état, échéance), une fiche par société avec lien vers chaque avis du Moniteur, encart sur la page Racheter. Mise à jour automatique chaque semaine, sans relecture (`reprises.yml` le samedi, recherche web le samedi soir, `deploy.yml` chaque matin).
+- Avant la première publication : Moniteur lu jusqu'au 28/12/2026, données de la Banque-Carrefour relevées pour toutes les sociétés publiées, recherche web passée deux fois. Une information web n'est reprise que si le numéro d'entreprise, ou le nom complet avec l'adresse, figure sur le site.
+- Comptes annuels absents tant que la clé de la Banque nationale n'est pas reçue : colonnes et filtres correspondants masqués, les fiches l'indiquent.
+
 ## [2026-12-28] edit | Page Racheter : le transfert, procédure distincte
 
 - `comprendre/racheter-une-entreprise-en-difficulte.md` : le transfert sous autorité de justice n'est plus présenté comme une réorganisation judiciaire, mais comme une procédure distincte à finalité de liquidation, qui partage la requête et le sursis avec la PRJ publique (introduction, tableau, étape 1). Aligné sur `transfert-alternatives.md`.

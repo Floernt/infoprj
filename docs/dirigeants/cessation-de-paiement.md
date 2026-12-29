@@ -9,7 +9,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-23'
+updated: '2026-12-28'
 ---
 # Cessation de paiement : que faire avant la faillite ?
 
