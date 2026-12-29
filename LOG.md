@@ -2,6 +2,13 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-29] feat | Entreprises à reprendre : alerte par courriel
+
+- Page `alerte-reprises.md`, hors menu : inscription par secteur et par province, avec confirmation par courriel. L'alerte part le lundi, seulement s'il y a un nouveau dossier. Liens depuis la liste et les fiches.
+- Envoi par un relais hors de ce dépôt, `alerte.infoprj.be`, qui lit `reprises/alerte.json`. `alerte-etat.yml` le contrôle les lundis et mardis.
+- Page À propos, section « Alerte par courriel » : responsable du traitement LF AVOCATS SRL (dénomination commerciale : Avroy Avocats), preuve du consentement gardée trois ans, données effacées absentes de toutes les sauvegardes après 30 jours au plus.
+- Consentement limité à « J'accepte de recevoir cette lettre par courriel » (décision de Florian).
+
 ## [2026-12-29] edit | Entreprises à reprendre : remarques de Florian après la mise en ligne
 
 - Page Racheter : l'encart s'intitule « Transferts sous autorité de justice en cours ».
