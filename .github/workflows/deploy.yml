@@ -31,6 +31,31 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Dossiers des reprises (voir reprises.yml). Branche absente : la construction
+      # échoue et le site en ligne reste tel quel, plutôt qu'une liste vide.
+      - uses: actions/checkout@v4
+        with:
+          ref: donnees-reprises
+          path: data/reprises
+
+      # Recherche web du samedi (recherches_reprises.py). Branche absente (code 2) : les
+      # fiches paraissent sans elle. Tout autre échec arrête la construction.
+      - name: Lire les recherches web
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          depot="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          code=0
+          git ls-remote --exit-code --heads "$depot" refs/heads/recherches-reprises > /dev/null || code=$?
+          case $code in
+            0) git clone -q --depth 1 --single-branch --branch recherches-reprises "$depot" data/recherches ;;
+            2) echo "Pas encore de recherche web." ;;
+            *)
+              echo "::error::Dépôt inaccessible (git ls-remote, code $code)."
+              exit 1
+              ;;
+          esac
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
@@ -42,16 +67,34 @@ jobs:
         run: |
           python scripts/build_actualites.py --drop-future
           python scripts/build_guides.py --drop-future
-          python scripts/build_sitemap.py
+          python scripts/build_reprises.py
+          python scripts/build_sitemap.py --reprises
           python scripts/build_llms.py
 
+      # Journaux publics : la construction imprime l'adresse de chaque page, donc le nom et le
+      # numéro des sociétés. En cas d'échec, seule la fin s'affiche, sans ces lignes.
       - name: Build site
-        run: zensical build --clean
+        run: |
+          journal="$RUNNER_TEMP/zensical.log"
+          code=0
+          zensical build --clean > "$journal" 2>&1 || code=$?
+          if [ "$code" != 0 ]; then
+            grep -a -v -E 'reprises/|[0-9]{10}|[0-9]{4}\.[0-9]{3}\.[0-9]{3}' "$journal" | tail -n 40 || true
+            echo "::error::Construction du site en échec (code $code) : rien n'est publié."
+            exit "$code"
+          fi
+
+      # Ce que fait actions/upload-pages-artifact, sans la liste des fichiers qu'il écrit au journal.
+      - name: Archiver le site
+        run: tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          path: site/
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build

@@ -1,0 +1,85 @@
+{
+  "ReferenceNumber": "2026-00000003",
+  "EnterpriseName": "ATELIER FICTIF",
+  "LegalForm": {
+    "LegalFormCode": "014"
+  },
+  "Rubrics": [
+    {
+      "Code": "20/58",
+      "Value": "111111.00",
+      "Period": "N"
+    },
+    {
+      "Code": "10/15",
+      "Value": "22222.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9900",
+      "Value": "33333.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9904",
+      "Value": "-4444.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9087",
+      "Value": "5.5",
+      "Period": "N"
+    },
+    {
+      "Code": "20/58",
+      "Value": "120000.00",
+      "Period": "NM1"
+    },
+    {
+      "Code": "10/15",
+      "Value": "26666.00",
+      "Period": "NM1"
+    },
+    {
+      "Code": "70",
+      "Value": "99999.00",
+      "Period": "NM1"
+    },
+    {
+      "Code": "9900",
+      "Value": "35000.00",
+      "Period": "NM1"
+    },
+    {
+      "Code": "9904",
+      "Value": "1000.50",
+      "Period": "NM1"
+    },
+    {
+      "Code": "1003",
+      "Value": "6",
+      "Period": "NM1"
+    }
+  ],
+  "Administrators": {
+    "NaturalPersons": [
+      {
+        "Profession": "Profession inventée",
+        "Person": {
+          "FirstName": "Prenomfictif",
+          "LastName": "Nomfictif"
+        }
+      }
+    ]
+  },
+  "Shareholders": {
+    "IndividualShareHolders": [
+      {
+        "Person": {
+          "FirstName": "Actionprenom",
+          "LastName": "Actionnom"
+        }
+      }
+    ]
+  }
+}

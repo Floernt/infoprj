@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2026-12-28'
 hero:
   kicker: Comprendre la PRJ
   lede: 'Ce qu''est une réorganisation judiciaire, à qui elle s''adresse, quels outils
@@ -50,6 +50,7 @@ Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créan
 [**Transfert et autres issues** Transfert sous autorité de justice, faillite silencieuse et dissolution.](transfert-alternatives.md){ .ifa-subtile }
 [**Faillite silencieuse** La préparation privée d'une faillite : conditions, étapes, pièces à joindre, créanciers et travailleurs.](faillite-silencieuse.md){ .ifa-subtile }
 [**Racheter une entreprise en difficulté** Transfert ou faillite : offre, prix minimum, dettes, travailleurs.](racheter-une-entreprise-en-difficulte.md){ .ifa-subtile }
+[**Entreprises à reprendre** Les transferts sous autorité de justice publiés au Moniteur belge, mis à jour chaque semaine.](../reprises/README.md){ .ifa-subtile }
 [**Les acteurs** Juge délégué, chambre, praticiens, administrateur provisoire, ministère public, Regsol.](acteurs.md){ .ifa-subtile }
 </div>
 

@@ -11,3 +11,12 @@ sources/
 # Dépôt de matière première pour les actualités (seul le README est versionné)
 depot/*
 !depot/README.md
+
+# Dossiers des reprises : produits par la chaîne hebdomadaire, hors du dépôt
+data/reprises/
+data/recherches/
+data/travail-recherches/
+
+# Fiches des entreprises à reprendre, produites à la construction du site
+docs/reprises/*
+!docs/reprises/README.md

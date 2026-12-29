@@ -90,6 +90,7 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84), sort des travailleurs, faillite silencieuse et dissolution : les issues quand la réorganisation échoue.
 - [Faillite silencieuse](https://infoprj.be/comprendre/faillite-silencieuse/): Faillite silencieuse (pre-pack) : conditions, étapes, délais de 30 jours, pièces à joindre, créanciers, travailleurs, coût. Art. XX.97/1 à 6 CDE.
 - [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
+- [Entreprises à reprendre](https://infoprj.be/reprises/): Entreprises à reprendre en Belgique : les transferts sous autorité de justice publiés au Moniteur belge, avec leurs avis, leur activité et leur échéance.
 - [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public.
 
 ## Guides

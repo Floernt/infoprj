@@ -1,0 +1,65 @@
+{
+  "ReferenceNumber": "2024-00000001",
+  "EnterpriseName": "ATELIER FICTIF",
+  "LegalForm": {
+    "LegalFormCode": "014"
+  },
+  "Rubrics": [
+    {
+      "Code": "20/58",
+      "Value": "90000.00",
+      "Period": "N"
+    },
+    {
+      "Code": "10/15",
+      "Value": "25000.00",
+      "Period": "N"
+    },
+    {
+      "Code": "70",
+      "Value": "80000.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9900",
+      "Value": "30000.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9904",
+      "Value": "0.00",
+      "Period": "N"
+    },
+    {
+      "Code": "9087",
+      "Value": "4",
+      "Period": "N"
+    },
+    {
+      "Code": "20/58",
+      "Value": "1.00",
+      "Period": "NM1"
+    }
+  ],
+  "Administrators": {
+    "NaturalPersons": [
+      {
+        "Profession": "Profession inventée",
+        "Person": {
+          "FirstName": "Prenomfictif",
+          "LastName": "Nomfictif"
+        }
+      }
+    ]
+  },
+  "Shareholders": {
+    "IndividualShareHolders": [
+      {
+        "Person": {
+          "FirstName": "Actionprenom",
+          "LastName": "Actionnom"
+        }
+      }
+    ]
+  }
+}

@@ -17,8 +17,9 @@ OFF_NAV = {
     "glossaire.md",
     "ressources.md",
 }
-# Les notes d'actualité sont atteintes par la liste, la page par thème et les renvois.
-OFF_NAV_PREFIX = "actualites/20"
+# Les notes d'actualité sont atteintes par la liste, la page par thème et les renvois ;
+# les fiches des entreprises à reprendre, produites à la construction, par leur liste.
+OFF_NAV_PREFIX = ("actualites/20", "reprises/")
 
 
 def _nav_files(items) -> set[str]:

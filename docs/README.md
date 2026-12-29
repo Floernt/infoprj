@@ -8,7 +8,7 @@ template: home.html
 hide:
 - navigation
 - toc
-updated: '2026-12-23'
+updated: '2026-12-28'
 ---
 <div class="ifa-opening" markdown>
 <div class="ifa-hero prj-hero" markdown>

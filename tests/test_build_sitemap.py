@@ -72,3 +72,28 @@ def test_render_skips_draft_pages(tmp_path: Path) -> None:
         "---\ndraft: true\n---\n# Brouillon\n", encoding="utf-8"
     )
     assert "brouillon" not in render_sitemap(site)
+
+
+def test_render_skips_noindex_pages(tmp_path: Path) -> None:
+    site = _site(tmp_path)
+    fiche = site / "docs" / "reprises" / "close.md"
+    fiche.parent.mkdir(parents=True)
+    fiche.write_text("---\nrobots: noindex\n---\n# Close\n", encoding="utf-8")
+    assert "reprises/close" not in render_sitemap(site, reprises=True)
+    fiche.write_text("---\ntitle: Ouverte\n---\n# Ouverte\n", encoding="utf-8")
+    assert "reprises/close" in render_sitemap(site, reprises=True)
+
+
+def test_company_pages_only_on_demand(tmp_path: Path) -> None:
+    """Un aperçu local ne doit pas faire entrer des noms de sociétés dans le sitemap commité."""
+    site = _site(tmp_path)
+    reprises = site / "docs" / "reprises"
+    reprises.mkdir(parents=True)
+    (reprises / "README.md").write_text("# Liste\n", encoding="utf-8")
+    (reprises / "exemple-0999000101.md").write_text("# Exemple\n", encoding="utf-8")
+    sitemap = site / "overrides" / "sitemap.xml"
+    assert main([], repo_root=site) == 0
+    assert "https://example.be/reprises/</loc>" in sitemap.read_text(encoding="utf-8")
+    assert "exemple" not in sitemap.read_text(encoding="utf-8")
+    assert main(["--reprises"], repo_root=site) == 0
+    assert "https://example.be/reprises/exemple-0999000101/" in sitemap.read_text(encoding="utf-8")

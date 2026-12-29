@@ -13,6 +13,9 @@ published: '2026-11-30'
 
 En Belgique, on peut racheter une entreprise en difficulté de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, en achetant des actifs au curateur. Depuis la réforme de 2023, le transfert est une **procédure distincte, à finalité de liquidation** ; il partage certains mécanismes avec la procédure de réorganisation judiciaire (PRJ) publique, comme la requête et le sursis. Dans les deux cas, le repreneur achète **des actifs, pas la société** : il ne reprend pas ses dettes, sauf celles des contrats qu'il choisit de reprendre. Dans le transfert, la vente est **purgeante** (article XX.92) et l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87). Le repreneur choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles.
 
+<!-- reprises:auto:start -->
+<!-- reprises:auto:end -->
+
 !!! note "Information générale"
     Cette page s'adresse au candidat repreneur. Le déroulement côté entreprise cédante est décrit dans [transfert et autres issues](transfert-alternatives.md#taj).
 

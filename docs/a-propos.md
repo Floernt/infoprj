@@ -4,7 +4,7 @@ description: À propos d'infoprj.be - Guide de la réorganisation judiciaire en 
 keywords: à propos infoprj, Florian Ernotte, guide réorganisation judiciaire belgique,
   infofaillite, sources légales PRJ, Livre XX, directive 2019/1023
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-29'
 ---
 # À propos
 
@@ -36,6 +36,20 @@ Ce guide repose sur :
 - la jurisprudence publiée et la documentation des tribunaux de l'entreprise, ainsi que ma propre pratique du droit de l'insolvabilité.
 
 Les liens vers ces textes figurent sur la page [Ressources et organismes utiles](ressources.md).
+
+---
+
+## Entreprises à reprendre { #entreprises-a-reprendre }
+
+La rubrique [Entreprises à reprendre](reprises/README.md) recense les transferts sous autorité de justice publiés au Moniteur belge. Elle est gratuite et mise à jour chaque semaine.
+
+**Les sources.** Les dates, le tribunal et le praticien viennent des avis du **Moniteur belge** ; chaque fiche renvoie à chacun de ses avis. Les activités enregistrées, les noms commerciaux et les établissements viennent de la **Banque-Carrefour des Entreprises** (SPF Économie), avec la date de leur mise à jour ; ni les dirigeants, ni les courriels, ni les téléphones n'en sont repris. Les comptes annuels, déposés à la **Centrale des bilans** de la Banque nationale de Belgique, ne sont pas encore repris ; les fiches l'indiquent. Seuls les textes et les données publiés par ces institutions font foi.
+
+**Ce qui est automatisé.** La lecture des avis, la reprise des données de la Banque-Carrefour, les calculs et la publication sont automatiques : je ne relis pas chaque fiche avant sa mise en ligne. Une **intelligence artificielle** cherche sur le web ce que fait l'entreprise. Une page n'est retenue que si elle porte le numéro d'entreprise, ou à la fois le nom, la commune et l'adresse du siège, au besoin sur une autre page du site de l'entreprise. Ce qu'elle trouve est présenté à part, avec le lien de sa source, et n'est pas confirmé par l'entreprise. Ce qui manque est indiqué comme non communiqué. Une fiche ne contient ni note, ni avis sur l'intérêt d'une reprise.
+
+**Les sociétés concernées.** Seules les personnes morales sont reprises. Une fiche reste en ligne jusqu'à **douze mois** après la fin de la procédure, l'autorisation de vente ou, à défaut, l'échéance du sursis. Une fois le dossier clos, elle n'est plus proposée aux moteurs de recherche.
+
+**Rectification ou retrait.** Vous représentez une entreprise citée, ou vous y êtes nommé ? Demandez une correction ou un retrait par la [page Contact](contact.md), en indiquant le nom et le numéro de l'entreprise.
 
 ---
 

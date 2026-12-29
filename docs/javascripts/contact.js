@@ -30,6 +30,9 @@
     if (!MAIL.test(d.courriel)) return montrer("Indiquez une adresse électronique valide, pour que l'avocat puisse vous répondre.", "courriel");
     if (d.message.length < MIN) return montrer("Votre question est trop courte : écrivez au moins " + MIN + " caractères (il en manque " + (MIN - d.message.length) + ").", "message");
     if (!d.consentement) return montrer("Sans votre accord, le cabinet ne peut pas utiliser ces informations pour vous répondre.", "consentement");
+    // Fiche d'une entreprise à reprendre : l'aide attendue passe en tête du message, sans champ nouveau pour le serveur.
+    var aide = f.getAll("aide");
+    if (aide.length) d.message = "Aide demandée : " + aide.join(", ") + ".\n\n" + d.message;
     btn.disabled = true; var texte = btn.textContent; btn.textContent = "Envoi…";
     fetch(POSTE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
