@@ -2,6 +2,13 @@
 
 > Historique append-only des interactions et décisions sur ce projet. Alimenté automatiquement par le hook Stop défini dans `~/.claude/settings.json` (voir `~/.claude/Core/logging-rules.md`).
 
+## [2026-12-29] edit | Entreprises à reprendre : remarques de Florian après la mise en ligne
+
+- Page Racheter : l'encart s'intitule « Transferts sous autorité de justice en cours ».
+- Fiches : numéro d'entreprise relié à BCE Public Search, lien vers les comptes déposés à la Banque nationale (provisoire, jusqu'à la reprise des chiffres), nom du praticien relié à son adresse électronique, tirée de l'avis au Moniteur (63 praticiens sur 65).
+- Appel à l'action des fiches : « L'équipe insolvabilité d'Avroy Avocats peut vous aider et vous assister. »
+- Déploiement : styles et scripts numérotés, pour qu'un visiteur ne voie plus une page neuve avec l'ancien style.
+
 ## [2026-12-29] feat | Entreprises à reprendre : mise en service
 
 - Nouvelle rubrique `reprises/` : liste des sociétés en transfert sous autorité de justice (secteur, province, état, échéance), une fiche par société avec lien vers chaque avis du Moniteur, encart sur la page Racheter. Mise à jour automatique chaque semaine, sans relecture (`reprises.yml` le samedi, recherche web le samedi soir, `deploy.yml` chaque matin).
