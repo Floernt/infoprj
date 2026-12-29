@@ -30,7 +30,7 @@ Les factures s'empilent, la banque devient nerveuse, un client important vient d
 </div>
 <a class="prj-hero__auteur" href="contact/">
 <img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="" width="96" height="96" decoding="async">
-<span><strong>Contacter Avroy avocat</strong><em>Florian Ernotte vous répond par courriel</em></span>
+<span><strong>Contacter Avroy avocat</strong><em>Un avocat vous répond par courriel</em></span>
 </a>
 </div>
 </div>
