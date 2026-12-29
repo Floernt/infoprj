@@ -19,4 +19,12 @@ updated: '2026-12-29'
 <!-- reprises:fin-bandeau -->
 <!-- reprises:auto:end -->
 
+<div class="ifa-rep-appel">
+<div>
+<h2>Recevoir les nouveaux dossiers</h2>
+<p>Un courriel le lundi matin, seulement si un nouveau dossier correspond à vos secteurs et à vos provinces.</p>
+</div>
+<a class="ifa-rep-btn" href="../alerte-reprises/" data-rep-alerte>Créer mon alerte</a>
+</div>
+
 <p class="ifa-rep-pied">Informations tirées de sources publiques, sans garantie d'exhaustivité. Seul le texte publié au Moniteur belge fait foi. Une fiche ne constitue ni un conseil, ni une offre de vente. Vous représentez une entreprise citée ? <a href="../a-propos/#entreprises-a-reprendre">Demander une rectification</a></p>

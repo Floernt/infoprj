@@ -6,11 +6,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Pages publiées volontairement hors du menu (accueil, FAQ, pied de page).
+# Pages publiées volontairement hors du menu (accueil, FAQ, pied de page, inscription à l'alerte).
 OFF_NAV = {
     "README.md",
     "faq/README.md",
     "a-propos.md",
+    "alerte-reprises.md",
     "chiffres.md",
     "contact.md",
     "delais.md",

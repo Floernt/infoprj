@@ -931,7 +931,8 @@ def _aside(d: dict, jour: date, clos: bool) -> str:
         f'<aside class="ifa-rep-cote" aria-label="Agir sur ce dossier">\n{_reste(d, jour)}\n'
         f'<div class="ifa-rep-cta"><h2>{titre}</h2><p>{texte}</p>'
         f'<a class="ifa-rep-btn" href="#contact-cabinet">{bouton}</a></div>\n'
-        '<div class="ifa-rep-outils"><button class="ifa-rep-lien" type="button" data-rep-imprimer>Imprimer la fiche'
+        '<div class="ifa-rep-outils"><a href="../../alerte-reprises/" data-rep-alerte>Être prévenu des nouveaux dossiers</a>'
+        '<button class="ifa-rep-lien" type="button" data-rep-imprimer>Imprimer la fiche'
         '</button><a href="../../comprendre/racheter-une-entreprise-en-difficulte/">Comment se passe un rachat ?</a>'
         "</div>\n</aside>")
 

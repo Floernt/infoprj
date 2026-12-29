@@ -850,3 +850,15 @@ def test_check_signale_alerte_json_perimee(depot, capsys):
     assert build_reprises.main(["--vider"], repo_root=depot) == 0
     fichier.write_text("{}\n", encoding="utf-8")
     assert build_reprises.main(["--vider", "--check"], repo_root=depot) == 1
+
+
+@pytest.mark.parametrize("close", [False, True])
+def test_fiche_renvoie_vers_l_alerte(depot, close):
+    d = fictif()
+    if close:
+        d["avis"].append({**d["avis"][0], "type": "fin_cloture", "publie": "2026-12-24", "jugement": "2026-12-20",
+                          "echeance": None})
+    assert construire(depot, [d]) == 0
+    texte = fiches(depot)["imprimerie-verrier-0999000101.md"]
+    assert f"clos: {str(close).lower()}" in texte
+    assert '<a href="../../alerte-reprises/" data-rep-alerte>Être prévenu des nouveaux dossiers</a>' in texte

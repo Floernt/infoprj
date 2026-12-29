@@ -18,11 +18,13 @@
 {% extends "base.html" %}
 
 {% set _is_note = page and page.meta and page.meta.type and page.meta.resume %}
-{#- Entreprises à reprendre (scripts/build_reprises.py) : la liste, et une fiche par société (`fiche: true`).
-    Ces pages sont produites automatiquement : ni auteur, ni JSON-LD `Article`. Leur contenu est coupé aux repères
+{#- Entreprises à reprendre (scripts/build_reprises.py) : la liste, une fiche par société (`fiche: true`) et
+    l'inscription à l'alerte (docs/alerte-reprises.md), qui a son propre formulaire.
+    Liste et fiches sont produites automatiquement : ni auteur, ni JSON-LD `Article`. Leur contenu est coupé aux repères
     `reprises:fin-bandeau` (chapeau, dans le bandeau) et `reprises:formulaire` (place du formulaire). -#}
 {% set _is_fiche = page and page.meta and page.meta.fiche %}
-{% set _is_reprise = _is_fiche or (page and page.url == 'reprises/') %}
+{% set _is_alerte = page and page.url == 'alerte-reprises/' %}
+{% set _is_reprise = _is_fiche or _is_alerte or (page and page.url == 'reprises/') %}
 {#- Page de fond (audit SEO du 30/11/2026) : ni accueil, ni note, ni reprise, ni À propos / Contact.
     Elle porte l'auteur en clair dans le bandeau et un JSON-LD `Article`, comme les notes :
     sujet YMYL, l'auteur doit être visible et lisible par les moteurs. -#}
@@ -109,12 +111,12 @@
           {"@type": "ListItem", "position": 2, "name": {{ _section.title | tojson }}, "item": {{ (config.site_url ~ _section_url) | tojson }}}
           {%- elif _is_note %},
           {"@type": "ListItem", "position": 2, "name": "Actualités", "item": {{ (config.site_url ~ 'actualites/') | tojson }}}
-          {%- elif _is_fiche %},
+          {%- elif _is_fiche or _is_alerte %},
           {"@type": "ListItem", "position": 2, "name": "Comprendre la PRJ", "item": {{ (config.site_url ~ 'comprendre/') | tojson }}},
           {"@type": "ListItem", "position": 3, "name": "Entreprises à reprendre", "item": {{ (config.site_url ~ 'reprises/') | tojson }}}
           {%- endif %}
           {%- if not (_section and _section_url == page.url) %},
-          {"@type": "ListItem", "position": {{ 4 if _is_fiche else (3 if (_section or _is_note) else 2) }}, "name": {{ (page.meta.title if (page.meta and page.meta.title) else page.title) | tojson }}, "item": {{ page.canonical_url | tojson }}}
+          {"@type": "ListItem", "position": {{ 4 if (_is_fiche or _is_alerte) else (3 if (_section or _is_note) else 2) }}, "name": {{ (page.meta.title if (page.meta and page.meta.title) else page.title) | tojson }}, "item": {{ page.canonical_url | tojson }}}
           {%- endif %}
         ]
       }
@@ -183,7 +185,7 @@
         {% elif _is_note %}
           <span aria-hidden="true">/</span>
           <a href="{{ 'actualites/' | url }}">Actualités</a>
-        {% elif _is_fiche %}
+        {% elif _is_fiche or _is_alerte %}
           <span aria-hidden="true">/</span>
           <a href="{{ 'comprendre/' | url }}">Comprendre la PRJ</a>
           <span aria-hidden="true">/</span>
@@ -279,6 +281,6 @@
   {% endif %}
   {% include "partials/fin-article.html" %}
   {% include "partials/feedback.html" %}
-  {% if page.url != "contact/" and not _is_fiche %}{% include "partials/contact.html" %}{% endif %}
+  {% if page.url != "contact/" and not _is_fiche and not _is_alerte %}{% include "partials/contact.html" %}{% endif %}
   {% include "partials/comments.html" %}
 {% endblock %}
