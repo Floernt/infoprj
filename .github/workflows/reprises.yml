@@ -15,14 +15,6 @@ on:
         description: "Jours au numéro illisible à sauter (AAAA-MM-JJ, séparés par des espaces)"
       max_recherches:
         description: "Nombre maximum de recherches web"
-  # Essai seulement : tests et lecture d'un numéro, sans secret ni écriture.
-  push:
-    branches:
-      - reprises
-    paths:
-      - 'scripts/reprises/**'
-      - 'scripts/maj_reprises.py'
-      - '.github/workflows/reprises.yml'
 
 env:
   TZ: Europe/Brussels

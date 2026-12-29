@@ -36,11 +36,7 @@ def test_declencheurs():
     assert on["schedule"] == [{"cron": "0 14 * * 6"}]
     assert set(on["workflow_dispatch"]["inputs"]) == {"du", "passer", "max_recherches"}
     assert not any(i.get("required") for i in on["workflow_dispatch"]["inputs"].values())
-    # Le déclencheur d'essai disparaît une fois la branche fusionnée.
-    if "push" in on:
-        assert on["push"]["branches"] == ["reprises"]
-        assert set(on["push"]["paths"]) == {
-            "scripts/reprises/**", "scripts/maj_reprises.py", ".github/workflows/reprises.yml"}
+    assert "push" not in on
 
 
 def executer(run, faux, **env):
