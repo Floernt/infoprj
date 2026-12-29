@@ -268,7 +268,7 @@ def test_exercice_de_18_mois_affiche(depot):
     assert "exercice de 18 mois" in fiche(depot, d)
 
 
-@pytest.mark.parametrize("etat, attendu", [("en_attente", "consultation en cours"), ("absent", "non communiqué")])
+@pytest.mark.parametrize("etat, attendu", [("en_attente", "pas encore repris sur ce site"), ("absent", "non communiqué")])
 def test_fiche_sans_comptes(depot, etat, attendu):
     d = fictif(comptes={"statut": etat})
     assert any(re.search(f"comptes annuels.*{attendu}", m, re.I) for m in manques(d))

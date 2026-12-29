@@ -2642,6 +2642,7 @@ html { font-size: 100%; }
 .md-typeset .ifa-rep-liste { margin: 2rem 0 3rem; }
 .md-typeset .ifa-rep-liste.is-pret { display: grid; grid-template-columns: 16.5rem minmax(0, 1fr); gap: 2.6rem; }
 .ifa-rep-cols, .md-typeset .ifa-rep-row { display: grid; grid-template-columns: minmax(0, 1fr) 6rem 6rem 7.6rem 11.4rem; gap: 1.3rem; }
+.ifa-rep-liste--courte .ifa-rep-cols, .md-typeset .ifa-rep-liste--courte .ifa-rep-row { grid-template-columns: minmax(0, 1fr) 11.4rem; }
 .ifa-rep-cols { margin-top: 1.3rem; padding-bottom: .5rem; font-size: .82rem; color: var(--ifa-fg-muted); border-bottom: 2px solid var(--ifa-heading); }
 .md-typeset ul.ifa-rep-rows { list-style: none; margin: 0; padding: 0; }
 .md-typeset .ifa-rep-row { position: relative; margin: 0; padding: 1.25rem 0 1.15rem; border-bottom: 1px solid var(--ifa-line); }

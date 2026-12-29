@@ -171,7 +171,7 @@
       var p = new URLSearchParams(brut);
       F = vierge();
       F.q = p.get("q") || "";
-      if (Object.prototype.hasOwnProperty.call(TRIS, p.get("tri"))) F.tri = p.get("tri");
+      if (Object.prototype.hasOwnProperty.call(TRIS, p.get("tri")) && utile(p.get("tri"))) F.tri = p.get("tri");
       GROUPES.forEach(function (g) {
         if (!p.has(g)) return;
         F[g] = p.getAll(g).filter(function (v) { return OPTIONS[g].some(function (o) { return o[0] === v; }); });
@@ -214,6 +214,11 @@
       echeance: comparer("jours", 1), taille: comparer("etp", -1), bilan: comparer("valeurBilan", -1)
     };
 
+    // Sans aucun compte annuel, ni filtre ni tri sur la taille ou le bilan.
+    function utile(groupe) {
+      return (groupe !== "taille" && groupe !== "bilan") || dossiers.some(function (d) { return d[groupe] !== INCONNU; });
+    }
+
     // --- Interface
     var cote = el("div", "ifa-rep-filtres");
     cote.setAttribute("role", "search");
@@ -241,6 +246,7 @@
       return l;
     }
     [["secteur", "Secteur"], ["province", "Province"], ["taille", "Travailleurs (équivalents temps plein)"], ["bilan", "Total du bilan"], ["etat", "État du dossier"]].forEach(function (g) {
+      if (!utile(g[0])) return;
       var f = el("fieldset"), corps = el("div");
       f.append(el("legend", "", g[1]), corps);
       OPTIONS[g[0]].forEach(function (o) {
@@ -252,7 +258,7 @@
 
     var outils = el("div", "ifa-rep-outilsliste"), compte = el("strong"), tri = el("select"), libelleTri = el("label", "", "Trier par ");
     compte.setAttribute("role", "status");
-    Object.keys(TRIS).forEach(function (k) { var o = el("option", "", TRIS[k]); o.value = k; tri.append(o); });
+    Object.keys(TRIS).filter(utile).forEach(function (k) { var o = el("option", "", TRIS[k]); o.value = k; tri.append(o); });
     libelleTri.append(tri);
     outils.append(compte, libelleTri);
     var puces = el("div", "ifa-rep-puces"), vide = el("div", "ifa-rep-vide"), cols = racine.querySelector(".ifa-rep-cols");

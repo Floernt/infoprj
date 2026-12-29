@@ -52,7 +52,7 @@ RANG = {"en_cours": 0, "echeance_depassee": 1, "echeance_inconnue": 2, "vente_au
 JOURS_PROCHES = 21
 # Au-delà, la fiche donne le nombre restant.
 ACTIVITES_MAX, ETABLISSEMENTS_MAX = 8, 10
-ATTENTE = {"en_attente": "consultation en cours", "absent": "non communiqués"}
+ATTENTE = {"en_attente": "pas encore repris sur ce site", "absent": "non communiqués"}
 # Le gabarit (overrides/main.html) coupe le contenu à ces repères.
 FIN_BANDEAU, FORMULAIRE = "<!-- reprises:fin-bandeau -->", "<!-- reprises:formulaire -->"
 MENTIONS = (
@@ -494,7 +494,8 @@ def _colonnes(d: dict) -> str:
     return (_colonne("Travailleurs", *etp) + _colonne("Total du bilan", *bilan) + _colonne("Marge brute", *marge))
 
 
-def ligne(d: dict, jour: date) -> str:
+def ligne(d: dict, jour: date, chiffres: bool = True) -> str:
+    """« chiffres » : faux tant qu'aucun dossier n'a de comptes, pour ne pas aligner des colonnes vides."""
     nom, province = nom_complet(d), _net((d.get("adresse") or {}).get("province"))
     commune, activite, division = _adresse(d, "commune"), _activite(d), _division(d)
     dernier = max(d["avis"], key=lambda a: (a["publie"], a["edition"] or 0))
@@ -523,7 +524,7 @@ def ligne(d: dict, jour: date) -> str:
         f'<div><h2><a href="{_dossier_web(d)}">{h(nom)}</a>{neuf}</h2>'
         f'<p class="ifa-rep-act">{h(activite) or "Activité non précisée dans les avis"}</p>'
         f'<p class="ifa-rep-lieu">{lieu}{parution}.</p>{lien}</div>\n'
-        f"{_colonnes(d)}\n{_reste(d, jour)}\n</li>")
+        f"{_colonnes(d) if chiffres else ''}\n{_reste(d, jour)}\n</li>")
 
 
 def _lien_avis(a: dict) -> str:
@@ -553,16 +554,19 @@ def liste(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
     dont = f", dont {neufs} publié{'s' if neufs > 1 else ''} dans les sept jours précédents" if neufs else ""
     lu = f" Avis du Moniteur belge lus jusqu'au {date_fr(lu_jusqu_au)}." if lu_jusqu_au else ""
     ordre = sorted(_recents(dossiers), key=lambda d: RANG[statut(d, jour).etat])
-    rangees = "\n".join(ligne(d, jour) for d in ordre)
+    chiffres = any(exercices(d) for d in dossiers)
+    rangees = "\n".join(ligne(d, jour, chiffres) for d in ordre)
+    officiels = "les données de la Banque-Carrefour des Entreprises" + (", les comptes déposés" if chiffres else "")
+    colonnes = "<span>Travailleurs</span><span>Total du bilan</span><span>Marge brute</span>" if chiffres else ""
     return (
         '<div class="ifa-rep-chapeau">\n'
         f"<p>{_compte_ouverts(n)} au {date_fr(jour.isoformat())}{dont}. Ces entreprises cherchent un repreneur dans "
-        "un transfert sous autorité de justice. Chaque fiche réunit les avis officiels, les comptes déposés et les "
+        f"un transfert sous autorité de justice. Chaque fiche réunit les avis officiels, {officiels} et les "
         "points à vérifier avant d'offrir.</p>\n"
         f'<p class="ifa-rep-maj">Mise à jour chaque semaine.{lu}</p>\n</div>\n{FIN_BANDEAU}\n'
-        '<div class="ifa-rep-liste" data-rep-liste>\n'
-        '<div class="ifa-rep-cols" aria-hidden="true"><span>Entreprise</span><span>Travailleurs</span>'
-        "<span>Total du bilan</span><span>Marge brute</span><span>Temps restant</span></div>\n"
+        f'<div class="ifa-rep-liste{"" if chiffres else " ifa-rep-liste--courte"}" data-rep-liste>\n'
+        f'<div class="ifa-rep-cols" aria-hidden="true"><span>Entreprise</span>{colonnes}'
+        "<span>Temps restant</span></div>\n"
         f'<ul class="ifa-rep-rows">\n{rangees}\n</ul>\n</div>')
 
 
@@ -810,9 +814,13 @@ def _recherche_web(d: dict) -> str:
     if not elements:
         return _section("Ce que dit le web", "<p>Aucune autre information publique suffisamment sûre n'a été trouvée.</p>"
                         if _web(d)[0] else "<p>Aucune information publique suffisamment sûre n'a été trouvée.</p>", note)
-    lignes = "\n".join(
-        f"<li>{h(e['texte'])}<small>{_lien_web(e, h(e.get('titre')) or _hote(e['url']))} ({_hote(e['url'])})"
-        f", consulté le {_consulte(web)}</small></li>" for e in elements)
+    def source(e: dict) -> str:
+        hote = _hote(e["url"])
+        titre = h(e.get("titre")) or hote
+        return _lien_web(e, titre) + (f" ({hote})" if titre != hote else "")
+
+    lignes = "\n".join(f"<li>{h(e['texte'])}<small>{source(e)}, consulté le {_consulte(web)}</small></li>"
+                       for e in elements)
     return _section("Ce que dit le web", f'<ul class="ifa-rep-web">\n{lignes}\n</ul>', note)
 
 
