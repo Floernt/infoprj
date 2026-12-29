@@ -717,9 +717,8 @@ def _identite(d: dict) -> str:
         return "<br>".join(f"{h(a['libelle'])} ({_code_nace(a['code'])})" for a in choix[:maximum]) + _plus(
             len(choix), maximum, "autre activité", "autres activités")
 
-    site = url_web(r.get("site"))
-    site = (f'<a href="{site}" target="_blank" rel="noopener nofollow">{_hote(r["site"])}</a>' if site
-            else "non communiqué")
+    sites = "<br>".join(f'<a href="{url_web(s)}" target="_blank" rel="noopener nofollow">{_hote(s)}</a>'
+                        for s in r.get("sites") or [] if url_web(s))
     lieux = [e for e in r.get("etablissements") or [] if _net(e.get("rue")) and _net(e.get("commune"))]
     liste = "<br>".join(
         h(", ".join(filter(None, (_net(e.get("nom")), casse(e["rue"], "lieu"),
@@ -731,7 +730,7 @@ def _identite(d: dict) -> str:
         ("Noms commerciaux", h(", ".join(filter(None, map(_net, r.get("noms") or [])))) or "aucun nom enregistré"),
         ("Activité principale", activites_html(True) or "non communiquée"),
         ("Autres activités enregistrées", activites_html(False)),
-        ("Site web", site),
+        ("Site web", sites or "non communiqué"),
         ("Établissements", (liste + _plus(len(lieux), ETABLISSEMENTS_MAX, "autre établissement", "autres établissements"))
          or "aucune adresse enregistrée")])
     return _section("D'après la Banque-Carrefour des Entreprises", faits, f'<p class="ifa-rep-src">Source : {_bce(d)}.</p>')

@@ -182,15 +182,16 @@ def _activites(societe: ET.Element, fin: str | None) -> tuple[str | None, list[d
     return version, list(retenues.values())
 
 
-def _site(societe: ET.Element) -> str | None:
-    """Premier site web déclaré ; une adresse électronique ou un texte libre ne passe pas."""
+def _sites(societe: ET.Element) -> list[str]:
+    """Sites web déclarés ; une adresse électronique ou un texte libre ne passe pas."""
+    sites = []
     for c in societe.findall(f"{D}ContactInformation"):
         if _texte(c, f"{D}ContactType") != SITE_WEB:
             continue
         valeur = _texte(c, f"{D}Value")
         if m := SITE.fullmatch(valeur):
-            return valeur if "://" in valeur else f"http://{m[1].lower()}{m[2] or ''}"
-    return None
+            sites.append(valeur if "://" in valeur else f"http://{m[1].lower()}{m[2] or ''}")
+    return list(dict.fromkeys(sites))
 
 
 def _etablissements(reponse: ET.Element | None, numero: str) -> list[dict]:
@@ -219,13 +220,17 @@ def _lire(societe: ET.Element, etablissements: list[dict]) -> dict:
     """Ce qui est gardé, et rien d'autre."""
     fin = _jour(societe.findtext(f"{D}Period/{D}End"))
     officiels = {normaliser(n) for code in (NOM, ABREVIATION) for n in _denominations(societe, code, fin)}
+    for e in etablissements:
+        if e["nom"] and normaliser(e["nom"]) in officiels:  # le nom de la société n'apprend rien de plus
+            e["nom"] = None
     noms = {}
     for nom in _denominations(societe, NOM_COMMERCIAL, fin) + [e["nom"] for e in etablissements if e["nom"]]:
         if (cle := normaliser(nom)) and cle not in officiels:
             noms.setdefault(cle, nom)
     version, activites = _activites(societe, fin)
     return {"creation": _jour(societe.findtext(f"{D}Period/{D}Begin")), "version": version, "activites": activites,
-            "noms": list(noms.values()), "site": _site(societe), "etablissements": etablissements}
+            "noms": list(noms.values()), "sites": _sites(societe),
+            "etablissements": etablissements}
 
 
 def _meme_nom(avis: str, societe: ET.Element) -> bool:

@@ -678,7 +678,7 @@ def test_chaque_fin_a_sa_phrase(fin, intitule, cause, phrase):
 
 def registre(**champs):
     return {"statut": "ok", "consulte": "2026-12-27", "situation": "2026-12-26", "creation": "1999-03-01",
-            "version": "2025", "noms": ["PRESSE VERTE"], "site": "http://www.exemple.be",
+            "version": "2025", "noms": ["PRESSE VERTE"], "sites": ["http://www.exemple.be", "https://atelier.example/"],
             "activites": [{"code": "43320", "libelle": "Travaux de menuiserie", "principale": True},
                           {"code": "46731", "libelle": "Commerce de gros de bois", "principale": False}],
             "etablissements": [{"nom": "Atelier", "rue": "Rue Neuve 5", "cp": "4000", "commune": "Liège"}], **champs}
@@ -692,7 +692,7 @@ def test_registre_affiche_avec_sa_source_et_sa_date(depot):
     texte = fiche(depot, d)
     section = html.unescape(bloc(texte, DECLARE))
     for attendu in ("1er mars 1999", "PRESSE VERTE", "Travaux de menuiserie (NACE\u00a043.320)", "Commerce de gros de bois",
-                    "Atelier, Rue Neuve 5, 4000 Liège", 'href="http://www.exemple.be"',
+                    "Atelier, Rue Neuve 5, 4000 Liège", 'href="http://www.exemple.be"', ">atelier.example</a>",
                     "Source : Banque-Carrefour des Entreprises, situation au 26 décembre 2026"):
         assert attendu in section, attendu
     assert "Banque-Carrefour" in texte.split('class="ifa-rep-pied"')[1]
@@ -712,7 +712,7 @@ def test_registre_non_lu_rien_affiche(depot, valeur):
 
 
 def test_registre_vide_dit_ce_qui_manque(depot):
-    d = fictif(registre=registre(creation=None, version=None, noms=[], site=None, activites=[], etablissements=[]))
+    d = fictif(registre=registre(creation=None, version=None, noms=[], sites=[], activites=[], etablissements=[]))
     section = bloc(fiche(depot, d), DECLARE)
     assert section.count("non communiqué") == 3 and "aucun nom enregistré" in section
     assert "aucune adresse enregistrée" in section and "Autres activités" not in section
@@ -731,7 +731,7 @@ def test_registre_longues_listes_comptees(depot):
 
 
 def test_registre_hostile(depot):
-    d = fictif(registre=registre(noms=[HOSTILE], site="javascript:alert(1)", etablissements=[
+    d = fictif(registre=registre(noms=[HOSTILE], sites=["javascript:alert(1)"], etablissements=[
         {"nom": HOSTILE, "rue": HOSTILE, "cp": HOSTILE, "commune": HOSTILE}], activites=[
         {"code": "43320", "libelle": HOSTILE, "principale": True}, {"code": HOSTILE, "libelle": "x", "principale": True}]))
     texte = fiche(depot, d) + liste(depot)

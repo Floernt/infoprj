@@ -108,7 +108,7 @@ def test_donnees_gardees_et_rien_d_autre():
     assert lu == {
         "statut": "ok", "consulte": "2027-01-09", "situation": "2027-01-08", "creation": "1999-03-01", "version": "2025",
         "activites": [{"code": "43320", "libelle": "Menuiserie", "principale": True}],
-        "noms": ["Atelier de Liège"], "site": "http://www.exemple.be",
+        "noms": ["Atelier de Liège"], "sites": ["http://www.exemple.be"],
         "etablissements": [{"nom": "Atelier de Liège", "rue": "Rue Neuve 5 bte 2", "cp": "4000", "commune": "Liège"}]}
     texte = json.dumps(lu, ensure_ascii=False)
     assert not any(interdit in texte for interdit in ("Dupont", "Jean", "@", "222 33 44"))
@@ -225,14 +225,19 @@ def test_societe_arretee_garde_ce_qui_a_fini_avec_elle():
     ("exemple.be/bois", "http://exemple.be/bois"), ("info@exemple.be", None), ("https://x@exemple.be", None),
     ("néant", None), ("javascript:alert(1)", None), ("", None)])
 def test_site(valeur, attendu):
-    assert lire(entreprise=societe(contacts=contact("003", valeur)))["site"] == attendu
+    assert lire(entreprise=societe(contacts=contact("003", valeur)))["sites"] == ([attendu] if attendu else [])
+
+
+def test_plusieurs_sites_sans_doublon():
+    contacts = contact("003", "www.b.be") + contact("003", "a.be") + contact("003", "www.b.be")
+    assert lire(entreprise=societe(contacts=contacts))["sites"] == ["http://www.b.be", "http://a.be"]
 
 
 def test_etablissements_adresse_radiee_ou_protegee():
     lu = lire(sieges=(etablissement(None, "Rue B") + etablissement("Atelier Fictif", "Rue A")
                       + etablissement(suite=x("StrikingOff", "2020-01-01")) + etablissement(type_="NOAD")))
     assert [e["rue"] for e in lu["etablissements"]] == ["Rue A 5 bte 2", "Rue B 5 bte 2"]
-    assert lu["noms"] == []  # le nom officiel n'est pas un nom commercial
+    assert [e["nom"] for e in lu["etablissements"]] == [None, None] and lu["noms"] == []  # le nom officiel n'est pas un nom commercial
 
 
 def test_noms_commerciaux_sans_doublon():
