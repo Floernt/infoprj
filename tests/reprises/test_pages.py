@@ -2,6 +2,7 @@
 import html
 import json
 import re
+import tomllib
 from copy import deepcopy
 from datetime import date
 from html.parser import HTMLParser
@@ -13,6 +14,7 @@ import yaml
 from scripts import build_reprises, build_sitemap
 from scripts.build_actualites import zensical_problems
 from scripts.reprises import pages
+from scripts.reprises.bnb import SECTEURS
 from scripts.reprises.dossiers import enregistrer, lien_avis, statut
 from scripts.reprises.pages import adresse_fiche, casse, constats, manques
 from tests.reprises.test_dossiers import dossiers_des_44_avis
@@ -764,3 +766,87 @@ def test_nom_du_praticien_ouvre_un_courriel(depot):
 def test_titre_de_l_encart(depot):
     fiche(depot, fictif())
     assert ">Transferts sous autorité de justice en cours</h2>" in (depot / RACHETER).read_text(encoding="utf-8")
+
+
+# --- Fichier de données pour l'alerte -----------------------------------------
+
+def alerte(depot):
+    return (depot / "docs/reprises/alerte.json").read_text(encoding="utf-8")
+
+
+def test_alerte_ne_liste_que_les_dossiers_en_cours(stock):
+    donnees = json.loads(alerte(stock))
+    dossiers = dossiers_des_44_avis()
+    ouverts = {bce for bce, d in dossiers.items() if statut(d, JOUR).etat == "en_cours"}
+    assert {d["bce"] for d in donnees["dossiers"]} == ouverts and len(ouverts) == 15
+    assert (donnees["version"], donnees["construit_le"], donnees["lu_jusqu_au"]) == (1, "2026-12-28", "2026-12-27")
+    assert donnees["secteurs"] == list(SECTEURS)
+    assert donnees["provinces"] == [
+        "Anvers", "Brabant flamand", "Brabant wallon", "Bruxelles", "Flandre occidentale", "Flandre orientale",
+        "Hainaut", "Liège", "Limbourg", "Luxembourg", "Namur"]
+
+
+def test_alerte_dit_la_meme_chose_que_le_site(depot):
+    assert construire(depot, [fictif()]) == 0
+    (d,) = json.loads(alerte(depot))["dossiers"]
+    site = tomllib.loads((Path(__file__).resolve().parents[2] / "zensical.toml").read_text(encoding="utf-8"))
+    assert d == {
+        "bce": FICTIF, "nom": "Imprimerie Verrier SA", "activite": "Imprimerie et reproduction d’enregistrements",
+        "secteur": "Industrie et énergie", "commune": "Herstal", "province": "Liège", "publie": "2026-12-22",
+        "echeance": "2027-04-14",
+        "fiche": site["project"]["site_url"] + "reprises/imprimerie-verrier-0999000101/",
+        "avis": "https://www.ejustice.just.fgov.be/mopdf/2026/12/22_1.pdf#page=12"}
+    texte = fiches(depot)["imprimerie-verrier-0999000101.md"]
+    assert f"<p>{d['activite']}, à {d['commune']}</p>" in texte
+    assert f'data-secteur="{pages.h(d["secteur"])}"' in liste(depot)
+
+
+def test_alerte_sans_donnee_personnelle(depot):
+    d = fictif()
+    d["praticiens"][0]["courriel"] = "praticien@exemple.be"
+    assert construire(depot, [d]) == 0
+    texte = alerte(depot)
+    assert "@" not in texte and "praticien" not in texte.lower()
+
+
+def test_alerte_texte_brut(depot):
+    assert construire(depot, [fictif(nom="DUPONT & FILS", activite="Pose de châssis <PVC> & bois")]) == 0
+    texte = alerte(depot)
+    (d,) = json.loads(texte)["dossiers"]
+    assert d["nom"] == "Dupont & Fils SA" and d["activite"] == "Pose de châssis <PVC> & bois"
+    assert "&amp;" not in texte and "&#" not in texte and "\\u" not in texte and "châssis" in texte
+
+
+def test_alerte_champ_inconnu_nul(depot):
+    d = fictif(comptes={"statut": "absent"}, web={"statut": "absent"}, activite=None,
+               adresse={"rue": None, "cp": None, "commune": None, "province": None})
+    enregistrer(depot / "data" / "reprises", {d["bce"]: d}, {})
+    assert build_reprises.main(["--today", "2026-12-28"], repo_root=depot) == 0
+    donnees = json.loads(alerte(depot))
+    assert donnees["lu_jusqu_au"] is None
+    assert [donnees["dossiers"][0][c] for c in ("activite", "secteur", "commune", "province")] == [None] * 4
+
+
+def test_alerte_sans_lien_d_avis_ecartee(depot):
+    d = fictif()
+    d["avis"][0]["pdf_page"] = None
+    donnees = json.loads(pages.alerte([d, fictif(bce="0999.000.202")], JOUR, None))
+    assert [x["bce"] for x in donnees["dossiers"]] == ["0999.000.202"]
+
+
+def test_vider_supprime_alerte_json(depot):
+    assert construire(depot, [fictif()]) == 0
+    assert build_reprises.main(["--vider"], repo_root=depot) == 0
+    assert not (depot / "docs/reprises/alerte.json").exists()
+    assert build_reprises.main(["--vider", "--check"], repo_root=depot) == 0
+
+
+def test_check_signale_alerte_json_perimee(depot, capsys):
+    assert construire(depot, [fictif()]) == 0
+    fichier = depot / "docs/reprises/alerte.json"
+    fichier.write_text("{}\n", encoding="utf-8")
+    assert construire(depot, [fictif()], "2026-12-28", "--check") == 1
+    assert "1 page(s) à régénérer" in capsys.readouterr().out and alerte(depot) == "{}\n"
+    assert build_reprises.main(["--vider"], repo_root=depot) == 0
+    fichier.write_text("{}\n", encoding="utf-8")
+    assert build_reprises.main(["--vider", "--check"], repo_root=depot) == 1

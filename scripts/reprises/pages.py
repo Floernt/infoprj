@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Met en page les dossiers : une fiche par société, la liste et l'encart de la page Racheter.
+"""Met en page les dossiers : une fiche par société, la liste, l'encart de la page Racheter et alerte.json.
 
 Tout ce qui vient des données est étranger au site et publié sans relecture : `h` pour le HTML,
 `sobre` pour le front matter, `url_web` pour les liens. Le gabarit n'échappe rien lui-même.
@@ -8,6 +8,7 @@ docs/javascripts/reprises.js les recalcule dans le navigateur.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
 import unicodedata
@@ -22,7 +23,8 @@ import yaml
 
 from scripts.reprises.bnb import SECTEURS, secteur
 from scripts.reprises.dossiers import (
-    CREATIONS, RETRAIT, avis_de_transfert, est_fin, est_nouveau, fins, lien_avis, qui_comptent, rapportees, statut,
+    CREATIONS, PROVINCES, RETRAIT, avis_de_transfert, est_fin, est_nouveau, fins, lien_avis, qui_comptent,
+    rapportees, statut,
 )
 
 DIVISIONS = yaml.safe_load(
@@ -51,6 +53,8 @@ FIN_NEUTRE = ("jugement", "La procédure a pris fin.")
 CLOS = ("vente_autorisee", "terminee")
 RANG = {"en_cours": 0, "echeance_depassee": 1, "echeance_inconnue": 2, "vente_autorisee": 3, "terminee": 4}
 JOURS_PROCHES = 21
+# Adresse publique du site (site_url de zensical.toml), pour les liens lus hors du site.
+SITE = "https://infoprj.be/"
 # Au-delà, la fiche donne le nombre restant.
 ACTIVITES_MAX, ETABLISSEMENTS_MAX = 8, 10
 ATTENTE = {"en_attente": "pas encore repris sur ce site", "absent": "non communiqués"}
@@ -513,7 +517,7 @@ def ligne(d: dict, jour: date, chiffres: bool = True) -> str:
     """« chiffres » : faux tant qu'aucun dossier n'a de comptes, pour ne pas aligner des colonnes vides."""
     nom, province = nom_complet(d), _net((d.get("adresse") or {}).get("province"))
     commune, activite, division = _adresse(d, "commune"), _activite(d), _division(d)
-    dernier = max(d["avis"], key=lambda a: (a["publie"], a["edition"] or 0))
+    dernier = _dernier_avis(d)
     donnees = {"publie": publie(d), "province": province, "secteur": _secteur(d)}
     if division:
         donnees |= {"division": division, "libelle": DIVISIONS[division]}
@@ -545,6 +549,10 @@ def ligne(d: dict, jour: date, chiffres: bool = True) -> str:
 def _lien_avis(a: dict) -> str:
     """Adresse exacte de l'avis ; vide si l'édition ou la page du PDF manque."""
     return lien_avis(a) if type(a["edition"]) is int and type(a["pdf_page"]) is int else ""
+
+
+def _dernier_avis(d: dict) -> dict:
+    return max(d["avis"], key=lambda a: (a["publie"], a["edition"] or 0))
 
 
 def _recents(dossiers: list[dict]) -> list[dict]:
@@ -601,6 +609,31 @@ def encart(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
         f'<p class="ifa-rep-muted">{_compte_ouverts(len(ouverts))} au {date_fr(jour.isoformat())}{lu}</p>'
         f"\n<ul>\n{elements}\n</ul>\n"
         '<a class="ifa-rep-btn" href="../../reprises/">Voir tous les dossiers</a>\n</aside>')
+
+
+# --- Alerte -------------------------------------------------------------------
+
+def _alphabetique(nom: str) -> str:
+    """Clé de tri où un accent ne renvoie pas la lettre après le z."""
+    return unicodedata.normalize("NFD", nom).encode("ascii", "ignore").decode()
+
+
+def alerte(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
+    """Contenu de docs/reprises/alerte.json, lu par le relais d'alerte : les dossiers en cours.
+
+    Texte brut, sans échappement HTML ; ni praticien, ni adresse électronique. Sans lien vers
+    son dernier avis, comme dans la liste, un dossier est écarté.
+    """
+    elements = [{
+        "bce": _net(d["bce"]), "nom": nom_complet(d), "activite": _activite(d) or None,
+        "secteur": _secteur(d) or None, "commune": _adresse(d, "commune") or None,
+        "province": _net((d.get("adresse") or {}).get("province")) or None, "publie": publie(d),
+        "echeance": statut(d, jour).echeance, "fiche": f"{SITE}reprises/{_dossier_web(d)}", "avis": lien,
+    } for d in _ouverts(dossiers, jour) if (lien := _lien_avis(_dernier_avis(d)))]
+    return json.dumps({
+        "version": 1, "construit_le": jour.isoformat(), "lu_jusqu_au": lu_jusqu_au, "secteurs": SECTEURS,
+        "provinces": sorted({nom for _, nom in PROVINCES}, key=_alphabetique), "dossiers": elements,
+    }, ensure_ascii=False, indent=2) + "\n"
 
 
 # --- Fiche --------------------------------------------------------------------

@@ -203,3 +203,9 @@ def test_le_site_est_construit_avec_les_donnees():
 def test_styles_numerotes_entre_construction_et_archive():
     commandes = "\n".join(scripts(charger("deploy.yml")))
     assert commandes.index("zensical build") < commandes.index("scripts/versionner.py") < commandes.index("tar --deref")
+
+
+def test_le_fichier_de_l_alerte_reste_hors_du_depot():
+    # Il porte des noms de sociétés et le dépôt est public.
+    racine = Path(__file__).resolve().parents[2]
+    assert subprocess.run(["git", "check-ignore", "-q", "docs/reprises/alerte.json"], cwd=racine).returncode == 0
