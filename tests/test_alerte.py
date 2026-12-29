@@ -100,7 +100,15 @@ def test_altcha_servi_par_le_site_et_seulement_ici():
     assert "javascripts/alerte.js" in scripts and not any("altcha" in s for s in scripts)
 
 
-def test_vie_privee_atteinte_par_le_lien_du_formulaire():
-    apropos = lire("a-propos.md")
-    assert "{ #alerte }" in apropos and "@" not in apropos
-    assert all(mot in apropos for mot in ("LF AVOCATS SRL", "30 jours", "14 jours", "Lettermint", "Hostinger"))
+def test_vie_privee_dans_la_section_du_lien_du_formulaire():
+    section = lire("a-propos.md").split("{ #alerte }")[1].split("\n## ")[0]
+    assert "@" not in section and "personne d'autre" not in section
+    for mot in ("LF AVOCATS SRL", "les alertes qui vous ont été envoyées", "30 jours", "sauvegardes", "14 jours",
+                "Lettermint", "adresses bloquées", "Hostinger", "messagerie du cabinet Avroy Avocats"):
+        assert mot in section, mot
+
+
+def test_pied_de_l_exemple_identique_au_vrai_courriel():
+    pied = lire("alerte-reprises.md").split('class="ifa-rep-mail__p"')[1].split("<!-- fin de l'exemple -->")[0]
+    assert ("LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous "
+            "vous êtes inscrit à l'alerte d'infoprj.be.") in pied

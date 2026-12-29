@@ -201,7 +201,7 @@ Point tranché à la lecture du texte : XX.83/14 n'exige, dans chaque classe, qu
 
 Vérifié à la source le 29/12/2026 : numéro, dénomination, forme et siège de LF AVOCATS SRL (Banque-Carrefour) ; articles 6, 12, 15 à 18, 20, 21 et 77 du RGPD (Office des publications de l'Union européenne) ; article XII.13 du CDE (Justel) ; durées chez Lettermint (accord de traitement, 24/12/2026) ; accord de traitement de Hostinger (27/11/2026).
 
-- **Durée chez Lettermint** : 28 jours est la durée standard ; la formule Pro permet de la changer. Vérifier le réglage du compte. Les sauvegardes de Lettermint gardent des copies jusqu'à 14 jours après l'effacement ; la page ne le dit pas.
+- **Durée chez Lettermint** : 28 jours est la durée standard ; la formule Pro permet de la changer. Vérifier le réglage du compte. Sa liste d'adresses bloquées n'expire pas (documentation « Suppressions », lue le 29/12/2026) ; une entrée se retire à la main. Vérifier que le lien de désinscription du relais n'y ajoute pas l'adresse.
 - **Hostinger** : la société qui contracte (Hostinger International Ltd. d'après l'accord en ligne) et le pays du serveur sont à confirmer dans le compte. La page ne dit pas où se trouve le serveur.
 - **Suivi des ouvertures et des clics** : la page affirme qu'il n'y en a pas. Vérifier qu'il est désactivé dans le projet Lettermint avant l'ouverture.
 - **Adresse IP et empreinte** : « une heure environ, sans être enregistrée » et « 24 heures » décrivent le code du relais d'avroy.tech, repris pour l'alerte. À confirmer sur le relais en service, avec les journaux du serveur frontal. L'empreinte peut subsister jusqu'à la purge quotidienne suivante.

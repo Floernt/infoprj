@@ -90,7 +90,7 @@ updated: '2026-12-29'
 </div>
 <p class="ifa-rep-mail__d"><b>Un dossier vous intéresse ?</b> Le délai pour offrir est souvent court. Répondez à ce courriel : l'équipe insolvabilité d'Avroy Avocats peut vous aider et vous assister.</p>
 </div>
-<p class="ifa-rep-mail__p"><span class="ifa-rep-mail__l">Modifier mes critères</span><span class="ifa-rep-mail__l">Me désinscrire</span>Seul le texte publié au Moniteur belge fait foi.</p>
+<p class="ifa-rep-mail__p"><span class="ifa-rep-mail__l">Modifier mes critères</span><span class="ifa-rep-mail__l">Me désinscrire</span>Seul le texte publié au Moniteur belge fait foi.<br>LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous vous êtes inscrit à l'alerte d'infoprj.be.</p>
 </div>
 <!-- fin de l'exemple -->
 </section>

@@ -12,31 +12,45 @@
   var RELAIS = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8791" : "https://alerte.infoprj.be";
   var ALTCHA = new URL("../assets/altcha/altcha.min.js", document.currentScript.src).href;
   var MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-  var DELAI = 30000; // au-delà, la vérification ou l'envoi est tenu pour échoué
+  var DELAI = 30000; // au-delà, la vérification (chargement d'ALTCHA compris) ou l'envoi est tenu pour échoué
   var ECHEC = "L'inscription n'a pas fonctionné. Réessayez dans un moment.";
-  var chargement = null;
+  var script = null, chargement = null, echecs = 0;
 
   function charger() {
+    if (window.customElements.get("altcha-widget")) return Promise.resolve();
     chargement = chargement || new Promise(function (oui, non) {
-      var s = document.createElement("script");
-      s.src = ALTCHA;
+      var s = script = document.createElement("script");
+      s.src = ALTCHA + (echecs ? "?essai=" + echecs : "");
       s.onload = oui;
-      s.onerror = function () { chargement = null; s.remove(); non(new Error("altcha")); };
+      s.onerror = function () { if (s === script) oublier(); non(new Error("altcha")); };
       document.head.append(s);
     });
     return chargement;
   }
+  // Chargement échoué ou resté en suspens : l'essai suivant repart d'une nouvelle balise, à une
+  // adresse différente, sans quoi le navigateur le ferait attendre derrière la requête suspendue.
+  function oublier() {
+    if (script) script.remove();
+    script = chargement = null;
+    echecs++;
+  }
 
   // Un composant neuf à chaque envoi : une preuve ne sert qu'une fois et expire.
   function prouver(form) {
-    return charger().then(function () {
-      return new Promise(function (oui, non) {
-        var w = document.createElement("altcha-widget"), minuteur = setTimeout(finir, DELAI);
-        function finir(preuve) {
-          clearTimeout(minuteur);
-          w.remove();
-          if (preuve) oui(preuve); else non(new Error("preuve"));
-        }
+    return new Promise(function (oui, non) {
+      var w = null, fini = false, minuteur = setTimeout(function () {
+        if (!w) oublier();
+        finir();
+      }, DELAI);
+      function finir(preuve) {
+        fini = true;
+        clearTimeout(minuteur);
+        if (w) w.remove();
+        if (preuve) oui(preuve); else non(new Error("preuve"));
+      }
+      charger().then(function () {
+        if (fini) return;
+        w = document.createElement("altcha-widget");
         w.hidden = true;
         w.setAttribute("challengeurl", RELAIS + "/altcha");
         w.setAttribute("auto", "onload");
@@ -45,7 +59,7 @@
           else if (ev.detail.state === "error" || ev.detail.state === "expired") finir();
         });
         form.append(w);
-      });
+      }).catch(function () { finir(); });
     });
   }
 
