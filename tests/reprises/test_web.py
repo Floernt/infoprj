@@ -119,6 +119,24 @@ def test_site_etabli_par_une_autre_page():
     assert not lu({"https://annuaire.example/a": "0999.000.129"}, url="https://annuaire.example/b")
 
 
+def test_site_au_nom_abrege():
+    """Le premier mot du nom ne suffit qu'avec le numéro, le nom complet et l'adresse, réunis sur une page."""
+    d = dossier(nom="VERLINETTE BOIS")
+    preuve = "Verlinette Bois SRL, rue du Moulin 12, 4000 Liège. TVA BE 0999.000.129"
+
+    def lu(*autres, hote="verlinette"):
+        base = f"https://{hote}.example/"
+        pages = {base + "produits": f"{EXTRAIT}."} | {f"{base}contact/{i}": t for i, t in enumerate(autres)}
+        proposition = {"resume": None, "elements": [element(url=base + "produits")]}
+        return web.controler(proposition, pages, d)["elements"] != []
+    assert lu(preuve)
+    assert not lu()
+    assert not lu("Verlinette Bois SRL, rue du Moulin 12, 4000 Liège")
+    assert not lu("TVA BE 0999.000.129")
+    assert not lu(preuve, f"TVA BE {AUTRE_NUMERO}")
+    assert not lu(preuve, hote="annuaire")
+
+
 def test_nom_adresse_et_commune_ou_code_postal():
     assert garde(element(), page=sans_numero())
     assert garde(element(), page=sans_numero().replace("4000 Liège", "Liège"))

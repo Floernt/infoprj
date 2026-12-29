@@ -259,8 +259,19 @@ def _chez_elle(site: str, nom: str) -> bool:
     return bool(nom) and nom.replace(" ", "").lower() in site.replace("-", "")
 
 
+def _porte_ses_preuves(site: str, presents: set[str], mots: str, nom: str, d: dict) -> bool:
+    """Site au premier mot du nom (« verlinette.be » pour « Verlinette Bois »), dont la page réunit tout.
+
+    Un nom de site abrégé ne prouve rien : il faut le numéro d'entreprise, et avec lui le nom complet,
+    la commune et la rue avec son numéro.
+    """
+    premier = (nom.split() or [""])[0].lower()
+    return (len(premier) >= 5 and site.split(".")[0].replace("-", "") == premier
+            and re.sub(r"\D", "", d["bce"]) in presents and _a_son_adresse(mots, nom, d["adresse"]))
+
+
 def _sites_etablis(pages: dict[tuple, tuple[str, str, str]], d: dict) -> set[str]:
-    """Sites au nom de la société dont une page ouverte porte son numéro ou son adresse, et aucune un autre numéro."""
+    """Sites de la société : une page ouverte porte son numéro ou son adresse, et aucune un autre numéro."""
     nom, numero = _nom_utilisable(d), re.sub(r"\D", "", d["bce"])
     etablis, exclus = set(), set()
     for (site, *_), (_, page, mots) in pages.items():
@@ -268,6 +279,8 @@ def _sites_etablis(pages: dict[tuple, tuple[str, str, str]], d: dict) -> set[str
         if presents - {numero}:
             exclus.add(site)
         elif _chez_elle(site, nom) and (presents or _a_son_adresse(mots, nom, d["adresse"])):
+            etablis.add(site)
+        elif _porte_ses_preuves(site, presents, mots, nom, d):
             etablis.add(site)
     return etablis - exclus
 
@@ -289,7 +302,7 @@ def _concerne(site: str, page: str, mots: str, extrait: str, d: dict, etablis: s
     autres = presents - {numero}
     commune = normaliser(d["adresse"].get("commune") or "")
     nommee = bool(cites or _citations(_mots(extrait), nom, commune))
-    chez_elle = _chez_elle(site, nom)
+    chez_elle = _chez_elle(site, nom) or site.removeprefix("www.") in etablis
     if numero in presents:
         return nommee or chez_elle or not autres
     if autres or not (nommee or chez_elle):
