@@ -1,0 +1,31 @@
+{
+  "consulte": "2026-12-29",
+  "elements": [
+    {
+      "extrait": "Cure THYROÏDE® Cure INTESTIN® Cure POIDS® Cure ÉNERGIE® Cure SOMMEIL® Cure IMMUNITÉ® Cure DETOX®",
+      "texte": "Sa gamme comprend des cures nommées Thyroïde, Intestin, Poids, Énergie, Sommeil, Immunité et Détox.",
+      "titre": "suplemint.com",
+      "url": "https://www.suplemint.com/"
+    },
+    {
+      "extrait": "Des formules unitaires concentrées, à base d’actifs naturels et de nutriments essentiels. Nos compléments peuvent être utilisés seuls ou combinés",
+      "texte": "Elle propose aussi des compléments à l'unité, utilisables seuls ou combinés.",
+      "titre": "suplemint.com",
+      "url": "https://www.suplemint.com/"
+    },
+    {
+      "extrait": "Fabriqué en Belgique dans un atelier certifié",
+      "texte": "Ses produits sont fabriqués en Belgique dans un atelier certifié.",
+      "titre": "suplemint.com",
+      "url": "https://www.suplemint.com/"
+    }
+  ],
+  "regles": 3,
+  "resume": {
+    "extrait": "Nos cures naturelles tout-en-un, centrées sur la thyroïde",
+    "texte": "L'entreprise vend des cures tout-en-un centrées sur la thyroïde.",
+    "url": "https://www.suplemint.com/"
+  },
+  "secteur": null,
+  "statut": "ok"
+}

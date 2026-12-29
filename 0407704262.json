@@ -1,0 +1,31 @@
+{
+  "consulte": "2026-12-29",
+  "elements": [
+    {
+      "extrait": "Avec la marque PLAN CHENE, nous offrons à nos clients le meilleur du chêne en proposant toute une gamme de mobilier et d’objets en bois.",
+      "texte": "Elle propose une gamme de mobilier et d'objets en bois sous la marque Plan Chêne.",
+      "titre": "leplang.be",
+      "url": "https://www.leplang.be/?page_id=1792"
+    },
+    {
+      "extrait": "Portes Fabrication à la demande, le style du chêne.",
+      "texte": "Elle fabrique des portes en chêne à la demande.",
+      "titre": "leplang.be",
+      "url": "https://www.leplang.be/?page_id=1791"
+    },
+    {
+      "extrait": "Bardages et couvertures Protection, isolation et décoration des murs, la durabilité du chêne. Planchers et parquets La chaleur du chêne.",
+      "texte": "Elle propose aussi des bardages, des couvertures, des planchers et des parquets en chêne.",
+      "titre": "leplang.be",
+      "url": "https://www.leplang.be/?page_id=1791"
+    }
+  ],
+  "regles": 3,
+  "resume": {
+    "extrait": "Bois de constructions – charpentes, maisons, car-ports, pool house,… Sciage et fabrication sur mesure…la robustesse du chêne.",
+    "texte": "L'entreprise scie le chêne et fabrique sur mesure des bois de construction, notamment pour des charpentes, des maisons, des car-ports et des pool houses.",
+    "url": "https://www.leplang.be/?page_id=1791"
+  },
+  "secteur": null,
+  "statut": "ok"
+}
