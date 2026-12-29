@@ -1,0 +1,100 @@
+# -*- coding: utf-8 -*-
+"""Page d'inscription à l'alerte : critères identiques à ceux des dossiers, consentement, accès et adresse du relais."""
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+from scripts.reprises.bnb import SECTEURS
+from scripts.reprises.dossiers import PROVINCES
+from tests.test_nav import _config, _nav_files
+
+DOCS = Path(__file__).resolve().parent.parent / "docs"
+
+
+def lire(chemin: str) -> str:
+    return (DOCS / chemin).read_text(encoding="utf-8")
+
+
+class Formulaire(HTMLParser):
+    """Champs et boutons du formulaire, avec leurs attributs."""
+
+    def __init__(self, texte: str) -> None:
+        super().__init__()
+        self.champs, self.boutons = [], []
+        self.feed(texte)
+
+    def handle_starttag(self, balise, attributs):
+        if balise == "input":
+            self.champs.append(dict(attributs))
+        elif balise == "button":
+            self.boutons.append(dict(attributs))
+
+    def nommes(self, nom: str) -> list[dict]:
+        return [c for c in self.champs if c.get("name") == nom]
+
+
+def formulaire() -> Formulaire:
+    return Formulaire(lire("alerte-reprises.md"))
+
+
+def test_les_cases_sont_les_secteurs_et_les_provinces_des_dossiers():
+    f = formulaire()
+    provinces = {nom for _, nom in PROVINCES}
+    assert [c["value"] for c in f.nommes("secteur")] == list(SECTEURS)
+    valeurs = [c["value"] for c in f.nommes("province")]
+    assert len(valeurs) == len(provinces) == 11 and set(valeurs) == provinces
+
+
+def test_chaque_case_affiche_sa_valeur():
+    cases = re.findall(r'name="(?:secteur|province)" value="([^"]*)"><span>([^<]*)</span>', lire("alerte-reprises.md"))
+    assert len(cases) == len(SECTEURS) + 11
+    assert all(valeur == texte for valeur, texte in cases)
+
+
+def test_aucune_case_cochee_d_avance():
+    f = formulaire()
+    (accord,) = f.nommes("consentement")
+    assert accord["type"] == "checkbox" and "required" in accord
+    assert not any("checked" in c for c in f.champs)
+    assert "J'accepte de recevoir cette alerte par courriel. Mon adresse ne sert à rien d'autre." in lire("alerte-reprises.md")
+    assert 'href="../a-propos/#alerte"' in lire("alerte-reprises.md")
+
+
+def test_sans_javascript_rien_ne_part():
+    """Un envoi sans script mettrait l'adresse électronique dans celle de la page."""
+    (bouton,) = formulaire().boutons
+    assert "disabled" in bouton and "<noscript>" in lire("alerte-reprises.md")
+
+
+def test_champ_piege_vide_et_hors_du_clavier():
+    (piege,) = formulaire().nommes("website")
+    assert piege["tabindex"] == "-1" and piege["aria-hidden"] == "true" and not piege.get("value")
+
+
+def test_hors_menu():
+    assert "alerte-reprises.md" not in _nav_files(_config()["project"]["nav"])
+
+
+def test_lien_sous_la_liste():
+    apres = lire("reprises/README.md").split("<!-- reprises:auto:end -->")[1]
+    assert "Recevoir les nouveaux dossiers" in apres
+    assert re.search(r'<a [^>]*href="\.\./alerte-reprises/"[^>]*data-rep-alerte', apres)
+
+
+def test_exemple_sans_lien_et_annonce_fictif():
+    exemple = lire("alerte-reprises.md").split('class="ifa-rep-mail"')[1].split("<!-- fin de l'exemple -->")[0]
+    assert "<a " not in exemple and "fictives" in lire("alerte-reprises.md")
+
+
+def test_adresse_du_relais_non_detournable():
+    script = lire("javascripts/alerte.js")
+    assert '"https://alerte.infoprj.be"' in script
+    assert re.search(r"localhost\|127", script) and "location.search" not in script and "innerHTML" not in script
+
+
+def test_altcha_servi_par_le_site_et_seulement_ici():
+    altcha = DOCS / "assets" / "altcha"
+    assert "altcha 2.3.0" in (altcha / "altcha.min.js").read_text(encoding="utf-8")[:200]
+    assert "MIT License" in (altcha / "LICENSE.txt").read_text(encoding="utf-8")
+    scripts = _config()["project"]["extra_javascript"]
+    assert "javascripts/alerte.js" in scripts and not any("altcha" in s for s in scripts)

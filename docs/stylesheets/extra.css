@@ -2604,9 +2604,9 @@ html { font-size: 100%; }
    ========================================================================== */
 :root, [data-md-color-scheme="default"] { --ifa-rep-late: #9b3a1f; --ifa-rep-late-bg: #fbeee9; --ifa-rep-soon: #8a5a00; --ifa-rep-track: #dcebe1; }
 [data-md-color-scheme="slate"] { --ifa-rep-late: #f2a58c; --ifa-rep-late-bg: #3a221a; --ifa-rep-soon: #f0c46a; --ifa-rep-track: #33453a; }
-.md-main__inner:has(.ifa-rep-liste, .ifa-rep-fiche) { margin-top: 0; }
-.md-content:not(.ifa-home) .md-content__inner:is(:has(> .ifa-rep-liste), :has(> .ifa-rep-fiche)) { max-width: 77rem; margin: 0 auto; padding: 0 0 2rem; }
-.md-content__inner:has(> .ifa-rep-liste)::before, .md-content__inner:has(> .ifa-rep-fiche)::before { display: none; }
+.md-main__inner:has(.ifa-rep-liste, .ifa-rep-fiche, .ifa-rep-alerte) { margin-top: 0; }
+.md-content:not(.ifa-home) .md-content__inner:is(:has(> .ifa-rep-liste), :has(> .ifa-rep-fiche), :has(> .ifa-rep-alerte)) { max-width: 77rem; margin: 0 auto; padding: 0 0 2rem; }
+.md-content__inner:has(> .ifa-rep-liste)::before, .md-content__inner:has(> .ifa-rep-fiche)::before, .md-content__inner:has(> .ifa-rep-alerte)::before { display: none; }
 .ifa-rep-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .md-typeset .ifa-rep-liste [hidden], .md-typeset .ifa-rep-fiche [hidden] { display: none !important; }
 .md-typeset :is(.ifa-rep-liste, .ifa-rep-fiche, .ifa-rep-encart) :is(h2, p) { margin: 0; }
@@ -2803,6 +2803,33 @@ html { font-size: 100%; }
 .md-typeset .ifa-rep-form .ifa-contact__accord { font-size: .9rem; font-weight: 400; color: var(--ifa-fg); }
 .ifa-rep-form .ifa-pill { width: auto; justify-self: start; padding: .75rem 1.3rem; }
 .md-typeset .ifa-rep-form.is-sent > p:first-child, .md-typeset .ifa-rep-form [hidden] { display: none !important; }
+
+/* Alerte par courriel : appel sous la liste, page d'inscription, exemple de courriel (toujours sur fond blanc) */
+.ifa-rep-appel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 0 0 2.4rem; padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem); border-radius: 1.4rem; background: var(--ifa-orange-soft); }
+.md-typeset .ifa-rep-appel h2 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.md-typeset .ifa-rep-appel p { margin: .3rem 0 0; }
+.md-typeset :is(.ifa-rep-appel, .ifa-rep-alerte) :focus-visible { outline: 3px solid var(--ifa-orange); outline-offset: 2px; }
+.md-typeset .ifa-rep-alerte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; margin: 2.2rem 0 3rem; }
+@media (max-width: 64rem) { .md-typeset .ifa-rep-alerte { grid-template-columns: minmax(0, 1fr); } }
+.md-typeset .ifa-rep-alerte > section > h2 { margin: 0 0 .8rem; font-size: 1.4rem; font-weight: 800; }
+.md-typeset .ifa-rep-alerte p { margin: 0; }
+.md-typeset .ifa-rep-alerte .ifa-rep-etat { margin-bottom: 1rem; padding: 1rem 1.2rem; border-radius: .9rem; background: var(--ifa-rep-late-bg); color: var(--ifa-rep-late); font-weight: 600; }
+.ifa-rep-champs { display: grid; gap: 1.2rem; }
+.md-typeset .ifa-rep-champs input[type=email] { border-color: var(--ifa-fg-muted); }
+.md-typeset .ifa-rep-champs [aria-invalid="true"] { outline: 2px solid #d93025; outline-offset: 2px; }
+.ifa-rep-form legend small { font-size: .85rem; font-weight: 400; color: var(--ifa-fg-muted); opacity: 1; }
+.md-typeset .ifa-rep-alerte .ifa-rep-note { font-size: .88rem; line-height: 1.6; color: var(--ifa-fg-muted); }
+.ifa-rep-form .ifa-pill[aria-disabled="true"] { opacity: .6; cursor: wait; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail { margin-top: .8rem; border-radius: .8rem; background: #fff; color: #2f2d2e; box-shadow: 0 0 0 1px #cfdcd3, 0 30px 50px -36px rgba(16, 38, 26, .6); font-size: .92rem; line-height: 1.55; overflow: hidden; }
+.md-typeset .ifa-rep-mail b { color: #10261a; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__o { padding: 1rem 1.3rem; border-bottom: 1px solid #dcebe1; font-size: .88rem; }
+.ifa-rep-mail__o b { display: block; font-size: 1.02rem; }
+.ifa-rep-mail__c { padding: 1.3rem 1.3rem .3rem; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__d { margin-top: 1rem; padding: 1rem 0 0; border-top: 1px solid #dcebe1; }
+.md-typeset .ifa-rep-mail__c > :last-child { padding-bottom: 1rem; }
+.ifa-rep-mail__n { font-size: 1.05rem; font-weight: 700; color: #10261a; }
+.ifa-rep-mail__l { display: inline-block; margin-right: 1.1rem; color: #16622f; text-decoration: underline; text-underline-offset: 3px; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__p { padding: 1rem 1.3rem; background: #f5fcf7; font-size: .82rem; color: #5a6459; }
 
 /* Encart de la page Racheter */
 .md-typeset .ifa-rep-encart { margin: 2rem 0; padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem); border-radius: 1.4rem; background: var(--ifa-bg-soft); box-shadow: inset 0 0 0 1px var(--ifa-line); line-height: 1.5; }

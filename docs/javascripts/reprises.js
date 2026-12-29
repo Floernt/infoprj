@@ -58,6 +58,13 @@
     el.classList.toggle("ifa-rep-frise--d", pos > 85);
   }
 
+  // Liens vers l'inscription à l'alerte : les secteurs et provinces filtrés y arrivent cochés.
+  function versAlerte(filtres) {
+    var p = new URLSearchParams(filtres.replace(/^#/, "")), choix = new URLSearchParams();
+    ["secteur", "province"].forEach(function (g) { p.getAll(g).forEach(function (v) { choix.append(g, v); }); });
+    document.querySelectorAll("a[data-rep-alerte]").forEach(function (a) { a.hash = choix.toString(); });
+  }
+
   // --- Fiche ----------------------------------------------------------------
 
   function fiche(racine) {
@@ -68,6 +75,7 @@
     try {
       var filtres = sessionStorage.getItem(CLE);
       if (retour && filtres) retour.setAttribute("href", "../" + filtres);
+      if (filtres) versAlerte(filtres);
     } catch (e) { /* stockage refusé : retour à la liste sans filtres */ }
     var imprimer = racine.querySelector("[data-rep-imprimer]");
     if (imprimer) imprimer.addEventListener("click", function () { window.print(); });
@@ -189,6 +197,7 @@
       if (F.tri !== "recent") p.set("tri", F.tri);
       var filtres = p.toString() ? "#" + p.toString() : "";
       history.replaceState(history.state, "", location.pathname + location.search + filtres);
+      versAlerte(filtres);
       try { sessionStorage.setItem(CLE, filtres); } catch (e) { /* stockage refusé */ }
     }
 
