@@ -55,7 +55,7 @@ La rubrique [Entreprises à reprendre](reprises/README.md) recense les transfert
 
 ## Alerte par courriel { #alerte }
 
-L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qui correspondent aux secteurs et aux provinces que vous avez choisis. Elle part le lundi matin, seulement s'il y a un nouveau dossier. Je tiens ce site à titre personnel ; l'alerte, elle, est envoyée par une société, responsable du traitement de vos données.
+L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qui correspondent aux secteurs et aux provinces que vous avez choisis. Elle part le lundi matin, seulement s'il y a un nouveau dossier. L'alerte est envoyée par une société, responsable du traitement de vos données.
 
 **Qui est responsable.** LF AVOCATS SRL, dont la dénomination commerciale est Avroy Avocats, numéro d'entreprise 0745.693.438, avenue Constantin de Gerlache 41, 4000 Liège. Pour toute question sur vos données : <a data-ifa-mail data-u="aW5mbw==" data-d="YXZyb3kuYmU=" data-objet="Alerte infoprj.be : mes données" href="../contact/">écrire au responsable</a>.
 
@@ -92,7 +92,7 @@ L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qu
 
 **Florian Ernotte**, avocat, praticien du droit de l'insolvabilité.
 
-Je rédige et tiens à jour infoprj.be à titre personnel, à partir des textes officiels, de la jurisprudence et de ma pratique du droit de l'insolvabilité.
+Je rédige et tiens à jour infoprj.be, à partir des textes officiels, de la jurisprudence et de ma pratique du droit de l'insolvabilité.
 
 L'objectif n'est pas de remplacer un avocat, ni le juge délégué, ni l'expert-comptable de l'entreprise. C'est de fournir une **ressource de référence fiable, à jour et librement accessible**, à laquelle on peut renvoyer un client, un proche ou un confrère sans devoir tout réexpliquer à zéro.
 

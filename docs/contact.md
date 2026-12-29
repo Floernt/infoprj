@@ -8,7 +8,7 @@ updated: '2026-12-29'
 hero:
   kicker: Contact
   lede: 'Une question sur une réorganisation judiciaire, une créance ou un dossier
-    d''entreprise en difficulté ? Décrivez votre situation : Florian Ernotte, avocat,
+    d''entreprise en difficulté ? Décrivez votre situation : un avocat
     vous répond par courriel.'
   actions:
   - label: Écrire à l'avocat
@@ -52,7 +52,7 @@ hero:
 <label class="ifa-cp__accord"><input type="checkbox" name="consentement" required><span>J'accepte que le cabinet utilise ces informations pour me répondre.</span></label>
 <p class="ifa-contact__erreur" role="alert" hidden></p>
 <button class="ifa-cp__submit" type="submit"><span>Envoyer ma question</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-<p class="ifa-contact__ok" role="status" hidden><strong>Merci, votre question est partie.</strong> Florian Ernotte vous répond par courriel.</p>
+<p class="ifa-contact__ok" role="status" hidden><strong>Merci, votre question est partie.</strong> Un avocat vous répond par courriel.</p>
 </form>
 </div>
 <aside class="ifa-cp__cabinet" id="plan" aria-label="Le cabinet">
