@@ -98,3 +98,9 @@ def test_altcha_servi_par_le_site_et_seulement_ici():
     assert "MIT License" in (altcha / "LICENSE.txt").read_text(encoding="utf-8")
     scripts = _config()["project"]["extra_javascript"]
     assert "javascripts/alerte.js" in scripts and not any("altcha" in s for s in scripts)
+
+
+def test_vie_privee_atteinte_par_le_lien_du_formulaire():
+    apropos = lire("a-propos.md")
+    assert "{ #alerte }" in apropos and "@" not in apropos
+    assert all(mot in apropos for mot in ("LF AVOCATS SRL", "30 jours", "14 jours", "Lettermint", "Hostinger"))

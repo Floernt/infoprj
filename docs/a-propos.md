@@ -22,7 +22,7 @@ L'expérience montre pourtant que ces outils sont mobilisés trop tard. Un dirig
 
 Chaque page part des questions que se posent réellement les lecteurs, dans l'ordre où elles se posent, et cite les articles du Code qui fondent la réponse. Les règles sont exposées une fois pour toutes dans la rubrique « Comprendre la PRJ » ; les rubriques consacrées au dirigeant, au créancier et au professionnel du chiffre en reprennent l'angle pratique. Les exemples chiffrés sont simplifiés, et signalés comme tels.
 
-Lorsqu'un point est discuté en doctrine ou tranché différemment selon les tribunaux, le site le dit, plutôt que de présenter une interprétation comme une certitude. Le site ne comporte ni publicité, ni lien commercial, ni suivi à des fins de prospection.
+Lorsqu'un point est discuté en doctrine ou tranché différemment selon les tribunaux, le site le dit, plutôt que de présenter une interprétation comme une certitude. Le site ne comporte ni publicité, ni lien commercial, ni suivi à des fins de prospection. Une exception : l'[alerte par courriel](#alerte), envoyée à ceux qui l'ont demandée, propose aussi l'aide du cabinet.
 
 ---
 
@@ -53,6 +53,33 @@ La rubrique [Entreprises à reprendre](reprises/README.md) recense les transfert
 
 ---
 
+## Alerte par courriel { #alerte }
+
+L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qui correspondent aux secteurs et aux provinces que vous avez choisis. Elle part le lundi matin, seulement s'il y a un nouveau dossier. Je tiens ce site à titre personnel ; l'alerte, elle, est envoyée par une société, responsable du traitement de vos données.
+
+**Qui est responsable.** LF AVOCATS SRL, numéro d'entreprise 0745.693.438, avenue Constantin de Gerlache 41, 4000 Liège. Pour toute question sur vos données : <a data-ifa-mail data-u="aW5mbw==" data-d="YXZyb3kuYmU=" data-objet="Alerte infoprj.be : mes données" href="../contact/">écrire au responsable</a>.
+
+**Les données.** Votre adresse électronique, les secteurs et les provinces choisis, les dates de votre demande et de sa confirmation, et la version du texte que vous avez accepté. Ni votre nom, ni l'ouverture des courriels, ni les clics ne sont enregistrés. L'adresse est nécessaire pour recevoir l'alerte ; rien ne vous oblige à la donner.
+
+**À quoi elles servent.** À vous envoyer l'alerte, avec votre consentement (article 6, § 1er, a, du [règlement général sur la protection des données](https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra), le RGPD, et article XII.13 du Code de droit économique pour la publicité par courrier électronique). La case n'est jamais cochée d'avance et l'inscription ne prend effet qu'une fois confirmée depuis le courriel que vous recevez. Chaque alerte propose aussi l'aide du cabinet Avroy Avocats ; si vous y répondez, votre message sert à vous répondre.
+
+**La protection du formulaire.** Un contrôle antirobot s'exécute dans votre navigateur, sans service tiers. Pour limiter les demandes abusives, une empreinte de votre adresse électronique est gardée 24 heures, et votre adresse IP est comptée pendant une heure environ, sans être enregistrée. La base est l'intérêt légitime à garder le service utilisable (article 6, § 1er, f, du RGPD).
+
+**Combien de temps.**
+
+- Inscription non confirmée : effacée après **30 jours**.
+- Inscription confirmée : gardée tant que vous restez inscrit.
+- Désinscription : votre adresse et vos critères sont effacés **immédiatement**, puis disparaissent des sauvegardes après **14 jours**.
+- Courriels envoyés : gardés **28 jours** par le prestataire d'envoi, et ses statistiques de remise 90 jours au plus.
+
+**Qui les reçoit.** Deux sous-traitants, et personne d'autre : [Lettermint B.V.](https://lettermint.co/dpa) (Pays-Bas), qui envoie les courriels et traite leurs données dans l'Union européenne, et [Hostinger International Ltd.](https://www.hostinger.com/legal/dpa) (Chypre), qui héberge le serveur. Si Hostinger devait transférer des données vers un pays hors de l'Espace économique européen sans protection reconnue équivalente, son accord prévoit les clauses contractuelles types de la Commission européenne. Vos données ne sont ni vendues, ni cédées, et ne servent à aucune décision automatisée.
+
+**Vos droits.** Vous retirez votre consentement quand vous voulez, par le lien de désinscription de chaque alerte ; les envois antérieurs restent licites. Vous pouvez aussi demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité, et vous opposer à ce qui repose sur l'intérêt légitime (articles 15 à 18, 20 et 21 du RGPD). La réponse vous parvient dans le mois, un délai que le RGPD permet de prolonger de deux mois si la demande est complexe (article 12, § 3).
+
+**Réclamation.** Vous pouvez vous adresser à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/citoyen/agir/introduire-une-plainte), rue de la Presse 35, 1000 Bruxelles (article 77 du RGPD). Elle demande d'exercer d'abord vos droits auprès du responsable et d'attendre un mois.
+
+---
+
 ## Auteur
 
 <img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="Florian Ernotte, avocat" width="160" style="float: right; margin: 0 0 1rem 1.5rem; border-radius: 4px;" />
@@ -67,7 +94,7 @@ L'objectif n'est pas de remplacer un avocat, ni le juge délégué, ni l'expert-
 
 ## Information gratuite, conseil payant
 
-Le contenu de ce site est **libre, gratuit, sans inscription et sans suivi commercial**. On peut le lire, le citer, en envoyer le lien à quelqu'un : c'est fait pour.
+Le contenu de ce site est **libre, gratuit, sans inscription et sans suivi commercial** ; seule l'[alerte par courriel](#alerte), facultative, demande une adresse. On peut le lire, le citer, en envoyer le lien à quelqu'un : c'est fait pour.
 
 En revanche, dès qu'il s'agit d'**analyser une situation précise** (choisir entre une PRJ publique, une PRJ privée ou un accord amiable, construire un plan, contester un vote, défendre un dossier devant le tribunal), on sort du champ de l'information générale pour entrer dans celui du conseil juridique. C'est un travail personnalisé, qui engage la responsabilité de l'avocat et qui se rémunère. L'information est gratuite, le conseil est payant.
 
