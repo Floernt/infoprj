@@ -2617,6 +2617,7 @@ html { font-size: 100%; }
 /* Bandeau : le chapeau suit le titre */
 .ifa-pagehead .ifa-rep-chapeau { order: 3; max-width: 60ch !important; font-size: 1rem; line-height: 1.6; color: #e6f3ea; }
 .ifa-pagehead .ifa-rep-chapeau p { margin: 0; }
+.ifa-pagehead .ifa-rep-chapeau a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .ifa-pagehead .ifa-rep-chapeau .ifa-rep-maj { margin-top: .7rem; font-size: .88rem; color: #d3e6d9; }
 [data-md-color-scheme] .ifa-ph--reprises h1 { max-width: 26ch !important; }
 
@@ -2827,9 +2828,13 @@ html { font-size: 100%; }
 .ifa-rep-mail__c { padding: 1.3rem 1.3rem .3rem; }
 .md-typeset .ifa-rep-alerte .ifa-rep-mail__d { margin-top: 1rem; padding: 1rem 0 0; border-top: 1px solid #dcebe1; }
 .md-typeset .ifa-rep-mail__c > :last-child { padding-bottom: 1rem; }
-.ifa-rep-mail__n { font-size: 1.05rem; font-weight: 700; color: #10261a; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__i { margin-top: .6rem; }
+.ifa-rep-mail__n { font-size: 1.1rem; color: #10261a; }
+.ifa-rep-mail__s { color: #5f665e; }
+.ifa-rep-mail__a::after { content: "@"; }
 .ifa-rep-mail__l { display: inline-block; margin-right: 1.1rem; color: #16622f; text-decoration: underline; text-underline-offset: 3px; }
-.md-typeset .ifa-rep-alerte .ifa-rep-mail__p { padding: 1rem 1.3rem; background: #f5fcf7; font-size: .82rem; color: #5a6459; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__p { padding: 1rem 1.3rem; background: #f5fcf7; font-size: .82rem; color: #5a6459; overflow-wrap: anywhere; }
+.md-typeset .ifa-rep-alerte .ifa-rep-mail__p p + p { margin-top: .7rem; }
 
 /* Encart de la page Racheter */
 .md-typeset .ifa-rep-encart { margin: 2rem 0; padding: 1.5rem clamp(1.1rem, 3vw, 1.8rem); border-radius: 1.4rem; background: var(--ifa-bg-soft); box-shadow: inset 0 0 0 1px var(--ifa-line); line-height: 1.5; }

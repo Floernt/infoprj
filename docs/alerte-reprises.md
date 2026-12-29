@@ -12,7 +12,7 @@ updated: '2026-12-29'
 # Recevoir les nouveaux dossiers
 
 <div class="ifa-rep-chapeau">
-<p>Un courriel le lundi matin, seulement si un nouveau dossier correspond à vos critères. C'est gratuit et vous vous désinscrivez quand vous voulez.</p>
+<p>Un courriel le lundi matin, seulement si une nouvelle entreprise en <a href="../comprendre/racheter-une-entreprise-en-difficulte/">transfert sous autorité de justice</a> correspond à vos critères. C'est gratuit et vous vous désinscrivez quand vous voulez.</p>
 </div>
 <!-- reprises:fin-bandeau -->
 <div class="ifa-rep-alerte">
@@ -60,7 +60,7 @@ updated: '2026-12-29'
 <button class="ifa-pill ifa-pill--solid" type="submit" disabled>Créer mon alerte</button>
 <p class="ifa-rep-note">Un premier courriel vous demandera de confirmer votre inscription. Chaque alerte contient un lien pour modifier vos critères et un lien pour vous désinscrire. <a href="../a-propos/#alerte" target="_blank">Ce que deviennent vos données<span class="ifa-rep-sr"> (nouvel onglet)</span></a></p>
 </div>
-<p class="ifa-contact__ok" role="status" tabindex="-1" hidden>Regardez votre boîte de réception, et vos indésirables : un courriel vous demande de confirmer votre inscription.</p>
+<p class="ifa-contact__ok" role="status" tabindex="-1" hidden>Regardez votre boîte de réception, et vos indésirables : un courriel vous demande de confirmer votre inscription. Vous ne recevez rien&nbsp;? Vous êtes peut-être déjà inscrit avec ces critères. Sinon, réessayez demain.</p>
 </form>
 </section>
 <section aria-labelledby="ifa-rep-exemple">
@@ -69,28 +69,42 @@ updated: '2026-12-29'
 <div class="ifa-rep-mail">
 <p class="ifa-rep-mail__o"><b>3 nouvelles entreprises à reprendre</b>infoprj.be, lundi matin</p>
 <div class="ifa-rep-mail__c">
-<p>Voici les transferts sous autorité de justice publiés récemment au Moniteur belge et qui correspondent à vos critères.</p>
+<p>Bonjour,</p>
+<p class="ifa-rep-mail__i">Voici les transferts sous autorité de justice publiés récemment au Moniteur belge et qui correspondent à vos critères.</p>
 <div class="ifa-rep-mail__d">
 <p class="ifa-rep-mail__n">Menuiserie Exemple SRL</p>
-<p>Fabrication de portes et de fenêtres en bois</p>
-<p>Herstal, province de Liège. Sursis jusqu'au 15 avril 2027.</p>
-<p><span class="ifa-rep-mail__l">Voir la fiche</span><span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
+<p>Fabrication de portes et de fenêtres en bois<br>
+<span class="ifa-rep-mail__s">Herstal (Liège)</span><br>
+<span class="ifa-rep-mail__s">Sursis jusqu'au 15 avril 2027</span></p>
+<p><span class="ifa-rep-mail__l">Voir la fiche</span><br>
+<span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
 </div>
 <div class="ifa-rep-mail__d">
 <p class="ifa-rep-mail__n">Transports Fictifs SA</p>
-<p>Transport de marchandises par la route</p>
-<p>Tournai, province de Hainaut. Sursis jusqu'au 30 avril 2027.</p>
-<p><span class="ifa-rep-mail__l">Voir la fiche</span><span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
+<p>Transport de marchandises par la route<br>
+<span class="ifa-rep-mail__s">Tournai (Hainaut)</span><br>
+<span class="ifa-rep-mail__s">Sursis jusqu'au 30 avril 2027</span></p>
+<p><span class="ifa-rep-mail__l">Voir la fiche</span><br>
+<span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
 </div>
 <div class="ifa-rep-mail__d">
 <p class="ifa-rep-mail__n">Boulangerie Modèle SRL</p>
-<p>Boulangerie et pâtisserie artisanales</p>
-<p>Gembloux, province de Namur. Sursis jusqu'au 12 mai 2027.</p>
-<p><span class="ifa-rep-mail__l">Voir la fiche</span><span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
+<p>Boulangerie et pâtisserie artisanales<br>
+<span class="ifa-rep-mail__s">Gembloux (Namur)</span><br>
+<span class="ifa-rep-mail__s">Sursis jusqu'au 12 mai 2027</span></p>
+<p><span class="ifa-rep-mail__l">Voir la fiche</span><br>
+<span class="ifa-rep-mail__l">Lire l'avis au Moniteur belge</span></p>
 </div>
-<p class="ifa-rep-mail__d"><b>Un dossier vous intéresse ?</b> Le délai pour offrir est souvent court. Répondez à ce courriel : l'équipe insolvabilité d'Avroy Avocats peut vous aider et vous assister.</p>
+<p class="ifa-rep-mail__d">Un dossier vous intéresse&nbsp;? Le délai pour offrir est souvent court. Répondez à ce courriel&nbsp;: l'équipe insolvabilité d'Avroy Avocats peut vous aider et vous assister.</p>
 </div>
-<p class="ifa-rep-mail__p"><span class="ifa-rep-mail__l">Modifier mes critères</span><span class="ifa-rep-mail__l">Me désinscrire</span>Seul le texte publié au Moniteur belge fait foi.<br>LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous vous êtes inscrit à l'alerte d'infoprj.be.</p>
+<div class="ifa-rep-mail__p">
+<p><span class="ifa-rep-mail__l">Modifier mes critères</span><br>
+<span class="ifa-rep-mail__l">Me désinscrire</span></p>
+<p>Seul le texte publié au Moniteur belge fait foi.</p>
+<p>LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous vous êtes inscrit à l'alerte d'infoprj.be.</p>
+<p>Numéro d'entreprise : 0745.693.438. Contact : info<span class="ifa-rep-mail__a"></span>avroy.be.<br>
+Vos droits et l'usage de votre adresse : <span class="ifa-rep-mail__l">https://infoprj.be/a-propos/#alerte</span></p>
+</div>
 </div>
 <!-- fin de l'exemple -->
 </section>

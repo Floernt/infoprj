@@ -112,3 +112,36 @@ def test_pied_de_l_exemple_identique_au_vrai_courriel():
     pied = lire("alerte-reprises.md").split('class="ifa-rep-mail__p"')[1].split("<!-- fin de l'exemple -->")[0]
     assert ("LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous "
             "vous êtes inscrit à l'alerte d'infoprj.be.") in pied
+
+
+def test_chapeau_renvoie_au_transfert_sous_autorite_de_justice():
+    chapeau = lire("alerte-reprises.md").split('class="ifa-rep-chapeau">')[1].split("</div>")[0]
+    assert ('seulement si une nouvelle entreprise en <a href="../comprendre/racheter-une-entreprise-en-difficulte/">'
+            "transfert sous autorité de justice</a> correspond à vos critères.") in chapeau
+    assert (DOCS / "comprendre" / "racheter-une-entreprise-en-difficulte.md").is_file()
+
+
+def test_message_de_succes_le_meme_pour_tous():
+    message = lire("alerte-reprises.md").split('class="ifa-contact__ok"')[1].split(">", 1)[1].split("</p>")[0].replace("&nbsp;", " ")
+    assert ("Regardez votre boîte de réception, et vos indésirables : un courriel vous demande de confirmer votre "
+            "inscription. Vous ne recevez rien ? Vous êtes peut-être déjà inscrit avec ces critères. Sinon, "
+            "réessayez demain.") in " ".join(message.split())
+
+
+def test_exemple_presente_comme_le_vrai_courriel():
+    exemple = lire("alerte-reprises.md").split('class="ifa-rep-mail"')[1].split("<!-- fin de l'exemple -->")[0]
+    texte = [" ".join(t.split()) for t in re.sub(r"<[^>]+>", "\n", exemple).replace("&nbsp;", " ").split("\n")]
+    texte = [t for t in texte if t]
+    debut = texte.index("Menuiserie Exemple SRL")
+    assert texte[debut - 2] == "Bonjour,"
+    assert texte[debut + 1:debut + 6] == [
+        "Fabrication de portes et de fenêtres en bois", "Herstal (Liège)", "Sursis jusqu'au 15 avril 2027",
+        "Voir la fiche", "Lire l'avis au Moniteur belge"]
+    assert "<b>" not in exemple.split('class="ifa-rep-mail__c"')[1]
+    pied = exemple.split('class="ifa-rep-mail__p"')[1]
+    reperes = ["Modifier mes critères", "Me désinscrire", "Seul le texte publié au Moniteur belge fait foi.",
+               "LF AVOCATS SRL,", "Numéro d'entreprise : 0745.693.438. Contact :",
+               "Vos droits et l'usage de votre adresse :", "https://infoprj.be/a-propos/#alerte"]
+    positions = [pied.index(r) for r in reperes]
+    assert positions == sorted(positions)
+    assert "info@avroy" not in exemple  # pas d'adresse à moissonner dans la page
