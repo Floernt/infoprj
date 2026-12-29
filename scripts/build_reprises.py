@@ -7,11 +7,12 @@ Workflow:
 
 Écrit une fiche par société dans ``docs/reprises/`` (ignorée par Git), la liste
 entre les marqueurs de ``docs/reprises/README.md`` et l'encart de la page
-« Racheter une entreprise ». Les fiches des dossiers disparus sont supprimées.
+« Racheter une entreprise », ainsi que ``docs/reprises/alerte.json`` (dossiers en cours, pour le
+relais d'alerte). Les fiches des dossiers disparus sont supprimées.
 « --recherches » (défaut : data/recherches) reçoit les résultats de la recherche web du
 samedi ; absent, les fiches paraissent sans eux.
-« --vider » défait tout cela après un aperçu local, avant tout commit : fiches
-supprimées, blocs entre marqueurs remis à leur état versionné.
+« --vider » défait tout cela après un aperçu local, avant tout commit : fiches et alerte.json
+supprimés, blocs entre marqueurs remis à leur état versionné.
 
 Codes de retour : 0 si tout est à jour ; 1 avec ``--check`` si une page est à
 régénérer ; 2 sans rien modifier si les données ou les marqueurs manquent.
@@ -33,6 +34,7 @@ from scripts.reprises.dossiers import ETAT, a_retirer, charger, lies, publiable 
 DEBUT, FIN = "<!-- reprises:auto:start -->", "<!-- reprises:auto:end -->"
 LISTE = "docs/reprises/README.md"
 RACHETER = "docs/comprendre/racheter-une-entreprise-en-difficulte.md"
+ALERTE = "docs/reprises/alerte.json"
 
 
 def _lire(chemin: Path) -> str:
@@ -116,6 +118,7 @@ def _pages(racine: Path, dossiers: dict[str, dict], jour: date, lu: str | None) 
     contenu = {
         racine / LISTE: _entre_marqueurs(racine / LISTE, pages.liste(tous, jour, lu)),
         racine / RACHETER: _entre_marqueurs(racine / RACHETER, pages.encart(tous, jour, lu)),
+        racine / ALERTE: pages.alerte(tous, jour, lu),
     }
     for bce, d in dossiers.items():
         contenu[racine / "docs" / pages.adresse_fiche(d)] = pages.fiche(
@@ -156,7 +159,8 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
         return 2
 
     a_ecrire = {p: t for p, t in contenu.items() if not p.exists() or _lire(p) != t}
-    perimees = [p for p in (racine / "docs" / "reprises").glob("*.md") if p not in contenu]
+    produites = [*(racine / "docs" / "reprises").glob("*.md"), racine / ALERTE]
+    perimees = [p for p in produites if p not in contenu and p.exists()]
     if args.check:
         print(f"{len(a_ecrire)} page(s) à régénérer, {len(perimees)} à supprimer.")
         return 1 if a_ecrire or perimees else 0
