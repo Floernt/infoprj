@@ -75,6 +75,8 @@ Liste hebdomadaire des sociétés en transfert sous autorité de justice, sans r
 - **Recherche web** : tâche planifiée cloud (samedi soir, abonnement Claude, pas de clé API), qui suit [scripts/recherches_reprises.py](scripts/recherches_reprises.py) : `a-faire`, `ouvrir`, `controler`, `enregistrer`, `publier`. Elle écrit dans la branche `recherches-reprises` (un seul commit, sans historique), que `build_reprises.py` joint aux dossiers après un nouveau contrôle (`web.relire`). Une phrase n’est gardée que si elle apprend un fait précis que l’avis ne dit pas ; les sites écartés sont dans `web.EXCLUS`. **Rattachement** : la page doit porter le numéro d’entreprise, ou à la fois le nom complet, la commune et la rue avec son numéro ; sur le site de la société, une autre page ouverte (contact, mentions légales) peut l’établir. Une société cherchée ne l’est plus ensuite, sauf si les règles changent (augmenter `web.REGLES`). Sans résultat, la fiche dit « non communiquées ». `ANTHROPIC_API_KEY` reste une voie de secours, inutilisée.
 - **Accès au Moniteur** : essais du 28/12/2026, irréguliers depuis GitHub (deux lectures réussies sur cinq essais, connexion coupée pour les autres), coupé au seul essai depuis le cloud Claude, normal depuis un poste ordinaire. Une semaine refusée n'est pas perdue : la lecture reprend au premier jour non lu.
 - **BCE** : service web gratuit « Public Search » (3 000 requêtes par jour), secrets `BCE_UTILISATEUR` et `BCE_MOT_DE_PASSE` ; sans eux, l'étape est sautée. [scripts/reprises/bce.py](scripts/reprises/bce.py) ne garde que les activités, noms commerciaux, date de création, établissements et site web, **jamais** les dirigeants, courriels ou téléphones. Un nom différent de celui de l'avis : rien n'est repris. Les conditions d'utilisation imposent d'afficher la source et la date de situation.
+- **Adresse du praticien** : lue dans l'avis, juste après son nom ; jamais celle du juge délégué, ni d'un praticien « domicilié ». Coupée en fin de ligne, elle peut perdre un trait d'union : elle n'est gardée que si une autre adresse du même avis confirme son domaine. Encodée dans la page, `contact.js` en fait un lien.
+- **Liens de la fiche** : numéro d'entreprise vers BCE Public Search ; « Comptes annuels » vers la Centrale des bilans (`FICHE_BNB` dans `pages.py`), à revoir quand les chiffres seront repris.
 - **Modules** : [scripts/reprises/](scripts/reprises/) (`avis` lecture des avis, `dossiers` statuts, `moniteur`, `bnb`, `bce`, `web`, `recap`, `pages`).
 - **Ne jamais éditer ni commiter** les fiches produites dans `docs/reprises/`, ni le contenu entre marqueurs `reprises:auto`.
 - **Règle de lecture** : au moindre doute, un avis devient un « écart » signalé dans le récapitulatif, jamais une fiche. Une rédaction nouvelle s'ajoute à `avis.py` avec un cas d'essai tiré du vrai texte, adresses électroniques remplacées et particuliers retirés.
@@ -85,6 +87,10 @@ Liste hebdomadaire des sociétés en transfert sous autorité de justice, sans r
 - **Aperçu local** : `build_reprises.py` écrit des noms de sociétés dans des pages versionnées. Lancer `python scripts/build_reprises.py --vider` avant tout commit. `build_sitemap.py` n'inclut les fiches qu'avec `--reprises`, réservé à `deploy.yml`.
 - **Dépôt public** : ni nom de société, ni numéro exclu, ni clé dans les journaux. Les sociétés à exclure sont dans le secret `REPRISES_EXCLUSIONS`.
 - L'en-tête du Moniteur change d'ordre selon l'année (français d'abord en 2025, néerlandais en 2026) : les deux sont lus.
+
+## Styles et scripts numérotés
+
+Au déploiement, [scripts/versionner.py](scripts/versionner.py) ajoute à chaque feuille de style et script du site une version tirée de son contenu (`extra.css?v=…`), pour qu'un visiteur ne garde pas l'ancien style en cache. Rien à faire à la main.
 
 ## Conventions éditoriales
 

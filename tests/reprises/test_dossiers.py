@@ -344,3 +344,20 @@ def test_toute_fin_inventee_termine_le_dossier():
     assert not publiable(seul[fin.bce])
     assert "fin de procédure" in _situation(seul[fin.bce], JOUR)
     assert (_libelle("fin_inventee"), _libelle("type_inventee")) == ("fin de procédure", "avis au Moniteur belge")
+
+
+def test_courriel_du_praticien_garde_d_un_avis_a_l_autre():
+    premier = avis("2026/142564")
+    (p,) = premier.praticiens
+    muet = {"nom": p["nom"].title(), "ville": p["ville"]}
+    suite = replace(premier, type="prorogation", jugement="2026-12-20", publie="2026-12-24", echeance="2027-03-25",
+                    praticiens=[muet])
+    for ordre in ([premier], [suite]), ([suite], [premier]):
+        x = {}
+        for lot in ordre:
+            integrer(x, lot)
+        assert x[ROOT_KOUTER]["praticiens"] == [{**muet, "courriel": p["courriel"]}]
+    # Un autre praticien n'hérite pas de l'adresse.
+    x = {}
+    integrer(x, [premier, replace(suite, praticiens=[{"nom": "AUTRE", "ville": None}])])
+    assert x[ROOT_KOUTER]["praticiens"] == [{"nom": "AUTRE", "ville": None}]

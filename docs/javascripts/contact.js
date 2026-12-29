@@ -56,9 +56,14 @@
   document.addEventListener("DOMContentLoaded", flottant);
 })();
 
-/* Courriel du cabinet décodé côté navigateur (anti-collecte) */
+/* Courriels du cabinet et des praticiens décodés côté navigateur (anti-collecte), à chaque page de la navigation instantanée */
 (function () {
-  document.querySelectorAll("[data-ifa-mail]").forEach(function (a) {
-    try { a.href = "mailto:" + atob(a.dataset.u) + "@" + atob(a.dataset.d); } catch (e) {}
-  });
+  function decoder() {
+    document.querySelectorAll("[data-ifa-mail]").forEach(function (a) {
+      var objet = a.dataset.objet ? "?subject=" + encodeURIComponent(a.dataset.objet) : "";
+      try { a.href = "mailto:" + atob(a.dataset.u) + "@" + atob(a.dataset.d) + objet; } catch (e) {}
+    });
+  }
+  decoder();
+  if (window.document$ && typeof window.document$.subscribe === "function") window.document$.subscribe(decoder);
 })();

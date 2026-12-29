@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from base64 import b64encode
 from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -58,6 +59,10 @@ FIN_BANDEAU, FORMULAIRE = "<!-- reprises:fin-bandeau -->", "<!-- reprises:formul
 MENTIONS = (
     "Informations tirées de sources publiques, sans garantie d'exhaustivité. Seul le texte publié au "
     "Moniteur belge fait foi. Une fiche ne constitue ni un conseil, ni une offre de vente.")
+# Fiches publiques, suivies du numéro d'entreprise en dix chiffres.
+FICHE_BCE = "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?lang=fr&ondernemingsnummer="
+# Liste des comptes déposés ; à revoir quand les chiffres seront repris sur la fiche.
+FICHE_BNB = "https://consult.cbso.nbb.be/consult-enterprise/"
 VERIFICATIONS = (
     ("Le prix plancher", "Votre offre doit au moins égaler la valeur de réalisation forcée des actifs vendus, "
      "estimée en cas de faillite ou de liquidation (article XX.87, § 1er). Demandez l'estimation retenue."),
@@ -369,10 +374,20 @@ def _secteur(d: dict) -> str:
 
 
 def _praticiens(d: dict) -> list[str]:
+    """Praticiens, en HTML ; le nom ouvre un courriel quand l'avis donne l'adresse.
+
+    L'adresse est encodée, contre la collecte : contact.js en fait un lien.
+    """
     noms = []
     for p in d.get("praticiens") or []:
-        if nom := casse(p.get("nom"), "personne"):
-            ville = casse(p.get("ville"), "lieu")
+        if nom := h(casse(p.get("nom"), "personne")):
+            ville = h(casse(p.get("ville"), "lieu"))
+            courriel = re.fullmatch(r"([\w.+\-]+)@([a-z0-9.\-]+)", p.get("courriel") or "", re.ASCII)
+            if courriel:
+                u, domaine = (b64encode(partie.encode()).decode() for partie in courriel.groups())
+                objet = h(f"Reprise de {nom_complet(d)} ({d['bce']})")
+                nom = (f'<a data-ifa-mail data-u="{u}" data-d="{domaine}" data-objet="{objet}" '
+                       f'title="Écrire au praticien">{nom}</a>')
             noms.append(f"{nom}, à {ville}" if ville else nom)
     return noms
 
@@ -582,7 +597,7 @@ def encart(dossiers: list[dict], jour: date, lu_jusqu_au: str | None) -> str:
         f"<small>{h(_adresse(d, 'commune'))}</small></div>{_reste(d, jour)}</li>" for d in ouverts[:3])
     return (
         '<aside class="ifa-rep-encart" aria-labelledby="ifa-rep-encart">\n'
-        '<h2 id="ifa-rep-encart">Entreprises à reprendre en ce moment</h2>\n'
+        '<h2 id="ifa-rep-encart">Transferts sous autorité de justice en cours</h2>\n'
         f'<p class="ifa-rep-muted">{_compte_ouverts(len(ouverts))} au {date_fr(jour.isoformat())}{lu}</p>'
         f"\n<ul>\n{elements}\n</ul>\n"
         '<a class="ifa-rep-btn" href="../../reprises/">Voir tous les dossiers</a>\n</aside>')
@@ -602,6 +617,11 @@ def _section(titre: str, *contenu: str) -> str:
 
 def _lien_web(source: dict, titre: str) -> str:
     return f'<a href="{url_web(source["url"])}" target="_blank" rel="noopener nofollow">{titre}</a>'
+
+
+def _lien_officiel(adresse: str, d: dict, titre: str) -> str:
+    return (f'<a href="{(adresse + _chiffres(d)).replace("&", "&amp;")}" target="_blank" rel="noopener">{titre}'
+            '<span class="ifa-rep-sr"> (nouvel onglet)</span></a>')
 
 
 def _hote(url: str) -> str:
@@ -640,7 +660,9 @@ def _essentiel(d: dict) -> str:
                                                 f"consulté le {_consulte(d['web'])}</small>"))
     else:
         faits.append(("Secteur", "non communiqué"))
-    faits += [("Siège", h(_siege(d))), ("Numéro d'entreprise", h(d["bce"]))]
+    faits += [("Siège", h(_siege(d))),
+              ("Numéro d'entreprise", _lien_officiel(FICHE_BCE, d, h(d["bce"]))),
+              ("Comptes annuels", _lien_officiel(FICHE_BNB, d, "Consulter à la Banque nationale"))]
     sources = "Moniteur belge" + (f" ; {_bnb(d)}" if ex or (nace and not activites) else "")
     sources += f" ; {_bce(d)}" if activites else ""
     return _section("L'essentiel", texte, _faits(faits), f'<p class="ifa-rep-src">Sources : {sources}.</p>')
@@ -698,7 +720,7 @@ def _procedure(d: dict, jour: date) -> str:
     noms, annulees = _praticiens(d), rapportees(d)
     faits = _faits([
         (f"Praticien{'s' if len(noms) > 1 else ''} de la liquidation",
-         "<br>".join(h(n) for n in noms) or "non mentionné dans les avis lus"),
+         "<br>".join(noms) or "non mentionné dans les avis lus"),
         ("Tribunal", h(d.get("tribunal")))])
     return _section("La procédure", _frise(d, jour), faits,
                     '<ul class="ifa-rep-avis">\n' + "\n".join(_avis(a, a in annulees) for a in d["avis"]) + "\n</ul>")
