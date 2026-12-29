@@ -59,7 +59,7 @@ def test_aucune_case_cochee_d_avance():
     (accord,) = f.nommes("consentement")
     assert accord["type"] == "checkbox" and "required" in accord
     assert not any("checked" in c for c in f.champs)
-    assert "J'accepte de recevoir cette alerte par courriel. Mon adresse ne sert à rien d'autre." in lire("alerte-reprises.md")
+    assert "<span>J'accepte de recevoir cette lettre par courriel.</span></label>" in lire("alerte-reprises.md")
     assert 'href="../a-propos/#alerte"' in lire("alerte-reprises.md")
 
 
@@ -107,13 +107,22 @@ def test_vie_privee_dans_la_section_du_lien_du_formulaire():
     section = lire("a-propos.md").split("{ #alerte }")[1].split("\n## ")[0]
     assert "@" not in section and "personne d'autre" not in section
     for mot in ("LF AVOCATS SRL", "les alertes qui vous ont été envoyées", "30 jours", "sauvegardes", "14 jours",
-                "Lettermint", "adresses bloquées", "Hostinger", "messagerie du cabinet Avroy Avocats"):
+                "Lettermint", "adresses bloquées", "Hostinger", "messagerie d'Avroy Avocats"):
+        assert mot in section, mot
+
+
+def test_vie_privee_preuve_du_consentement_et_denomination():
+    section = lire("a-propos.md").split("{ #alerte }")[1].split("\n## ")[0]
+    assert "LF AVOCATS SRL, dont la dénomination commerciale est Avroy Avocats" in section
+    assert "cabinet Avroy" not in section
+    for mot in ("**3 ans**", "empreinte de votre adresse", "pas une donnée anonyme", "la version du texte",
+                "le motif de la fin", "jamais confirmée", "article 7, § 1er", "article 6, § 1er, f", "article XII.13"):
         assert mot in section, mot
 
 
 def test_pied_de_l_exemple_identique_au_vrai_courriel():
     pied = lire("alerte-reprises.md").split('class="ifa-rep-mail__p"')[1].split("<!-- fin de l'exemple -->")[0]
-    assert ("LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous "
+    assert ("LF AVOCATS SRL (dénomination commerciale : Avroy Avocats), avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous "
             "vous êtes inscrit à l'alerte d'infoprj.be.") in pied
 
 
@@ -143,7 +152,7 @@ def test_exemple_presente_comme_le_vrai_courriel():
     assert "<b>" not in exemple.split('class="ifa-rep-mail__c"')[1]
     pied = exemple.split('class="ifa-rep-mail__p"')[1]
     reperes = ["Modifier mes critères", "Me désinscrire", "Seul le texte publié au Moniteur belge fait foi.",
-               "LF AVOCATS SRL,", "Numéro d'entreprise : 0745.693.438. Contact :",
+               "LF AVOCATS SRL (dénomination commerciale : Avroy Avocats),", "Numéro d'entreprise : 0745.693.438. Contact :",
                "Vos droits et l'usage de votre adresse :", "https://infoprj.be/a-propos/#alerte"]
     positions = [pied.index(r) for r in reperes]
     assert positions == sorted(positions)

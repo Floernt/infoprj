@@ -55,7 +55,7 @@ updated: '2026-12-29'
 </fieldset>
 <label>Adresse électronique<input name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="ifa-rep-erreur"></label>
 <input class="ifa-contact__piege" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label class="ifa-contact__accord"><input type="checkbox" name="consentement" required aria-describedby="ifa-rep-erreur"><span>J'accepte de recevoir cette alerte par courriel. Mon adresse ne sert à rien d'autre.</span></label>
+<label class="ifa-contact__accord"><input type="checkbox" name="consentement" required aria-describedby="ifa-rep-erreur"><span>J'accepte de recevoir cette lettre par courriel.</span></label>
 <p class="ifa-contact__erreur" id="ifa-rep-erreur" role="alert" hidden></p>
 <button class="ifa-pill ifa-pill--solid" type="submit" disabled>Créer mon alerte</button>
 <p class="ifa-rep-note">Un premier courriel vous demandera de confirmer votre inscription. Chaque alerte contient un lien pour modifier vos critères et un lien pour vous désinscrire. <a href="../a-propos/#alerte" target="_blank">Ce que deviennent vos données<span class="ifa-rep-sr"> (nouvel onglet)</span></a></p>
@@ -101,7 +101,7 @@ updated: '2026-12-29'
 <p><span class="ifa-rep-mail__l">Modifier mes critères</span><br>
 <span class="ifa-rep-mail__l">Me désinscrire</span></p>
 <p>Seul le texte publié au Moniteur belge fait foi.</p>
-<p>LF AVOCATS SRL, avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous vous êtes inscrit à l'alerte d'infoprj.be.</p>
+<p>LF AVOCATS SRL (dénomination commerciale : Avroy Avocats), avenue Constantin de Gerlache 41, 4000 Liège. Vous recevez ce courriel parce que vous vous êtes inscrit à l'alerte d'infoprj.be.</p>
 <p>Numéro d'entreprise : 0745.693.438. Contact : info<span class="ifa-rep-mail__a"></span>avroy.be.<br>
 Vos droits et l'usage de votre adresse : <span class="ifa-rep-mail__l">https://infoprj.be/a-propos/#alerte</span></p>
 </div>
