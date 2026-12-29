@@ -95,7 +95,7 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 **Le repreneur doit-il reprendre tout le personnel ?** Non. Il choisit les travailleurs qu'il reprend, pour des raisons techniques, économiques ou organisationnelles et sans discrimination (article XX.86, § 3).
 
-**Où trouver les entreprises à reprendre ?** Les jugements sont publiés au Moniteur belge, et les praticiens de la liquidation et les curateurs lancent leurs propres appels d'offres. Sur infofaillite.be : [comment savoir si une entreprise est en faillite](https://infofaillite.be/creanciers/savoir-si-une-entreprise-est-en-faillite/).
+**Où trouver les entreprises à reprendre ?** Les jugements sont publiés au Moniteur belge, et les praticiens de la liquidation et les curateurs lancent leurs propres appels d'offres. Pour les transferts sous autorité de justice, ce site publie chaque semaine une [liste des entreprises à reprendre](../reprises/README.md). Sur infofaillite.be : [comment savoir si une entreprise est en faillite](https://infofaillite.be/creanciers/savoir-si-une-entreprise-est-en-faillite/).
 
 ---
 
