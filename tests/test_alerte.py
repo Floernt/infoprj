@@ -4,8 +4,11 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pytest
+
 from scripts.reprises.bnb import SECTEURS
 from scripts.reprises.dossiers import PROVINCES
+from tests.reprises.test_workflow import charger, etapes, executer, scripts
 from tests.test_nav import _config, _nav_files
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
@@ -145,3 +148,30 @@ def test_exemple_presente_comme_le_vrai_courriel():
     positions = [pied.index(r) for r in reperes]
     assert positions == sorted(positions)
     assert "info@avroy" not in exemple  # pas d'adresse à moissonner dans la page
+
+
+def test_controle_du_relais_horaires_permissions_et_adresse():
+    flux = charger("alerte-etat.yml")
+    assert flux["name"] == "Contrôle de l'alerte par courriel"
+    assert flux["on"]["schedule"] == [{"cron": "0 12 * * 1,2"}]
+    assert set(flux["on"]) == {"schedule", "workflow_dispatch"}
+    assert flux["permissions"] == {}
+    (job,) = flux["jobs"].values()
+    assert "permissions" not in job and job["timeout-minutes"] <= 10
+    assert not any("uses" in e for e in etapes(flux))
+    texte = str(flux)
+    assert "https://alerte.infoprj.be/etat" in texte and "secrets" not in texte and "--max-time" in texte
+
+
+@pytest.mark.parametrize("reponses, reussi", [("200", True), ("000 503 200", True), ("503 503 503 503", False),
+                                              ("301 204 404 000", False)])
+def test_controle_du_relais_reussit_sur_un_200_seulement(reponses, reussi, tmp_path):
+    (script,) = scripts(charger("alerte-etat.yml"))
+    liste = tmp_path / "codes"
+    liste.write_text("\n".join(reponses.split()) + "\n", encoding="utf-8", newline="\n")
+    faux = ("curl() { code=$(head -n 1 \"$CODES\"); sed -i 1d \"$CODES\"; printf '%s' \"$code\"; "
+            "[ \"$code\" != 000 ]; }\nsleep() { :; }")
+    r = executer(script, faux, CODES=liste.as_posix())
+    assert (r.returncode == 0) is reussi, r.stdout + r.stderr
+    assert ("::error::" in r.stdout) is not reussi
+    assert not r.stderr and not any(code in r.stdout for code in reponses.split())
