@@ -27,13 +27,15 @@ REPRISES = 4
 PRIX_ENTREE, PRIX_SORTIE, PRIX_CACHE_LU, PRIX_CACHE_ECRIT = 4, 20, 0.20, 4 * 1.25
 PRIX_RECHERCHE = 10 / 1000
 
+# companyweb.be : activité et nom commercial, que la Banque-Carrefour donne à la source.
 # busibee.be : descriptions génériques, parfois contraires à l’avis du Moniteur (essai du 28/12/2026).
-EXCLUS = ["shape.law", "infoprj.be", "linkedin.com", "facebook.com", "busibee.be"]
+EXCLUS = ["shape.law", "infoprj.be", "linkedin.com", "facebook.com", "busibee.be",
+          "companyweb.be"]
 LONGUEUR_TEXTE = 300
 EXTRAIT_MIN, EXTRAIT_MAX = 20, 300
 ELEMENTS = 6
 # À augmenter quand les règles se durcissent : les résultats enregistrés avant sont alors refusés et refaits.
-REGLES = 2
+REGLES = 3
 VOISINAGE = 300  # signes : entre le nom et la commune, et autour de l'extrait à la contre-vérification
 
 SOURCE = {"texte": {"type": "string"}, "url": {"type": "string"}, "extrait": {"type": "string"}}
