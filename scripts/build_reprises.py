@@ -52,10 +52,11 @@ def _entre_marqueurs(chemin: Path, contenu: str) -> str:
 
 def _verifier_dates(d: dict) -> None:
     """Dates en AAAA-MM-JJ seulement : Python lit aussi « 20261201 », pas le navigateur."""
-    comptes, web = d.get("comptes") or {}, d.get("web") or {}
+    comptes, web, registre = (d.get(c) or {} for c in ("comptes", "web", "registre"))
     dates = [a[c] for a in d["avis"] for c in ("publie", "jugement", "echeance")]
     dates += [a.get("vise") for a in d["avis"]]
     dates += [comptes.get("consulte"), web.get("consulte"), *(e["fin"] for e in comptes.get("exercices") or [])]
+    dates += [registre.get(c) for c in ("consulte", "situation", "creation")]
     if any(x is not None and date.fromisoformat(x).isoformat() != x for x in dates):
         raise ValueError("date non canonique")
 

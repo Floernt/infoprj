@@ -76,7 +76,7 @@ def test_secrets_reserves_a_la_mise_a_jour():
     flux = charger("reprises.yml")
     avec = [e for e in etapes(flux) if "secrets." in str(e)]
     assert len(avec) == 1 and "scripts/maj_reprises.py" in avec[0]["run"]
-    assert set(avec[0]["env"]) >= {"BNB_CLE", "ANTHROPIC_API_KEY", "LETTERMINT_TOKEN",
+    assert set(avec[0]["env"]) >= {"BNB_CLE", "BCE_UTILISATEUR", "BCE_MOT_DE_PASSE", "ANTHROPIC_API_KEY", "LETTERMINT_TOKEN",
                                    "RECAP_DE", "RECAP_A", "REPRISES_EXCLUSIONS"}
     assert "secrets." not in str({k: v for k, v in flux.items() if k != "jobs"})
     assert all("env" not in job for job in flux["jobs"].values())

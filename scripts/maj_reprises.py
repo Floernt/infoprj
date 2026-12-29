@@ -6,8 +6,8 @@ Workflow:
         [--passer AAAA-MM-JJ] [--cache dossier] [--max-recherches 10] [--recap fichier]
         [--today AAAA-MM-JJ]
 
-Ordre : avis du Moniteur, intégration, retraits et exclusions, comptes (BNB), recherche web,
-contrôles, écriture en une fois, récapitulatif.
+Ordre : avis du Moniteur, intégration, retraits et exclusions, comptes (BNB), registre (BCE),
+recherche web, contrôles, écriture en une fois, récapitulatif.
 
 Codes de sortie :
     0  tout est fait (les pannes passagères sont au journal et au récapitulatif) ;
@@ -27,8 +27,8 @@ saute ce jour, tenu alors pour lu. Ses avis sont à lire à la main.
 La sortie et les erreurs ne portent que des nombres, des dates, des références d'avis et des
 motifs, car les journaux sont publics. Les noms ne vont que dans le récapitulatif.
 
-Variables, toutes facultatives : BNB_CLE, ANTHROPIC_API_KEY, LETTERMINT_TOKEN, RECAP_DE,
-RECAP_A, REPRISES_EXCLUSIONS.
+Variables, toutes facultatives : BNB_CLE, BCE_UTILISATEUR, BCE_MOT_DE_PASSE, ANTHROPIC_API_KEY,
+LETTERMINT_TOKEN, RECAP_DE, RECAP_A, REPRISES_EXCLUSIONS.
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ from pathlib import Path
 if __package__ in (None, ""):  # lancé par « python scripts/maj_reprises.py »
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.reprises import bnb, dossiers, moniteur, web
+from scripts.reprises import bce as registre, bnb, dossiers, moniteur, web
 from scripts.reprises.avis import Avis, Ecart, cle_valide, faillites, lire_numero, normaliser, retraits
 from scripts.reprises.recap import VARIABLES, Bilan, envoyer_recap, poster, recapitulatif
 
@@ -310,6 +310,31 @@ def completer_comptes(fiches: dict, avant: dict, jour: date, cle: str | None, id
     return discordants
 
 
+def completer_registre(fiches: dict, jour: date, env: dict, bilan: Bilan) -> None:
+    """Activités, noms commerciaux et établissements d'après la BCE."""
+    acces = tuple(env.get(nom, "").strip() for nom in ("BCE_UTILISATEUR", "BCE_MOT_DE_PASSE"))
+    if not all(acces):
+        bilan.pannes.append("Identifiants BCE absents : activités et établissements non consultés.")
+        return
+    a_lire = [bce for bce, d in fiches.items() if dossiers.publiable(d)
+              and (dossiers.statut(d, jour).etat == "en_cours" or not d.get("registre"))]
+    suite = Suite()
+    for bce in suite.parcourir(_ordre(a_lire, fiches, jour)):
+        d = fiches[bce]
+        try:
+            resultat = registre.completer(d, acces, jour, registre.appeler)
+        except registre.Blocage as refus:
+            bilan.pannes.append(f"BCE : {refus}. Les données précédentes restent.")
+            break
+        if resultat != "en_attente":
+            suite.reussite()
+        elif d.get("nom"):
+            suite.echec()
+        if resultat == "discordance":
+            bilan.a_verifier.append((d, "le nom à la BCE n’est pas celui de l’avis : rien n’en est repris"))
+    _signaler_panne(bilan, "BCE", suite.rates, suite.arretee)
+
+
 def _signaler_panne(bilan: Bilan, source: str, rates: int, arretee: bool) -> None:
     if rates:
         arret = f" ; arrêt après {ECHECS_DE_SUITE} échecs de suite" if arretee else ""
@@ -500,6 +525,7 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
 
     discordants = completer_comptes(fiches, avant, jour, cle_bnb, identite, lu.faillites, bilan)
     _signaler_panne(bilan, "Identification BNB", len(identite.pannes), identite.echecs >= ECHECS_DE_SUITE)
+    completer_registre(fiches, jour, env, bilan)
     rechercher_web(fiches, jour, env.get("ANTHROPIC_API_KEY", "").strip() or None,
                    args.max_recherches, discordants, bilan)
 

@@ -39,6 +39,7 @@ def hors_ligne(monkeypatch):
     monkeypatch.setattr(maj.moniteur, "numeros", numeros_des_cas)
     monkeypatch.setattr(maj.bnb, "appeler", interdit)
     monkeypatch.setattr(maj.bnb, "identite", lambda *a: None)
+    monkeypatch.setattr(maj.registre, "appeler", interdit)
     monkeypatch.setattr(maj, "poster", interdit)
     monkeypatch.setattr(maj, "creer_client", interdit)
 
@@ -948,3 +949,69 @@ def test_client_claude_borne(monkeypatch):
     monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=lambda **o: recus.update(o)))
     maj.creer_client("cle-x")
     assert recus == {"api_key": "cle-x", "timeout": 600, "max_retries": 1}
+
+
+# --- Banque-Carrefour -----------------------------------------------------------
+
+BCE = {"BCE_UTILISATEUR": "utilisateur-fictif", "BCE_MOT_DE_PASSE": "secret-fictif"}
+
+
+def registre_factice(monkeypatch, reponse):
+    appels = []
+
+    def completer(d, acces, jour, ouvrir):
+        appels.append(d["bce"])
+        resultat = reponse(d) if callable(reponse) else reponse
+        if resultat == "ok":
+            d["registre"] = {"statut": "ok", "consulte": jour.isoformat(), "situation": jour.isoformat()}
+        return resultat
+
+    monkeypatch.setattr(maj.registre, "completer", completer)
+    return appels
+
+
+def test_registre_lu_pour_les_fiches_publiables(tmp_path, monkeypatch):
+    appels = registre_factice(monkeypatch, "ok")
+    assert lancer(tmp_path, env=BCE) == 0
+    d = fiches(tmp_path)
+    assert set(appels) == {b for b, x in d.items() if maj.dossiers.publiable(x)}
+    assert all(d[b]["registre"]["statut"] == "ok" for b in appels)
+    # Ensuite, seuls les dossiers en cours sont relus.
+    appels.clear()
+    assert lancer(tmp_path, env=BCE, du=None) == 0
+    assert set(appels) == {b for b, x in d.items() if maj.dossiers.publiable(x)
+                           and maj.dossiers.statut(x, date.fromisoformat(JOUR)).etat == "en_cours"}
+
+
+@pytest.mark.parametrize("env", [{}, {"BCE_UTILISATEUR": "x"}, {"BCE_MOT_DE_PASSE": "x"}])
+def test_registre_sans_identifiants(tmp_path, monkeypatch, env):
+    appels = registre_factice(monkeypatch, "ok")
+    assert lancer(tmp_path, env=env) == 0
+    assert not appels and "Identifiants BCE absents" in recap(tmp_path)
+
+
+def test_registre_refus_general_arrete_tout(tmp_path, monkeypatch, capsys):
+    def refuser(d):
+        raise maj.registre.Blocage("identifiants refusés")
+
+    appels = registre_factice(monkeypatch, refuser)
+    assert lancer(tmp_path, env=BCE) == 0
+    assert len(appels) == 1 and "BCE : identifiants refusés" in recap(tmp_path)
+    assert "secret-fictif" not in "".join(capsys.readouterr()) + recap(tmp_path)
+
+
+def test_registre_en_panne_garde_les_donnees(tmp_path, monkeypatch):
+    registre_factice(monkeypatch, "ok")
+    assert lancer(tmp_path, env=BCE) == 0
+    avant = {b: x.get("registre") for b, x in fiches(tmp_path).items()}
+    appels = registre_factice(monkeypatch, "en_attente")
+    assert lancer(tmp_path, env=BCE, du=None) == 0
+    assert len(appels) == maj.ECHECS_DE_SUITE and "BCE : 3 société(s) sans réponse" in recap(tmp_path)
+    assert {b: x.get("registre") for b, x in fiches(tmp_path).items()} == avant
+
+
+def test_registre_discordant_signale_sans_retirer_la_fiche(tmp_path, monkeypatch):
+    registre_factice(monkeypatch, lambda d: "discordance" if d["bce"] == ROOT_KOUTER else "ok")
+    assert lancer(tmp_path, env=BCE) == 0
+    assert "registre" not in fiches(tmp_path)[ROOT_KOUTER]
+    assert "rien n’en est repris" in recap(tmp_path)

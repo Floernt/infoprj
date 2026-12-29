@@ -187,6 +187,8 @@ jobs:
           PASSER: ${{ inputs.passer }}
           MAX_RECHERCHES: ${{ inputs.max_recherches }}
           BNB_CLE: ${{ secrets.BNB_CLE }}
+          BCE_UTILISATEUR: ${{ secrets.BCE_UTILISATEUR }}
+          BCE_MOT_DE_PASSE: ${{ secrets.BCE_MOT_DE_PASSE }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LETTERMINT_TOKEN: ${{ secrets.LETTERMINT_TOKEN }}
           RECAP_DE: ${{ secrets.RECAP_DE }}

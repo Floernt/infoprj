@@ -672,3 +672,72 @@ def test_chaque_fin_a_sa_phrase(fin, intitule, cause, phrase):
     assert "Le délai fixé par le praticien" not in texte
     for autre in {"faillite", "dissolution"} - {fin.removeprefix("fin_")}:
         assert autre not in texte
+
+
+# --- Banque-Carrefour -----------------------------------------------------------
+
+def registre(**champs):
+    return {"statut": "ok", "consulte": "2026-12-27", "situation": "2026-12-26", "creation": "1999-03-01",
+            "version": "2025", "noms": ["PRESSE VERTE"], "site": "http://www.exemple.be",
+            "activites": [{"code": "43320", "libelle": "Travaux de menuiserie", "principale": True},
+                          {"code": "46731", "libelle": "Commerce de gros de bois", "principale": False}],
+            "etablissements": [{"nom": "Atelier", "rue": "Rue Neuve 5", "cp": "4000", "commune": "Liège"}], **champs}
+
+
+DECLARE = "Ce que l'entreprise a déclaré"
+
+
+def test_registre_affiche_avec_sa_source_et_sa_date(depot):
+    d = fictif(registre=registre())
+    texte = fiche(depot, d)
+    section = html.unescape(bloc(texte, DECLARE))
+    for attendu in ("1er mars 1999", "PRESSE VERTE", "Travaux de menuiserie (NACE 43.320)", "Commerce de gros de bois",
+                    "Atelier, Rue Neuve 5, 4000 Liège", 'href="http://www.exemple.be"',
+                    "Source : Banque-Carrefour des Entreprises, situation au 26 décembre 2026"):
+        assert attendu in section, attendu
+    assert "Banque-Carrefour" in texte.split('class="ifa-rep-pied"')[1]
+    # Le code de la BCE l'emporte sur celui des comptes (18120, imprimerie).
+    page = liste(depot)
+    assert 'data-secteur="Construction"' in page and 'data-division="43"' in page
+    assert "PRESSE VERTE" in page.split('data-texte="')[1].split('"')[0]
+    assert "Travaux de menuiserie" in page.split('class="ifa-rep-act">')[1].split("</p>")[0]
+
+
+@pytest.mark.parametrize("valeur", [None, {"statut": "absent", "consulte": "2026-12-27"},
+                                    registre(situation=None)])
+def test_registre_non_lu_rien_affiche(depot, valeur):
+    texte = fiche(depot, fictif(registre=valeur))
+    assert DECLARE not in texte and "Banque-Carrefour" not in texte
+    assert 'data-division="18"' in liste(depot)
+
+
+def test_registre_vide_dit_ce_qui_manque(depot):
+    d = fictif(registre=registre(creation=None, version=None, noms=[], site=None, activites=[], etablissements=[]))
+    section = bloc(fiche(depot, d), DECLARE)
+    assert section.count("non communiqué") == 3 and "aucun nom enregistré" in section
+    assert "aucune adresse enregistrée" in section and "Autres activités" not in section
+
+
+def test_registre_nomenclature_2008_sans_division(depot):
+    fiche(depot, fictif(registre=registre(version="2008")))
+    assert 'data-secteur="Construction"' in liste(depot) and "data-division" not in liste(depot)
+
+
+def test_registre_longues_listes_comptees(depot):
+    activites = [{"code": f"43{i:03}", "libelle": f"Travail {i}", "principale": i == 0} for i in range(12)]
+    lieux = [{"nom": None, "rue": f"Rue {i}", "cp": "4000", "commune": "Liège"} for i in range(11)]
+    section = bloc(fiche(depot, fictif(registre=registre(activites=activites, etablissements=lieux))), DECLARE)
+    assert "et 3 autres activités" in section and "et 1 autre établissement<" in section
+
+
+def test_registre_hostile(depot):
+    d = fictif(registre=registre(noms=[HOSTILE], site="javascript:alert(1)", etablissements=[
+        {"nom": HOSTILE, "rue": HOSTILE, "cp": HOSTILE, "commune": HOSTILE}], activites=[
+        {"code": "43320", "libelle": HOSTILE, "principale": True}, {"code": HOSTILE, "libelle": "x", "principale": True}]))
+    texte = fiche(depot, d) + liste(depot)
+    assert "<script>alert" not in texte and "{{" not in texte and "javascript:" not in texte.replace("&#58;", "§")
+
+
+def test_registre_date_mal_formee_ecarte_la_fiche(depot):
+    assert construire(depot, [fictif(registre=registre(creation="19990301")), fictif(bce="0999.000.002")]) == 0
+    assert len(fiches(depot)) == 1

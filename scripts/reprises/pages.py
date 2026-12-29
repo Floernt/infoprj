@@ -50,6 +50,8 @@ FIN_NEUTRE = ("jugement", "La procédure a pris fin.")
 CLOS = ("vente_autorisee", "terminee")
 RANG = {"en_cours": 0, "echeance_depassee": 1, "echeance_inconnue": 2, "vente_autorisee": 3, "terminee": 4}
 JOURS_PROCHES = 21
+# Au-delà, la fiche donne le nombre restant.
+ACTIVITES_MAX, ETABLISSEMENTS_MAX = 8, 10
 ATTENTE = {"en_attente": "consultation en cours", "absent": "non communiqués"}
 # Le gabarit (overrides/main.html) coupe le contenu à ces repères.
 FIN_BANDEAU, FORMULAIRE = "<!-- reprises:fin-bandeau -->", "<!-- reprises:formulaire -->"
@@ -328,9 +330,36 @@ def manques(d: dict) -> list[str]:
 
 # --- Champs composés ----------------------------------------------------------
 
+def _registre(d: dict) -> dict:
+    """Données de la Banque-Carrefour ; vide si elles n'ont pas été lues ou si leur date manque."""
+    registre = d.get("registre") or {}
+    return registre if registre.get("statut") == "ok" and registre.get("situation") else {}
+
+
+def _activites(d: dict) -> list[dict]:
+    """Activités déclarées à la Banque-Carrefour, les principales d'abord."""
+    return [a for a in _registre(d).get("activites") or []
+            if _net(a.get("libelle")) and re.fullmatch(r"\d{4,7}", _net(a.get("code")))]
+
+
 def _nace(d: dict) -> str:
+    """Code NACE de la Banque-Carrefour ; à défaut, celui des comptes."""
+    if activites := _activites(d):
+        return activites[0]["code"]
     code = (d.get("comptes") or {}).get("nace")
     return code if isinstance(code, str) and re.fullmatch(r"\d{2,5}", code) and secteur(code) else ""
+
+
+def _division(d: dict) -> str:
+    """Division NACE, si son libellé vaut pour ce code : la liste est celle de 2025."""
+    if _activites(d) and _registre(d).get("version") != "2025":
+        return ""
+    division = _nace(d)[:2]
+    return division if division in DIVISIONS else ""
+
+
+def _code_nace(code: str) -> str:
+    return "NACE " + ".".join(filter(None, (code[:2], code[2:])))
 
 
 def _secteur(d: dict) -> str:
@@ -358,8 +387,9 @@ def _siege(d: dict) -> str:
 
 
 def _activite(d: dict) -> str:
-    """Activité selon l'avis ; à défaut, la division du code NACE."""
-    texte = _net(d.get("activite")) or DIVISIONS.get(_nace(d)[:2], "")
+    """Activité selon l'avis ; à défaut, celle de la Banque-Carrefour, puis la division du code NACE."""
+    declaree = next((_net(a["libelle"]) for a in _activites(d)), "")
+    texte = _net(d.get("activite")) or declaree or DIVISIONS.get(_division(d), "")
     return texte[:1].upper() + texte[1:]
 
 
@@ -466,15 +496,16 @@ def _colonnes(d: dict) -> str:
 
 def ligne(d: dict, jour: date) -> str:
     nom, province = nom_complet(d), _net((d.get("adresse") or {}).get("province"))
-    commune, activite, division = _adresse(d, "commune"), _activite(d), _nace(d)[:2]
+    commune, activite, division = _adresse(d, "commune"), _activite(d), _division(d)
     dernier = max(d["avis"], key=lambda a: (a["publie"], a["edition"] or 0))
     donnees = {"publie": publie(d), "province": province, "secteur": _secteur(d)}
-    if division in DIVISIONS:
+    if division:
         donnees |= {"division": division, "libelle": DIVISIONS[division]}
     if ex := exercices(d):
         donnees |= {c: str(v) for c in ("etp", "bilan") if (v := getattr(ex[-1], c)) is not None}
     donnees["texte"] = " ".join(filter(None, (
-        nom, _net(d.get("nom")), activite, donnees.get("libelle"), donnees["secteur"], commune, _adresse(d, "cp"),
+        nom, _net(d.get("nom")), activite, donnees.get("libelle"), donnees["secteur"],
+        *(_net(a["libelle"]) for a in _activites(d)), *map(_net, _registre(d).get("noms") or []), commune, _adresse(d, "cp"),
         province, _net(d["bce"]), _chiffres(d))))
     attributs = " ".join(f'data-{c}="{h(v)}"' for c, v in donnees.items())
     lieu = f"{h(commune)} ({h(province)}). " if commune and province else f"{h(commune)}. " if commune else ""
@@ -578,6 +609,10 @@ def _bnb(d: dict, participe: str = "consultée") -> str:
     return "Centrale des bilans de la Banque nationale de Belgique" + (f", {participe} le {le}" if le else "")
 
 
+def _bce(d: dict) -> str:
+    return f"Banque-Carrefour des Entreprises, situation au {date_fr(_registre(d)['situation'])}"
+
+
 def _essentiel(d: dict) -> str:
     resume, _ = _web(d)
     texte = ""
@@ -591,9 +626,10 @@ def _essentiel(d: dict) -> str:
     if ex and ex[-1].bilan is not None:
         faits.append((f"Total du bilan ({ex[-1].nom})", euros(ex[-1].bilan)))
     faits.append(("Activité selon l'avis", h(d.get("activite"))))
-    if nace:
-        code = f"NACE {'.'.join(filter(None, (nace[:2], nace[2:])))}"
-        division = DIVISIONS.get(nace[:2])
+    if activites := _activites(d):
+        faits.append(("Activité déclarée", f"{h(activites[0]['libelle'])} ({_code_nace(nace)})"))
+    elif nace:
+        code, division = _code_nace(nace), DIVISIONS.get(nace[:2])
         faits.append(("Activité déclarée", f"{h(division)} ({code})" if division else f"{h(secteur(nace))} ({code})"))
     elif _secteur(d):
         faits.append(("Secteur d'après le web", f"{h(_secteur(d))}<small>{_lien_web(resume, _hote(resume['url']))}, "
@@ -601,7 +637,8 @@ def _essentiel(d: dict) -> str:
     else:
         faits.append(("Secteur", "non communiqué"))
     faits += [("Siège", h(_siege(d))), ("Numéro d'entreprise", h(d["bce"]))]
-    sources = "Moniteur belge" + (f" ; {_bnb(d)}" if ex or nace else "")
+    sources = "Moniteur belge" + (f" ; {_bnb(d)}" if ex or (nace and not activites) else "")
+    sources += f" ; {_bce(d)}" if activites else ""
     return _section("L'essentiel", texte, _faits(faits), f'<p class="ifa-rep-src">Sources : {sources}.</p>')
 
 
@@ -661,6 +698,43 @@ def _procedure(d: dict, jour: date) -> str:
         ("Tribunal", h(d.get("tribunal")))])
     return _section("La procédure", _frise(d, jour), faits,
                     '<ul class="ifa-rep-avis">\n' + "\n".join(_avis(a, a in annulees) for a in d["avis"]) + "\n</ul>")
+
+
+def _plus(total: int, montres: int, un: str, plusieurs: str) -> str:
+    reste = total - montres
+    return f"<small>et {reste} {plusieurs if reste > 1 else un}</small>" if reste > 0 else ""
+
+
+def _identite(d: dict) -> str:
+    """Ce que l'entreprise a déclaré à la Banque-Carrefour ; rien tant qu'elle n'a pas été lue."""
+    r = _registre(d)
+    if not r:
+        return ""
+    activites = _activites(d)
+
+    def activites_html(principales: bool, maximum: int = ACTIVITES_MAX) -> str:
+        choix = [a for a in activites if bool(a.get("principale")) is principales]
+        return "<br>".join(f"{h(a['libelle'])} ({_code_nace(a['code'])})" for a in choix[:maximum]) + _plus(
+            len(choix), maximum, "autre activité", "autres activités")
+
+    site = url_web(r.get("site"))
+    site = (f'<a href="{site}" target="_blank" rel="noopener nofollow">{_hote(r["site"])}</a>' if site
+            else "non communiqué")
+    lieux = [e for e in r.get("etablissements") or [] if _net(e.get("rue")) and _net(e.get("commune"))]
+    liste = "<br>".join(
+        h(", ".join(filter(None, (_net(e.get("nom")), casse(e["rue"], "lieu"),
+                                  f"{_net(e.get('cp'))} {casse(e['commune'], 'lieu')}".strip()))))
+        for e in lieux[:ETABLISSEMENTS_MAX])
+    creation = r.get("creation")
+    faits = _faits([
+        ("Date de création", date_fr(creation) if creation else "non communiquée"),
+        ("Noms commerciaux", h(", ".join(filter(None, map(_net, r.get("noms") or [])))) or "aucun nom enregistré"),
+        ("Activité principale", activites_html(True) or "non communiquée"),
+        ("Autres activités déclarées", activites_html(False)),
+        ("Site web", site),
+        ("Établissements", (liste + _plus(len(lieux), ETABLISSEMENTS_MAX, "autre établissement", "autres établissements"))
+         or "aucune adresse enregistrée")])
+    return _section("Ce que l'entreprise a déclaré", faits, f'<p class="ifa-rep-src">Source : {_bce(d)}.</p>')
 
 
 def _graphe(titre: str, ex: list[Exercice], champ: str, format_) -> str:
@@ -804,7 +878,9 @@ def _sources(d: dict) -> str:
     sources = ["Moniteur belge (" + ", ".join(dict.fromkeys(
         date_fr(a["publie"]) for a in sorted(d["avis"], key=lambda a: a["publie"]))) + ")"]
     web = d.get("web") or {}
-    if exercices(d) or _nace(d):
+    if _registre(d):
+        sources.append(_bce(d))
+    if exercices(d) or (_nace(d) and not _activites(d)):
         sources.append(_bnb(d))
     if web.get("statut") in ("ok", "absent"):
         le = _consulte(web)
@@ -819,7 +895,7 @@ def _sources(d: dict) -> str:
 
 def _maj(d: dict) -> str:
     dates = [a["publie"] for a in d["avis"]]
-    dates += [b["consulte"] for b in (d.get("comptes"), d.get("web")) if b and b.get("consulte")]
+    dates += [b["consulte"] for b in (d.get("comptes"), d.get("web"), _registre(d)) if b and b.get("consulte")]
     return max(date.fromisoformat(x).isoformat() for x in dates)
 
 
@@ -853,6 +929,6 @@ def fiche(d: dict, jour: date, lu_jusqu_au: str | None, voisins: list[dict] = ()
         f"<h1>{h(nom)}</h1>", f'<div class="ifa-rep-chapeau"><p>{activite}{h(a_commune)}</p></div>', FIN_BANDEAU,
         '<a class="ifa-rep-retour" href="../" data-rep-retour>Retour à la liste</a>',
         '<div class="ifa-rep-fiche">\n<div class="ifa-rep-corps">', _bandeau_etat(d, jour, lu_jusqu_au), _essentiel(d),
-        _procedure(d, jour), siege, _chiffres_cles(d), _recherche_web(d), _a_verifier(d, jour, clos), absents,
+        _procedure(d, jour), siege, _identite(d), _chiffres_cles(d), _recherche_web(d), _a_verifier(d, jour, clos), absents,
         FORMULAIRE, _sources(d), "</div>", _aside(d, jour, clos), "</div>")))
     return f"---\n{yaml.safe_dump(entete, allow_unicode=True, sort_keys=False, width=1000)}---\n{corps}\n"
