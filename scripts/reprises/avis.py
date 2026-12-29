@@ -3,8 +3,9 @@
 
 Entrée : le texte produit par « pdftotext -raw » (pages séparées par \\f).
 Ce qui sort d'ici est publié sans relecture : au moindre doute, un avis devient
-un Ecart, jamais un Avis. Les adresses électroniques et les juges délégués ne
-sont jamais conservés, ni quoi que ce soit d'une personne physique.
+un Ecart, jamais un Avis. Des adresses électroniques, seule celle qui suit le nom du
+praticien de la liquidation est gardée ; jamais celle du juge délégué, ni quoi que ce
+soit d'une personne physique.
 """
 from __future__ import annotations
 
@@ -322,6 +323,15 @@ AUTRE_VOIE = re.compile(
 # Une forme juridique isolée, où qu'elle soit.
 FORME_ISOLEE = re.compile(rf"(?<![\w.’'\-])({FORMES})(?![\w’'\-])")
 COURRIEL = re.compile(r"\S+@\S+")
+ADRESSE_COURRIEL = r"[A-Za-z0-9][\w.+\-]*@(?:[A-Za-z0-9\-]+\.)+[A-Za-z]{2,}"
+# L'adresse vient juste après celle du cabinet, derrière son libellé ou entre parenthèses. Un point suivi
+# d'une minuscule : une adresse coupée par la fin de ligne.
+COURRIEL_DU_PRATICIEN = re.compile(
+    r"[^@:§]{0,150}?(?:[-−–] (?:met e-mailadres|adresse électronique est)\s*:\s*"
+    rf"|\((?:adresse électronique\s*:\s*)?)({ADRESSE_COURRIEL})(?![\w@\-]|\.\s?[a-z])"
+)
+# Une adresse privée, ou celle de quelqu'un d'autre.
+PAS_LE_CABINET = re.compile(r"domicili|\bjuge\b|\brechter\b|greffi", re.IGNORECASE)
 MOIS = {
     mois: rang
     for noms in (
@@ -480,11 +490,48 @@ def _adresse(reste: str, avec_rue: bool) -> tuple[str | None, str | None, str | 
     return rue or None, m[2], m[3].strip(" -")
 
 
-def _praticiens(texte: str) -> list[dict]:
-    return [
-        {"nom": m[1].strip(" ,."), "ville": m[3].strip(" .-") if m[3] else None}
-        for m in PRATICIEN.finditer(COURRIEL.sub("§", texte))
-    ]
+def _masquer(texte: str) -> str:
+    """Les adresses électroniques remplacées, sans rien déplacer."""
+    return COURRIEL.sub(lambda m: "§" * len(m[0]), texte)
+
+
+def _adresses(lignes: list[tuple[str, int]]) -> dict[str, str]:
+    """Adresses électroniques sûres de l'avis : celle du texte recollé, puis celle à retenir.
+
+    Coupée à un trait d'union en fin de ligne, une adresse peut l'avoir perdu au recollage : elle n'est
+    gardée que si une autre adresse du même avis, lue d'un seul tenant, a le même domaine.
+    """
+    brutes = [ligne.strip() for ligne, _ in lignes]
+    entieres = {a for ligne in brutes for a in re.findall(rf"{ADRESSE_COURRIEL}(?![\w@\-])", ligne)}
+    domaines = {a.split("@")[1].lower() for a in entieres}
+    sures = {a: a.lower() for a in entieres}
+    for ligne, suivante in zip(brutes, brutes[1:]):
+        fin = re.search(r"[\w.+\-]+@[\w.\-]*-$", ligne)
+        debut = re.match(r"[\w.\-]+", suivante)
+        if fin and debut:
+            avec = fin[0] + debut[0].rstrip(".")
+            sans = fin[0][:-1] + debut[0].rstrip(".")
+            retenues = [a for a in (avec, sans) if a.split("@")[1].lower() in domaines]
+            for lue in (avec, sans):
+                sures.pop(lue, None)
+                if len(retenues) == 1:
+                    sures[lue] = retenues[0].lower()
+    return sures
+
+
+def _praticien(nom: str, ville: str | None, suite: str, sures: dict[str, str]) -> dict:
+    """`suite` : ce que l'avis dit de lui, jusqu'au praticien suivant."""
+    praticien = {"nom": nom, "ville": ville.strip(" .-") if ville else None}
+    lu = COURRIEL_DU_PRATICIEN.match(suite)
+    if lu and lu[1] in sures and not PAS_LE_CABINET.search(lu[0]):
+        praticien["courriel"] = sures[lu[1]]
+    return praticien
+
+
+def _praticiens(texte: str, sures: dict[str, str]) -> list[dict]:
+    noms = list(PRATICIEN.finditer(_masquer(texte)))
+    fins = [m.start() for m in noms[1:]] + [len(texte)]
+    return [_praticien(m[1].strip(" ,."), m[3], texte[m.end():fin], sures) for m, fin in zip(noms, fins)]
 
 
 def _lire_avis(
@@ -548,7 +595,7 @@ def _lire_avis(
 
     avis = _remplir(
         type_, texte, debuts, lignes, imprimees, intitule, reference, publie, edition,
-        nom, forme, reste, bce, praticiens=_praticiens(suite),
+        nom, forme, reste, bce, praticiens=_praticiens(suite, _adresses(lignes)),
     )
     if not avis.jugement:
         return ecarter("date_incoherente", suite, bce)
@@ -594,9 +641,9 @@ def _siege(adresse: str) -> tuple[str | None, str | None, str | None]:
     return None, None, None
 
 
-def _praticiens_designes(annonce: str) -> list[dict]:
+def _praticiens_designes(annonce: str, sures: dict[str, str]) -> list[dict]:
     """Seulement les noms qui suivent la désignation, dans sa proposition."""
-    annonce = COURRIEL.sub("§", annonce)
+    texte, annonce = annonce, _masquer(annonce)
     rubrique = PRATICIENS_EN_PROSE.search(annonce)
     designations = [rubrique] if rubrique else list(DESIGNATION.finditer(annonce))
     designations += re.finditer(r"co-praticien de la liquidation, ", annonce)
@@ -624,7 +671,8 @@ def _praticiens_designes(annonce: str) -> list[dict]:
                 adresse = re.search(r"\b\d{4} ([^\W\d_][^,\d().§]*)", suite)
                 ville = adresse[1] if adresse else None
             nom = m[1].strip(" ,.")
-            praticiens.setdefault(nom, {"nom": nom, "ville": ville.strip(" .-") if ville else None})
+            debut = designation.end() + m.end()
+            praticiens.setdefault(nom, _praticien(nom, ville, texte[debut: debut + len(suite)], sures))
     return list(praticiens.values())
 
 
@@ -735,7 +783,7 @@ def _lire_annonce(
         type=type_, publie=publie, edition=edition, pdf_page=pdf_page, page=imprimees.get(pdf_page),
         reference=reference, tribunal=debut[1], nom=nom.strip(), forme=forme, bce=bce,
         rue=rue.strip(" .") if rue else None, cp=cp, commune=commune.strip() if commune else None,
-        praticiens=_praticiens_designes(annonce), jugement=jugement, echeance=echeance,
+        praticiens=_praticiens_designes(annonce, _adresses(lignes)), jugement=jugement, echeance=echeance,
         procedure=procedure[1] if procedure else None,
     )
 

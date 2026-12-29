@@ -198,3 +198,8 @@ def test_le_site_est_construit_avec_les_donnees():
     recherches = etape(flux, "build", "Lire les recherches web")
     assert build.index(recherches) == 2 and "data/recherches" in recherches["run"]
     assert "continue-on-error" not in (DOSSIER / "deploy.yml").read_text(encoding="utf-8")
+
+
+def test_styles_numerotes_entre_construction_et_archive():
+    commandes = "\n".join(scripts(charger("deploy.yml")))
+    assert commandes.index("zensical build") < commandes.index("scripts/versionner.py") < commandes.index("tar --deref")

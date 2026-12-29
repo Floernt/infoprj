@@ -343,7 +343,7 @@ def corps(texte):
 def hostile():
     d = fictif(nom="ACME " + HOSTILE, forme=HOSTILE, tribunal=HOSTILE, activite=HOSTILE,
                adresse={"rue": HOSTILE, "cp": HOSTILE, "commune": HOSTILE, "province": HOSTILE},
-               praticiens=[{"nom": HOSTILE, "ville": HOSTILE}])
+               praticiens=[{"nom": HOSTILE, "ville": HOSTILE, "courriel": HOSTILE}])
     d["avis"][0].update(reference=HOSTILE, page=HOSTILE)
     d["comptes"].update(nace=HOSTILE)
     d["web"]["secteur"] = HOSTILE
@@ -741,3 +741,26 @@ def test_registre_hostile(depot):
 def test_registre_date_mal_formee_ecarte_la_fiche(depot):
     assert construire(depot, [fictif(registre=registre(creation="19990301")), fictif(bce="0999.000.002")]) == 0
     assert len(fiches(depot)) == 1
+
+
+def test_liens_officiels_du_numero_et_des_comptes(depot):
+    section = html.unescape(bloc(fiche(depot, fictif()), "L'essentiel"))
+    bce = "https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?lang=fr&ondernemingsnummer=0999000101"
+    assert f'<a href="{bce}" target="_blank" rel="noopener">0999.000.101<' in section
+    assert ('<dt>Comptes annuels</dt><dd><a href="https://consult.cbso.nbb.be/consult-enterprise/0999000101"'
+            in section)
+
+
+def test_nom_du_praticien_ouvre_un_courriel(depot):
+    d = fictif(praticiens=[{"nom": "UN EXEMPLE", "ville": "LIEGE", "courriel": "un@cabinet-x.example"},
+                           {"nom": "DEUX", "ville": None}, {"nom": "TROIS", "ville": None, "courriel": "x@y z"}])
+    section = html.unescape(bloc(fiche(depot, d), "La procédure"))
+    assert "@" not in section  # encodé, contre la collecte
+    assert 'data-u="dW4=" data-d="Y2FiaW5ldC14LmV4YW1wbGU="' in section
+    assert 'data-objet="Reprise de Imprimerie Verrier SA (0999.000.101)"' in section
+    assert ">Un Exemple</a>, à Liege<br>Deux<br>Trois<" in section and section.count("data-ifa-mail") == 1
+
+
+def test_titre_de_l_encart(depot):
+    fiche(depot, fictif())
+    assert ">Transferts sous autorité de justice en cours</h2>" in (depot / RACHETER).read_text(encoding="utf-8")

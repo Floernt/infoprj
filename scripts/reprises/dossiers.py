@@ -81,6 +81,13 @@ def _ajouter(d: dict, a: Avis) -> bool:
     return True
 
 
+def _avec_courriels(praticiens: list[dict], autres: list[dict]) -> list[dict]:
+    """Les praticiens, avec l'adresse électronique qu'un autre avis donne au même nom."""
+    connus = {normaliser(p["nom"]): p["courriel"] for p in autres if p.get("courriel")}
+    return [p if p.get("courriel") or normaliser(p["nom"]) not in connus
+            else {**p, "courriel": connus[normaliser(p["nom"])]} for p in praticiens]
+
+
 def _identifier(d: dict, a: Avis) -> None:
     """Reporte ce que l'avis dit de la société, sans jamais effacer ce qui est connu.
 
@@ -90,7 +97,10 @@ def _identifier(d: dict, a: Avis) -> None:
     recent = (a.jugement, a.publie) >= (dernier["jugement"], dernier["publie"])
     for champ in ("nom", "forme", "tribunal", "activite", "praticiens"):
         valeur = getattr(a, champ)
-        if valeur and (recent or not d[champ]):
+        if champ == "praticiens" and valeur:
+            valeur = _avec_courriels(valeur, d[champ]) if recent else _avec_courriels(d[champ], valeur) or valeur
+            d[champ] = valeur
+        elif valeur and (recent or not d[champ]):
             d[champ] = valeur
     # L'adresse change d'un bloc : pas de rue d'un siège avec le code postal d'un autre.
     adresse = d["adresse"]

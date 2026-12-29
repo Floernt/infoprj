@@ -54,6 +54,12 @@ def bloc(fichier, ref):
     return avant[avant.rindex("Tribunal de l’entreprise du") :] + ref + "\n"
 
 
+def bloc_nl(fichier, ref):
+    texte = (CAS / fichier).read_text(encoding="utf-8").replace("\f", "\n")
+    avant = texte[: texte.index(ref)]
+    return avant[avant.rindex("Ondernemingsrechtbank") :] + ref + "\n"
+
+
 def bloc_annonce(fichier, numero):
     """Texte de la seule annonce en prose `numero` d'un cas d'essai."""
     texte = (CAS / fichier).read_text(encoding="utf-8").replace("\f", "\n")
@@ -82,7 +88,7 @@ def test_ouverture_fr():
     assert (a.jugement, a.echeance, a.procedure) == ("2026-09-25", "2026-12-25", "20260066")
     assert (a.publie, a.pdf_page, a.cp, a.commune) == ("2026-10-13", 229, "6041", "GOSSELIES")
     assert a.activite == "hotellerie"
-    assert a.praticiens == [{"nom": "PIERRE-EMMANUEL CORNIL", "ville": "MONTIGNY-LE-TILLEUL"}]
+    assert a.praticiens == [{"nom": "PIERRE-EMMANUEL CORNIL", "ville": "MONTIGNY-LE-TILLEUL", "courriel": "x@example.be"}]
     assert a.rue == "AVENUE GEORGES LEMAITRE 26"
     assert a.tribunal == "Tribunal de l’entreprise du Hainaut, division Charleroi"
     assert a.edition == 1
@@ -126,7 +132,7 @@ def test_communes():
 
 
 def test_praticien_sans_adresse():
-    assert avis("2026/142339").praticiens == [{"nom": "GUILLAUME STOOP", "ville": None}]
+    assert avis("2026/142339").praticiens == [{"nom": "GUILLAUME STOOP", "ville": None, "courriel": "x@example.be"}]
 
 
 def test_aucun_champ_essentiel_manquant():
@@ -154,10 +160,49 @@ def test_forme_inconnue_garde_l_avis_sans_nom():
     assert (e.avis.cp, e.avis.commune, e.avis.type) == ("4607", "DALHEM", "prorogation")
 
 
-def test_ni_courriel_ni_juge_delegue():
+def test_aucun_courriel_hors_praticiens_ni_juge_delegue():
     for a in tout()[0]:
-        contenu = str(asdict(a))
+        champs = asdict(a)
+        for p in champs["praticiens"]:
+            p.pop("courriel", None)
+        contenu = str(champs)
         assert "@" not in contenu and "FICTIF" not in contenu and "ACQUEREUR" not in contenu
+
+
+def courriels(texte):
+    (a,), ecarts, _ = lire(texte)
+    assert ecarts == []
+    return [p.get("courriel") for p in a.praticiens]
+
+
+def adresses(texte, *remplacements):
+    """Le bloc, ses adresses remplacées dans l'ordre : juge délégué d'abord, praticiens ensuite."""
+    suite = iter(remplacements)
+    return re.sub(r"x@example\.be", lambda m: next(suite), texte)
+
+
+def test_courriel_du_praticien_jamais_celui_du_juge():
+    assert courriels(adresses(BLOC_ROOT_KOUTER, "juge@just.example", "Me.Cornil@Cabinet.example")) == [
+        "me.cornil@cabinet.example"]
+    sans = re.sub(r"x@example\.be", "non communiquée", BLOC_ROOT_KOUTER)
+    assert courriels(sans) == [None]
+    juge_seul = BLOC_ROOT_KOUTER[::-1].replace("x@example.be"[::-1], "néant"[::-1], 1)[::-1]
+    assert "x@example.be" in juge_seul and courriels(juge_seul) == [None]
+
+
+@pytest.mark.parametrize("coupee", [
+    "me.cornil@cabi-\nnet.example", "me.cornil@cabinet.\nexample", "me.\ncornil@cabinet.example",
+    "me.cornil@cabinet.co.\nexample"])
+def test_courriel_coupe_en_fin_de_ligne_ecarte(coupee):
+    assert courriels(adresses(BLOC_ROOT_KOUTER, "juge@just.example", coupee)) == [None]
+
+
+def test_courriel_coupe_retabli_par_un_autre_du_meme_domaine():
+    trois = bloc_nl("2026-09-01_1.txt", "2026/135829")
+    n = trois.count("x@example.be")
+    lus = courriels(adresses(trois, *["juge@just.example"] * (n - 3), "a@van-exemple.be", "b@van-\nexemple.be",
+                             "c@van-exemple.be"))
+    assert lus == ["a@van-exemple.be", "b@van-exemple.be", "c@van-exemple.be"]
 
 
 def test_bilan_des_43_avis():  # les avis à référence, hors annonces en prose
@@ -456,7 +501,7 @@ def test_annonce_conversion_brabant_wallon():
     assert (a.jugement, a.echeance, a.procedure) == ("2025-12-18", None, None)
     assert (a.rue, a.cp, a.commune) == ("clos des Pommiers 7", "1310", "La Hulpe")
     assert a.tribunal == "Tribunal de l’entreprise du Brabant wallon"
-    assert a.praticiens == [{"nom": "Marc-Alain SPEIDEL", "ville": "Lasne"}]
+    assert a.praticiens == [{"nom": "Marc-Alain SPEIDEL", "ville": "Lasne", "courriel": "x@example.be"}]
     assert (b.nom, b.bce, b.cp, b.commune) == ("TAIO FACILITIES", "0840.819.259", "1310", "La Hulpe")
 
 
@@ -474,7 +519,7 @@ def test_annonce_prolongation_namur():
     assert (a.type, a.nom, a.forme, a.bce) == ("prorogation", "BUROGEST OFFICE PARK", "SA", "0887.609.485")
     assert (a.jugement, a.echeance, a.procedure) == ("2026-02-17", "2026-03-01", "Q/25/00045")
     assert (a.rue, a.cp, a.commune) == ("avenue des Dessous de Live 2", "5101", "LOYERS")
-    assert a.praticiens == [{"nom": "Jean-Sébastien Lenaerts", "ville": "Bruxelles"}]
+    assert a.praticiens == [{"nom": "Jean-Sébastien Lenaerts", "ville": "Bruxelles", "courriel": "x@example.be"}]
 
 
 def test_annonce_fin_de_prj_et_ouverture_du_transfert():
@@ -485,7 +530,8 @@ def test_annonce_fin_de_prj_et_ouverture_du_transfert():
     assert a.nom == "CABINET D’ETUDE EN GESTION, EXPERTISE COMPTABLE ET CONSEIL FISCAL CEULEMANS & PARTNERS"
     assert (a.rue, a.cp, a.commune) == ("rue des Trois Rois 5", "4607", "Dalhem")
     # Le domicile d'un co-praticien n'est pas repris.
-    assert a.praticiens == [{"nom": "Pascal LAMBERT", "ville": "Liège"}, {"nom": "Régine MERCIER", "ville": None}]
+    assert a.praticiens == [{"nom": "Pascal LAMBERT", "ville": "Liège", "courriel": "x@example.be"},
+                            {"nom": "Régine MERCIER", "ville": None}]
 
 
 def test_annonce_ouverture_namur():
@@ -495,7 +541,7 @@ def test_annonce_ouverture_namur():
     assert (a.type, a.nom, a.forme, a.bce) == (
         "ouverture", "RVC CONSEILS ET REALISATIONS INFORMATIQUES", "SA", "0421.449.162")
     assert (a.jugement, a.echeance, a.commune) == ("2026-06-16", "2026-08-16", "Fernelmont")
-    assert a.praticiens == [{"nom": "Pierre THIRY", "ville": "Liège"}]
+    assert a.praticiens == [{"nom": "Pierre THIRY", "ville": "Liège", "courriel": "x@example.be"}]
 
 
 @pytest.mark.parametrize("jour,ref", [("2026-04-02", "(831)"), ("2026-04-28", "(1085)")])
