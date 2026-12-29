@@ -684,14 +684,14 @@ def registre(**champs):
             "etablissements": [{"nom": "Atelier", "rue": "Rue Neuve 5", "cp": "4000", "commune": "Liège"}], **champs}
 
 
-DECLARE = "Ce que l'entreprise a déclaré"
+DECLARE = "D'après la Banque-Carrefour des Entreprises"
 
 
 def test_registre_affiche_avec_sa_source_et_sa_date(depot):
     d = fictif(registre=registre())
     texte = fiche(depot, d)
     section = html.unescape(bloc(texte, DECLARE))
-    for attendu in ("1er mars 1999", "PRESSE VERTE", "Travaux de menuiserie (NACE 43.320)", "Commerce de gros de bois",
+    for attendu in ("1er mars 1999", "PRESSE VERTE", "Travaux de menuiserie (NACE\u00a043.320)", "Commerce de gros de bois",
                     "Atelier, Rue Neuve 5, 4000 Liège", 'href="http://www.exemple.be"',
                     "Source : Banque-Carrefour des Entreprises, situation au 26 décembre 2026"):
         assert attendu in section, attendu

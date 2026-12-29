@@ -337,7 +337,7 @@ def _registre(d: dict) -> dict:
 
 
 def _activites(d: dict) -> list[dict]:
-    """Activités déclarées à la Banque-Carrefour, les principales d'abord."""
+    """Activités enregistrées à la Banque-Carrefour, les principales d'abord."""
     return [a for a in _registre(d).get("activites") or []
             if _net(a.get("libelle")) and re.fullmatch(r"\d{4,7}", _net(a.get("code")))]
 
@@ -359,7 +359,7 @@ def _division(d: dict) -> str:
 
 
 def _code_nace(code: str) -> str:
-    return "NACE " + ".".join(filter(None, (code[:2], code[2:])))
+    return "NACE\u00a0" + ".".join(filter(None, (code[:2], code[2:])))
 
 
 def _secteur(d: dict) -> str:
@@ -627,7 +627,7 @@ def _essentiel(d: dict) -> str:
         faits.append((f"Total du bilan ({ex[-1].nom})", euros(ex[-1].bilan)))
     faits.append(("Activité selon l'avis", h(d.get("activite"))))
     if activites := _activites(d):
-        faits.append(("Activité déclarée", f"{h(activites[0]['libelle'])} ({_code_nace(nace)})"))
+        faits.append(("Activité enregistrée", f"{h(activites[0]['libelle'])} ({_code_nace(nace)})"))
     elif nace:
         code, division = _code_nace(nace), DIVISIONS.get(nace[:2])
         faits.append(("Activité déclarée", f"{h(division)} ({code})" if division else f"{h(secteur(nace))} ({code})"))
@@ -706,7 +706,7 @@ def _plus(total: int, montres: int, un: str, plusieurs: str) -> str:
 
 
 def _identite(d: dict) -> str:
-    """Ce que l'entreprise a déclaré à la Banque-Carrefour ; rien tant qu'elle n'a pas été lue."""
+    """Ce que la Banque-Carrefour enregistre sur l'entreprise ; rien tant qu'elle n'a pas été lue."""
     r = _registre(d)
     if not r:
         return ""
@@ -730,11 +730,11 @@ def _identite(d: dict) -> str:
         ("Date de création", date_fr(creation) if creation else "non communiquée"),
         ("Noms commerciaux", h(", ".join(filter(None, map(_net, r.get("noms") or [])))) or "aucun nom enregistré"),
         ("Activité principale", activites_html(True) or "non communiquée"),
-        ("Autres activités déclarées", activites_html(False)),
+        ("Autres activités enregistrées", activites_html(False)),
         ("Site web", site),
         ("Établissements", (liste + _plus(len(lieux), ETABLISSEMENTS_MAX, "autre établissement", "autres établissements"))
          or "aucune adresse enregistrée")])
-    return _section("Ce que l'entreprise a déclaré", faits, f'<p class="ifa-rep-src">Source : {_bce(d)}.</p>')
+    return _section("D'après la Banque-Carrefour des Entreprises", faits, f'<p class="ifa-rep-src">Source : {_bce(d)}.</p>')
 
 
 def _graphe(titre: str, ex: list[Exercice], champ: str, format_) -> str:
