@@ -84,6 +84,10 @@ jobs:
             exit "$code"
           fi
 
+      # Sans quoi un visiteur garde dix minutes l'ancien style sur les nouvelles pages.
+      - name: Numéroter les styles et les scripts
+        run: python scripts/versionner.py
+
       # Ce que fait actions/upload-pages-artifact, sans la liste des fichiers qu'il écrit au journal.
       - name: Archiver le site
         run: tar --dereference --hard-dereference --directory site -cf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
