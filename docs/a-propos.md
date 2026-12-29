@@ -69,8 +69,9 @@ L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qu
 
 - Inscription non confirmée : effacée après **30 jours**.
 - Inscription confirmée : gardée tant que vous restez inscrit.
-- Relevé des alertes qui vous ont été envoyées : **30 jours** au plus.
-- Désinscription : votre adresse, vos critères et ce relevé sont effacés **immédiatement** du serveur de l'alerte, puis disparaissent de ses sauvegardes après **14 jours**.
+- Relevé des alertes qui vous ont été envoyées : effacé après **30 jours**.
+- Désinscription : votre adresse, vos critères et ce relevé sont effacés **immédiatement** du serveur de l'alerte.
+- Sauvegardes : toute donnée effacée du serveur de l'alerte disparaît de ses copies après **14 jours**.
 - Chez Lettermint, le prestataire d'envoi : les courriels sont gardés **28 jours** et les statistiques de remise 90 jours au plus. Des copies peuvent rester dans ses sauvegardes jusqu'à 14 jours après l'effacement.
 - Liste d'adresses bloquées de Lettermint : si un courriel est définitivement rejeté, signalé comme indésirable, ou si vous vous désinscrivez par la page de Lettermint, votre adresse y reste **sans limite de durée**, tant qu'elle n'en est pas retirée, pour empêcher un nouvel envoi. Vous pouvez demander ce retrait.
 
