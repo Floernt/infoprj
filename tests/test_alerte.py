@@ -106,7 +106,7 @@ def test_altcha_servi_par_le_site_et_seulement_ici():
 def test_vie_privee_dans_la_section_du_lien_du_formulaire():
     section = lire("a-propos.md").split("{ #alerte }")[1].split("\n## ")[0]
     assert "@" not in section and "personne d'autre" not in section
-    for mot in ("LF AVOCATS SRL", "les alertes qui vous ont été envoyées", "30 jours", "sauvegardes", "14 jours",
+    for mot in ("LF AVOCATS SRL", "les alertes qui vous ont été envoyées", "30 jours", "celles de l'hébergeur comprises, après **30 jours**", "14 jours",
                 "Lettermint", "adresses bloquées", "Hostinger", "messagerie d'Avroy Avocats"):
         assert mot in section, mot
 
