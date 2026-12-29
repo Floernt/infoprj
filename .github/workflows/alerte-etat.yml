@@ -2,7 +2,8 @@ name: Contrôle de l'alerte par courriel
 
 # Le relais qui inscrit et envoie l'alerte « entreprises à reprendre » est hors de ce dépôt.
 # L'envoi part le lundi matin : on vérifie à midi qu'il répond, puis de nouveau le mardi.
-# Un échec déclenche le courriel de GitHub. Le dépôt est public : le journal ne dit que le résultat.
+# Certaines machines de GitHub n'atteignent pas le serveur (constaté le 29/12/2026) : quatre machines
+# l'interrogent, une seule réponse 200 suffit. Un échec déclenche le courriel de GitHub. Le dépôt est public : le journal ne dit que le résultat.
 on:
   schedule:
     # En UTC ; ne s'exécute que sur la branche par défaut.
@@ -14,18 +15,48 @@ permissions: {}
 jobs:
   etat:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [1, 2, 3, 4]
+    outputs:
+      m1: ${{ steps.releve.outputs.m1 }}
+      m2: ${{ steps.releve.outputs.m2 }}
+      m3: ${{ steps.releve.outputs.m3 }}
+      m4: ${{ steps.releve.outputs.m4 }}
     steps:
-      # Quatre essais d'au plus 20 secondes, à une minute d'écart. Une redirection n'est pas suivie.
+      # Trois essais d'au plus 20 secondes, à 30 secondes d'écart. Une redirection n'est pas suivie.
       - name: Interroger le relais
+        id: releve
+        env:
+          MACHINE: ${{ matrix.machine }}
         run: |
-          for essai in 1 2 3 4; do
-            if [ "$essai" != 1 ]; then sleep 60; fi
+          for essai in 1 2 3; do
+            if [ "$essai" != 1 ]; then sleep 30; fi
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://alerte.infoprj.be/etat) || true
             if [ "$code" = 200 ]; then
+              echo "m$MACHINE=oui" >> "$GITHUB_OUTPUT"
               echo "Le relais de l'alerte répond."
               exit 0
             fi
           done
-          echo "::error::Le relais de l'alerte par courriel ne répond pas comme attendu : vérifier le serveur et l'envoi du lundi."
-          exit 1
+          echo "Pas de réponse correcte depuis cette machine."
+
+  verdict:
+    needs: etat
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conclure
+        env:
+          REPONSES: ${{ join(needs.etat.outputs.*, ' ') }}
+        run: |
+          case "$REPONSES" in
+            *oui*) echo "Le relais de l'alerte répond." ;;
+            *)
+              echo "::error::Le relais de l'alerte par courriel ne répond pas comme attendu : vérifier le serveur et l'envoi du lundi."
+              exit 1
+              ;;
+          esac

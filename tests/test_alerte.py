@@ -165,22 +165,35 @@ def test_controle_du_relais_horaires_permissions_et_adresse():
     assert flux["on"]["schedule"] == [{"cron": "0 12 * * 1,2"}]
     assert set(flux["on"]) == {"schedule", "workflow_dispatch"}
     assert flux["permissions"] == {}
-    (job,) = flux["jobs"].values()
-    assert "permissions" not in job and job["timeout-minutes"] <= 10
+    assert set(flux["jobs"]) == {"etat", "verdict"} and flux["jobs"]["verdict"]["needs"] == "etat"
+    for job in flux["jobs"].values():
+        assert "permissions" not in job and job["timeout-minutes"] <= 10
+    releve = flux["jobs"]["etat"]
+    assert releve["strategy"]["fail-fast"] is False
+    assert releve["outputs"] == {f"m{n}": f"${{{{ steps.releve.outputs.m{n} }}}}" for n in releve["strategy"]["matrix"]["machine"]}
     assert not any("uses" in e for e in etapes(flux))
     texte = str(flux)
     assert "https://alerte.infoprj.be/etat" in texte and "secrets" not in texte and "--max-time" in texte
 
 
-@pytest.mark.parametrize("reponses, reussi", [("200", True), ("000 503 200", True), ("503 503 503 503", False),
-                                              ("301 204 404 000", False)])
-def test_controle_du_relais_reussit_sur_un_200_seulement(reponses, reussi, tmp_path):
-    (script,) = scripts(charger("alerte-etat.yml"))
-    liste = tmp_path / "codes"
+@pytest.mark.parametrize("reponses, reussi", [("200", True), ("000 503 200", True), ("503 503 503", False),
+                                              ("301 204 000", False)])
+def test_controle_du_relais_note_un_200_seulement(reponses, reussi, tmp_path):
+    releve, _ = scripts(charger("alerte-etat.yml"))
+    liste, sortie = tmp_path / "codes", tmp_path / "sortie"
     liste.write_text("\n".join(reponses.split()) + "\n", encoding="utf-8", newline="\n")
+    sortie.write_text("", encoding="utf-8")
     faux = ("curl() { code=$(head -n 1 \"$CODES\"); sed -i 1d \"$CODES\"; printf '%s' \"$code\"; "
             "[ \"$code\" != 000 ]; }\nsleep() { :; }")
-    r = executer(script, faux, CODES=liste.as_posix())
+    r = executer(releve, faux, CODES=liste.as_posix(), GITHUB_OUTPUT=sortie.as_posix(), MACHINE="2")
+    assert r.returncode == 0, r.stdout + r.stderr  # une machine seule ne déclare jamais la panne
+    assert sortie.read_text(encoding="utf-8").strip() == ("m2=oui" if reussi else "")
+    assert not r.stderr and not any(code in r.stdout for code in reponses.split())
+
+
+@pytest.mark.parametrize("reponses, reussi", [("oui oui oui oui", True), ("  oui ", True), ("   ", False), ("", False)])
+def test_controle_du_relais_echoue_si_aucune_machine_n_a_de_reponse(reponses, reussi):
+    _, verdict = scripts(charger("alerte-etat.yml"))
+    r = executer(verdict, "", REPONSES=reponses)
     assert (r.returncode == 0) is reussi, r.stdout + r.stderr
     assert ("::error::" in r.stdout) is not reussi
-    assert not r.stderr and not any(code in r.stdout for code in reponses.split())
