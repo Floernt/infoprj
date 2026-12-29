@@ -53,7 +53,7 @@ def resultat(poste):
 
 
 def enregistre(**champs):
-    return {"statut": "ok", "consulte": "2026-12-28", "secteur": None, "resume": None,
+    return {"statut": "ok", "consulte": "2026-12-28", "regles": web.REGLES, "secteur": None, "resume": None,
             "elements": [element()], **champs}
 
 
@@ -87,7 +87,7 @@ def test_phrase_non_confirmee(poste, verdict):
     lancer(poste, "controler", NUMERO)
     juger(poste, {"numero": 1, **verdict})
     assert lancer(poste, "enregistrer", NUMERO) == 0
-    assert resultat(poste) == {"statut": "absent", "consulte": "2026-12-28"}
+    assert resultat(poste) == {"statut": "absent", "consulte": "2026-12-28", "regles": web.REGLES}
 
 
 def test_sans_verdict_rien_n_est_enregistre(poste, capsys):
@@ -161,7 +161,7 @@ def test_relire_ne_publie_pas_l_extrait():
 
 
 @pytest.mark.parametrize("faux", [
-    enregistre(consulte="2027-01-01"), enregistre(consulte="20261228"), enregistre(statut="autre"),
+    enregistre(consulte="2027-01-01"), enregistre(regles=1), {"statut": "absent", "consulte": "2026-12-28"}, enregistre(consulte="20261228"), enregistre(statut="autre"),
     enregistre(elements=[]), enregistre(elements=None), [], None, {},
     enregistre(elements=[element(texte="L’entreprise est en faillite.")]),
     enregistre(elements=[element(texte="Le gérant fabrique des portes.")]),
@@ -227,3 +227,13 @@ def test_acces_verifie_sans_rien_envoyer(poste, monkeypatch, capsys):
     assert git("for-each-ref", dans=distant) == ""
     assert lancer(poste, "acces", "--depot", str(poste / "absent.git")) == 1
     assert "git push a échoué" in capsys.readouterr().err
+
+
+def test_resultat_d_anciennes_regles_a_refaire(poste, capsys):
+    (poste / "r").mkdir()
+    fichier = poste / "r" / f"{NUMERO}.json"
+    absent = {"statut": "absent", "consulte": "2026-12-28"}
+    fichier.write_text(json.dumps(absent), encoding="utf-8")
+    assert a_faire(poste, capsys) == ["0999.000.129"]
+    fichier.write_text(json.dumps({**absent, "regles": web.REGLES}), encoding="utf-8")
+    assert a_faire(poste, capsys) == []

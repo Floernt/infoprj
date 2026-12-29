@@ -84,7 +84,42 @@ def test_autre_numero_ne_suffit_pas(numero):
     assert not garde(element(), page=f"{EXTRAIT}. {numero}", d=dossier(nom=None))
 
 
-def test_nom_et_commune_ou_code_postal():
+def test_nom_et_commune_ne_suffisent_pas():
+    for page in (f"{EXTRAIT}. Verlinette, 4000 Liège", f"{EXTRAIT}. Verlinette, Rue du Moulin 14, 4000 Liège",
+                 f"{EXTRAIT}. Verlinette, Rue du Moulin 128, 4000 Liège", f"{EXTRAIT}. Verlinette, Rue du Pont 12, 4000 Liège",
+                 f"{EXTRAIT}. Verlinette, 4000 Liège. {'Un mot de plus. ' * 40} Rue du Moulin 12"):
+        assert not garde(element(), page=page)
+    assert not garde(element(), page=sans_numero(), d=dossier(
+        adresse={"rue": "Rue du Moulin", "cp": "4000", "commune": "Liège", "province": "Liège"}))
+
+
+@pytest.mark.parametrize("rue, ecrite", [
+    ("RUE DE SEDAN,92", "Rue de Sedan 92"), ("AVENUE GEORGES LEMAITRE 26", "Av. G. Lemaître, 26"),
+    ("RUE DU CHARNOIS 15/A", "15A rue du Charnois"), ("RUE DU GRAND CHAMP, ZI, 4", "4, rue du Grand Champ"),
+    ("H. HARTLAAN 21", "H. Hartlaan 21"), ("CHAUSSEE DE NAMUR,LEUZE 323", "Chaussée de Namur 323"),
+])
+def test_ecritures_de_la_rue(rue, ecrite):
+    d = dossier(adresse={"rue": rue, "cp": "4000", "commune": "Liège", "province": "Liège"})
+    assert garde(element(), page=f"{EXTRAIT}\nVerlinette SRL\n{ecrite}\n4000 Liège", d=d)
+
+
+def test_site_etabli_par_une_autre_page():
+    """La page de contact établit à qui est le site ; un autre numéro sur le même site l'empêche."""
+    phrase = "Nous fabriquons des portes et des châssis en bois"
+    contact = "https://verlinette.example/contact"
+    def lu(pages, url=URL):
+        proposition = {"resume": None, "secteur": None, "elements": [element(url=url, extrait=phrase)]}
+        return web.controler(proposition, {url: phrase, **pages}, dossier())["elements"] != []
+    assert not lu({})
+    assert lu({contact: "Mentions légales. TVA BE 0999.000.129"})
+    assert lu({contact: "Verlinette, rue du Moulin 12, 4000 Liège"})
+    assert not lu({contact: "Verlinette, 4000 Liège"})
+    assert not lu({contact: f"TVA BE {AUTRE_NUMERO}"})
+    assert not lu({contact: "TVA BE 0999.000.129", contact + "/2": f"TVA BE {AUTRE_NUMERO}"})
+    assert not lu({"https://annuaire.example/a": "0999.000.129"}, url="https://annuaire.example/b")
+
+
+def test_nom_adresse_et_commune_ou_code_postal():
     assert garde(element(), page=sans_numero())
     assert garde(element(), page=sans_numero().replace("4000 Liège", "Liège"))
     assert garde(element(), page=sans_numero().replace("4000 Liège", "B-4000 Luik"))
@@ -243,7 +278,7 @@ def test_nom_qui_contient_la_commune():
     e = element(extrait=extrait, texte="Elle fabrique des châssis.")
     d = dossier(nom="PORTES DE LIEGE")
     assert not garde(e, page=f"{extrait}. Siège à 5000 Namur", d=d)
-    assert garde(e, page=f"{extrait}. Siège à Liège", d=d)
+    assert garde(e, page=f"{extrait}. Siège à Liège, rue du Moulin 12", d=d)
 
 
 @pytest.mark.parametrize("nom_long", ["Verlinette Frères", "Verlinette & Fils", "Verlinette Namur", "Verlinette et Fils"])
@@ -266,7 +301,7 @@ def test_extrait_sans_le_nom():
     """Admis sur le site de la société seulement : son nom dans l'adresse, ou son numéro et nul autre."""
     phrase = "Nous fabriquons des portes et des châssis en bois"
     e = element(extrait=phrase)
-    avec, sans = f"{phrase}. Verlinette SRL, 4000 Liège. ", dossier()
+    avec, sans = f"{phrase}. Verlinette SRL, rue du Moulin 12, 4000 Liège. ", dossier()
     assert garde(e, page=avec)
     ailleurs = "https://annuaire.example/liege"
     def lu(page):
@@ -308,7 +343,7 @@ def test_sans_commune():
 ])
 def test_commune_et_code_postal_ambigus(cp, commune, suite, attendu):
     d = dossier(adresse={"rue": None, "cp": cp, "commune": commune, "province": ""})
-    assert garde(element(), page=f"{EXTRAIT}. {suite}", d=d) is attendu
+    assert web._au_siege(web._mots(f"{EXTRAIT}. {suite}"), "VERLINETTE", d["adresse"]) is attendu
 
 
 def test_societe_seulement_citee_par_une_autre():

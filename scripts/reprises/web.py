@@ -32,6 +32,8 @@ EXCLUS = ["shape.law", "infoprj.be", "linkedin.com", "facebook.com", "busibee.be
 LONGUEUR_TEXTE = 300
 EXTRAIT_MIN, EXTRAIT_MAX = 20, 300
 ELEMENTS = 6
+# À augmenter quand les règles se durcissent : les résultats enregistrés avant sont alors refusés et refaits.
+REGLES = 2
 VOISINAGE = 300  # signes : entre le nom et la commune, et autour de l'extrait à la contre-vérification
 
 SOURCE = {"texte": {"type": "string"}, "url": {"type": "string"}, "extrait": {"type": "string"}}
@@ -65,10 +67,11 @@ Recherche sur le web ce que fait cette société belge, puis termine en appelant
 Ce qui intéresse le lecteur : l’activité, les implantations, les marques et le site officiel.
 
 - Ouvre avec web_fetch chaque page que tu cites. Une page compte si elle porte le numéro \
-d’entreprise de la société, ou son nom avec sa commune. Méfie-toi des homonymes.
+d’entreprise de la société, ou à la fois son nom complet, sa commune et sa rue avec le numéro. Sur le site de la \
+société, ouvre aussi la page de contact ou de mentions légales : elle établit à qui est le site. Méfie-toi des homonymes.
 - texte : une phrase en français simple, 300 signes au plus, reformulée. Dis « l’entreprise » \
 plutôt que son nom. N’y mets que ce que l’extrait affirme : mêmes nombres, mêmes noms propres. \
-Pas d’adresse web ni de jugement de valeur.
+Pas d’adresse web ni de jugement de valeur. Dis ce que l’entreprise vend, pas les effets qu’elle promet.
 - extrait : le passage de la page qui prouve la phrase, copié mot pour mot, de 20 à 300 signes, \
 qui nomme la société si la page n’est pas son propre site.
 - url : l’adresse de la page ouverte. titre : le titre de cette page.
@@ -95,8 +98,10 @@ seulement à savoir de qui l’extrait parle. Rends un verdict par phrase, avec 
 - soutenue : l’extrait dit tout ce que dit la phrase, sans rien y ajouter ni en changer le sens.
 - societe : l’extrait parle bien de cette société, pas d’une maison mère, d’une filiale, d’une \
 voisine de liste, d’un client, d’un fournisseur ni d’une homonyme.
-- apport : la phrase apprend à un candidat repreneur un fait précis (produit, service, marque, site, équipement, clientèle) que ni le nom, ni la commune, ni l’activité déclarée ci-dessus ne disent. Une phrase plus vague que \
-l’activité déclarée, ou qui la répète, n’apporte rien ; un simple secteur (« commerce de détail ») non plus.
+- apport : la phrase apprend à un candidat repreneur un fait précis (produit, service, marque, site, équipement, \
+clientèle) que ni le nom, ni la commune, ni l’activité déclarée ci-dessus ne disent. Une phrase plus vague que \
+l’activité déclarée, ou qui la répète, n’apporte rien ; un simple secteur (« commerce de détail ») non plus, ni un effet \
+promis par la publicité (« améliore le sommeil »).
 - personne : la phrase vise une personne physique (dirigeant, famille, membre du personnel), même sans la nommer.
 - defavorable : la phrase évoque un litige, une faute, un accident, une difficulté financière, une \
 insolvabilité, une fermeture, une cession ou un licenciement.
@@ -234,12 +239,47 @@ def _au_siege(mots: str, nom: str, adresse: dict) -> bool:
     return False
 
 
+def _a_son_adresse(mots: str, nom: str, adresse: dict) -> bool:
+    """La page réunit, au même endroit, le nom, la commune et la rue avec son numéro."""
+    m = re.match(r"([^\d,]+)\D*(\d+)", adresse.get("rue") or "")
+    rue = normaliser(m[1]).split() if m else []
+    if not rue or len(rue[-1]) < 4 or not _au_siege(mots, nom, adresse):
+        return False
+    # Le dernier mot suffit : « avenue Georges Lemaître » s'écrit aussi « av. G. Lemaître ».
+    voie, maison = re.escape(rue[-1]), rf"{m[2]}(?!\d)"
+    motif = re.compile(rf"(?<!\S){voie}(?!\S)[ ,]{{1,4}}{maison}|(?<!\d){maison}[A-Z]?[ ,]{{1,4}}(?:\S+ ){{0,4}}{voie}(?!\S)",
+                       re.IGNORECASE)
+    return any(motif.search(mots[max(0, c.start() - VOISINAGE): c.end() + VOISINAGE])
+               for c in _citations(mots, nom, normaliser(adresse.get("commune") or "")))
+
+
+def _chez_elle(site: str, nom: str) -> bool:
+    return bool(nom) and nom.replace(" ", "").lower() in site.replace("-", "")
+
+
+def _sites_etablis(pages: dict[tuple, tuple[str, str, str]], d: dict) -> set[str]:
+    """Sites au nom de la société dont une page ouverte porte son numéro ou son adresse, et aucune un autre numéro."""
+    nom, numero = _nom_utilisable(d), re.sub(r"\D", "", d["bce"])
+    etablis, exclus = set(), set()
+    for (site, *_), (_, page, mots) in pages.items():
+        site, presents = site.removeprefix("www."), _numeros(page)
+        if presents - {numero}:
+            exclus.add(site)
+        elif _chez_elle(site, nom) and (presents or _a_son_adresse(mots, nom, d["adresse"])):
+            etablis.add(site)
+    return etablis - exclus
+
+
 def _numeros(texte: str) -> set[str]:
     return {n for n in ("".join(m.groups()) for m in NUMERO.finditer(texte)) if cle_valide(n)}
 
 
-def _concerne(site: str, page: str, mots: str, extrait: str, d: dict) -> bool:
-    """La page parle de cette société, et l'extrait aussi : il la nomme, ou la page est son propre site."""
+def _concerne(site: str, page: str, mots: str, extrait: str, d: dict, etablis: set[str]) -> bool:
+    """La page parle de cette société, et l'extrait aussi : il la nomme, ou la page est son propre site.
+
+    Le nom et la commune ne suffisent pas. Il faut le numéro d'entreprise, ou le nom, la commune et la rue
+    avec son numéro, sur la page même ou sur une autre page ouverte du site de la société.
+    """
     nom, numero = _nom_utilisable(d), re.sub(r"\D", "", d["bce"])
     presents, cites = _numeros(page), _numeros(extrait)
     if cites - {numero}:
@@ -247,10 +287,12 @@ def _concerne(site: str, page: str, mots: str, extrait: str, d: dict) -> bool:
     autres = presents - {numero}
     commune = normaliser(d["adresse"].get("commune") or "")
     nommee = bool(cites or _citations(_mots(extrait), nom, commune))
-    chez_elle = bool(nom) and nom.replace(" ", "").lower() in site.replace("-", "")
+    chez_elle = _chez_elle(site, nom)
     if numero in presents:
         return nommee or chez_elle or not autres
-    return not autres and (nommee or chez_elle) and _au_siege(mots, nom, d["adresse"])
+    if autres or not (nommee or chez_elle):
+        return False
+    return site.removeprefix("www.") in etablis or _a_son_adresse(mots, nom, d["adresse"])
 
 
 def _nombres(texte: str) -> set[str]:
@@ -280,7 +322,7 @@ def _publiable(texte: str, extrait: str, d: dict) -> bool:
             and not PERSONNE_NOMMEE.search(simple) and _appuye(texte, extrait, d))
 
 
-def _verifier(propose: object, pages: dict[tuple, tuple[str, str, str]], d: dict) -> dict | None:
+def _verifier(propose: object, pages: dict[tuple, tuple[str, str, str]], d: dict, etablis: set[str]) -> dict | None:
     """La phrase, l'adresse de sa source et ce qui la prouve, ou None si une seule règle manque."""
     if not isinstance(propose, dict) or (cle := _cle(propose.get("url"))) not in pages:
         return None
@@ -288,7 +330,7 @@ def _verifier(propose: object, pages: dict[tuple, tuple[str, str, str]], d: dict
     texte, extrait = _espaces(propose.get("texte")), _espaces(propose.get("extrait"))
     position = page.find(extrait)
     if (not EXTRAIT_MIN <= len(extrait) <= EXTRAIT_MAX or position < 0
-            or not _publiable(texte, extrait, d) or not _concerne(cle[0], page, mots, extrait, d)):
+            or not _publiable(texte, extrait, d) or not _concerne(cle[0], page, mots, extrait, d, etablis)):
         return None
     contexte = page[max(0, position - VOISINAGE): position + len(extrait) + VOISINAGE]
     return {"texte": texte, "url": url, "extrait": extrait, "contexte": contexte}
@@ -307,16 +349,17 @@ def controler(proposition: dict, pages: dict[str, str], d: dict) -> dict:
         # Une page qui s'adresse au modèle ne vaut rien, même pour une phrase correcte.
         if (cle := _cle(url)) and not INJECTION.search(_sans_accents(page).upper()):
             ouvertes[cle] = (url, page, _mots(texte))
+    etablis = _sites_etablis(ouvertes, d)
     elements = {}
     proposes = proposition.get("elements")
     for propose in proposes if isinstance(proposes, list) else []:
-        if element := _verifier(propose, ouvertes, d):
+        if element := _verifier(propose, ouvertes, d, etablis):
             # Le titre publié est le nom du site : ni le modèle ni la page ne l'écrivent.
             titre = _cle(element["url"])[0].removeprefix("www.")
             elements.setdefault(element["texte"], {**element, "titre": titre})
     secteur = proposition.get("secteur")
     return {"secteur": secteur if secteur in SECTEURS else None,
-            "resume": _verifier(proposition.get("resume"), ouvertes, d),
+            "resume": _verifier(proposition.get("resume"), ouvertes, d, etablis),
             "elements": list(elements.values())[:ELEMENTS]}
 
 
@@ -438,8 +481,8 @@ def contre_verifier(garde: dict, d: dict, client) -> dict:
 def resultat(garde: dict, jour: date) -> dict:
     """Ce que la tâche du samedi enregistre : l'extrait reste, pour que « relire » puisse contrôler."""
     if not phrases(garde):
-        return {"statut": "absent", "consulte": jour.isoformat()}
-    return {"statut": "ok", "consulte": jour.isoformat(), **_sans(garde, "contexte")}
+        return {"statut": "absent", "consulte": jour.isoformat(), "regles": REGLES}
+    return {"statut": "ok", "consulte": jour.isoformat(), "regles": REGLES, **_sans(garde, "contexte")}
 
 
 def relire(enregistre: object, d: dict, jour: date) -> dict | None:
@@ -450,7 +493,7 @@ def relire(enregistre: object, d: dict, jour: date) -> dict | None:
     """
     try:
         consulte = date.fromisoformat(enregistre["consulte"])
-        if consulte.isoformat() != enregistre["consulte"] or consulte > jour:
+        if consulte.isoformat() != enregistre["consulte"] or consulte > jour or enregistre.get("regles") != REGLES:
             return None
         if enregistre["statut"] == "absent":
             return {"statut": "absent", "consulte": enregistre["consulte"]}

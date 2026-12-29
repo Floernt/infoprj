@@ -50,7 +50,7 @@ FIN_NEUTRE = ("jugement", "La procédure a pris fin.")
 CLOS = ("vente_autorisee", "terminee")
 RANG = {"en_cours": 0, "echeance_depassee": 1, "echeance_inconnue": 2, "vente_autorisee": 3, "terminee": 4}
 JOURS_PROCHES = 21
-ATTENTE = {"en_attente": "consultation en cours", "absent": "non trouvés"}
+ATTENTE = {"en_attente": "consultation en cours", "absent": "non communiqués"}
 # Le gabarit (overrides/main.html) coupe le contenu à ces repères.
 FIN_BANDEAU, FORMULAIRE = "<!-- reprises:fin-bandeau -->", "<!-- reprises:formulaire -->"
 MENTIONS = (
@@ -306,7 +306,7 @@ def manques(d: dict) -> list[str]:
     m, ex = [], exercices(d)
     comptes, web = d.get("comptes") or {}, d.get("web") or {}
     if not ex:
-        m.append(f"Les comptes annuels : {ATTENTE.get(comptes.get('statut'), 'non trouvés')}")
+        m.append(f"Les comptes annuels : {ATTENTE.get(comptes.get('statut'), 'non communiqués')}")
     else:
         for champ, libelle in (("ca", "Le chiffre d'affaires"), ("marge_brute", "La marge brute"),
                                ("etp", "Le nombre de travailleurs")):
@@ -315,8 +315,8 @@ def manques(d: dict) -> list[str]:
     if not (_net(d.get("activite")) or _nace(d)):
         m.append("L'activité de l'entreprise, que les avis ne précisent pas")
     if not _web(d)[1] and not _web(d)[0]:
-        etat = "recherche en cours" if web.get("statut") == "en_attente" else "rien de suffisamment sûr"
-        m.append(f"Des informations sur le web : {etat}")
+        etat = "recherche en cours" if web.get("statut") == "en_attente" else "non communiquées"
+        m.append(f"D'autres informations sur l'activité : {etat}")
     if not _praticiens(d):
         m.append("Le nom du praticien de la liquidation, absent des avis lus")
     if not _siege(d):
@@ -444,7 +444,7 @@ def _colonnes(d: dict) -> str:
     ex = exercices(d)
     if not ex:
         attente = (d.get("comptes") or {}).get("statut") == "en_attente"
-        vide = ("–", "en attente" if attente else "non trouvé")
+        vide = ("–", "en attente" if attente else "non communiqué")
         return "".join(_colonne(l, *vide) for l in ("Travailleurs", "Total du bilan", "Marge brute"))
     e = ex[-1]
     inconnu = ("–", "non communiqué")
