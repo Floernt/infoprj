@@ -6,7 +6,7 @@
 
 - Page `alerte-reprises.md`, hors menu : inscription par secteur et par province, avec confirmation par courriel. L'alerte part le lundi, seulement s'il y a un nouveau dossier. Liens depuis la liste et les fiches.
 - Envoi par un relais hors de ce dépôt, `alerte.infoprj.be`, qui lit `reprises/alerte.json`. `alerte-etat.yml` le contrôle les lundis et mardis.
-- Page À propos, section « Alerte par courriel » : responsable du traitement LF AVOCATS SRL (dénomination commerciale : Avroy Avocats), preuve du consentement gardée trois ans, données effacées absentes de toutes les sauvegardes après 30 jours au plus.
+- Page À propos, section « Alerte par courriel » : responsable du traitement LF AVOCATS SRL (dénomination commerciale : Avroy Avocats), preuve du consentement gardée trois mois (décision de Florian), données effacées absentes de toutes les sauvegardes après 30 jours au plus.
 - Consentement limité à « J'accepte de recevoir cette lettre par courriel » (décision de Florian).
 
 ## [2026-12-29] edit | Entreprises à reprendre : remarques de Florian après la mise en ligne

@@ -115,7 +115,7 @@ def test_vie_privee_preuve_du_consentement_et_denomination():
     section = lire("a-propos.md").split("{ #alerte }")[1].split("\n## ")[0]
     assert "LF AVOCATS SRL, dont la dénomination commerciale est Avroy Avocats" in section
     assert "cabinet Avroy" not in section
-    for mot in ("**3 ans**", "empreinte de votre adresse", "pas une donnée anonyme", "la version du texte",
+    for mot in ("**3 mois**", "empreinte de votre adresse", "pas une donnée anonyme", "la version du texte",
                 "le motif de la fin", "jamais confirmée", "article 7, § 1er", "article 6, § 1er, f", "article XII.13"):
         assert mot in section, mot
 
