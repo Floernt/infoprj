@@ -2,7 +2,7 @@
 """Lit la Banque-Carrefour des Entreprises (service web « Public Search » du SPF Économie).
 
 Seuls les champs de « _lire » sont gardés : activités, noms commerciaux, date de création,
-établissements et site web. Les dirigeants, courriels et téléphones que la réponse contient
+établissements et site web ; « identite » lit aussi le nom, la forme et le siège. Les dirigeants, courriels et téléphones que la réponse contient
 ne sont jamais lus ; une personne physique n'est pas reprise. Toute réponse inattendue laisse
 le dossier tel quel. Les messages ne portent ni identifiant, ni réponse, ni nom.
 
@@ -22,10 +22,12 @@ import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
+from difflib import SequenceMatcher
 from xml.sax.saxutils import escape
 
 from scripts.reprises.avis import normaliser
-from scripts.reprises.bnb import AGENT, _concordent
+from scripts.reprises.bnb import AGENT, RESSEMBLANCE, _concordent
+from scripts.reprises.dossiers import province
 
 ADRESSE = "https://kbopub.economie.fgov.be/kbopubws180000/services/wsKBOPub"
 ACTION = "http://fgov.economie.be/kbopub/"
@@ -52,6 +54,15 @@ VERSIONS = ("2025", "2008")
 GROUPES = {"001": 0, "006": 1}
 NOM, ABREVIATION, NOM_COMMERCIAL = "001", "002", "003"
 SITE_WEB = "003"
+SIEGE = "REGO"
+# Libellé français de la forme juridique : (néerlandais, français). Une autre forme reste inconnue.
+FORMES_BCE = {
+    "société à responsabilité limitée": ("BV", "SRL"), "société anonyme": ("NV", "SA"),
+    "société coopérative": ("CV", "SC"), "société en commandite": ("CommV", "SComm"),
+    "société en nom collectif": ("VOF", "SNC"), "association sans but lucratif": ("VZW", "ASBL"),
+    "société privée à responsabilité limitée": ("BVBA", "SPRL"),
+    "société coopérative à responsabilité limitée": ("CVBA", "SCRL"),
+}
 SITE = re.compile(r"(?:https?://)?((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})(/[^\s\"'<>\\@]*)?", re.IGNORECASE)
 
 
@@ -194,25 +205,26 @@ def _sites(societe: ET.Element) -> list[str]:
     return list(dict.fromkeys(sites))
 
 
+def _adresse(adresse: ET.Element | None) -> dict | None:
+    """Rue, code postal et commune ; None pour une adresse radiée, protégée ou incomplète."""
+    if (adresse is None or adresse.find(f"{D}StrikingOff") is not None
+            or _texte(adresse, f"{D}TypeOfAddress/{D}Code") == "NOAD"):
+        return None
+    rue, commune = _libelle(adresse.find(f"{D}Street")), _libelle(adresse.find(f"{D}Municipality"))
+    if not (rue and commune):
+        return None
+    boite = _texte(adresse, f"{D}Box")
+    return {"rue": " ".join(filter(None, (rue, _texte(adresse, f"{D}HouseNumber"), boite and f"bte {boite}"))),
+            "cp": _texte(adresse, f"{D}Zipcode"), "commune": commune}
+
+
 def _etablissements(reponse: ET.Element | None, numero: str) -> list[dict]:
     lus = []
     for e in reponse.findall(f"{D}Establishment") if reponse is not None else []:
         proprietaire = _texte(e, f"{D}EnterpriseNumber")
         _exiger(not proprietaire or proprietaire.zfill(10) == numero)
-        adresse = e.find(f"{D}Address")
-        # Adresse radiée ou protégée : rien à en dire.
-        if (adresse is None or adresse.find(f"{D}StrikingOff") is not None
-                or _texte(adresse, f"{D}TypeOfAddress/{D}Code") == "NOAD"):
-            continue
-        rue, commune = _libelle(adresse.find(f"{D}Street")), _libelle(adresse.find(f"{D}Municipality"))
-        if not (rue and commune):
-            continue
-        boite = _texte(adresse, f"{D}Box")
-        lus.append({
-            "nom": _libelle(e, "PrimaryDenomination") or None,
-            "rue": " ".join(filter(None, (rue, _texte(adresse, f"{D}HouseNumber"), boite and f"bte {boite}"))),
-            "cp": _texte(adresse, f"{D}Zipcode"), "commune": commune,
-        })
+        if adresse := _adresse(e.find(f"{D}Address")):
+            lus.append({"nom": _libelle(e, "PrimaryDenomination") or None, **adresse})
     return sorted(lus, key=lambda x: (x["cp"], x["rue"], x["nom"] or ""))
 
 
@@ -240,6 +252,56 @@ def _meme_nom(avis: str, societe: ET.Element) -> bool:
             or normaliser(avis) in {normaliser(n) for n in _denominations(societe, ABREVIATION, fin)} - {""})
 
 
+def _societe(numero: str, acces: tuple[str, str], ouvrir: Callable) -> tuple[ET.Element | None, str | None]:
+    """Personne morale et date des données ; None si le numéro est inconnu ou celui d'une personne physique."""
+    reponse, situation = _demander("ReadEnterprise", numero, "", acces, ouvrir)
+    societe = reponse.find(f"{D}Enterprise") if reponse is not None else None
+    if societe is not None:
+        _exiger(_texte(societe, f"{D}Number").zfill(10) == numero)
+        if _texte(societe, f"{D}TypeOfEnterprise") != "ELP":
+            societe = None
+    return societe, situation
+
+
+def annonce_le_nom(entete: str | None, nom: str) -> bool:
+    """L'avis commence par ce nom, à une faute ou une coupure près.
+
+    Un numéro mal recopié par le greffe désignerait une autre société : le nom doit le confirmer.
+    """
+    ecrit, nom = normaliser(entete or ""), normaliser(nom)
+    if not (ecrit and nom):
+        return False
+    return (f"{ecrit} ".startswith(f"{nom} ")
+            or SequenceMatcher(None, ecrit[:len(nom)], nom).ratio() >= RESSEMBLANCE)
+
+
+def identite(bce: str, acces: tuple[str, str], ouvrir: Callable = appeler) -> dict | None:
+    """Nom, forme et siège d'une société, comme « bnb.identite » ; None si la BCE ne la connaît pas.
+
+    « forme » et « adresse » valent None quand elles sont inconnues ou douteuses. Une panne lève
+    une exception, un refus général « Blocage ».
+    """
+    societe, _ = _societe(re.sub(r"\D", "", bce), acces, ouvrir)
+    if societe is None:
+        return None
+    fin = _jour(societe.findtext(f"{D}Period/{D}End"))
+    noms = _denominations(societe, NOM, fin)
+    if not noms:
+        return None
+    langue = next(_texte(x, f"{D}Language") for x in societe.iter(f"{D}Description")
+                  if _texte(x, f"{D}Value") == noms[0])
+    # Après la réforme de 2019, l'ancienne forme reste enregistrée à côté de la forme actuelle.
+    legale = societe.find(f"{D}JuridicalForm")
+    actuelle = legale.find(f"{D}JuridicalFormCAC") if legale is not None else None
+    formes = FORMES_BCE.get(_libelle(actuelle if actuelle is not None else legale).lower())
+    siege = next((a for x in societe.findall(f"{D}Address")
+                  if _texte(x, f"{D}TypeOfAddress/{D}Code") == SIEGE and (a := _adresse(x))), None)
+    return {
+        "nom": noms[0], "forme": formes[langue == "fr"] if formes and langue in ("fr", "nl") else None,
+        "adresse": {**siege, "province": province(siege["cp"])} if siege and province(siege["cp"]) else None,
+    }
+
+
 def completer(d: dict, acces: tuple[str, str], jour: date, ouvrir: Callable = appeler) -> str:
     """Remplit d["registre"]. Rend :
 
@@ -254,11 +316,8 @@ def completer(d: dict, acces: tuple[str, str], jour: date, ouvrir: Callable = ap
         return "en_attente"
     numero = re.sub(r"\D", "", d["bce"])
     try:
-        reponse, situation = _demander("ReadEnterprise", numero, "", acces, ouvrir)
-        societe = reponse.find(f"{D}Enterprise") if reponse is not None else None
-        if societe is not None:
-            _exiger(_texte(societe, f"{D}Number").zfill(10) == numero)
-        if societe is None or _texte(societe, f"{D}TypeOfEnterprise") != "ELP":
+        societe, situation = _societe(numero, acces, ouvrir)
+        if societe is None:
             if (d.get("registre") or {}).get("statut") != "ok":
                 d["registre"] = {"statut": "absent", "consulte": jour.isoformat()}
             return "absent"

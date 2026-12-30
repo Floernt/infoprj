@@ -47,6 +47,7 @@ class Ecart:
     motif: str
     bce: str | None
     avis: Avis | None = None  # forme_inconnue seulement : avis complet, sans nom ni forme
+    entete: str | None = None  # avec « avis » : texte brut où l'avis écrit le nom, suivi ou non de l'adresse
 
 
 # Formes d'avant 2019 comprises : des sociétés les portent toujours. L'ordre compte : la plus
@@ -546,7 +547,7 @@ def _lire_avis(
     def ecarter(motif: str, suite: str, bce: str | None, avis: Avis | None = None) -> Ecart:
         if NAISSANCE.search(suite):
             bce = None
-        return Ecart(reference, motif, bce, avis)
+        return Ecart(reference, motif, bce, avis, entete if avis else None)
 
     if not intitules:
         if not (numero and TRANSFERT.search(texte)):
