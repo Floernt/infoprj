@@ -89,7 +89,9 @@ jobs:
               if refus is None:
                   break
           if refus:
-              echec(f"ACCÈS REFUSÉ : le Moniteur ne sert pas le numéro à ce serveur ({refus}).")
+              # Pas un échec : la mise à jour dispose du relais, et signale elle-même une période non lue.
+              print(f"::warning::ACCÈS REFUSÉ : le Moniteur ne sert pas le numéro à ce serveur ({refus}).")
+              sys.exit(0)
 
           try:
               texte = moniteur._lire_pdf(contenu)
@@ -178,6 +180,7 @@ jobs:
           DU: ${{ inputs.du }}
           PASSER: ${{ inputs.passer }}
           MAX_RECHERCHES: ${{ inputs.max_recherches }}
+          MONITEUR_JETON: ${{ secrets.MONITEUR_JETON }}
           BNB_CLE: ${{ secrets.BNB_CLE }}
           BCE_UTILISATEUR: ${{ secrets.BCE_UTILISATEUR }}
           BCE_MOT_DE_PASSE: ${{ secrets.BCE_MOT_DE_PASSE }}

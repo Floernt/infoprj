@@ -278,3 +278,100 @@ def test_convertir_garde_les_sauts_de_page(tmp_path):
     chemin.write_bytes(contenu)
     # « convertir » d'origine : la fixture a remplacé celui du module.
     assert [p.strip() for p in convertir(chemin).split("\f")[:2]] == ["Premiere", "Seconde"]
+
+
+# --- Relais -------------------------------------------------------------------
+
+JETON = "j" * 40
+NUMERO = BASE + "2026/10/13_1.pdf"
+
+
+def refus(code, **entetes):
+    message = http.client.HTTPMessage()
+    for nom, valeur in entetes.items():
+        message[nom.replace("_", "-")] = valeur
+    return urllib.error.HTTPError("https://relais.invalid", code, "", message, None)
+
+
+def relais_repond(monkeypatch, resultat):
+    requetes = []
+
+    def faux(requete, timeout):
+        requetes.append(requete)
+        if isinstance(resultat, Exception):
+            raise resultat
+        return Reponse(resultat)
+
+    monkeypatch.setattr(moniteur, "_ouvrir_relais", faux)
+    return requetes
+
+
+def test_relais_adresse_et_jeton(monkeypatch):
+    requetes = relais_repond(monkeypatch, pdf("x"))
+    assert moniteur.telecharger_par_relais(NUMERO, JETON) == pdf("x")
+    assert requetes[0].full_url == "https://alerte.infoprj.be/moniteur/2026-10-13_1"
+    assert requetes[0].get_header("Authorization") == f"Bearer {JETON}"
+
+
+def test_relais_seul_le_404_du_moniteur_clot_la_journee(monkeypatch):
+    relais_repond(monkeypatch, refus(404, X_Moniteur="absent"))
+    assert moniteur.telecharger_par_relais(NUMERO, JETON) is None
+    for panne in (refus(404), refus(401), refus(502), http.client.IncompleteRead(b"x")):
+        relais_repond(monkeypatch, panne)
+        with pytest.raises(OSError):
+            moniteur.telecharger_par_relais(NUMERO, JETON)
+
+
+def test_relais_ne_suit_aucune_redirection():
+    assert moniteur._SansRedirection().redirect_request(None, None, 302, "", {}, "https://ailleurs.invalid") is None
+
+
+def voies(monkeypatch, direct, relais):
+    """Voies dont chaque réponse vient d'une liste ; rend aussi l'ordre des appels."""
+    appels = []
+
+    def faux(nom, reponses):
+        def ouvrir(url, *jeton):
+            appels.append(nom)
+            reponse = reponses.pop(0)
+            if isinstance(reponse, Exception):
+                raise reponse
+            return reponse
+        return ouvrir
+
+    monkeypatch.setattr(moniteur, "telecharger", faux("direct", direct))
+    monkeypatch.setattr(moniteur, "telecharger_par_relais", faux("relais", relais))
+    return moniteur.Voies(JETON), appels
+
+
+def test_voies_le_relais_ne_sert_que_si_l_acces_direct_echoue(monkeypatch):
+    v, appels = voies(monkeypatch, [pdf("a"), None], [])
+    assert (v(NUMERO), v(NUMERO)) == (pdf("a"), None)
+    assert appels == ["direct", "direct"] and v.par_relais == 0 and v.panne_relais is None
+
+
+def test_voies_celle_qui_repond_passe_devant(monkeypatch):
+    coupe = ConnectionResetError()
+    v, appels = voies(monkeypatch, [coupe, pdf("d")], [pdf("a"), None, OSError()])
+    assert (v(NUMERO), v(NUMERO), v(NUMERO)) == (pdf("a"), None, pdf("d"))
+    assert appels == ["direct", "relais", "relais", "relais", "direct"]
+    assert v.par_relais == 1 and v.panne_relais == "OSError"
+
+
+def test_voies_page_d_erreur_directe(monkeypatch):
+    v, _ = voies(monkeypatch, [b"<html>"], [pdf("a")])
+    assert v(NUMERO) == pdf("a")
+
+
+def test_voies_toutes_deux_coupees(monkeypatch):
+    v, _ = voies(monkeypatch, [ConnectionResetError()], [refus(401)])
+    with pytest.raises(ConnectionResetError):
+        v(NUMERO)
+    assert v.panne_relais == "HTTP 401"
+
+
+@pytest.mark.parametrize("jeton", ["", "court", "a" * 40 + "\n" + "b" * 40, "é" * 40])
+def test_voies_jeton_mal_colle(jeton):
+    with pytest.raises(ValueError) as erreur:
+        moniteur.Voies(jeton)
+    assert str(erreur.value) == "jeton du relais mal formé"
