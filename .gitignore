@@ -8,9 +8,8 @@ __pycache__/
 Ressources InfoPrj/
 sources/
 
-# Dépôt de matière première pour les actualités (seul le README est versionné)
-depot/*
-!depot/README.md
+# Dépôt de matière première pour les actualités
+depot/
 
 # Dossiers des reprises : produits par la chaîne hebdomadaire, hors du dépôt
 data/reprises/
@@ -20,3 +19,8 @@ data/travail-recherches/
 # Fiches des entreprises à reprendre, produites à la construction du site
 docs/reprises/*
 !docs/reprises/README.md
+
+# Documents internes : conservés sur le poste, jamais versionnés (dépôt public)
+CLAUDE.md
+LOG.md
+superpowers/
