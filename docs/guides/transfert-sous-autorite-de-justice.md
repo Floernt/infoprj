@@ -8,7 +8,7 @@ public:
 - dirigeant
 - creancier
 date: '2027-03-02'
-updated: '2026-11-30'
+updated: '2026-12-30'
 ---
 # Le transfert sous autorité de justice en sept étapes
 

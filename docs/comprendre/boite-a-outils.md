@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-10'
+updated: '2026-12-30'
 ---
 # La boîte à outils du Livre XX
 

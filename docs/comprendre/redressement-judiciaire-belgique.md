@@ -1,16 +1,17 @@
 ---
 title: 'Redressement judiciaire en Belgique : ce qui le remplace'
-description: 'Pas de redressement judiciaire en droit belge : la réorganisation judiciaire en tient lieu. Vocabulaire, historique, créancier d''une société française.'
-keywords: redressement judiciaire belgique, redressement judiciaire, procédure de redressement
-  judiciaire belgique, concordat judiciaire, équivalent belge redressement judiciaire,
-  réorganisation judiciaire, créancier belge entreprise française, production de créance
-  règlement européen insolvabilité
+description: 'Pas de redressement judiciaire en droit belge : la réorganisation judiciaire
+  en tient lieu. Vocabulaire, historique, créancier d''une société française.'
+keywords: redressement judiciaire belgique, redressement judiciaire, procédure de
+  redressement judiciaire belgique, concordat judiciaire, équivalent belge redressement
+  judiciaire, réorganisation judiciaire, créancier belge entreprise française, production
+  de créance règlement européen insolvabilité
 public:
 - dirigeant
 - creancier
 - chiffre
 published: '2026-12-03'
-updated: '2026-12-03'
+updated: '2026-12-30'
 ---
 # Redressement judiciaire en Belgique : ce qui le remplace
 

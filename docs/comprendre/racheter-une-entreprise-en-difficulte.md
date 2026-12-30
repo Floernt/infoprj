@@ -6,7 +6,7 @@ keywords: racheter une entreprise en faillite, reprendre une entreprise en faill
   rachat entreprise en difficulté, reprise entreprise en difficulté belgique, transfert
   sous autorité de justice repreneur, offre praticien de la liquidation, curateur
   vente fonds de commerce
-updated: '2026-12-29'
+updated: '2026-12-30'
 published: '2026-11-30'
 ---
 # Racheter une entreprise en faillite ou en difficulté en Belgique

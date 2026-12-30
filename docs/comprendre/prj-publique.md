@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-30'
 ---
 # La PRJ publique : de la requête à la clôture
 

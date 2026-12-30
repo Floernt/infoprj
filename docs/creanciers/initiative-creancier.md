@@ -7,7 +7,7 @@ keywords: créancier demande PRJ privée, XX.83/22 créancier, praticien de la r
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-30'
 ---
 # Prendre l'initiative en tant que créancier
 
