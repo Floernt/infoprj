@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-29'
+updated: '2026-12-30'
 hero:
   kicker: Comprendre la PRJ
   lede: 'Ce qu''est une réorganisation judiciaire, à qui elle s''adresse, quels outils
@@ -33,7 +33,7 @@ hero:
 
 La procédure de réorganisation judiciaire (PRJ) est organisée par le Livre XX du Code de droit économique, profondément remanié par la loi du 7 juin 2023 entrée en vigueur le 1er septembre 2023. Cette rubrique en expose les règles de fond une fois pour toutes : ce qu'est une PRJ et à qui elle s'adresse, quels outils l'entourent, comment se déroulent la procédure publique et la procédure privée, ce que produit le sursis, comment un plan est construit, voté et homologué, et ce qui se passe lorsque la réorganisation n'est plus possible.
 
-Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créanciers](../creanciers/README.md) et aux [professionnels du chiffre](../chiffre/README.md) partent de la situation concrète du lecteur et renvoient ici pour le détail des règles. Les termes techniques sont définis dans le [glossaire](../glossaire.md) et les délais rassemblés dans la page [Délais](../delais.md).
+Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créanciers](../creanciers/README.md), aux [repreneurs](racheter-une-entreprise-en-difficulte.md) et aux [professionnels du chiffre](../chiffre/README.md) partent de la situation concrète du lecteur et renvoient ici pour le détail des règles. Les termes techniques sont définis dans le [glossaire](../glossaire.md) et les délais rassemblés dans la page [Délais](../delais.md).
 
 <div class="ifa-subtiles" markdown>
 [**Qu'est-ce qu'une PRJ ?** Objectif, entreprises concernées et condition de menace sur la continuité.](definition-prj.md){ .ifa-subtile }
@@ -49,8 +49,6 @@ Les rubriques consacrées aux [dirigeants](../dirigeants/README.md), aux [créan
 [**Meilleur intérêt et cram-down** Le contrôle du tribunal face aux créanciers dissidents, exemple chiffré.](meilleur-interet-cram-down.md){ .ifa-subtile }
 [**Transfert et autres issues** Transfert sous autorité de justice, faillite silencieuse et dissolution.](transfert-alternatives.md){ .ifa-subtile }
 [**Faillite silencieuse** La préparation privée d'une faillite : conditions, étapes, pièces à joindre, créanciers et travailleurs.](faillite-silencieuse.md){ .ifa-subtile }
-[**Racheter une entreprise en difficulté** Transfert ou faillite : offre, prix minimum, dettes, travailleurs.](racheter-une-entreprise-en-difficulte.md){ .ifa-subtile }
-[**Entreprises à reprendre** Les transferts sous autorité de justice publiés au Moniteur belge, mis à jour chaque semaine.](../reprises/README.md){ .ifa-subtile }
 [**Les acteurs** Juge délégué, chambre, praticiens, administrateur provisoire, ministère public, Regsol.](acteurs.md){ .ifa-subtile }
 </div>
 

@@ -2582,6 +2582,26 @@ html { font-size: 100%; }
 .md-typeset .prj-stepcol:last-child li { border-top-color: rgba(255, 255, 255, .22); }
 @media (hover: hover) and (pointer: fine) { .md-typeset .prj-stepcol:hover::before { transform: scale(1.03); } }
 /* situations : quatre cartes à image en tête */
+.md-typeset .prj-row--racheter::after { background-image: url("/assets/images/photo-contact.webp"); background-position: 50% 30%; }
+/* sous les cartes : professionnels du chiffre et guides, absents de l'en-tête */
+.md-typeset .prj-ailleurs > p { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin: 1.2rem 0 0; }
+.md-typeset a.prj-ailleurs__lien { display: block; padding: 1.3rem 1.6rem; border-radius: 24px; background: var(--prj-mint); color: var(--prj-ink); font-size: .96rem; line-height: 1.5; text-decoration: none; }
+.md-typeset a.prj-ailleurs__lien strong { display: block; margin-bottom: .25rem; font-size: 1.15rem; letter-spacing: -.02em; }
+.md-typeset a.prj-ailleurs__lien strong::after { content: " →"; color: var(--prj-g); }
+.md-typeset a.prj-ailleurs__lien:focus-visible { outline: 3px solid var(--prj-g); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .md-typeset a.prj-ailleurs__lien:hover { box-shadow: inset 0 0 0 1.5px var(--prj-g); color: var(--prj-ink); } }
+@media (max-width: 800px) { .md-typeset .prj-ailleurs > p { grid-template-columns: minmax(0, 1fr); } }
+/* mode sombre : titres et liens posés directement sur le fond de la page */
+[data-md-color-scheme="slate"] .md-typeset :is(.ifa-band h2, .prj-statement__text, .prj-steps > h2) { color: var(--ifa-heading); }
+[data-md-color-scheme="slate"] .md-typeset :is(.prj-statement__link, .prj-steps__cta) { color: #a9f3c2; }
+[data-md-color-scheme="slate"] .md-typeset .ifa-banner .ifa-btn:not(.ifa-btn--ghost) { color: #fff; }
+/* le formulaire de contact reste blanc en mode sombre : sa saisie doit rester foncée */
+[data-md-color-scheme="slate"] .ifa-contact__form:not(.ifa-rep-form) { color-scheme: light; }
+[data-md-color-scheme="slate"] .ifa-contact__form:not(.ifa-rep-form) :is(input, select, textarea) { color: #1b1c1f; }
+[data-md-color-scheme="slate"] .ifa-contact__form:not(.ifa-rep-form) small { color: #5f665e; }
+/* mention de la reprise dans le bandeau de l'accueil */
+.md-typeset .prj-hero__reprise { font-size: 1rem; }
+.md-typeset .prj-hero__reprise a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .md-typeset .prj-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; border-top: 0; margin-top: 1.8rem; }
 .md-typeset .prj-row { display: flex; flex-direction: column; align-items: stretch; gap: .9rem; padding: 0 0 1.5rem; border: 0; border-radius: 28px; box-shadow: inset 0 0 0 1px var(--prj-line); overflow: hidden; background: #fff; }
 .md-typeset .prj-row::after { order: -1; width: 100%; height: clamp(11rem, 16vw, 14rem); border-radius: 0; grid-column: auto; justify-self: auto; }

@@ -33,6 +33,9 @@
     // Fiche d'une entreprise à reprendre : l'aide attendue passe en tête du message, sans champ nouveau pour le serveur.
     var aide = f.getAll("aide");
     if (aide.length) d.message = "Aide demandée : " + aide.join(", ") + ".\n\n" + d.message;
+    // Profil que le serveur ne connaît peut-être pas (« Repreneur ») : envoyé comme « Autre », précisé en tête du message.
+    var choix = form.querySelector("[name=profil] option:checked"), precision = choix && choix.getAttribute("data-precision");
+    if (precision) d.message = "Profil : " + precision + ".\n\n" + d.message;
     btn.disabled = true; var texte = btn.textContent; btn.textContent = "Envoi…";
     fetch(POSTE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })

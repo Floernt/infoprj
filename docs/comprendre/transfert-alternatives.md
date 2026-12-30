@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-30'
 ---
 # Transfert et autres issues
 
@@ -43,6 +43,8 @@ Le praticien « recherche et sollicite des offres en veillant prioritairement au
 Les offres des personnes qui contrôlent ou ont contrôlé l'entreprise dans les six mois précédant l'ouverture et qui contrôlent en même temps des droits nécessaires à la poursuite des activités (une marque, un brevet, un bail) ne sont recevables que si ces droits sont accessibles aux autres candidats dans les mêmes conditions (art. XX.87, § 2). Le candidat peut désigner des contrats en cours qu'il souhaite reprendre intégralement, dettes du passé comprises ; il est alors subrogé dans les droits du débiteur sans l'accord du cocontractant, sauf pour les contrats conclus en considération de la personne (§ 3).
 
 Le praticien soumet ensuite au tribunal un ou plusieurs projets de vente et demande l'autorisation de les exécuter (§ 4). Aucune offre postérieure à cette requête ne peut être prise en considération (§ 5). Le tribunal autorise la vente si elle respecte ces conditions ; en présence d'offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social (art. XX.89, § 1er). La vente est purgeante : les droits des créanciers sont reportés sur le prix (art. XX.92), réparti dans le respect des causes légitimes de préférence (art. XX.91). La clôture de la procédure décharge le cessionnaire de toutes les obligations autres que celles mentionnées dans l'acte de transfert (art. XX.95).
+
+Vous êtes candidat ? La page [Racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md) reprend ces règles de votre point de vue, et la [liste des entreprises à reprendre](../reprises/README.md) recense les transferts en cours.
 
 ### Après le transfert
 
@@ -102,6 +104,7 @@ Cette voie n'ouvre pas droit à l'effacement des dettes réservé à la faillite
 
 ## Pour aller plus loin
 
+- [Racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 - [La PRJ publique](prj-publique.md#fin-anticipee)
 - [Prendre l'initiative](../creanciers/initiative-creancier.md)

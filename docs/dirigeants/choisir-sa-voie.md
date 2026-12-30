@@ -8,7 +8,7 @@ keywords: choisir procédure entreprise en difficulté, PRJ privée ou publique,
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2026-12-30'
 ---
 # Quelle voie choisir pour votre entreprise en difficulté ?
 
@@ -26,7 +26,7 @@ Avant de parler procédure, il faut poser un diagnostic économique. La pratique
 | Activité à l'équilibre ou faiblement rentable, passif impossible à assumer même maîtrisé | L'activité vaut quelque chose, l'entité ne peut plus porter ses dettes | **Continuité au sens large** : l'activité survit, mais chez un repreneur | Transfert sous autorité judiciaire, faillite silencieuse, cession négociée |
 | Activité structurellement déficitaire (les revenus ne couvrent pas les charges courantes) | Aucun plan de paiement ne changera le résultat d'exploitation | **Discontinuité** : organiser la fin dans les meilleures conditions | Faillite, liquidation, dissolution |
 
-Ce premier filtre est décisif. Une PRJ n'a de sens que dans la première ligne et, par la voie du transfert, dans la deuxième. Le tribunal peut refuser d'homologuer un plan qui n'offre manifestement pas une perspective raisonnable d'éviter la faillite ou de garantir la viabilité de l'entreprise (art. XX.79, § 4 CDE). Introduire une PRJ dans la troisième situation ne fait que retarder l'issue, et ce retard peut vous être reproché personnellement : voir [votre responsabilité](responsabilite-dirigeant.md).
+Ce premier filtre est décisif. Une PRJ n'a de sens que dans la première ligne et, par la voie du transfert, dans la deuxième (voir ce que [rachète un repreneur](../comprendre/racheter-une-entreprise-en-difficulte.md)). Le tribunal peut refuser d'homologuer un plan qui n'offre manifestement pas une perspective raisonnable d'éviter la faillite ou de garantir la viabilité de l'entreprise (art. XX.79, § 4 CDE). Introduire une PRJ dans la troisième situation ne fait que retarder l'issue, et ce retard peut vous être reproché personnellement : voir [votre responsabilité](responsabilite-dirigeant.md).
 
 ---
 

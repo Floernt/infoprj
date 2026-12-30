@@ -10,7 +10,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-10'
+updated: '2026-12-30'
 ---
 # La boîte à outils du Livre XX
 
@@ -74,7 +74,7 @@ La PRJ publique (art. XX.41 et suivants) s'ouvre par une requête au tribunal. E
 
 ### Le transfert sous autorité de justice
 
-Le tribunal peut ordonner le transfert de tout ou partie des activités « en vue d'assurer une liquidation efficace » (art. XX.84, § 1er). Un praticien de la liquidation cherche des repreneurs et réalise la cession sous le contrôle du tribunal, pendant que le sursis protège l'entreprise. Le débiteur peut le demander, mais un créancier, le procureur du Roi ou un candidat repreneur peut aussi le solliciter dans certains cas, notamment après l'échec d'une PRJ (art. XX.84, § 2).
+Le tribunal peut ordonner le transfert de tout ou partie des activités « en vue d'assurer une liquidation efficace » (art. XX.84, § 1er). Un praticien de la liquidation cherche des repreneurs et réalise la cession sous le contrôle du tribunal, pendant que le sursis protège l'entreprise. Le débiteur peut le demander, mais un créancier, le procureur du Roi ou un candidat repreneur peut aussi le solliciter dans certains cas, notamment après l'échec d'une PRJ (art. XX.84, § 2). Côté repreneur, voir [racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md).
 
 ### La faillite silencieuse
 

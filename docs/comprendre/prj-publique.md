@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-11'
+updated: '2026-12-30'
 ---
 # La PRJ publique : de la requête à la clôture
 
@@ -128,7 +128,7 @@ Le tribunal peut ensuite ordonner la **fin anticipée** de la procédure dans tr
 Enfin, le sursis peut simplement **expirer** sans avoir été prorogé. Dans tous ces cas, dès le prononcé du jugement ou dès l'échéance, « le sursis prend fin et les créanciers retrouvent l'exercice intégral de leurs droits et actions » (art. XX.63).
 
 !!! note "Le transfert après l'échec"
-    Lorsque le tribunal rejette la demande, met fin à la procédure, refuse l'homologation ou révoque le plan, ou lorsque les créanciers n'approuvent pas le plan, un créancier, le procureur du Roi ou un candidat repreneur peut demander un transfert sous autorité de justice (art. XX.84, § 2). Voir [Transfert et autres issues](transfert-alternatives.md#taj).
+    Lorsque le tribunal rejette la demande, met fin à la procédure, refuse l'homologation ou révoque le plan, ou lorsque les créanciers n'approuvent pas le plan, un créancier, le procureur du Roi ou un candidat repreneur peut demander un transfert sous autorité de justice (art. XX.84, § 2). Voir [Transfert et autres issues](transfert-alternatives.md#taj) et, pour le candidat repreneur, [racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md).
 
 ---
 

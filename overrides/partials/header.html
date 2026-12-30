@@ -2,6 +2,8 @@
   En-tête d'infoprj.be (remplace le partial Zensical).
   Nom du site à gauche, les rubriques du menu (premier niveau de `nav` dans
   zensical.toml) directement dans la barre, puis palette et recherche.
+  « Professionnel du chiffre » et « Guides » restent dans `nav` (menu latéral, pied
+  de page) mais pas dans la barre : l'accueil y mène par ses deux renvois.
   La barre d'onglets séparée est désactivée dans main.html (bloc `tabs`).
 -#}
 <header class="md-header ifa-header" data-md-component="header">
@@ -11,12 +13,12 @@
     </label>
     <a href="{{ base_url }}/" class="ifa-brand" aria-label="{{ config.site_name }}">info<i>·</i>prj</a>
     <ul class="ifa-mainnav">
-      {% for nav_item in nav.items %}
+      {% for nav_item in nav.items if nav_item.title not in ["Professionnel du chiffre", "Guides"] %}
         {% set first = (nav_item.children | first) if nav_item.children else nav_item %}
         {#- Les notes d'actualité et les fiches des reprises sont hors menu : on active la rubrique à la main -#}
-        {% set active = nav_item.active or (page and page.meta and page.meta.type and page.meta.resume and nav_item.title == "Actualités") or (page and page.meta and page.meta.fiche and nav_item.title == "Comprendre la PRJ") %}
+        {% set active = nav_item.active or (page and page.meta and page.meta.type and page.meta.resume and nav_item.title == "Actualités") or (page and page.meta and page.meta.fiche and nav_item.title == "Je veux racheter") %}
         <li class="ifa-mainnav__item">
-          <a href="{{ first.url | url }}" class="ifa-mainnav__link{% if active %} ifa-mainnav__link--active{% endif %}">{% if nav_item.title == "Professionnel du chiffre" %}Pro du chiffre{% elif nav_item.title == "Comprendre la PRJ" %}Comprendre la PRJ{% else %}{{ nav_item.title }}{% endif %}</a>
+          <a href="{{ first.url | url }}" class="ifa-mainnav__link{% if active %} ifa-mainnav__link--active{% endif %}">{{ nav_item.title }}</a>
         </li>
       {% endfor %}
     </ul>

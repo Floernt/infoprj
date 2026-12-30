@@ -8,7 +8,7 @@ template: home.html
 hide:
 - navigation
 - toc
-updated: '2026-12-29'
+updated: '2026-12-30'
 ---
 <div class="ifa-opening" markdown>
 <div class="ifa-hero prj-hero" markdown>
@@ -25,7 +25,10 @@ updated: '2026-12-29'
 Les factures s'empilent, la banque devient nerveuse, un client important vient de partir ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
 {: .prj-hero__lede }
 
-[Je dirige l'entreprise](dirigeants/README.md){ .prj-btn .prj-btn--white } [Je suis créancier](creanciers/README.md){ .prj-btn .prj-btn--line }
+Vous cherchez une activité à reprendre ? [Consultez les entreprises en transfert sous autorité de justice](reprises/README.md), mises à jour chaque semaine.
+{: .prj-hero__lede .prj-hero__reprise }
+
+[Je dirige l'entreprise](dirigeants/README.md){ .prj-btn .prj-btn--white } [Je suis créancier](creanciers/README.md){ .prj-btn .prj-btn--line } [Je veux racheter](comprendre/racheter-une-entreprise-en-difficulte.md){ .prj-btn .prj-btn--line }
 {: .prj-hero__ctas }
 </div>
 <a class="prj-hero__auteur" href="contact/">
@@ -129,18 +132,18 @@ Votre débiteur est en PRJ. Contrôlez votre créance, votez et contestez le pla
 
 </div>
 </div>
-<div class="prj-row prj-row--chiffre" markdown>
+<div class="prj-row prj-row--racheter" markdown>
 <div class="prj-row__main" markdown>
-### [Professionnel du chiffre](chiffre/README.md)
+### [Je veux racheter](comprendre/racheter-une-entreprise-en-difficulte.md)
 
-Expert-comptable, réviseur, conseiller fiscal : votre devoir d'alerte, votre rôle auprès de la chambre.
+Reprendre une activité en difficulté : comment se porter candidat, à quel prix, avec quels travailleurs.
 </div>
 
 <div class="prj-row__links" markdown>
 
-- [Quand dois-je donner l'alerte ?](chiffre/alerte-xx23.md)
-- [Comment valoriser l'entreprise ?](chiffre/valorisation-meilleur-interet.md)
-- [Quels chiffres pour la requête ?](chiffre/plan-affaires-tresorerie.md)
+- [Quelles entreprises sont à reprendre ?](reprises/README.md)
+- [Quel prix minimum faut-il offrir ?](comprendre/racheter-une-entreprise-en-difficulte.md#transfert)
+- [Reprend-on les dettes ?](comprendre/racheter-une-entreprise-en-difficulte.md#dettes)
 
 </div>
 </div>
@@ -159,6 +162,11 @@ Ce qu'est une PRJ, comment fonctionne le sursis et ce que la réforme de 2023 a 
 
 </div>
 </div>
+</div>
+
+<div class="prj-ailleurs" markdown>
+[**Vous conseillez une entreprise ?** Expert-comptable, réviseur, conseiller fiscal : votre devoir d'alerte et votre rôle auprès de la chambre.](chiffre/README.md){ .prj-ailleurs__lien }
+[**Guides pas à pas** Une procédure déroulée dans l'ordre où vous la vivrez, de la première démarche à la dernière.](guides/README.md){ .prj-ailleurs__lien }
 </div>
 </div>
 

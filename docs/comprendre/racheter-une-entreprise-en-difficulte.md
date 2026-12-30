@@ -6,7 +6,7 @@ keywords: racheter une entreprise en faillite, reprendre une entreprise en faill
   rachat entreprise en difficulté, reprise entreprise en difficulté belgique, transfert
   sous autorité de justice repreneur, offre praticien de la liquidation, curateur
   vente fonds de commerce
-updated: '2026-12-29'
+updated: '2026-12-30'
 published: '2026-11-30'
 ---
 # Racheter une entreprise en faillite ou en difficulté en Belgique
@@ -100,6 +100,12 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 ---
 
 ## Pour aller plus loin
+
+<div class="ifa-subtiles" markdown>
+[**Entreprises à reprendre** Les transferts sous autorité de justice publiés au Moniteur belge, mis à jour chaque semaine.](../reprises/README.md){ .ifa-subtile }
+[**Recevoir les nouveaux dossiers** Un courriel le lundi, selon vos secteurs et vos provinces.](../alerte-reprises.md){ .ifa-subtile }
+[**Guide : le transfert sous autorité de justice** La procédure en sept étapes, de la demande à la répartition du prix.](../guides/transfert-sous-autorite-de-justice.md){ .ifa-subtile }
+</div>
 
 - [Transfert et autres issues](transfert-alternatives.md)
 - [Faillite silencieuse : la reprise préparée avant la faillite](faillite-silencieuse.md)

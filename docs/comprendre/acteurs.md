@@ -11,7 +11,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2026-12-30'
 ---
 # Les acteurs de la réorganisation judiciaire
 
@@ -85,7 +85,7 @@ Le procureur du Roi est avisé par le greffier dans les quarante-huit heures du 
 
 Le praticien de la liquidation correspond à la notion européenne de praticien de l'insolvabilité (art. I.22, 7°). Le terme recouvre notamment le curateur de faillite, le liquidateur et le praticien chargé d'un transfert sous autorité de justice. Il doit offrir des garanties de compétence, d'expérience, d'indépendance et d'impartialité et être assuré ; il est choisi sur des listes établies par les Ordres et Instituts (art. XX.20).
 
-Dans un transfert sous autorité de justice, il organise et réalise la cession au nom et pour compte du débiteur, recherche les offres et soumet les projets de vente au tribunal (art. XX.85 et XX.87). Dans la préparation privée de faillite, le « curateur potentiel » est un praticien de la liquidation (art. XX.97/2). Les travaux préparatoires soulignent que réorganiser et liquider sont des métiers différents : il sera exceptionnel qu'une même personne exerce successivement les deux qualités pour une même entreprise.
+Dans un transfert sous autorité de justice, il organise et réalise la cession au nom et pour compte du débiteur, recherche les offres et soumet les projets de vente au tribunal (art. XX.85 et XX.87). C'est à lui que s'adresse le candidat [repreneur](racheter-une-entreprise-en-difficulte.md#transfert). Dans la préparation privée de faillite, le « curateur potentiel » est un praticien de la liquidation (art. XX.97/2). Les travaux préparatoires soulignent que réorganiser et liquider sont des métiers différents : il sera exceptionnel qu'une même personne exerce successivement les deux qualités pour une même entreprise.
 
 ---
 

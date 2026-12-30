@@ -27,7 +27,7 @@ description: CJUE Plessers (C-509/17) et Heiploeg (C-237/20) - Directive 2001/23
 keywords: arrêt Plessers, arrêt Heiploeg, transfert sous autorité judiciaire, directive
   2001/23, maintien des droits des travailleurs, XX.84, procédure de liquidation,
   pre-pack faillite
-updated: '2026-12-11'
+updated: '2026-12-30'
 ---
 # Arrêts Plessers et Heiploeg : pourquoi le transfert sous autorité judiciaire est devenu une procédure de liquidation
 
@@ -55,7 +55,7 @@ Dans l'affaire Heiploeg (C-237/20), relative au pre-pack néerlandais, la Cour n
 
 ## Ce qu'il faut en retenir
 
-Pour un dirigeant, demander un transfert sous autorité judiciaire revient à organiser la liquidation de sa société, même si l'activité et une partie des emplois peuvent survivre chez un repreneur. Pour les travailleurs, le régime du transfert reste encadré par la directive, ce qui explique les débats sur le choix des travailleurs repris. Le fonctionnement de la procédure est décrit dans [Transfert et autres issues](../comprendre/transfert-alternatives.md) et dans [La réforme de 2023](../comprendre/reforme-2023.md).
+Pour un dirigeant, demander un transfert sous autorité judiciaire revient à organiser la liquidation de sa société, même si l'activité et une partie des emplois peuvent survivre chez un repreneur. Pour les travailleurs, le régime du transfert reste encadré par la directive, ce qui explique les débats sur le choix des travailleurs repris. Le fonctionnement de la procédure est décrit dans [Transfert et autres issues](../comprendre/transfert-alternatives.md) et dans [La réforme de 2023](../comprendre/reforme-2023.md). Pour le point de vue du repreneur, voir [Racheter une entreprise en difficulté](../comprendre/racheter-une-entreprise-en-difficulte.md#travailleurs).
 
 *CJUE, 16 mai 2019, Plessers, C-509/17 ; CJUE, 28 avril 2022, Heiploeg, C-237/20.*
 
