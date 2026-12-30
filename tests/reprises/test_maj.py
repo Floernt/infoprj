@@ -404,6 +404,70 @@ def test_dossier_sans_nom_identifie_avant_les_comptes(tmp_path, monkeypatch):
     assert (apres["nom"], apres["forme"], apres["adresse"]) == ("SOCIETE RETROUVEE", "SA", d["adresse"])
 
 
+# --- Noms complétés par la BCE, quand la BNB ne peut pas ---------------------------
+
+BCE = {"BCE_UTILISATEUR": "u", "BCE_MOT_DE_PASSE": "m"}
+CEULEMANS = {"nom": "Cabinet d'Etude en gestion, expertise-comptable et conseil fiscal Ceulemans & Partners",
+             "forme": "SRL", "adresse": None}
+
+
+def sans_registre(monkeypatch, identite):
+    monkeypatch.setattr(maj.registre, "completer", lambda d, acces, jour, ouvrir: "absent")
+    monkeypatch.setattr(maj.registre, "identite", identite)
+
+
+def refuser(erreur):
+    def identite(*args):
+        raise erreur
+    return identite
+
+
+def test_forme_inconnue_reprise_par_la_bce_sans_cle_bnb(tmp_path, monkeypatch):
+    sans_registre(monkeypatch, lambda bce, acces, ouvrir: CEULEMANS)
+    assert lancer(tmp_path, env=BCE, au="2026-09-10") == 0
+    d = fiches(tmp_path)[TRONQUE]
+    assert (d["nom"], d["forme"], d["adresse"]["cp"]) == (CEULEMANS["nom"], "SRL", "4607")
+    assert "2026/135557" not in recap(tmp_path)
+
+
+def test_la_bnb_passe_avant_la_bce(tmp_path, monkeypatch):
+    monkeypatch.setattr(maj.bnb, "identite", lambda bce, cle, ouvrir: CONNU)
+    sans_registre(monkeypatch, interdit)
+    Bnb(monkeypatch)
+    assert lancer(tmp_path, env={**BCE, "BNB_CLE": "x"}, au="2026-09-10") == 0
+    assert fiches(tmp_path)[TRONQUE]["nom"] == "SOCIETE RETROUVEE"
+
+
+def test_un_autre_nom_a_la_bce_n_est_pas_repris(tmp_path, monkeypatch):
+    sans_registre(monkeypatch, lambda bce, acces, ouvrir: CONNU)
+    assert lancer(tmp_path, env=BCE, au="2026-09-10") == 0
+    assert TRONQUE not in fiches(tmp_path)
+    ligne = recap(tmp_path).split("Réf. 2026/135557")[1].splitlines()[0]
+    assert "le nom à la BCE n’est pas celui de l’avis" in ligne and "RETROUVEE" not in recap(tmp_path)
+
+
+def test_identite_bce_en_panne_signalee(tmp_path, monkeypatch):
+    sans_registre(monkeypatch, refuser(OSError("secret")))
+    assert lancer(tmp_path, env=BCE, au="2026-09-10") == 0
+    texte = recap(tmp_path)
+    assert TRONQUE not in fiches(tmp_path) and "secret" not in texte
+    assert "Identification BCE : 1 société(s) sans réponse" in texte
+    assert "la BCE n’a pas répondu, à relire avec --du" in texte.split("Réf. 2026/135557")[1].splitlines()[0]
+
+
+def test_identite_bce_refusee_n_insiste_pas(tmp_path, monkeypatch):
+    identites = maj.Identites(None, ("u", "m"))
+    appels = []
+
+    def identite(*args):
+        appels.append(1)
+        raise maj.registre.Blocage("identifiants refusés")
+
+    monkeypatch.setattr(maj.registre, "identite", identite)
+    assert identites.par_la_bce("1", "A") is None and identites.par_la_bce("2", "B") is None
+    assert len(appels) == 1 and identites.pannes_bce == {"1", "2"}
+
+
 # --- Discordance ------------------------------------------------------------------
 
 def test_discordance_d_un_nouveau_dossier(tmp_path, monkeypatch):

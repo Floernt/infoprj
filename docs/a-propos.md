@@ -4,7 +4,7 @@ description: À propos d'infoprj.be - Guide de la réorganisation judiciaire en 
 keywords: à propos infoprj, Florian Ernotte, guide réorganisation judiciaire belgique,
   infofaillite, sources légales PRJ, Livre XX, directive 2019/1023
 published: '2026-10-30'
-updated: '2026-12-29'
+updated: '2026-12-30'
 ---
 # À propos
 
@@ -88,7 +88,7 @@ L'[alerte](alerte-reprises.md) signale les nouvelles entreprises à reprendre qu
 
 ## Auteur
 
-<img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="Florian Ernotte, avocat" width="160" style="float: right; margin: 0 0 1rem 1.5rem; border-radius: 4px;" />
+<img src="/assets/images/florian-ernotte.webp" alt="Florian Ernotte, avocat" width="160" style="float: right; margin: 0 0 1rem 1.5rem; border-radius: 4px;" />
 
 **Florian Ernotte**, avocat, praticien du droit de l'insolvabilité.
 

@@ -32,7 +32,7 @@ Vous cherchez une activité à reprendre ? [Consultez les entreprises en transfe
 {: .prj-hero__ctas }
 </div>
 <a class="prj-hero__auteur" href="contact/">
-<img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="" width="96" height="96" decoding="async">
+<img src="/assets/images/florian-ernotte-vignette.webp" alt="" width="96" height="96" decoding="async">
 <span><strong>Contacter Avroy avocat</strong><em>Un avocat vous répond par courriel</em></span>
 </a>
 </div>

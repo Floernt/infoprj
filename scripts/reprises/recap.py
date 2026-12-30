@@ -56,6 +56,8 @@ class Bilan:
     pannes: list[str] = field(default_factory=list)
     a_verifier: list[tuple[dict, str]] = field(default_factory=list)  # dossier, explication
     sans_bnb: set[str] = field(default_factory=set)  # avis écartés faute de réponse de la BNB
+    sans_bce: set[str] = field(default_factory=set)  # avis écartés faute de réponse de la BCE
+    autre_nom: set[str] = field(default_factory=set)  # avis dont le numéro mène à un autre nom à la BCE
     recherches: int = 0
     cout: float | None = None
 
@@ -89,7 +91,12 @@ def _ligne_avis(d: dict, a: dict) -> str:
 
 def _sans_reponse(e: Ecart, bilan: Bilan) -> str:
     """L'avis n'est pas relu de lui-même : le dire."""
-    return " ; la BNB n’a pas répondu, à relire avec --du" if e.reference in bilan.sans_bnb else ""
+    if e.reference in bilan.autre_nom:
+        return " ; le nom à la BCE n’est pas celui de l’avis"
+    muettes = [nom for nom, avis in (("BNB", bilan.sans_bnb), ("BCE", bilan.sans_bce)) if e.reference in avis]
+    if not muettes:
+        return ""
+    return f" ; la {' et la '.join(muettes)} n’{'a' if len(muettes) == 1 else 'ont'} pas répondu, à relire avec --du"
 
 
 def recapitulatif(bilan: Bilan, fiches: dict, jour: date) -> str:

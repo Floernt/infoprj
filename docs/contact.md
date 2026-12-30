@@ -4,12 +4,12 @@ description: Contacter infoprj.be - Poser une question sur la réorganisation ju
 keywords: contact infoprj, question réorganisation judiciaire belgique, signaler erreur
   guide PRJ, contact Florian Ernotte
 published: '2026-10-30'
-updated: '2026-12-29'
+updated: '2026-12-30'
 hero:
   kicker: Contact
   lede: 'Une question sur une réorganisation judiciaire, une créance ou un dossier
-    d''entreprise en difficulté ? Décrivez votre situation : un avocat
-    vous répond par courriel.'
+    d''entreprise en difficulté ? Décrivez votre situation : un avocat vous répond
+    par courriel.'
   actions:
   - label: Écrire à l'avocat
     href: '#contact-cabinet'
@@ -67,7 +67,7 @@ hero:
 </div>
 </div>
 <div class="ifa-cp__who">
-<img src="https://avroy.be/wp-content/uploads/2026/03/Avroy-avocats-3-scaled.jpg" alt="Florian Ernotte, avocat" width="60" height="60" loading="lazy" decoding="async">
+<img src="/assets/images/florian-ernotte-vignette.webp" alt="Florian Ernotte, avocat" width="60" height="60" loading="lazy" decoding="async">
 <span><strong>Florian Ernotte</strong><em>Avocat, droit de l'insolvabilité</em></span>
 <a class="ifa-cp__mail" data-ifa-mail data-u="Zmxvcmlhbg==" data-d="YXZyb3kuYmU=" href="#contact-cabinet">Écrire par courriel</a>
 </div>

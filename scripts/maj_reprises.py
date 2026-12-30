@@ -157,7 +157,7 @@ def controler_lecture(lu: Lecture, du: date, passer: set[date]) -> None:
 # --- Intégration --------------------------------------------------------------
 
 def _reprendre(a: Avis, connu: dict) -> Avis:
-    """Complète un avis sans nom d'après la BNB, sans rien effacer de ce que l'avis donne."""
+    """Complète un avis sans nom d'après la BNB ou la BCE, sans rien effacer de ce que l'avis donne."""
     a = replace(a, nom=connu["nom"], forme=connu["forme"] or a.forme)
     adresse = connu["adresse"]
     if adresse and a.cp in (None, adresse["cp"]):
@@ -168,13 +168,16 @@ def _reprendre(a: Avis, connu: dict) -> Avis:
 class Identites:
     """« bnb.identite » avec ses pannes : comptées, et plus d'appel après trois de suite.
 
+    « par_la_bce » prend le relais quand la BNB ne donne rien, faute de clé, de dépôt ou de réponse.
+
     « identite » rend None pour une panne comme pour une société inconnue : seuls un 404 et
     une liste de dépôts vide prouvent la seconde. Au moindre doute, c'est une panne.
     """
 
-    def __init__(self, cle: str | None):
+    def __init__(self, cle: str | None, acces: tuple[str, str] | None = None):
         self.cle, self.connues, self.pannes = cle, {}, set()
         self.echecs = 0
+        self.acces, self.pannes_bce, self.discordances, self.echecs_bce = acces, set(), set(), 0
 
     def __call__(self, bce: str) -> dict | None:
         if bce in self.connues:
@@ -201,6 +204,29 @@ class Identites:
             self.echecs = 0
         return connu
 
+    def par_la_bce(self, bce: str, entete: str | None) -> dict | None:
+        """Identité à la Banque-Carrefour, seulement si l'avis porte bien ce nom."""
+        if not self.acces:
+            return None
+        if self.echecs_bce >= ECHECS_DE_SUITE:
+            self.pannes_bce.add(bce)
+            return None
+        try:
+            connu = registre.identite(bce, self.acces, registre.appeler)
+        except registre.Blocage:  # vaut pour toutes ; le motif est dit par « completer_registre »
+            self.pannes_bce.add(bce)
+            self.echecs_bce = ECHECS_DE_SUITE
+            return None
+        except Exception:  # rien ne doit arrêter la tâche hebdomadaire
+            self.pannes_bce.add(bce)
+            self.echecs_bce += 1
+            return None
+        self.echecs_bce = 0
+        if connu and not registre.annonce_le_nom(entete, connu["nom"]):
+            self.discordances.add(bce)
+            return None
+        return connu
+
 
 def integrer(fiches: dict, lu: Lecture, exclus: set[str], identite: Identites,
              bilan: Bilan) -> list[tuple[Ecart, str]]:
@@ -219,12 +245,16 @@ def integrer(fiches: dict, lu: Lecture, exclus: set[str], identite: Identites,
             if bce in connus:
                 avis.append(e.avis)
                 continue
-            if connu := identite(bce):
+            if connu := identite(bce) or identite.par_la_bce(bce, e.entete):
                 avis.append(_reprendre(e.avis, connu))
                 connus.add(bce)
                 continue
             if bce in identite.pannes:
                 bilan.sans_bnb.add(e.reference)
+            if bce in identite.pannes_bce:
+                bilan.sans_bce.add(e.reference)
+            if bce in identite.discordances:
+                bilan.autre_nom.add(e.reference)
         restants[e.reference, e.motif, lien] = (e, lien)
     dossiers.integrer(fiches, avis, [a for a in lu.faillites if a.bce not in exclus])
     # Comme une faillite ordinaire, un retrait n'intéresse que les dossiers suivis.
@@ -310,10 +340,15 @@ def completer_comptes(fiches: dict, avant: dict, jour: date, cle: str | None, id
     return discordants
 
 
+def _acces_bce(env: dict) -> tuple[str, str] | None:
+    acces = tuple(env.get(nom, "").strip() for nom in ("BCE_UTILISATEUR", "BCE_MOT_DE_PASSE"))
+    return acces if all(acces) else None
+
+
 def completer_registre(fiches: dict, jour: date, env: dict, bilan: Bilan) -> None:
     """Activités, noms commerciaux et établissements d'après la BCE."""
-    acces = tuple(env.get(nom, "").strip() for nom in ("BCE_UTILISATEUR", "BCE_MOT_DE_PASSE"))
-    if not all(acces):
+    acces = _acces_bce(env)
+    if not acces:
         bilan.pannes.append("Identifiants BCE absents : activités et établissements non consultés.")
         return
     a_lire = [bce for bce, d in fiches.items() if dossiers.publiable(d)
@@ -513,7 +548,7 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
         bilan.periode = "aucun nouveau jour lu"
     dernier = dernier or min(du - timedelta(days=1), au)
 
-    identite = Identites(cle_bnb)
+    identite = Identites(cle_bnb, _acces_bce(env))
     bilan.ecarts = integrer(fiches, lu, exclus, identite, bilan)
     bilan.exclus = len(exclus & set(avant))
     for bce in exclus:
@@ -525,6 +560,7 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
 
     discordants = completer_comptes(fiches, avant, jour, cle_bnb, identite, lu.faillites, bilan)
     _signaler_panne(bilan, "Identification BNB", len(identite.pannes), identite.echecs >= ECHECS_DE_SUITE)
+    _signaler_panne(bilan, "Identification BCE", len(identite.pannes_bce), identite.echecs_bce >= ECHECS_DE_SUITE)
     completer_registre(fiches, jour, env, bilan)
     rechercher_web(fiches, jour, env.get("ANTHROPIC_API_KEY", "").strip() or None,
                    args.max_recherches, discordants, bilan)

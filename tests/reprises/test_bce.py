@@ -257,3 +257,68 @@ def test_appel_reel_une_faute_soap_est_lue(monkeypatch):
     requete, = recues
     assert requete.full_url.startswith("https://") and requete.get_method() == "POST"
     assert requete.get_header("Soapaction") == '"http://action"' and "avroy" not in str(requete.headers).lower()
+
+
+# --- Identité d'une société dont l'avis ne donne pas le nom ----------------------
+
+def siege(type_="REGO", suite="", cp="4000"):
+    return x("Address", x("Street", libelle("Rue Neuve")), x("HouseNumber", "5"), x("Zipcode", cp),
+             x("Municipality", x("Code", "62063"), libelle("Liège")), x("TypeOfAddress", x("Code", type_)), suite)
+
+
+def forme(texte, actuelle=""):
+    return x("JuridicalForm", x("Code", "0"), libelle(texte),
+             x("JuridicalFormCAC", x("Code", "0"), libelle(actuelle), x("CACDate", "2019-05-01")) if actuelle else "")
+
+
+def test_identite():
+    faux = Faux(societe(noms=forme("Société anonyme") + nom("Atelier Fictif") + siege()))
+    assert bce.identite("0999.999.922", ACCES, faux) == {
+        "nom": "Atelier Fictif", "forme": "SA",
+        "adresse": {"rue": "Rue Neuve 5", "cp": "4000", "commune": "Liège", "province": "Liège"}}
+    assert len(faux.demandes) == 1
+
+
+@pytest.mark.parametrize("element, attendu", [
+    (forme("Société privée à responsabilité limitée", "Société à responsabilité limitée"), "SRL"),
+    (forme("Forme inattendue"), None), ("", None)])
+def test_identite_forme(element, attendu):
+    assert bce.identite(NUMERO, ACCES, Faux(societe(noms=element + nom("X Y"))))["forme"] == attendu
+
+
+def test_identite_forme_dans_la_langue_du_nom():
+    neerlandais = x("Denomination", x("Code", "001"), libelle("Fictief", "nl"), periode("ValidityPeriod"))
+    assert bce.identite(NUMERO, ACCES, Faux(societe(noms=forme("Société anonyme") + neerlandais)))["forme"] == "NV"
+
+
+@pytest.mark.parametrize("adresse", [
+    "", siege("ABBR"), siege(suite=x("StrikingOff", "2020-01-01")), siege(cp="75001")])
+def test_identite_sans_siege_sur(adresse):
+    assert bce.identite(NUMERO, ACCES, Faux(societe(noms=nom("X Y") + adresse)))["adresse"] is None
+
+
+@pytest.mark.parametrize("options", [
+    {"code": "00010"}, {"entreprise": societe(type_="NP")}, {"entreprise": societe(noms="")},
+    {"entreprise": societe(noms=nom("Ancien nom", fin="2015-01-01"))}])
+def test_identite_inconnue(options):
+    assert bce.identite(NUMERO, ACCES, Faux(**options)) is None
+
+
+def test_identite_panne_et_refus_ne_passent_pas_pour_une_inconnue():
+    with pytest.raises(OSError):
+        bce.identite(NUMERO, ACCES, Faux(brut=OSError()))
+    with pytest.raises(ValueError):
+        bce.identite(NUMERO, ACCES, Faux(societe(numero="999999823")))
+    with pytest.raises(bce.Blocage):
+        bce.identite(NUMERO, ACCES, Faux(brut=faute("Quota exceeded")))
+
+
+@pytest.mark.parametrize("entete, nom_, attendu", [
+    ("FONDERIES J. MARICHAL, KETIN ET CIE ,.", "Fonderies J. Marichal, Ketin & Cie", True),
+    ("CABINET D’ETUDE EN GESTION, EXPERTISE-COMPTABLE ET CONSEIL FISCAL CEULEMA RUE DES TROIS ROIS(DAL) 5, 4607 DALHEM.",
+     "Cabinet d'Etude en gestion, expertise-comptable et conseil fiscal Ceulemans & Partners", True),
+    ("FONDERIES J. MARICHAL, KETIN ET CIE ,.", "Boulangerie Autre", False),
+    ("BOULANGERIE DUPONT RUE ATELIER 5, 4000 LIEGE", "Atelier", False),
+    ("", "Atelier", False), (None, "Atelier", False)])
+def test_annonce_le_nom(entete, nom_, attendu):
+    assert bce.annonce_le_nom(entete, nom_) is attendu
