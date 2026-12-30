@@ -101,7 +101,12 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 ## Pour aller plus loin
 
-- [Entreprises à reprendre](../reprises/README.md)
+<div class="ifa-subtiles" markdown>
+[**Entreprises à reprendre** Les transferts sous autorité de justice publiés au Moniteur belge, mis à jour chaque semaine.](../reprises/README.md){ .ifa-subtile }
+[**Recevoir les nouveaux dossiers** Un courriel le lundi, selon vos secteurs et vos provinces.](../alerte-reprises.md){ .ifa-subtile }
+[**Guide : le transfert sous autorité de justice** La procédure en sept étapes, de la demande à la répartition du prix.](../guides/transfert-sous-autorite-de-justice.md){ .ifa-subtile }
+</div>
+
 - [Transfert et autres issues](transfert-alternatives.md)
 - [Faillite silencieuse : la reprise préparée avant la faillite](faillite-silencieuse.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)

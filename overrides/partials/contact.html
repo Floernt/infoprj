@@ -3,6 +3,7 @@
   d'infoprj.be (docs/javascripts/contact.js) vers l'avocat. Aucun numéro de téléphone affiché.
   Sur la fiche d'une entreprise à reprendre, le message est prérempli (front matter `message`) et des cases disent
   l'aide attendue : contact.js les reporte en tête du message, le serveur reçoit les mêmes champs.
+  « Repreneur » part de même comme « Autre », précisé en tête du message : la liste admise par le serveur est inconnue.
 -#}
 {% if page and page.meta and page.meta.fiche %}
 {% set _bouton = "Trouver un dossier comparable" if page.meta.clos else "Examiner ce dossier avec un avocat" %}
@@ -62,12 +63,13 @@
             <option>Dirigeant d'entreprise</option>
             <option>Professionnel du chiffre</option>
             <option>Créancier</option>
+            <option value="Autre" data-precision="repreneur">Repreneur</option>
             <option>Travailleur</option>
             <option>Autre</option>
           </select>
         </label>
       </div>
-      <label>Votre question<textarea name="message" rows="4" required maxlength="3000" placeholder="Où en êtes-vous ? Quelle décision devez-vous prendre ?"></textarea></label>
+      <label>Votre question<textarea name="message" rows="4" required maxlength="2900" placeholder="Où en êtes-vous ? Quelle décision devez-vous prendre ?"></textarea></label>
       <input class="ifa-contact__piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="ifa-contact__accord"><input type="checkbox" name="consentement" required> J'accepte que le cabinet utilise ces informations pour me répondre.</label>
       <p class="ifa-contact__erreur" role="alert" hidden></p>
