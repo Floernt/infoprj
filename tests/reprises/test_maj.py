@@ -1079,3 +1079,46 @@ def test_registre_discordant_signale_sans_retirer_la_fiche(tmp_path, monkeypatch
     assert lancer(tmp_path, env=BCE) == 0
     assert "registre" not in fiches(tmp_path)[ROOT_KOUTER]
     assert "rien n’en est repris" in recap(tmp_path)
+
+
+# --- Relais du Moniteur -------------------------------------------------------
+
+def lire_par(monkeypatch, voie):
+    """« numeros » demande un seul numéro à « ouvrir », puis rend les cas d'essai."""
+    def numeros(du, au, cache=None, ouvrir=None):
+        try:
+            ouvrir("https://www.ejustice.just.fgov.be/mopdf/2026/08/24_1.pdf")
+        except OSError as erreur:
+            raise maj.moniteur.SourceIndisponible(du, "coupé") from erreur
+        yield from numeros_des_cas(du, au)
+
+    def coupe(url):
+        raise ConnectionResetError
+
+    monkeypatch.setattr(maj.moniteur, "numeros", numeros)
+    monkeypatch.setattr(maj.moniteur, "telecharger", coupe)
+    monkeypatch.setattr(maj.moniteur, "telecharger_par_relais", voie)
+
+
+def test_relais_utilise_quand_le_moniteur_coupe(tmp_path, monkeypatch, capsys):
+    lire_par(monkeypatch, lambda url, jeton: b"%PDF-1.4\n%%EOF")
+    assert lancer(tmp_path, env={"MONITEUR_JETON": "j" * 40 + "\n"}) == 0
+    sortie = capsys.readouterr().out
+    assert "dont 1 par le relais" in sortie and "Relais du Moniteur" not in sortie
+
+
+def test_relais_en_panne_signale_sans_jeton(tmp_path, monkeypatch, capsys):
+    def refuse(url, jeton):
+        raise OSError(jeton)
+
+    lire_par(monkeypatch, refuse)
+    assert lancer(tmp_path, env={"MONITEUR_JETON": "j" * 40}) == 3
+    sortie = capsys.readouterr()
+    assert "(ConnectionResetError)" in sortie.out and "Relais du Moniteur sans réponse (OSError)." in sortie.out
+    assert "jjjj" not in sortie.out + sortie.err
+
+
+def test_relais_jeton_mal_forme(tmp_path, capsys):
+    assert lancer(tmp_path, env={"MONITEUR_JETON": "mal colle"}) == 0
+    sortie = capsys.readouterr()
+    assert "MONITEUR_JETON est mal formé" in sortie.out and "mal colle" not in sortie.out + sortie.err

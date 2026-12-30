@@ -117,10 +117,23 @@ def _sans_lecture(lu: Lecture, du: date, passer: set[date]) -> None:
         lu.jusqu_au = max([dernier, *(j for j in passer if dernier < j < fin[0])])
 
 
-def lire_moniteur(du: date, au: date, cache: Path | None, passer: set[date]) -> Lecture:
-    lu = Lecture(jusqu_au=au)
+def _voies_du_moniteur(env: dict, bilan: Bilan) -> moniteur.Voies | None:
+    """Accès direct et relais ; None (accès direct seul) sans jeton utilisable."""
+    if not (jeton := env.get("MONITEUR_JETON", "").strip()):
+        return None
     try:
-        numeros = (n for troncon in _troncons(du, au, passer) for n in moniteur.numeros(*troncon, cache))
+        return moniteur.Voies(jeton)
+    except ValueError:
+        bilan.pannes.append("Relais du Moniteur non utilisé : le secret MONITEUR_JETON est mal formé.")
+        return None
+
+
+def lire_moniteur(du: date, au: date, cache: Path | None, passer: set[date],
+                  voies: moniteur.Voies | None = None) -> Lecture:
+    lu = Lecture(jusqu_au=au)
+    options = {"ouvrir": voies} if voies else {}
+    try:
+        numeros = (n for troncon in _troncons(du, au, passer) for n in moniteur.numeros(*troncon, cache, **options))
         for jour, edition, texte in numeros:
             avis, ecarts, vus = lire_numero(texte, jour.isoformat(), edition)
             lu.avis += avis
@@ -514,7 +527,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     for j in sorted(set(args.passer) - passer):
         print(f"--passer {j:%d/%m/%Y} ignoré : hors de la période à lire.")
     fiches = copy.deepcopy(avant)
-    lu = lire_moniteur(du, au, args.cache, passer) if du <= au else Lecture()
+    voies = _voies_du_moniteur(env, bilan)
+    lu = lire_moniteur(du, au, args.cache, passer, voies) if du <= au else Lecture()
     if du <= au:
         controler_lecture(lu, du, passer)
     for j in sorted(j for j in passer if j <= lu.jusqu_au):
@@ -522,6 +536,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
                             "ses avis sont à lire à la main.")
     if lu.panne:
         bilan.pannes.append(lu.panne)
+    if voies and voies.panne_relais:
+        bilan.pannes.append(f"Relais du Moniteur sans réponse ({voies.panne_relais}).")
     if lu.a_relire:
         debut, fin = lu.a_relire
         bilan.pannes.append(f"Aucun numéro du {debut:%d/%m/%Y} au {fin:%d/%m/%Y} : "
@@ -541,6 +557,8 @@ def mettre_a_jour(args: argparse.Namespace, env: dict) -> tuple[str, bool]:
     lecture_bloquee = muet or bool(lu.panne and lu.jusqu_au < du)
     if not lecture_bloquee and lu.jusqu_au and lu.jusqu_au >= du:
         bilan.periode = f"lu du {du:%d/%m/%Y} au {lu.jusqu_au:%d/%m/%Y}, {lu.numeros} numéro(s)"
+        if voies and voies.par_relais:
+            bilan.periode += f", dont {voies.par_relais} par le relais"
         if lu.sans_numero:
             bilan.periode += ", sans numéro : " + ", ".join(f"{j:%d/%m/%Y}" for j in lu.sans_numero)
         dernier = max(dernier or lu.jusqu_au, lu.jusqu_au)

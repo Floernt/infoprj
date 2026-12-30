@@ -5,11 +5,15 @@ Une journée incomplète ne doit jamais paraître complète : seul un 404 la cl�
 Tout autre échec est signalé par SourceIndisponible : après trois essais pour un
 téléchargement (réseau, page d'erreur, PDF tronqué), tout de suite pour la
 conversion d'un PDF bien reçu (échec, délai, texte vide ou illisible).
+
+Le Moniteur coupe la connexion de certaines machines de GitHub : « Voies » demande alors
+le même numéro au relais d'infoprj.be.
 """
 from __future__ import annotations
 
 import http.client
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -20,6 +24,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 URL = "https://www.ejustice.just.fgov.be/mopdf/{jour:%Y/%m/%d}_{edition}.pdf"
+RELAIS = "https://alerte.infoprj.be/moniteur/{numero}"
 # Générique à dessein : ni nom, ni adresse, ni site.
 AGENT = "Mozilla/5.0 (compatible; lecture-moniteur/1.0)"
 ESSAIS = 3
@@ -50,6 +55,64 @@ def telecharger(url: str) -> bytes | None:
         raise
     except http.client.HTTPException as erreur:  # réponse coupée en route
         raise OSError(f"réponse incomplète : {erreur!r}") from erreur
+
+
+class _SansRedirection(urllib.request.HTTPRedirectHandler):
+    """Le jeton ne doit pas suivre une redirection vers un autre site."""
+
+    def redirect_request(self, *args):
+        return None
+
+
+_ouvrir_relais = urllib.request.build_opener(_SansRedirection).open
+
+
+def telecharger_par_relais(url: str, jeton: str) -> bytes | None:
+    """Même contrat que « telecharger ». Un 404 ne vaut « pas de numéro » que si le relais dit le tenir du Moniteur."""
+    a, m, j, edition = re.fullmatch(r".*/(\d{4})/(\d\d)/(\d\d)_(\d+)\.pdf", url).groups()
+    requete = urllib.request.Request(RELAIS.format(numero=f"{a}-{m}-{j}_{edition}"),
+                                     headers={"User-Agent": AGENT, "Authorization": f"Bearer {jeton}"})
+    try:
+        with _ouvrir_relais(requete, timeout=120) as reponse:
+            return reponse.read()
+    except urllib.error.HTTPError as erreur:
+        if erreur.code == 404 and erreur.headers.get("X-Moniteur") == "absent":
+            return None
+        raise
+    except http.client.HTTPException as erreur:
+        raise OSError(f"réponse incomplète : {erreur!r}") from erreur
+
+
+class Voies:
+    """« ouvrir » à deux voies : le Moniteur, puis le relais. La dernière qui a répondu est essayée la première."""
+
+    def __init__(self, jeton: str):
+        # Un jeton mal collé serait cité en clair par l'erreur de http.client.
+        if not re.fullmatch(r"[A-Za-z0-9_-]{32,}", jeton):
+            raise ValueError("jeton du relais mal formé")
+        self._voies = [("direct", telecharger), ("relais", lambda url: telecharger_par_relais(url, jeton))]
+        self.par_relais = 0  # numéros reçus du relais
+        self.panne_relais: str | None = None  # motif, si le relais n'a pas répondu en dernier lieu
+
+    def __call__(self, url: str) -> bytes | None:
+        erreurs = {}
+        for nom, ouvrir in tuple(self._voies):
+            try:
+                contenu = ouvrir(url)
+                if contenu is not None:
+                    _verifier_pdf(contenu)
+            except (OSError, ValueError) as erreur:
+                erreurs[nom] = erreur
+                if nom == "relais":
+                    code = getattr(erreur, "code", None)
+                    self.panne_relais = f"HTTP {code}" if code else type(erreur).__name__
+                continue
+            if nom == "relais":
+                self.panne_relais = None
+                self.par_relais += contenu is not None
+            self._voies.sort(key=lambda voie: voie[0] != nom)
+            return contenu
+        raise erreurs["direct"]
 
 
 def _decoder(octets: bytes) -> str:

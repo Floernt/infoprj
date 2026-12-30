@@ -72,7 +72,7 @@ def test_secrets_reserves_a_la_mise_a_jour():
     flux = charger("reprises.yml")
     avec = [e for e in etapes(flux) if "secrets." in str(e)]
     assert len(avec) == 1 and "scripts/maj_reprises.py" in avec[0]["run"]
-    assert set(avec[0]["env"]) >= {"BNB_CLE", "BCE_UTILISATEUR", "BCE_MOT_DE_PASSE", "ANTHROPIC_API_KEY", "LETTERMINT_TOKEN",
+    assert set(avec[0]["env"]) >= {"MONITEUR_JETON", "BNB_CLE", "BCE_UTILISATEUR", "BCE_MOT_DE_PASSE", "ANTHROPIC_API_KEY", "LETTERMINT_TOKEN",
                                    "RECAP_DE", "RECAP_A", "REPRISES_EXCLUSIONS"}
     assert "secrets." not in str({k: v for k, v in flux.items() if k != "jobs"})
     assert all("env" not in job for job in flux["jobs"].values())
@@ -157,6 +157,9 @@ def test_controle_de_lecture_hors_horaire():
     boucle, suite = lecture["run"].split("if refus:")
     assert "moniteur._verifier_pdf(contenu)" in boucle and "except ValueError" in boucle
     assert "_verifier_pdf" not in suite
+    # Un refus d'accès avertit sans bloquer : la mise à jour a le relais.
+    refus = suite.split("try:")[0]
+    assert "::warning::ACCÈS REFUSÉ" in refus and "sys.exit(0)" in refus and "echec(" not in refus
 
 
 def test_le_commit_remplace_n_est_jamais_affiche():
