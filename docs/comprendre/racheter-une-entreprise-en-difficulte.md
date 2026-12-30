@@ -101,6 +101,7 @@ L'intérêt du transfert pour un repreneur est de racheter une activité **encor
 
 ## Pour aller plus loin
 
+- [Entreprises à reprendre](../reprises/README.md)
 - [Transfert et autres issues](transfert-alternatives.md)
 - [Faillite silencieuse : la reprise préparée avant la faillite](faillite-silencieuse.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)

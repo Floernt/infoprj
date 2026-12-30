@@ -134,7 +134,7 @@ Dans l'exemple, le repreneur propose de garder quinze des vingt-cinq personnes :
 **Le contrôle.** Le tribunal autorise la vente si elle respecte les conditions de la procédure : recherche d'offres, prix au moins égal à la valeur de réalisation forcée, recevabilité des offres des personnes liées, motivation du choix des travailleurs repris. En présence d'offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social.
 
 !!! danger "Après la requête, plus aucune offre"
-    Une offre déposée après la requête du praticien au tribunal n'est pas prise en considération, même si elle est plus élevée. Candidat repreneur ou créancier qui connaît un amateur, c'est avant ce moment qu'il faut agir.
+    Une offre déposée après la requête du praticien au tribunal n'est pas prise en considération, même si elle est plus élevée. Candidat repreneur ou créancier qui connaît un amateur, c'est avant ce moment qu'il faut agir. Voyez [comment se porter candidat](../comprendre/racheter-une-entreprise-en-difficulte.md#transfert).
 
 !!! tip "Pour le créancier et le dirigeant"
     Si vous estimez qu'un projet de vente méconnaît ces conditions, par exemple parce que le prix paraît inférieur à la valeur de réalisation forcée ou qu'une offre comparable assurait davantage l'emploi, faites-le valoir auprès du praticien et du juge délégué avant la décision du tribunal.

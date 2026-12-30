@@ -151,7 +151,7 @@ Les termes de la procédure de réorganisation judiciaire et des autres outils d
 
 ## T
 
-**TAJ** — Transfert sous autorité judiciaire. Procédure ordonnée par le tribunal « en vue d'assurer une liquidation efficace » de la personne morale ou du patrimoine de l'entreprise, par la cession de tout ou partie de ses activités (article XX.84). Depuis 2023, ce n'est plus une forme de PRJ, même s'il partage avec elle la requête et le sursis. Voir [transfert et autres issues](comprendre/transfert-alternatives.md).
+**TAJ** — Transfert sous autorité judiciaire. Procédure ordonnée par le tribunal « en vue d'assurer une liquidation efficace » de la personne morale ou du patrimoine de l'entreprise, par la cession de tout ou partie de ses activités (article XX.84). Depuis 2023, ce n'est plus une forme de PRJ, même s'il partage avec elle la requête et le sursis. Voir [transfert et autres issues](comprendre/transfert-alternatives.md) et, côté repreneur, [racheter une entreprise en difficulté](comprendre/racheter-une-entreprise-en-difficulte.md).
 
 ---
 

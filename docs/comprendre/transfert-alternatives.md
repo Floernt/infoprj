@@ -44,6 +44,8 @@ Les offres des personnes qui contrôlent ou ont contrôlé l'entreprise dans les
 
 Le praticien soumet ensuite au tribunal un ou plusieurs projets de vente et demande l'autorisation de les exécuter (§ 4). Aucune offre postérieure à cette requête ne peut être prise en considération (§ 5). Le tribunal autorise la vente si elle respecte ces conditions ; en présence d'offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social (art. XX.89, § 1er). La vente est purgeante : les droits des créanciers sont reportés sur le prix (art. XX.92), réparti dans le respect des causes légitimes de préférence (art. XX.91). La clôture de la procédure décharge le cessionnaire de toutes les obligations autres que celles mentionnées dans l'acte de transfert (art. XX.95).
 
+Vous êtes candidat ? La page [Racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md) reprend ces règles de votre point de vue, et la [liste des entreprises à reprendre](../reprises/README.md) recense les transferts en cours.
+
 ### Après le transfert
 
 Lorsque toutes les activités transférables l'ont été, et en tout cas avant la fin du sursis, le praticien demande la clôture de la procédure et sa décharge (art. XX.93). Le tribunal qui constate que les conditions de la faillite sont réunies déclare alors la faillite et désigne en principe comme curateur le praticien de la liquidation, s'il en a la qualité ; il peut aussi, pour une personne morale, prononcer la liquidation judiciaire (art. XX.93/1). La société cédante disparaît donc, mais l'activité se poursuit chez le repreneur.
@@ -102,6 +104,7 @@ Cette voie n'ouvre pas droit à l'effacement des dettes réservé à la faillite
 
 ## Pour aller plus loin
 
+- [Racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md)
 - [Si la réorganisation échoue](../dirigeants/en-cas-echec.md)
 - [La PRJ publique](prj-publique.md#fin-anticipee)
 - [Prendre l'initiative](../creanciers/initiative-creancier.md)

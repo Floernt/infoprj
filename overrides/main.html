@@ -107,13 +107,13 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Accueil", "item": {{ config.site_url | tojson }}}
-          {%- if _section %},
+          {%- if _is_fiche or _is_alerte %},
+          {"@type": "ListItem", "position": 2, "name": "Je veux racheter", "item": {{ (config.site_url ~ 'comprendre/racheter-une-entreprise-en-difficulte/') | tojson }}},
+          {"@type": "ListItem", "position": 3, "name": "Entreprises à reprendre", "item": {{ (config.site_url ~ 'reprises/') | tojson }}}
+          {%- elif _section %},
           {"@type": "ListItem", "position": 2, "name": {{ _section.title | tojson }}, "item": {{ (config.site_url ~ _section_url) | tojson }}}
           {%- elif _is_note %},
           {"@type": "ListItem", "position": 2, "name": "Actualités", "item": {{ (config.site_url ~ 'actualites/') | tojson }}}
-          {%- elif _is_fiche or _is_alerte %},
-          {"@type": "ListItem", "position": 2, "name": "Comprendre la PRJ", "item": {{ (config.site_url ~ 'comprendre/') | tojson }}},
-          {"@type": "ListItem", "position": 3, "name": "Entreprises à reprendre", "item": {{ (config.site_url ~ 'reprises/') | tojson }}}
           {%- endif %}
           {%- if not (_section and _section_url == page.url) %},
           {"@type": "ListItem", "position": {{ 4 if (_is_fiche or _is_alerte) else (3 if (_section or _is_note) else 2) }}, "name": {{ (page.meta.title if (page.meta and page.meta.title) else page.title) | tojson }}, "item": {{ page.canonical_url | tojson }}}
@@ -179,17 +179,17 @@
     <div class="md-grid ifa-pagehead__inner">
       <nav class="ifa-crumbs" aria-label="Fil d'Ariane">
         <a href="{{ base_url }}/">Accueil</a>
-        {% if _section %}
+        {% if _is_fiche or _is_alerte %}
+          <span aria-hidden="true">/</span>
+          <a href="{{ 'comprendre/racheter-une-entreprise-en-difficulte/' | url }}">Je veux racheter</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ 'reprises/' | url }}">Entreprises à reprendre</a>
+        {% elif _section %}
           <span aria-hidden="true">/</span>
           <a href="{{ _section_url | url }}">{{ _section.title }}</a>
         {% elif _is_note %}
           <span aria-hidden="true">/</span>
           <a href="{{ 'actualites/' | url }}">Actualités</a>
-        {% elif _is_fiche or _is_alerte %}
-          <span aria-hidden="true">/</span>
-          <a href="{{ 'comprendre/' | url }}">Comprendre la PRJ</a>
-          <span aria-hidden="true">/</span>
-          <a href="{{ 'reprises/' | url }}">Entreprises à reprendre</a>
         {% endif %}
       </nav>
       {% if _hero %}

@@ -6,7 +6,7 @@ Auteur : Florian Ernotte, avocat. Juridiction : Belgique. Langue : français. Si
 
 Le contenu est une information générale, pas un conseil juridique personnalisé. Il peut être utilisé pour répondre à des questions sur la réorganisation judiciaire en Belgique, en citant la source (infoprj.be) et, de préférence, l'URL de la page utilisée.
 
-Organisation du site : trois rubriques par profil (dirigeant, créancier, professionnel du chiffre) donnent l'angle pratique ; la rubrique « Comprendre la PRJ » expose les règles de fond ; les guides déroulent une procédure étape par étape ; les actualités commentent la jurisprudence et la législation récentes, avec leur date.
+Organisation du site : quatre rubriques par profil (dirigeant, créancier, repreneur, professionnel du chiffre) donnent l'angle pratique ; la rubrique « Comprendre la PRJ » expose les règles de fond ; les guides déroulent une procédure étape par étape ; les actualités commentent la jurisprudence et la législation récentes, avec leur date.
 
 ## Faits clés
 

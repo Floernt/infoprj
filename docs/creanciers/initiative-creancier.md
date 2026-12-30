@@ -66,7 +66,7 @@ Le transfert sous autorité judiciaire (TAJ) est une procédure distincte de la 
 
 La demande peut être formée dans la citation qui tend à la fin anticipée de la procédure ou à la révocation du plan, ou par un exploit distinct. Le jugement désigne un praticien de la liquidation chargé d'organiser et de réaliser le transfert, et peut ordonner un sursis complémentaire de quatre mois au plus (art. XX.85).
 
-Pour un créancier, le TAJ a du sens lorsque l'activité a une valeur de continuité que la faillite détruirait : le prix de cession, réparti entre créanciers selon leur rang, peut dépasser ce qu'une liquidation au détail rapporterait. Prenons un fournisseur principal d'un restaurant dont le plan a été rejeté : il peut avoir intérêt à ce que le fonds soit cédé en activité à un repreneur, avec qui il poursuivra peut-être la relation commerciale (exemple simplifié). Le détail figure dans [Transfert et autres issues](../comprendre/transfert-alternatives.md).
+Pour un créancier, le TAJ a du sens lorsque l'activité a une valeur de continuité que la faillite détruirait : le prix de cession, réparti entre créanciers selon leur rang, peut dépasser ce qu'une liquidation au détail rapporterait. Prenons un fournisseur principal d'un restaurant dont le plan a été rejeté : il peut avoir intérêt à ce que le fonds soit cédé en activité à un repreneur, avec qui il poursuivra peut-être la relation commerciale (exemple simplifié). Le détail figure dans [Transfert et autres issues](../comprendre/transfert-alternatives.md). Si vous envisagez de reprendre vous-même l'activité, voyez [racheter une entreprise en difficulté](../comprendre/racheter-une-entreprise-en-difficulte.md).
 
 ---
 

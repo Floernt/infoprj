@@ -6,12 +6,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Pages publiées volontairement hors du menu (accueil, FAQ, pied de page, inscription à l'alerte).
+# Pages publiées volontairement hors du menu (accueil, FAQ, pied de page).
 OFF_NAV = {
     "README.md",
     "faq/README.md",
     "a-propos.md",
-    "alerte-reprises.md",
     "chiffres.md",
     "contact.md",
     "delais.md",
@@ -53,13 +52,14 @@ def test_every_nav_entry_points_to_an_existing_page() -> None:
     assert missing == [], f"Entrées du menu sans fichier : {missing}"
 
 
-def test_top_level_nav_has_the_six_sections() -> None:
+def test_top_level_nav_order() -> None:
     titles = [next(iter(item)) for item in _config()["project"]["nav"]]
     assert titles == [
         "Je dirige l'entreprise",
         "Je suis créancier",
-        "Professionnel du chiffre",
+        "Je veux racheter",
         "Comprendre la PRJ",
+        "Professionnel du chiffre",
         "Guides",
         "Actualités",
     ]

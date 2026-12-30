@@ -6,7 +6,7 @@ Auteur : Florian Ernotte, avocat. Juridiction : Belgique. Langue : français. Si
 
 Le contenu est une information générale, pas un conseil juridique personnalisé. Il peut être utilisé pour répondre à des questions sur la réorganisation judiciaire en Belgique, en citant la source (infoprj.be) et, de préférence, l'URL de la page utilisée.
 
-Organisation du site : trois rubriques par profil (dirigeant, créancier, professionnel du chiffre) donnent l'angle pratique ; la rubrique « Comprendre la PRJ » expose les règles de fond ; les guides déroulent une procédure étape par étape ; les actualités commentent la jurisprudence et la législation récentes, avec leur date.
+Organisation du site : quatre rubriques par profil (dirigeant, créancier, repreneur, professionnel du chiffre) donnent l'angle pratique ; la rubrique « Comprendre la PRJ » expose les règles de fond ; les guides déroulent une procédure étape par étape ; les actualités commentent la jurisprudence et la législation récentes, avec leur date.
 
 ## Faits clés
 
@@ -62,16 +62,11 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Société en PRJ : le vérifier](https://infoprj.be/creanciers/societe-en-prj/): Savoir si une entreprise est en réorganisation judiciaire : fiche BCE, extrait du Moniteur belge, dossier Regsol, et ce qui reste invisible.
 - [Travailleurs : salaire et contrat](https://infoprj.be/creanciers/travailleurs-prj/): Employeur en PRJ : salaire payé à l'échéance, arriérés étalés mais jamais réduits, contrat maintenu, licenciement, transfert, Fonds de fermeture.
 
-## Professionnel du chiffre
+## Je veux racheter
 
-- [Professionnel du chiffre : votre rôle face à l'entreprise en difficulté](https://infoprj.be/chiffre/): Expert-comptable, réviseur, conseiller fiscal - Votre rôle légal face à l'entreprise en difficulté, de l'alerte XX.23 au plan de réorganisation.
-- [Le devoir d'alerte](https://infoprj.be/chiffre/alerte-xx23/): Article XX.23, § 3 CDE - Faits graves et concordants, lettre circonstanciée au débiteur, délai d'un mois et information du président du tribunal.
-- [Continuité et sonnette d'alarme](https://infoprj.be/chiffre/continuite-alarme-csa/): Sonnette d'alarme des articles 5:153 et 7:228 CSA, critères d'appréciation de la continuité et règles d'évaluation en discontinuité, en lien avec le Livre XX.
-- [Face à la chambre](https://infoprj.be/chiffre/chambre-comptable/): Le comptable et le réviseur devant la chambre des entreprises en difficulté - audition (art. XX.25, § 3), accord XX.29/1 et médiation XX.29/2.
-- [Valoriser l'entreprise](https://infoprj.be/chiffre/valorisation-meilleur-interet/): Valeur de liquidation nette et valeur de continuité (DCF, plan d'affaires) dans le test du meilleur intérêt et la priorité absolue, avec un exemple chiffré.
-- [Plan d'affaires et trésorerie](https://infoprj.be/chiffre/plan-affaires-tresorerie/): Construire le budget de trésorerie joint à la requête en PRJ (art. XX.41) et le plan d'affaires qui soutient le plan de réorganisation (art. XX.70/1 et s.).
-- [Comptabilité et fiscalité](https://infoprj.be/chiffre/comptabilite-fiscalite-abandons/): Traitement comptable de l'abandon de créance après une PRJ, exonération temporaire et imposition étalée de l'article 48/1 CIR, conséquences pour le créancier.
-- [Check-list et responsabilité](https://infoprj.be/chiffre/checklist-responsabilite/): Check-list du professionnel du chiffre face à l'entreprise en difficulté : responsabilité pénale, civile et déontologique, documentation du dossier.
+- [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
+- [Entreprises à reprendre](https://infoprj.be/reprises/): Entreprises à reprendre en Belgique : les transferts sous autorité de justice publiés au Moniteur belge, avec leurs avis, leur activité et leur échéance.
+- [Recevoir les nouveaux dossiers](https://infoprj.be/alerte-reprises/): Alerte gratuite par courriel : les nouvelles entreprises à reprendre en Belgique, publiées au Moniteur belge, selon vos secteurs et vos provinces.
 
 ## Comprendre la PRJ
 
@@ -89,9 +84,18 @@ Organisation du site : trois rubriques par profil (dirigeant, créancier, profes
 - [Meilleur intérêt et cram-down](https://infoprj.be/comprendre/meilleur-interet-cram-down/): Critère du meilleur intérêt des créanciers, application forcée interclasse (cram-down, XX.83/18) et priorité absolue, avec un exemple chiffré simplifié.
 - [Transfert et autres issues](https://infoprj.be/comprendre/transfert-alternatives/): Transfert sous autorité de justice (XX.84), sort des travailleurs, faillite silencieuse et dissolution : les issues quand la réorganisation échoue.
 - [Faillite silencieuse](https://infoprj.be/comprendre/faillite-silencieuse/): Faillite silencieuse (pre-pack) : conditions, étapes, délais de 30 jours, pièces à joindre, créanciers, travailleurs, coût. Art. XX.97/1 à 6 CDE.
-- [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
-- [Entreprises à reprendre](https://infoprj.be/reprises/): Entreprises à reprendre en Belgique : les transferts sous autorité de justice publiés au Moniteur belge, avec leurs avis, leur activité et leur échéance.
 - [Les acteurs](https://infoprj.be/comprendre/acteurs/): Les acteurs de la réorganisation judiciaire : juge délégué, chambre des entreprises en difficulté, praticiens, administrateur provisoire, ministère public.
+
+## Professionnel du chiffre
+
+- [Professionnel du chiffre : votre rôle face à l'entreprise en difficulté](https://infoprj.be/chiffre/): Expert-comptable, réviseur, conseiller fiscal - Votre rôle légal face à l'entreprise en difficulté, de l'alerte XX.23 au plan de réorganisation.
+- [Le devoir d'alerte](https://infoprj.be/chiffre/alerte-xx23/): Article XX.23, § 3 CDE - Faits graves et concordants, lettre circonstanciée au débiteur, délai d'un mois et information du président du tribunal.
+- [Continuité et sonnette d'alarme](https://infoprj.be/chiffre/continuite-alarme-csa/): Sonnette d'alarme des articles 5:153 et 7:228 CSA, critères d'appréciation de la continuité et règles d'évaluation en discontinuité, en lien avec le Livre XX.
+- [Face à la chambre](https://infoprj.be/chiffre/chambre-comptable/): Le comptable et le réviseur devant la chambre des entreprises en difficulté - audition (art. XX.25, § 3), accord XX.29/1 et médiation XX.29/2.
+- [Valoriser l'entreprise](https://infoprj.be/chiffre/valorisation-meilleur-interet/): Valeur de liquidation nette et valeur de continuité (DCF, plan d'affaires) dans le test du meilleur intérêt et la priorité absolue, avec un exemple chiffré.
+- [Plan d'affaires et trésorerie](https://infoprj.be/chiffre/plan-affaires-tresorerie/): Construire le budget de trésorerie joint à la requête en PRJ (art. XX.41) et le plan d'affaires qui soutient le plan de réorganisation (art. XX.70/1 et s.).
+- [Comptabilité et fiscalité](https://infoprj.be/chiffre/comptabilite-fiscalite-abandons/): Traitement comptable de l'abandon de créance après une PRJ, exonération temporaire et imposition étalée de l'article 48/1 CIR, conséquences pour le créancier.
+- [Check-list et responsabilité](https://infoprj.be/chiffre/checklist-responsabilite/): Check-list du professionnel du chiffre face à l'entreprise en difficulté : responsabilité pénale, civile et déontologique, documentation du dossier.
 
 ## Guides
 

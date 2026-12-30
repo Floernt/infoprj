@@ -74,8 +74,8 @@ def test_champ_piege_vide_et_hors_du_clavier():
     assert piege["tabindex"] == "-1" and piege["aria-hidden"] == "true" and not piege.get("value")
 
 
-def test_hors_menu():
-    assert "alerte-reprises.md" not in _nav_files(_config()["project"]["nav"])
+def test_dans_le_menu():
+    assert "alerte-reprises.md" in _nav_files(_config()["project"]["nav"])
 
 
 def test_lien_sous_la_liste():

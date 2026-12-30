@@ -48,7 +48,7 @@ Le vocabulaire diffère d'un pays à l'autre. Voici les termes belges à utilise
 | Dépôt de bilan | Aveu de faillite, dans le mois de la cessation de paiement | Art. XX.102 |
 | Liquidation judiciaire | Faillite ; une société peut aussi être dissoute et liquidée par le tribunal | Art. XX.98 et suivants ; Code des sociétés et des associations, art. 2:76 et suivants |
 
-La PRJ vise soit un **accord amiable** avec certains créanciers (article XX.65), soit un **accord collectif** sur un plan voté par les créanciers. Quand l'entreprise ne peut pas être sauvée telle quelle, le tribunal peut ordonner le **transfert sous autorité judiciaire** de tout ou partie de l'activité à un repreneur (article XX.84). Elle peut aussi commencer de façon confidentielle, par une [PRJ privée](prj-privee.md).
+La PRJ vise soit un **accord amiable** avec certains créanciers (article XX.65), soit un **accord collectif** sur un plan voté par les créanciers. Quand l'entreprise ne peut pas être sauvée telle quelle, le tribunal peut ordonner le **transfert sous autorité judiciaire** de tout ou partie de l'activité à un repreneur (article XX.84) : voir [racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md). Elle peut aussi commencer de façon confidentielle, par une [PRJ privée](prj-privee.md).
 
 ## Comment la réorganisation judiciaire belge a-t-elle évolué ? { #historique }
 

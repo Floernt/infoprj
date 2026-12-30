@@ -45,7 +45,7 @@ Lorsque l'entreprise ne peut plus porter ses dettes mais que son activité garde
 
 Prenons une imprimerie de 25 personnes dont le plan est rejeté par la banque et l'ONSS, qui représentent la majorité des sommes dues. Les machines sont récentes et un concurrent régional est intéressé par la clientèle. Un transfert sous autorité judiciaire permet de céder l'activité et une partie du personnel à ce concurrent ; le prix est réparti entre les créanciers, et la société débitrice, vidée de son activité, sera ensuite liquidée. Exemple simplifié.
 
-Les règles détaillées figurent dans [transfert et autres issues](../comprendre/transfert-alternatives.md).
+Les règles détaillées figurent dans [transfert et autres issues](../comprendre/transfert-alternatives.md). Pour savoir ce qu'un candidat examinera avant d'offrir un prix, lisez [la page destinée aux repreneurs](../comprendre/racheter-une-entreprise-en-difficulte.md).
 
 ---
 
