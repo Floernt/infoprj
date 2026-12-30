@@ -11,7 +11,7 @@ published: '2026-11-30'
 ---
 # Racheter une entreprise en difficulté ou en faillite en Belgique
 
-En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **des actifs, pas la société**. Il ne reprend donc pas l'ensemble de ses dettes, mais certaines peuvent le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales qui lui ont été communiquées pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
+En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **les actifs** de la société sans acquérir la société elle-même. La plupart des dettes restent donc à la société. Certaines peuvent tout de même le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales qui lui ont été communiquées pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
 
 <!-- reprises:auto:start -->
 <!-- reprises:auto:end -->
@@ -21,9 +21,9 @@ En Belgique, l'activité d'une entreprise en difficulté se rachète le plus sou
 
 ---
 
-## « Redressement » ou « liquidation judiciaire » : que cherchez-vous en Belgique ? { #vocabulaire }
+## « Redressement » et « liquidation judiciaire » : les équivalents belges { #vocabulaire }
 
-Ces deux expressions viennent surtout du droit français. En Belgique, l'interlocuteur et les règles changent selon la procédure réellement ouverte :
+Ces deux expressions viennent surtout du droit français. Voici ce qui leur correspond en Belgique, et la personne à contacter dans chaque cas.
 
 | Vous cherchez à racheter | En Belgique, regardez | À qui s'adresser |
 |---|---|---|
@@ -46,27 +46,25 @@ Ces deux expressions viennent surtout du droit français. En Belgique, l'interlo
 | **Contrats** | L'offrant peut désigner des contrats à reprendre, avec leurs dettes passées | Le curateur décide de les poursuivre ou de les résilier (article XX.139) ; leur reprise se négocie |
 | **Travailleurs** | Le repreneur choisit et motive son choix devant le tribunal (article XX.86, § 3) | Le repreneur choisit (CCT n° 32 bis, article 12) |
 
-**Le transfert convient mieux** quand la valeur tient à la continuité : une équipe en place, des commandes en cours, un bail ou des contrats que vous voulez garder. Vous pouvez désigner ces contrats dans votre offre. En échange, vous devez respecter un prix minimum et le calendrier du tribunal.
+Le transfert est souvent préférable quand la valeur de l'entreprise tient à sa continuité, par exemple une équipe en place, des commandes en cours ou un bail à un bon emplacement, parce que l'offre peut désigner les contrats à garder. Il faut alors accepter un prix minimum et le calendrier du tribunal.
 
-**La faillite convient mieux** quand vous visez surtout du matériel, un stock, une marque ou un fichier de clientèle. La loi n'y fixe pas de prix minimum équivalent, mais les contrats peuvent avoir été résiliés et la clientèle être partie.
+Pour du matériel, un stock ou une marque, un achat au curateur suffit souvent. La loi n'y fixe pas de prix minimum équivalent. Le risque est d'arriver après la résiliation des contrats et le départ de la clientèle.
 
-**Racheter les parts de la société est une autre opération.** Elle se négocie avec les actionnaires, par exemple pendant une réorganisation judiciaire. La société garde alors son patrimoine **et ses dettes**, réduites ou étalées si un [plan de réorganisation](../dirigeants/plan-reorganisation.md) est homologué. Les règles de cette page sur la vente d'actifs ne s'y appliquent pas.
+On peut aussi racheter les parts de la société, par exemple pendant une réorganisation judiciaire. Cela se négocie avec les actionnaires et obéit à d'autres règles que celles de cette page : la société garde son patrimoine **et ses dettes**, réduites ou étalées si un [plan de réorganisation](../dirigeants/plan-reorganisation.md) est homologué.
 
 ---
 
 ## Comment se porter candidat dans un transfert sous autorité de justice ? { #transfert }
 
-**Repérer les dossiers.** Le jugement qui ordonne le transfert désigne un praticien de la liquidation, chargé d'organiser la vente au nom du débiteur (article XX.85). C'est à lui qu'il faut s'adresser. Ce jugement est publié au Moniteur belge, et la [liste des entreprises à reprendre](../reprises/README.md) le reprend chaque semaine. Le jugement qui autorise ensuite une vente est aussi publié (article XX.90), mais il est alors trop tard pour faire une offre (article XX.87, § 5).
+Le jugement qui ordonne le transfert désigne un praticien de la liquidation, chargé d'organiser la vente au nom du débiteur (article XX.85). C'est à lui qu'il faut s'adresser. Ce jugement est publié au Moniteur belge, et la [liste des entreprises à reprendre](../reprises/README.md) le reprend chaque semaine. N'attendez pas la publication du jugement qui autorise la vente (article XX.90) : il est alors trop tard pour faire une offre (article XX.87, § 5).
 
-**Ou demander vous-même le transfert.** Une personne qui a intérêt à acquérir l'entreprise peut citer en transfert, notamment si le débiteur est en état de faillite sans avoir demandé de réorganisation, ou si les créanciers ont rejeté son plan (article XX.84, § 2). Quand le tribunal est déjà saisi d'un aveu ou d'une demande en faillite, il peut suspendre sa décision quinze jours pour permettre cette demande (article XX.101).
+Vous pouvez aussi demander vous-même le transfert. Une personne qui a intérêt à acquérir l'entreprise peut citer à cette fin, notamment si le débiteur est en état de faillite sans avoir demandé de réorganisation, ou si les créanciers ont rejeté son plan (article XX.84, § 2). Quand le tribunal est déjà saisi d'un aveu ou d'une demande en faillite, il peut suspendre sa décision quinze jours pour permettre cette demande (article XX.101).
 
-**Respecter l'appel d'offres.** Le praticien choisit une vente publique ou de gré à gré. De gré à gré, il définit la procédure dans son appel d'offres, fixe **un délai ultime** au-delà duquel aucune offre n'est prise en considération, et annonce s'il organisera des surenchères. Il peut exiger des **garanties d'emploi et de paiement du prix**, ainsi que des plans financiers (article XX.87, § 1er).
+Le praticien choisit une vente publique ou de gré à gré. De gré à gré, il définit la procédure dans son appel d'offres, fixe **un délai ultime** au-delà duquel aucune offre n'est prise en considération, et annonce s'il organisera des surenchères. Il peut exiger des garanties d'emploi et de paiement du prix, ainsi que des plans financiers. Une offre inférieure à la **valeur de réalisation forcée** estimée des actifs, en cas de faillite ou de liquidation, est écartée (article XX.87, § 1er).
 
-**Offrir au moins la valeur de réalisation forcée.** Pour être prise en considération, l'offre doit atteindre au moins la valeur de réalisation forcée estimée des actifs en cas de faillite ou de liquidation (article XX.87, § 1er). Une offre inférieure est écartée.
+Dans votre offre, vous pouvez désigner des contrats en cours à reprendre intégralement, **dettes du passé incluses**, sauf les contrats conclus en considération de la personne. Si l'offre est retenue, vous êtes subrogé dans ces contrats sans que le cocontractant doive y consentir. Ces dettes reprises ne comptent pas dans le prix minimum (article XX.87, § 3).
 
-**Choisir les contrats à reprendre.** L'offrant peut désigner des contrats en cours qu'il veut reprendre intégralement, **dettes du passé incluses**, sauf les contrats conclus en considération de la personne. Si l'offre est retenue, il est subrogé dans ces contrats sans que le cocontractant doive y consentir. Ces dettes reprises ne comptent pas dans le prix minimum (article XX.87, § 3).
-
-**Le contrôle du tribunal.** Le tribunal autorise la vente si les conditions sont remplies. Entre des offres comparables, il donne la priorité à celle qui garantit **la permanence de l'emploi par un accord social**, après avoir entendu les représentants du personnel (article XX.89).
+Le tribunal autorise ensuite la vente si les conditions sont remplies. Entre des offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social, après avoir entendu les représentants du personnel (article XX.89).
 
 !!! warning "Anciens dirigeants et actionnaires"
     Une offre de personnes qui contrôlaient l'entreprise dans les six mois avant la procédure, et qui contrôlent aussi des droits nécessaires à l'activité (une marque, un bail, un brevet), n'est prise en considération que si ces droits sont accessibles aux autres offrants aux mêmes conditions (article XX.87, § 2).
@@ -75,42 +73,36 @@ Ces deux expressions viennent surtout du droit français. En Belgique, l'interlo
 
 ## Que rachète-t-on, et sans quelles dettes ? { #dettes }
 
-**Des actifs, pas des parts.** Le repreneur achète un fonds de commerce, des machines, un stock, une clientèle, parfois un immeuble. La société cédante garde le reste de son passif.
+Le repreneur achète un fonds de commerce, des machines, un stock, une clientèle, parfois un immeuble. La société cédante garde le reste de son passif.
 
-**Une vente purgeante.** Dans le transfert, « par l'effet de la vente des meubles ou immeubles, les droits des créanciers sont reportés sur le prix » et la vente est purgeante (article XX.92). Le prix est ensuite réparti entre les créanciers selon leur rang (article XX.91). À la clôture de la procédure, le repreneur est déchargé « de toutes les obligations autres que celles mentionnées dans l'acte de transfert » (article XX.95) : relisez cet acte ligne par ligne avant de signer.
+Dans un transfert, « par l'effet de la vente des meubles ou immeubles, les droits des créanciers sont reportés sur le prix » et la vente est purgeante (article XX.92). Le prix est ensuite réparti entre les créanciers selon leur rang (article XX.91). À la clôture de la procédure, le repreneur est déchargé « de toutes les obligations autres que celles mentionnées dans l'acte de transfert » (article XX.95). Relisez donc cet acte avant de signer.
 
-**Les dettes qui peuvent vous suivre.** Celles des contrats que vous avez désignés, dettes du passé incluses, et les dettes envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Intégrez-les à votre budget, en plus du prix.
+Deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Ajoutez-les au prix dans votre budget.
 
-**Les dettes ONSS du vendeur.** Hors insolvabilité, l'acheteur d'un fonds de commerce peut devenir solidairement responsable des cotisations du vendeur s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur est donc exclu. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas : l'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
+Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur est donc exclu. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
 
 ---
 
 ## Que deviennent les travailleurs ? { #travailleurs }
 
-**Dans un transfert, vous choisissez et vous motivez.** Le choix « doit être dicté par des raisons techniques, économiques ou organisationnelles et s'effectuer sans différenciation interdite ». Le tribunal contrôle cette motivation et peut refuser le transfert si elle est insuffisante (article XX.86, § 3).
+Dans un transfert, vous choisissez les travailleurs que vous reprenez, et vous devez pouvoir expliquer ce choix. Il « doit être dicté par des raisons techniques, économiques ou organisationnelles et s'effectuer sans différenciation interdite ». Le tribunal contrôle la motivation et peut refuser le transfert si elle est insuffisante (article XX.86, § 3).
 
-Les modalités relèvent d'une convention collective du Conseil national du travail (article XX.86, § 1er). Le SPF Emploi renvoie à la **CCT n° 102**, conclue sous l'ancienne loi. Elle prévoit que :
-
-- les contrats des travailleurs repris passent au repreneur, qui n'est tenu des droits convenus individuellement que s'il en a été informé (article 9) ;
-- les dettes envers ces travailleurs ne le lient que si elles lui ont été communiquées par écrit (article 14) ;
-- les conditions collectives de travail peuvent être modifiées par une négociation collective (article 10).
+Les modalités relèvent d'une convention collective du Conseil national du travail (article XX.86, § 1er). Le SPF Emploi renvoie à la **CCT n° 102**, conclue sous l'ancienne loi. Les contrats des travailleurs repris passent au repreneur, qui n'est tenu des droits convenus individuellement que s'il en a été informé (article 9). La même règle vaut pour les dettes envers ces travailleurs : elles ne le lient que si elles lui ont été communiquées par écrit (article 14). Les conditions collectives de travail peuvent être modifiées, mais par une négociation collective (article 10).
 
 La convention de transfert peut être homologuée par le tribunal du travail. Le repreneur n'est alors tenu que des dettes et obligations qu'elle mentionne (article XX.86, §§ 5 et 6).
 
-**En faillite, vous choisissez aussi**, selon la CCT n° 32 bis (article 12). Elle s'applique si la reprise a lieu dans les **deux mois de la faillite**, délai qui peut être prolongé deux fois de deux mois (article 11). Les conditions collectives de travail sont maintenues, sauf nouvelle négociation (articles 13 et 15), et l'ancienneté acquise compte pour le préavis (article 14).
-
-**Ce qui compte pour le tribunal.** Un accord social qui garantit l'emploi peut faire pencher la balance entre deux offres comparables (article XX.89).
+En faillite, le choix vous revient aussi, selon la **CCT n° 32 bis** (article 12). Elle s'applique si la reprise a lieu dans les deux mois de la faillite, délai qui peut être prolongé deux fois de deux mois (article 11). Les conditions collectives de travail sont maintenues, sauf nouvelle négociation (articles 13 et 15), et l'ancienneté acquise compte pour le préavis (article 14).
 
 ---
 
 ## Comment se déroule un rachat, côté repreneur ? { #etapes }
 
-1. **Repérer** l'entreprise et la procédure : transfert sous autorité de justice ou faillite. Identifier le praticien ou le curateur.
-2. **Obtenir l'information** : liste des actifs, contrats en cours, chiffres, personnel. Demandez par écrit les dettes salariales qui vous seraient transmises.
-3. **Évaluer** les actifs et l'activité, et vérifier, dans un transfert, que votre prix atteint la valeur de réalisation forcée.
-4. **Déposer une offre** dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
-5. **Négocier l'accord social** avec les représentants du personnel si vous reprenez des travailleurs.
-6. **Attendre l'autorisation** : celle du tribunal dans un transfert, celle que demande le curateur dans une faillite. Signer ensuite l'acte et payer le prix.
+1. Repérer l'entreprise et la procédure : transfert sous autorité de justice ou faillite. Identifier le praticien ou le curateur.
+2. Obtenir l'information : liste des actifs, contrats en cours, chiffres, personnel. Demandez par écrit les dettes salariales qui vous seraient transmises.
+3. Évaluer les actifs et l'activité, et vérifier, dans un transfert, que votre prix atteint la valeur de réalisation forcée.
+4. Déposer une offre dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
+5. Négocier l'accord social avec les représentants du personnel si vous reprenez des travailleurs.
+6. Attendre l'autorisation : celle du tribunal dans un transfert, celle que demande le curateur dans une faillite. Signer ensuite l'acte et payer le prix.
 
 Florian Ernotte, avocat en droit de l'insolvabilité, conseille les candidats repreneurs avant le dépôt d'une offre : voir [Contact](../contact.md).
 
