@@ -64,7 +64,7 @@ Organisation du site : quatre rubriques par profil (dirigeant, créancier, repre
 
 ## Je veux racheter
 
-- [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté en Belgique : transfert sous autorité de justice, rachat en faillite, prix minimum, travailleurs, dettes et ONSS.
+- [Racheter une entreprise](https://infoprj.be/comprendre/racheter-une-entreprise-en-difficulte/): Racheter une entreprise en difficulté ou en liquidation judiciaire en Belgique : transfert ou faillite, offre, prix minimum, dettes et travailleurs.
 - [Entreprises à reprendre](https://infoprj.be/reprises/): Entreprises à reprendre en Belgique : les transferts sous autorité de justice publiés au Moniteur belge, avec leurs avis, leur activité et leur échéance.
 - [Recevoir les nouveaux dossiers](https://infoprj.be/alerte-reprises/): Alerte gratuite par courriel : les nouvelles entreprises à reprendre en Belgique, publiées au Moniteur belge, selon vos secteurs et vos provinces.
 
