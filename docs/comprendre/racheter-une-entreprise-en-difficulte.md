@@ -83,7 +83,9 @@ Dans une faillite, les dettes de la société restent en principe dans la failli
 
 Dans un transfert, deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Elles sont en principe connues avant la vente, car le praticien de la liquidation encadre l'opération. Ajoutez-les au prix dans votre budget.
 
-Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion s'applique, à notre sens, par analogie.
+Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion s'applique, à notre sens, par analogie. Pour les impôts du vendeur, une règle semblable existe, et son exception cite expressément le transfert sous autorité de justice (article 50, § 4, du Code du recouvrement amiable et forcé des créances fiscales et non fiscales).
+
+Le détail, dette par dette, et le cas d'un achat direct à l'entreprise figurent dans [reprendre une entreprise sans ses dettes](reprendre-sans-les-dettes.md).
 
 ---
 
@@ -116,7 +118,7 @@ Florian Ernotte, avocat en droit de l'insolvabilité, conseille les candidats re
 
 ## Questions fréquentes { #faq }
 
-**Peut-on racheter une entreprise en difficulté sans reprendre ses dettes ?** Oui, en grande partie, si l'on rachète ses actifs et non ses parts. Dans un transfert sous autorité de justice, les dettes des contrats choisis et les dettes salariales communiquées suivent le repreneur. Dans une faillite, les dettes restent en principe dans la faillite.
+**Peut-on racheter une entreprise en difficulté sans reprendre ses dettes ?** Oui, en grande partie, si l'on rachète ses actifs et non ses parts. Dans un transfert sous autorité de justice, les dettes des contrats choisis et les dettes salariales communiquées suivent le repreneur. Dans une faillite, les dettes restent en principe dans la faillite. Voir [reprendre une entreprise sans ses dettes](reprendre-sans-les-dettes.md).
 
 **Peut-on racheter une société en liquidation judiciaire en Belgique ?** L'expression française correspond le plus souvent à la faillite belge. On y achète au curateur tout ou partie des actifs, et non la société elle-même. Voir [racheter l'activité d'une entreprise en faillite](https://infofaillite.be/comprendre/vente-de-faillite/#reprise).
 

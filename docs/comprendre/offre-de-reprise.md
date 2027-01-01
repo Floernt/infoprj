@@ -70,7 +70,7 @@ Vous n'êtes pas obligé de tout acheter, sauf si l'appel d'offres l'exige. Un m
 
 Pour les contrats, nommez chacun de ceux que vous voulez garder : bail, location de matériel, licence, fourniture. Si l'offre est retenue, vous prenez la place de l'entreprise dans ces contrats sans que l'autre partie doive donner son accord. Deux limites s'appliquent (article XX.87, § 3) :
 
-- vous reprenez le contrat **intégralement, dettes du passé incluses** ;
+- vous reprenez le contrat **intégralement, dettes du passé incluses** (voir [reprendre sans les dettes](reprendre-sans-les-dettes.md#contrats)) ;
 - les contrats conclus en considération de la personne sont exclus de ce mécanisme.
 
 Si votre projet dépend d'un contrat dont la nature est discutable, parlez-en au praticien et à l'autre partie avant de déposer l'offre.
