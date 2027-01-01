@@ -46,9 +46,9 @@ Ces deux expressions viennent surtout du droit français. Voici ce qui leur corr
 | **Contrats** | L'offrant peut désigner des contrats à reprendre, avec leurs dettes passées | Le curateur décide de les poursuivre ou de les résilier (article XX.139) ; leur reprise se négocie |
 | **Travailleurs** | Le repreneur choisit et motive son choix devant le tribunal (article XX.86, § 3) | Le repreneur choisit (CCT n° 32 bis, article 12) |
 
-Le transfert est souvent préférable quand la valeur de l'entreprise tient à sa continuité, par exemple une équipe en place, des commandes en cours ou un bail à un bon emplacement, parce que l'offre peut désigner les contrats à garder. Il faut alors accepter un prix minimum et le calendrier du tribunal.
+Le choix dépend de la situation de l'entreprise. Le transfert sous autorité de justice permet de reprendre une activité en cours de fonctionnement, avec les contrats que l'offre désigne. Il faut alors accepter un prix minimum et le calendrier du tribunal.
 
-Pour du matériel, un stock ou une marque, un achat au curateur suffit souvent. La loi n'y fixe pas de prix minimum équivalent. Le risque est d'arriver après la résiliation des contrats et le départ de la clientèle.
+La faillite met généralement fin à l'activité : la reprise se fait alors en discontinuité. Vous achetez au curateur du matériel, un stock, une marque ou une clientèle, sans prix minimum légal équivalent, mais des contrats peuvent déjà être résiliés et des clients partis.
 
 On peut aussi racheter les parts de la société, par exemple pendant une réorganisation judiciaire. Cela se négocie avec les actionnaires et obéit à d'autres règles que celles de cette page : la société garde son patrimoine **et ses dettes**, réduites ou étalées si un [plan de réorganisation](../dirigeants/plan-reorganisation.md) est homologué.
 
@@ -66,6 +66,8 @@ Dans votre offre, vous pouvez désigner des contrats en cours à reprendre inté
 
 Le tribunal autorise ensuite la vente si les conditions sont remplies. Entre des offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social, après avoir entendu les représentants du personnel (article XX.89).
 
+Quand plusieurs candidats sont en lice, une offre motivée peut aider à convaincre le tribunal. Le contenu de cette motivation dépend de l'entreprise, des offres concurrentes et du projet de reprise : il n'existe pas de modèle valable pour tous les dossiers.
+
 !!! warning "Anciens dirigeants et actionnaires"
     Une offre de personnes qui contrôlaient l'entreprise dans les six mois avant la procédure, et qui contrôlent aussi des droits nécessaires à l'activité (une marque, un bail, un brevet), n'est prise en considération que si ces droits sont accessibles aux autres offrants aux mêmes conditions (article XX.87, § 2).
 
@@ -77,7 +79,9 @@ Le repreneur achète un fonds de commerce, des machines, un stock, une clientèl
 
 Dans un transfert, « par l'effet de la vente des meubles ou immeubles, les droits des créanciers sont reportés sur le prix » et la vente est purgeante (article XX.92). Le prix est ensuite réparti entre les créanciers selon leur rang (article XX.91). À la clôture de la procédure, le repreneur est déchargé « de toutes les obligations autres que celles mentionnées dans l'acte de transfert » (article XX.95). Relisez donc cet acte avant de signer.
 
-Deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Ajoutez-les au prix dans votre budget.
+Dans une faillite, les dettes de la société restent en principe dans la faillite et ne suivent pas le repreneur.
+
+Dans un transfert, deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Elles sont en principe connues avant la vente, car le praticien de la liquidation encadre l'opération. Ajoutez-les au prix dans votre budget.
 
 Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur est donc exclu. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
 
@@ -85,7 +89,7 @@ Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fo
 
 ## Que deviennent les travailleurs ? { #travailleurs }
 
-Dans un transfert, vous choisissez les travailleurs que vous reprenez, et vous devez pouvoir expliquer ce choix. Il « doit être dicté par des raisons techniques, économiques ou organisationnelles et s'effectuer sans différenciation interdite ». Le tribunal contrôle la motivation et peut refuser le transfert si elle est insuffisante (article XX.86, § 3).
+Dans un transfert, vous choisissez les travailleurs que vous reprenez, et vous devez pouvoir expliquer ce choix. Il « doit être dicté par des raisons techniques, économiques ou organisationnelles et s'effectuer sans différenciation interdite ». Le tribunal contrôle la motivation et peut refuser le transfert si elle est insuffisante (article XX.86, § 3). Les raisons à donner dépendent de l'activité reprise et des postes nécessaires : elles s'établissent dossier par dossier.
 
 Les modalités relèvent d'une convention collective du Conseil national du travail (article XX.86, § 1er). Le SPF Emploi renvoie à la **CCT n° 102**, conclue sous l'ancienne loi. Les contrats des travailleurs repris passent au repreneur, qui n'est tenu des droits convenus individuellement que s'il en a été informé (article 9). La même règle vaut pour les dettes envers ces travailleurs : elles ne le lient que si elles lui ont été communiquées par écrit (article 14). Les conditions collectives de travail peuvent être modifiées, mais par une négociation collective (article 10).
 
