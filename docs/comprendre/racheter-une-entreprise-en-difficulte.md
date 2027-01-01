@@ -6,7 +6,7 @@ keywords: racheter une entreprise en difficulté, reprendre une entreprise en di
   rachat société liquidation judiciaire, reprise entreprise redressement judiciaire,
   racheter une entreprise en faillite, transfert sous autorité de justice repreneur,
   offre praticien de la liquidation, dettes et travailleurs repris
-updated: '2026-12-30'
+updated: '2027-01-01'
 published: '2026-11-30'
 ---
 # Racheter une entreprise en difficulté ou en faillite en Belgique
@@ -83,7 +83,7 @@ Dans une faillite, les dettes de la société restent en principe dans la failli
 
 Dans un transfert, deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Elles sont en principe connues avant la vente, car le praticien de la liquidation encadre l'opération. Ajoutez-les au prix dans votre budget.
 
-Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur est donc exclu. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
+Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
 
 ---
 
