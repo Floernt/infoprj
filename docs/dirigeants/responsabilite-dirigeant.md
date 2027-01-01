@@ -65,7 +65,7 @@ Le droit pénal sanctionne spécifiquement les fraudes commises pour obtenir ou 
 
 Depuis le 1er septembre 2026, ces manœuvres du débiteur relèvent de l'article 494 du nouveau Code pénal (l'abus de biens sociaux de l'article 476 est traité dans [une page dédiée](abus-de-biens-sociaux.md)), qui les punit d'une peine de niveau 2. L'article 495 vise les fraudes de tiers au vote sur le plan : prendre part au vote sans être créancier, exagérer sa créance, ou stipuler des avantages particuliers en échange de son vote (ancien article 490quater).
 
-Prenons un gérant qui, pour faciliter l'adoption du plan, « oublie » de mentionner une dette envers un fournisseur hostile et gonfle la valeur de son stock dans la situation comptable. Il s'expose à des poursuites pénales, mais aussi à une fin anticipée de la procédure pour information manifestement inexacte (art. XX.62) et, si la faillite suit, à un examen sévère par le curateur.
+Prenons un gérant qui, pour faciliter l'adoption du plan, « oublie » de mentionner une dette envers un fournisseur opposé au plan et gonfle la valeur de son stock dans la situation comptable. Il s'expose à des poursuites pénales, mais aussi à une fin anticipée de la procédure pour information manifestement inexacte (art. XX.62) et, si la faillite suit, à un examen sévère par le curateur.
 
 !!! warning "Vos conseillers sont aussi concernés"
     Un expert-comptable ou un conseiller qui participe sciemment à l'établissement de chiffres inexacts peut être poursuivi comme coauteur ou complice. Ne leur demandez jamais d'« arranger » une situation comptable : ils ont tout intérêt à refuser, et vous aussi.

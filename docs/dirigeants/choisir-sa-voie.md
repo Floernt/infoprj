@@ -12,7 +12,7 @@ updated: '2026-12-30'
 ---
 # Quelle voie choisir pour votre entreprise en difficulté ?
 
-Depuis la réforme du 1er septembre 2023, le Livre XX propose une gamme d'outils qui vont de la négociation discrète avec un seul créancier jusqu'à la restructuration collective imposée à des créanciers récalcitrants. Choisir le mauvais outil coûte cher : une procédure trop visible effraie les partenaires, une procédure trop légère laisse l'entreprise exposée aux saisies. Cette page vous propose une méthode en trois temps : situer l'entreprise, répondre à quatre questions, puis comparer les voies possibles.
+Depuis la réforme du 1er septembre 2023, le Livre XX propose une gamme d'outils qui vont de la négociation discrète avec un seul créancier jusqu'à la restructuration collective imposée aux créanciers qui n'ont pas approuvé le plan. Choisir le mauvais outil coûte cher : une procédure trop visible effraie les partenaires, une procédure trop légère laisse l'entreprise exposée aux saisies. Cette page vous propose une méthode en trois temps : situer l'entreprise, répondre à quatre questions, puis comparer les voies possibles.
 
 ---
 
@@ -36,7 +36,7 @@ Ce premier filtre est décisif. Une PRJ n'a de sens que dans la première ligne 
 
 **2. La confidentialité est-elle vitale ?** Le jugement d'ouverture d'une PRJ publique est publié au Moniteur belge dans les cinq jours (art. XX.48). Si cette publicité risque de faire fuir un client stratégique, de geler un financement ou d'inquiéter le personnel, privilégiez une voie confidentielle : accord devant la chambre (huis clos), médiation (décision et rapports confidentiels), PRJ privée (aucune publication, art. XX.83/22, § 1er, al. 5).
 
-**3. Combien de créanciers devez-vous convaincre ?** Avec deux ou trois créanciers déterminants (la banque, l'ONSS, un fournisseur), un accord amiable suffit souvent. Dès que la dette est éclatée et que quelques créanciers refuseront toujours, il faut un **accord collectif** : un plan voté à la majorité et rendu obligatoire pour tous par l'homologation (art. XX.78/2 et XX.82). Seules les PRJ, privée ou publique, permettent cela.
+**3. Combien de créanciers devez-vous convaincre ?** Avec deux ou trois créanciers déterminants (la banque, l'ONSS, un fournisseur), un accord amiable suffit souvent. Dès que la dette est éclatée et qu'un accord unanime devient improbable, il faut un **accord collectif** : un plan voté à la majorité et rendu obligatoire pour tous par l'homologation (art. XX.78/2 et XX.82). Seules les PRJ, privée ou publique, permettent cela.
 
 **4. L'activité est-elle viable une fois la dette traitée ?** Si la réponse est non, revenez au premier temps : la piste est celle du transfert ou de la liquidation, pas de la réorganisation.
 

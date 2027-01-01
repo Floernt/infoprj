@@ -22,7 +22,7 @@ updated: '2026-12-30'
 <div class="prj-hero__text" markdown>
 # La réorganisation judiciaire en Belgique, <em>expliquée clairement.</em>
 
-Les factures s'empilent, la banque devient nerveuse, un client important vient de partir ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
+Les factures s'empilent, un client important vient de partir, les créanciers s'impatientent et engagent des mesures d'exécution forcée ? Vos droits, vos obligations et les délais de la PRJ, article par article. Gratuit, rédigé par un avocat.
 {: .prj-hero__lede }
 
 Vous cherchez une activité à reprendre ? [Consultez les entreprises en transfert sous autorité de justice](reprises/README.md), mises à jour chaque semaine.

@@ -134,7 +134,7 @@ Voici ce que cela change, poste par poste :
 
 Reste une question que la loi ne tranche pas en une phrase : le factor doit-il accepter **de nouvelles factures** pendant la procédure ? Le contrat peut lui laisser le droit de réduire les limites ou de refuser un client. La réponse dépend de ces clauses, et elle conditionne tout le [budget de trésorerie](../chiffre/plan-affaires-tresorerie.md) joint à la requête. Il faut donc parler au factor **avant** le dépôt, pas après.
 
-Le factoring pèse aussi sur la négociation avec les autres créanciers. Les factures cédées ne sont plus là pour les payer, et une banque qui comptait sur elles demandera des comptes.
+Le factoring pèse aussi sur la négociation avec les autres créanciers. Les factures cédées ne sont plus là pour les payer, et un créancier qui comptait sur elles peut demander des explications.
 
 ---
 
