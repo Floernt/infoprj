@@ -1750,23 +1750,25 @@ html { font-size: 112.5%; }
 .ifa-public { margin-top: .6rem; font-size: .72rem; }
 
 /* ---- Rubriques : pleine largeur, lecture centrée ---- */
-.md-main__inner:has(> .md-content > .md-content__inner > .ifa-subtiles),
+/* Une grille .ifa-subtiles placée après un titre h2 est la fin d'un article : il garde son sommaire et
+   sa mise en page. :where() laisse la priorité des règles inchangée. */
+.md-main__inner:has(> .md-content > .md-content__inner > .ifa-subtiles):where(:not(:has(> .md-content > .md-content__inner > h2 ~ .ifa-subtiles))),
 .md-main__inner:has(> .md-content > .md-content__inner > .ifa-tiles) { display: block; }
-.md-main__inner:has(> .md-content > .md-content__inner > .ifa-subtiles) > .md-sidebar,
+.md-main__inner:has(> .md-content > .md-content__inner > .ifa-subtiles):where(:not(:has(> .md-content > .md-content__inner > h2 ~ .ifa-subtiles))) > .md-sidebar,
 .md-main__inner:has(> .md-content > .md-content__inner > .ifa-tiles) > .md-sidebar,
 .md-main__inner:has(> .md-content > .md-content__inner > .ifa-note) > .md-sidebar { display: none; }
-.md-content__inner:has(> .ifa-subtiles), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) {
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) {
   max-width: 70rem; margin: 0 auto; padding: 1.6rem clamp(.2rem, 2vw, 1.4rem) 3.5rem;
 }
-.md-content__inner:has(> .ifa-subtiles) > p:first-of-type,
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > p:first-of-type,
 .md-content__inner:has(> .ifa-tiles) > p:first-of-type { font-size: 1.02rem; line-height: 1.65; color: #394c40; max-width: 62ch; margin: 0 0 1.4rem; }
-.md-content__inner:has(> .ifa-subtiles) > h2,
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > h2,
 .md-content__inner:has(> .ifa-tiles) > h2 {
   display: flex; align-items: center; gap: .8rem; margin: 2.4rem 0 1rem; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #1f7a3d; word-spacing: 0;
 }
-.md-content__inner:has(> .ifa-subtiles) > h2::after,
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > h2::after,
 .md-content__inner:has(> .ifa-tiles) > h2::after { content: ""; flex: 1; height: 1px; background: var(--ifa-card-line); }
-.md-content__inner:has(> .ifa-subtiles) > h2 .headerlink,
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > h2 .headerlink,
 .md-content__inner:has(> .ifa-tiles) > h2 .headerlink { display: none; }
 
 /* Cartes-liens : titre, une phrase, flèche. Plus de numéros. */
@@ -1844,14 +1846,14 @@ html { font-size: 112.5%; }
   background: #f2f9f4 !important; color: #394c40 !important; border: 0; font-size: .72rem; padding: .18rem .6rem;
 }
 @media (prefers-reduced-motion: reduce) { .md-typeset a.ifa-subtile, .md-typeset a.ifa-subtile::after, .md-typeset .ifa-note, .md-typeset .ifa-note::after { transition: none; } }
-.md-content__inner:has(> .ifa-subtiles), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) { max-width: 70rem !important; margin-inline: auto !important; }
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) { max-width: 70rem !important; margin-inline: auto !important; }
 .ifa-pagehead h1 { max-width: none !important; }
 .md-typeset a.ifa-subtile { min-height: 0; padding: 1rem 3.6rem 1rem 1.15rem; }
 .md-typeset a.ifa-subtile::after { left: auto; bottom: auto; right: 1rem; top: 50%; }
 .md-typeset .ifa-subtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0 0 .6rem; }
 @media (max-width: 760px) { .md-typeset .ifa-subtiles { grid-template-columns: minmax(0, 1fr); } }
 .md-typeset .admonition, .md-typeset details { font-size: .9rem; }
-.md-content:not(.ifa-home) .md-content__inner:has(> .ifa-subtiles) > p:first-of-type,
+.md-content:not(.ifa-home) .md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > p:first-of-type,
 .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-tiles) > p:first-of-type,
 .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-note) > p:first-of-type { font-size: 1.02rem; line-height: 1.65; color: #394c40; max-width: 64ch; }
 
@@ -1897,7 +1899,7 @@ html { font-size: 112.5%; }
 @media screen and (max-width: 60em) { .md-typeset .ifa-panels { height: auto; } }
 @media (max-width: 640px) {
   .md-content:not(.ifa-home) .md-content__inner > p:first-of-type,
-  .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-subtiles) > p:first-of-type,
+  .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > p:first-of-type,
   .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-tiles) > p:first-of-type,
   .md-content:not(.ifa-home) .md-content__inner:has(> .ifa-note) > p:first-of-type { font-size: .98rem; line-height: 1.6; }
   .ifa-pagehead h1 { font-size: 1.6rem !important; }
@@ -1993,7 +1995,7 @@ html { font-size: 112.5%; }
 [data-md-color-scheme] .ifa-ph--full:not(.ifa-ph--hub) .ifa-pagehead__statue { height: 96%; bottom: 0; }
 /* Alignement : logo, hero et contenu partent du même bord gauche */
 [data-md-color-scheme] .ifa-ph .ifa-pagehead__inner { max-width: 1440px; }
-.md-content__inner:has(> .ifa-subtiles), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) { max-width: min(100%, 1340px) !important; padding-inline: clamp(1rem, 3vw, 3rem); }
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))), .md-content__inner:has(> .ifa-tiles), .md-content__inner:has(> .ifa-note) { max-width: min(100%, 1340px) !important; padding-inline: clamp(1rem, 3vw, 3rem); }
 @media (max-width: 640px) {
   [data-md-color-scheme] .ifa-ph .ifa-ph__lede { font-size: .98rem; margin-bottom: 1.1rem; }
   [data-md-color-scheme] .ifa-ph .ifa-ph__actions { margin-bottom: 1.2rem; }
@@ -2012,10 +2014,10 @@ html { font-size: 112.5%; }
 .ifa-ph__kicker, .ifa-pagehead .ifa-kicker { display: none !important; }
 .ifa-kicker, .md-typeset .ifa-kicker { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 600; }
 /* Intertitres des rubriques et des actualités : un vrai titre, sans filet ni capitales */
-.md-content__inner:has(> .ifa-subtiles) > h2, .md-content__inner:has(> .ifa-tiles) > h2, .md-content__inner:has(> .ifa-note) > h2 {
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > h2, .md-content__inner:has(> .ifa-tiles) > h2, .md-content__inner:has(> .ifa-note) > h2 {
   display: block; margin: 2.4rem 0 1rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; text-transform: none; color: #10261a; word-spacing: .05em;
 }
-.md-content__inner:has(> .ifa-subtiles) > h2::after, .md-content__inner:has(> .ifa-tiles) > h2::after { display: none; }
+.md-content__inner:has(> .ifa-subtiles):where(:not(:has(> h2 ~ .ifa-subtiles))) > h2::after, .md-content__inner:has(> .ifa-tiles) > h2::after { display: none; }
 /* Sommaire, filtres, pastilles, recherche, pied de page */
 .md-sidebar--secondary .md-nav__title { font-size: .95rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: #10261a; }
 .ifa-filters__label { font-size: .85rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: #394c40; }
@@ -2889,3 +2891,7 @@ html { font-size: 100%; }
   .md-typeset .ifa-rep-avis .ifa-rep-btn { display: none; }
   .ifa-rep-axe, .ifa-rep-auj, .ifa-rep-jauge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Liste des reprises : « Comment trouver une entreprise à reprendre ? » */
+.md-typeset .ifa-rep-trouver { max-width: 85ch; margin: 0 0 2.4rem; }
+.md-typeset .ifa-rep-trouver h2 { margin: 0 0 .8rem; font-size: 1.3rem; font-weight: 800; }
