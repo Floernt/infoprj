@@ -93,7 +93,7 @@ Oui, si elle est complète. Selon l'article 5.19 du Code civil, l'offre contient
 
 Si vous voulez seulement montrer votre intérêt et obtenir des informations, écrivez-le clairement : une **manifestation d'intérêt** ne contient pas d'engagement d'acheter. Elle ne remplace pas l'offre à remettre avant le délai ultime.
 
-La loi ne contient pas de règle particulière sur les offres soumises à des conditions, comme l'obtention d'un crédit ou l'accord d'un bailleur. Le cahier des charges rédigé par le praticien précise généralement si elles sont admises et lesquelles. La réponse varie donc d'un dossier à l'autre : lisez ce document avant d'assortir votre offre d'une condition et, s'il n'en dit rien, interrogez le praticien.
+La loi ne contient pas de règle particulière sur les offres soumises à des conditions, comme l'obtention d'un crédit ou l'accord d'un bailleur. Le cahier des charges rédigé par le praticien précise généralement si elles sont admises et lesquelles. La réponse varie donc d'un dossier à l'autre : lisez ce document avant d'assortir votre offre d'une condition et, s'il n'en dit rien, interrogez le praticien. Le calendrier du crédit est traité dans [financer la reprise](financer-la-reprise.md#calendrier).
 
 ---
 

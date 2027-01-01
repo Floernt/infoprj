@@ -131,7 +131,7 @@ Le prix offert n'est qu'une partie du budget. Reprenons un exemple fictif, dans 
 | Dettes salariales communiquées | 6 000 € |
 | **Total** | **135 000 €** |
 
-Il faut y ajouter les frais de l'acte et la trésorerie nécessaire à la relance. Les arriérés du bail ne comptent pas dans le prix minimum (article XX.87, § 3) : si la valeur de réalisation forcée est de 125 000 euros, cette offre est insuffisante malgré un coût total de 135 000 euros.
+Il faut y ajouter les frais de l'acte et la trésorerie nécessaire à la relance (voir [financer la reprise](financer-la-reprise.md#besoin)). Les arriérés du bail ne comptent pas dans le prix minimum (article XX.87, § 3) : si la valeur de réalisation forcée est de 125 000 euros, cette offre est insuffisante malgré un coût total de 135 000 euros.
 
 ---
 
