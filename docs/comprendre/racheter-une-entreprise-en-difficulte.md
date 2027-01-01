@@ -66,7 +66,7 @@ Dans votre offre, vous pouvez désigner des contrats en cours à reprendre inté
 
 Le tribunal autorise ensuite la vente si les conditions sont remplies. Entre des offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social, après avoir entendu les représentants du personnel (article XX.89).
 
-Quand plusieurs candidats sont en lice, une offre motivée peut aider à convaincre le tribunal. Le contenu de cette motivation dépend de l'entreprise, des offres concurrentes et du projet de reprise : il n'existe pas de modèle valable pour tous les dossiers.
+Quand plusieurs candidats sont en lice, une offre motivée peut aider à convaincre le tribunal. Le contenu de cette motivation dépend de l'entreprise, des offres concurrentes et du projet de reprise : il n'existe pas de modèle valable pour tous les dossiers. Les points à préciser sont détaillés dans [rédiger une offre de reprise](offre-de-reprise.md).
 
 !!! warning "Anciens dirigeants et actionnaires"
     Une offre de personnes qui contrôlaient l'entreprise dans les six mois avant la procédure, et qui contrôlent aussi des droits nécessaires à l'activité (une marque, un bail, un brevet), n'est prise en considération que si ces droits sont accessibles aux autres offrants aux mêmes conditions (article XX.87, § 2).
@@ -104,7 +104,7 @@ En faillite, le choix vous revient aussi, selon la **CCT n° 32 bis** (article 1
 1. Repérer l'entreprise et la procédure : transfert sous autorité de justice ou faillite. Identifier le praticien ou le curateur.
 2. Obtenir l'information : liste des actifs, contrats en cours, chiffres, personnel. Demandez par écrit les dettes salariales qui vous seraient transmises.
 3. Évaluer les actifs et l'activité, et vérifier, dans un transfert, que votre prix atteint la valeur de réalisation forcée.
-4. Déposer une offre dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
+4. Déposer une [offre](offre-de-reprise.md) dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
 5. Négocier l'accord social avec les représentants du personnel si vous reprenez des travailleurs.
 6. Attendre l'autorisation : celle du tribunal dans un transfert, celle que demande le curateur dans une faillite. Signer ensuite l'acte et payer le prix.
 
@@ -131,6 +131,7 @@ Florian Ernotte, avocat en droit de l'insolvabilité, conseille les candidats re
 ## Pour aller plus loin
 
 <div class="ifa-subtiles" markdown>
+[**Rédiger une offre de reprise** Contenu, prix minimum, contrats, travailleurs et délai à respecter.](offre-de-reprise.md){ .ifa-subtile }
 [**Entreprises à reprendre** Les transferts sous autorité de justice publiés au Moniteur belge, mis à jour chaque semaine.](../reprises/README.md){ .ifa-subtile }
 [**Recevoir les nouveaux dossiers** Un courriel le lundi, selon vos secteurs et vos provinces.](../alerte-reprises.md){ .ifa-subtile }
 [**Guide : le transfert sous autorité de justice** La procédure en sept étapes, de la demande à la répartition du prix.](../guides/transfert-sous-autorite-de-justice.md){ .ifa-subtile }
