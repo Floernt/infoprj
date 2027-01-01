@@ -1,7 +1,7 @@
 ---
 title: 'Crédit de caisse : définition, coût, dénonciation, PRJ'
-description: 'Crédit de caisse en Belgique : définition, coût réel sur un exemple, préavis
-  si la banque le dénonce, effet d''une réorganisation judiciaire.'
+description: 'Crédit de caisse en Belgique : définition, coût réel sur un exemple,
+  préavis si la banque le dénonce, effet d''une réorganisation judiciaire.'
 keywords: crédit de caisse, crédit de caisse définition, crédit de caisse belgique,
   taux crédit de caisse, coût crédit de caisse, commission de réservation, dénonciation
   crédit de caisse, préavis banque crédit, crédit de caisse ou straight loan, crédit
@@ -12,7 +12,8 @@ public:
 published: '2027-01-01'
 chiffres:
 - valeur: 4,24 %
-  libelle: taux moyen des découverts et crédits renouvelables aux sociétés en Belgique, octobre 2026
+  libelle: taux moyen des découverts et crédits renouvelables aux sociétés en Belgique,
+    octobre 2026
 - valeur: 30 jours
   libelle: de préavis minimum dans le règlement public d'une grande banque belge
 - valeur: 8,7 %
@@ -21,9 +22,10 @@ chiffres:
   libelle: pour réparer un manquement antérieur après l'octroi du sursis
 faq:
 - q: Quelle est la différence entre crédit de caisse et découvert ?
-  r: Le crédit de caisse est un découvert autorisé par un contrat, avec un plafond et
-    un prix convenus. Un découvert non autorisé dépasse ce plafond ou existe sans contrat.
-    Il coûte plus cher et peut constituer un manquement qui permet à la banque d'agir.
+  r: Le crédit de caisse est un découvert autorisé par un contrat, avec un plafond
+    et un prix convenus. Un découvert non autorisé dépasse ce plafond ou existe sans
+    contrat. Il coûte plus cher et peut constituer un manquement qui permet à la banque
+    d'agir.
 - q: La banque peut-elle supprimer un crédit de caisse du jour au lendemain ?
   r: Pas si l'entreprise respecte ses obligations. Une PME a droit à un préavis raisonnable
     pour un crédit à durée indéterminée. En cas d'inexécution, le contrat peut permettre
@@ -33,11 +35,13 @@ faq:
     libérales et aux sociétés. Le montant dépend des revenus, du besoin et des garanties.
 - q: La banque doit-elle expliquer un refus de crédit ?
   r: 'Oui, pour une PME : elle communique les éléments essentiels du refus, et l''entreprise
-    peut demander que l''explication orale soit confirmée par écrit (article 8 de la loi
-    du 21 décembre 2013). Cela ne donne pas droit au crédit.'
+    peut demander que l''explication orale soit confirmée par écrit (article 8 de
+    la loi du 21 décembre 2013). Cela ne donne pas droit au crédit.'
 - q: Le crédit de caisse doit-il être remboursé avant de demander une PRJ ?
-  r: Non. Le solde dû avant l'ouverture devient en principe une créance sursitaire. Le
-    rembourser par priorité juste avant la demande peut poser problème en cas de faillite.
+  r: Non. Le solde dû avant l'ouverture devient en principe une créance sursitaire.
+    Le rembourser par priorité juste avant la demande peut poser problème en cas de
+    faillite.
+updated: '2027-01-01'
 ---
 # Le crédit de caisse en Belgique, son coût et ce qui se passe si la banque y met fin
 

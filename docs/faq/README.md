@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2027-01-01'
 hero:
   kicker: Questions fréquentes
   lede: Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à

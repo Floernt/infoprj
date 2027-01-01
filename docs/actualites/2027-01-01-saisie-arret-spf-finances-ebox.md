@@ -3,8 +3,8 @@ title: 'Saisie-arrêt du SPF Finances par eBox : règles 2027'
 date: '2027-01-01'
 type: legislation
 source:
-  publication: Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur
-    belge du 28 décembre 2026
+  publication: Loi du 18 décembre 2026 portant des dispositions fiscales diverses,
+    Moniteur belge du 28 décembre 2026
   date: '2026-12-18'
   reference: Articles 121, 123 et 126, numac 2026009785
   lien: https://www.ejustice.just.fgov.be/eli/loi/2026/12/18/2026009785/justel
@@ -27,6 +27,7 @@ keywords: saisie-arrêt SPF Finances, saisie SPF Finances, saisie sur compte ban
   SPF Finances, sommation de payer SPF Finances, eBox entreprise, eBox Enterprise
   saisie, opposition saisie-arrêt fiscale, code du recouvrement article 21, loi 18
   décembre 2026 dispositions fiscales diverses
+updated: '2027-01-01'
 ---
 # Saisie-arrêt du SPF Finances par eBox : ce qui change pour les entreprises depuis le 1er janvier 2027
 

@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2027-01-01'
 ---
 # Le sursis
 
