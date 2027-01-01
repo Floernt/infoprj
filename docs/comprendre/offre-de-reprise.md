@@ -1,7 +1,11 @@
 ---
-title: 'Rédiger une offre de reprise d''entreprise en difficulté'
-description: 'Offre de reprise d''une entreprise en difficulté en Belgique : contenu, prix minimum, contrats, travailleurs, conditions et délai à respecter.'
-keywords: offre de reprise, offre de reprise d'entreprise, comment faire une offre de reprise, modèle offre de reprise d'entreprise, prix minimum transfert sous autorité de justice, reprise de contrats en cours, candidat repreneur, praticien de la liquidation
+title: Rédiger une offre de reprise d'entreprise en difficulté
+description: 'Offre de reprise d''une entreprise en difficulté en Belgique : contenu,
+  prix minimum, contrats, travailleurs, conditions et délai à respecter.'
+keywords: offre de reprise, offre de reprise d'entreprise, comment faire une offre
+  de reprise, modèle offre de reprise d'entreprise, prix minimum transfert sous autorité
+  de justice, reprise de contrats en cours, candidat repreneur, praticien de la liquidation
+updated: '2027-01-01'
 ---
 # Rédiger une offre de reprise d'une entreprise en difficulté
 
