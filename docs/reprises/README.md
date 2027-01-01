@@ -1,14 +1,14 @@
 ---
 title: Entreprises à reprendre en Belgique
-description: 'Entreprises à reprendre en Belgique : liste des transferts sous autorité de
-  justice publiés au Moniteur belge, et comment trouver les autres dossiers.'
+description: 'Entreprises à reprendre en Belgique : liste des transferts sous autorité
+  de justice publiés au Moniteur belge, et comment trouver les autres dossiers.'
 keywords: entreprise à reprendre belgique, reprendre une entreprise en difficulté,
   transfert sous autorité de justice, liste des entreprises à reprendre, repreneur,
   praticien de la liquidation
 hide:
 - navigation
 - toc
-updated: '2026-12-29'
+updated: '2027-01-01'
 ---
 # Entreprises à reprendre en Belgique
 

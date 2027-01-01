@@ -1,7 +1,12 @@
 ---
 title: 'Reprise d''entreprise en difficulté : quels travailleurs reprendre ?'
-description: 'Quels travailleurs reprendre dans un transfert sous autorité de justice ou après une faillite : choix, contrats, ancienneté et dettes salariales.'
-keywords: reprise entreprise travailleurs, transfert d'entreprise travailleurs, CCT 102, CCT 32 bis, choix des travailleurs repris, reprise du personnel après faillite, dettes salariales repreneur, ancienneté après reprise, transfert sous autorité de justice personnel
+description: 'Quels travailleurs reprendre dans un transfert sous autorité de justice
+  ou après une faillite : choix, contrats, ancienneté et dettes salariales.'
+keywords: reprise entreprise travailleurs, transfert d'entreprise travailleurs, CCT
+  102, CCT 32 bis, choix des travailleurs repris, reprise du personnel après faillite,
+  dettes salariales repreneur, ancienneté après reprise, transfert sous autorité de
+  justice personnel
+updated: '2027-01-01'
 ---
 # Reprise d'une entreprise en difficulté : quels travailleurs reprendre ?
 
