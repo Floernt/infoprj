@@ -11,7 +11,7 @@ published: '2026-11-30'
 ---
 # Racheter une entreprise en difficulté ou en faillite en Belgique
 
-En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **les actifs** de la société sans acquérir la société elle-même. La plupart des dettes restent donc à la société. Certaines peuvent tout de même le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales qui lui ont été communiquées pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
+En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **les actifs** de la société sans acquérir la société elle-même. La plupart des dettes restent donc à la société. Certaines peuvent tout de même le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
 
 <!-- reprises:auto:start -->
 <!-- reprises:auto:end -->
@@ -40,10 +40,10 @@ Ces deux expressions viennent surtout du droit français. Voici ce qui leur corr
 |---|---|---|
 | **Cadre** | Une procédure distincte, à finalité de liquidation (Livre XX, articles XX.84 et suivants) | Une faillite déclarée |
 | **Qui vend** | Le praticien de la liquidation, au nom du débiteur | Le curateur, sous le contrôle du juge-commissaire et du tribunal |
-| **Moment** | Pendant le sursis, l'activité tourne souvent encore | Après le jugement ; l'activité est souvent arrêtée, sauf poursuite provisoire autorisée (article XX.140) |
+| **Moment** | Pendant le sursis, l'activité tourne souvent encore | Après le jugement ; l'activité est souvent arrêtée, sauf poursuite provisoire autorisée |
 | **Prix minimum** | Au moins la valeur de réalisation forcée estimée en cas de faillite | Pas de plancher légal équivalent ; le curateur cherche le meilleur prix pour la masse |
-| **Dettes** | Non reprises, sauf celles des contrats choisis et les dettes salariales communiquées ; les droits des créanciers sont reportés sur le prix | Elles restent en principe dans la faillite |
-| **Contrats** | L'offrant peut désigner des contrats à reprendre, avec leurs dettes passées | Le curateur décide de les poursuivre ou de les résilier (article XX.139) ; leur reprise se négocie |
+| **Dettes** | Non reprises, sauf celles des contrats choisis et les dettes salariales ; les droits des créanciers sont reportés sur le prix | Elles restent en principe dans la faillite |
+| **Contrats** | L'offrant peut désigner des contrats à reprendre | Le curateur décide de les poursuivre ou de les résilier (article XX.139) ; leur reprise se négocie |
 | **Travailleurs** | Le repreneur choisit et motive son choix devant le tribunal (article XX.86, § 3) | Le repreneur choisit (CCT n° 32 bis, article 12) |
 
 Le choix dépend de la situation de l'entreprise. Le transfert sous autorité de justice permet de reprendre une activité en cours de fonctionnement, avec les contrats que l'offre désigne. Il faut alors accepter un prix minimum et le calendrier du tribunal.
@@ -62,7 +62,7 @@ Vous pouvez aussi demander vous-même le transfert. Une personne qui a intérêt
 
 Le praticien choisit une vente publique ou de gré à gré. De gré à gré, il définit la procédure dans son appel d'offres, fixe **un délai ultime** au-delà duquel aucune offre n'est prise en considération, et annonce s'il organisera des surenchères. Il peut exiger des garanties d'emploi et de paiement du prix, ainsi que des plans financiers. Une offre inférieure à la **valeur de réalisation forcée** estimée des actifs, en cas de faillite ou de liquidation, est écartée (article XX.87, § 1er).
 
-Dans votre offre, vous pouvez désigner des contrats en cours à reprendre intégralement, **dettes du passé incluses**, sauf les contrats conclus en considération de la personne. Si l'offre est retenue, vous êtes subrogé dans ces contrats sans que le cocontractant doive y consentir. Ces dettes reprises ne comptent pas dans le prix minimum (article XX.87, § 3).
+Dans votre offre, vous pouvez désigner des contrats en cours à reprendre intégralement, dettes du passé incluses, sauf les contrats conclus en considération de la personne. Si l'offre est retenue, vous êtes subrogé dans ces contrats sans que le cocontractant doive y consentir. Ces dettes reprises ne comptent pas dans le prix minimum (article XX.87, § 3).
 
 Le tribunal autorise ensuite la vente si les conditions sont remplies. Entre des offres comparables, il donne la priorité à celle qui garantit la permanence de l'emploi par un accord social, après avoir entendu les représentants du personnel (article XX.89).
 
@@ -73,7 +73,7 @@ Quand plusieurs candidats sont en lice, une offre motivée peut aider à convain
 
 ---
 
-## Que rachète-t-on, et sans quelles dettes ? { #dettes }
+## Que rachète-t-on, et avec quelles dettes ? { #dettes }
 
 Le repreneur achète un fonds de commerce, des machines, un stock, une clientèle, parfois un immeuble. La société cédante garde le reste de son passif.
 
@@ -83,7 +83,7 @@ Dans une faillite, les dettes de la société restent en principe dans la failli
 
 Dans un transfert, deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Elles sont en principe connues avant la vente, car le praticien de la liquidation encadre l'opération. Ajoutez-les au prix dans votre budget.
 
-Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion paraît logique, mais demandez une confirmation écrite avant de signer.
+Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion s'applique également par analogie.
 
 ---
 
