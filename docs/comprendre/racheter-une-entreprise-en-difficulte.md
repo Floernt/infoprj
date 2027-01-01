@@ -11,7 +11,7 @@ published: '2026-11-30'
 ---
 # Racheter une entreprise en difficulté ou en faillite en Belgique
 
-En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **les actifs** de la société sans acquérir la société elle-même. La plupart des dettes restent donc à la société. Certaines peuvent tout de même le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
+En Belgique, l'activité d'une entreprise en difficulté se rachète le plus souvent de deux façons : par un **transfert sous autorité de justice**, organisé par un praticien de la liquidation (articles XX.84 et suivants du Code de droit économique), ou dans une **faillite**, auprès du curateur. Dans les deux cas, le repreneur achète **les actifs** de la société sans acquérir la société elle-même. La plupart des dettes restent donc à la société. Certaines peuvent tout de même le suivre : celles des contrats qu'il choisit et, dans le transfert, les dettes salariales qui lui ont été communiquées pour les travailleurs repris. Dans un transfert, l'offre doit au moins égaler la **valeur de réalisation forcée** des actifs (article XX.87, § 1er).
 
 <!-- reprises:auto:start -->
 <!-- reprises:auto:end -->
@@ -42,7 +42,7 @@ Ces deux expressions viennent surtout du droit français. Voici ce qui leur corr
 | **Qui vend** | Le praticien de la liquidation, au nom du débiteur | Le curateur, sous le contrôle du juge-commissaire et du tribunal |
 | **Moment** | Pendant le sursis, l'activité tourne souvent encore | Après le jugement ; l'activité est souvent arrêtée, sauf poursuite provisoire autorisée |
 | **Prix minimum** | Au moins la valeur de réalisation forcée estimée en cas de faillite | Pas de plancher légal équivalent ; le curateur cherche le meilleur prix pour la masse |
-| **Dettes** | Non reprises, sauf celles des contrats choisis et les dettes salariales ; les droits des créanciers sont reportés sur le prix | Elles restent en principe dans la faillite |
+| **Dettes** | Non reprises, sauf celles des contrats choisis et les dettes salariales communiquées ; les droits des créanciers sont reportés sur le prix | Elles restent en principe dans la faillite |
 | **Contrats** | L'offrant peut désigner des contrats à reprendre | Le curateur décide de les poursuivre ou de les résilier (article XX.139) ; leur reprise se négocie |
 | **Travailleurs** | Le repreneur choisit et motive son choix devant le tribunal (article XX.86, § 3) | Le repreneur choisit (CCT n° 32 bis, article 12) |
 
@@ -83,7 +83,7 @@ Dans une faillite, les dettes de la société restent en principe dans la failli
 
 Dans un transfert, deux sortes de dettes peuvent vous suivre : celles des contrats que vous avez désignés, et celles envers les travailleurs repris dont vous avez été informé par écrit (voir [les travailleurs](#travailleurs)). Elles sont en principe connues avant la vente, car le praticien de la liquidation encadre l'opération. Ajoutez-les au prix dans votre budget.
 
-Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion s'applique également par analogie.
+Restent les cotisations ONSS du vendeur. Hors insolvabilité, l'acheteur d'un fonds de commerce peut en devenir solidairement responsable s'il ne notifie pas la cession à l'ONSS (article 41quinquies de la loi du 27 juin 1969). Le paragraphe 4 de cet article écarte la règle pour « les cessions réalisées par un curateur, un mandataire judiciaire ». Un achat au curateur échappe donc à cette règle. Pour un transfert, le vendeur est aujourd'hui un « praticien de la liquidation », titre que le texte ne cite pas. L'exclusion s'applique, à notre sens, par analogie.
 
 ---
 
