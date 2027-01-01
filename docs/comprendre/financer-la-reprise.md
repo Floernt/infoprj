@@ -1,11 +1,13 @@
 ---
 title: Financer la reprise d'une entreprise en difficulté
-description: 'Comment financer la reprise d''une entreprise en difficulté en Belgique :
-  budget, crédit, garanties publiques, prêt de proches, apport et calendrier de l''offre.'
+description: 'Comment financer la reprise d''une entreprise en difficulté en Belgique
+  : budget, crédit, garanties publiques, prêt de proches, apport et calendrier de
+  l''offre.'
 keywords: financer la reprise d'une entreprise, financement reprise entreprise belgique,
-  reprendre une entreprise sans apport, garantie publique crédit reprise, prêt coup de
-  pouce reprise, prêt proxi, garantie Wallonie Entreprendre, crédit reprise fonds de
-  commerce
+  reprendre une entreprise sans apport, garantie publique crédit reprise, prêt coup
+  de pouce reprise, prêt proxi, garantie Wallonie Entreprendre, crédit reprise fonds
+  de commerce
+updated: '2027-01-01'
 ---
 # Financer la reprise d'une entreprise en difficulté
 
