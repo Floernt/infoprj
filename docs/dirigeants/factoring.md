@@ -1,34 +1,52 @@
 ---
 title: 'Factoring en Belgique : coût, contrat et risques'
-description: 'Factoring ou affacturage en Belgique : fonctionnement, coût réel sur un exemple, recours du factor, notification au client, effet d''une PRJ.'
-keywords: factoring, factoring belgique, affacturage, affacturage belgique, factoring définition, coût factoring, cession de créance factoring, factoring entreprise en difficulté, factoring réorganisation judiciaire, factoring avec recours, inconvénients affacturage
+description: 'Factoring ou affacturage en Belgique : fonctionnement, coût réel sur
+  un exemple, recours du factor, notification au client, effet d''une PRJ.'
+keywords: factoring, factoring belgique, affacturage, affacturage belgique, factoring
+  définition, coût factoring, cession de créance factoring, factoring entreprise en
+  difficulté, factoring réorganisation judiciaire, factoring avec recours, inconvénients
+  affacturage
 public:
 - dirigeant
 - chiffre
 published: '2026-12-23'
-updated: '2026-12-23'
+updated: '2027-01-01'
 chiffres:
-- valeur: '75 à 85 %'
-  libelle: 'de la facture avancés, le plus souvent'
-- valeur: '6 mois'
-  libelle: 'de période suspecte au plus, en règle générale, avant une faillite'
+- valeur: 75 à 85 %
+  libelle: de la facture avancés, le plus souvent
+- valeur: 6 mois
+  libelle: de période suspecte au plus, en règle générale, avant une faillite
 - valeur: '0'
   libelle: 'loi propre au factoring : le Code civil s''applique'
-- valeur: '15 jours'
-  libelle: 'pour réparer un manquement antérieur après l''octroi du sursis'
+- valeur: 15 jours
+  libelle: pour réparer un manquement antérieur après l'octroi du sursis
 faq:
-- q: 'Quel est le coût moyen d''un affacturage ?'
-  r: 'Il n''existe pas de tarif officiel. Le prix dépend du chiffre d''affaires cédé, du nombre de clients, de la valeur moyenne des factures et des services choisis. Demandez une simulation en euros par an et divisez-la par la trésorerie obtenue, comme dans l''exemple ci-dessus.'
-- q: 'Une petite entreprise peut-elle y recourir ?'
-  r: 'Cela dépend du factor : certains fixent un chiffre d''affaires minimum, par exemple 500 000 euros par an, d''autres s''adressent aux petites structures ou achètent des factures à l''unité.'
-- q: 'Le client peut-il refuser que sa facture soit cédée ?'
-  r: 'Son accord n''est pas requis. Une clause d''interdiction dans son contrat n''empêche pas la cession, mais elle peut lui permettre de l''écarter si le factor était complice de sa violation (article 5.174).'
-- q: 'Que se passe-t-il si mon client entre en PRJ ou fait faillite ?'
-  r: 'Le factor est le créancier et suit la procédure à votre place. Sans recours, il supporte la perte dans la limite couverte. Avec recours, il peut vous réclamer l''avance.'
-- q: 'La facturation électronique obligatoire change-t-elle quelque chose ?'
-  r: 'Depuis le 1er janvier 2026, les factures entre assujettis belges à la TVA doivent en principe être des factures électroniques structurées. La règle porte sur la forme de la facture : les conditions de la cession et de sa notification restent celles du Code civil.'
-- q: 'Le factoring apparaît-il dans les comptes ?'
-  r: 'Oui. La commission est une charge de services et biens divers, l''intérêt une charge financière. Le traitement de la créance cédée dépend de la formule et du risque conservé : l''avis 2011/23 de la Commission des normes comptables le détaille.'
+- q: Quel est le coût moyen d'un affacturage ?
+  r: Il n'existe pas de tarif officiel. Le prix dépend du chiffre d'affaires cédé,
+    du nombre de clients, de la valeur moyenne des factures et des services choisis.
+    Demandez une simulation en euros par an et divisez-la par la trésorerie obtenue,
+    comme dans l'exemple ci-dessus.
+- q: Une petite entreprise peut-elle y recourir ?
+  r: 'Cela dépend du factor : certains fixent un chiffre d''affaires minimum, par
+    exemple 500 000 euros par an, d''autres s''adressent aux petites structures ou
+    achètent des factures à l''unité.'
+- q: Le client peut-il refuser que sa facture soit cédée ?
+  r: Son accord n'est pas requis. Une clause d'interdiction dans son contrat n'empêche
+    pas la cession, mais elle peut lui permettre de l'écarter si le factor était complice
+    de sa violation (article 5.174).
+- q: Que se passe-t-il si mon client entre en PRJ ou fait faillite ?
+  r: Le factor est le créancier et suit la procédure à votre place. Sans recours,
+    il supporte la perte dans la limite couverte. Avec recours, il peut vous réclamer
+    l'avance.
+- q: La facturation électronique obligatoire change-t-elle quelque chose ?
+  r: 'Depuis le 1er janvier 2026, les factures entre assujettis belges à la TVA doivent
+    en principe être des factures électroniques structurées. La règle porte sur la
+    forme de la facture : les conditions de la cession et de sa notification restent
+    celles du Code civil.'
+- q: Le factoring apparaît-il dans les comptes ?
+  r: 'Oui. La commission est une charge de services et biens divers, l''intérêt une
+    charge financière. Le traitement de la créance cédée dépend de la formule et du
+    risque conservé : l''avis 2011/23 de la Commission des normes comptables le détaille.'
 ---
 # Le factoring en Belgique, son coût et ses risques
 

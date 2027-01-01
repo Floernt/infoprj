@@ -7,12 +7,12 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2027-01-01'
 hero:
   kicker: Je dirige l'entreprise
-  lede: Les factures s'empilent, les créanciers s'impatientent ? Le Livre XX
-    offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par
-    où commencer.
+  lede: Les factures s'empilent, les créanciers s'impatientent ? Le Livre XX offre
+    plusieurs outils pour traiter ces difficultés avant la faillite. Voici par où
+    commencer.
   actions:
   - label: J'anticipe
     href: /dirigeants/signaux-alarme/

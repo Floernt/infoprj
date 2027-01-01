@@ -8,7 +8,7 @@ keywords: choisir procédure entreprise en difficulté, PRJ privée ou publique,
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-30'
+updated: '2027-01-01'
 ---
 # Quelle voie choisir pour votre entreprise en difficulté ?
 

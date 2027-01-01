@@ -6,7 +6,7 @@ keywords: signaux d'alerte débiteur, client en difficulté, réserve de propri�
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-12-06'
+updated: '2027-01-01'
 ---
 # Repérer un débiteur fragile et vous protéger à temps
 
