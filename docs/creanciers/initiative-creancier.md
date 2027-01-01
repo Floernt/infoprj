@@ -76,3 +76,21 @@ Pour un créancier, le TAJ a du sens lorsque l'activité a une valeur de continu
 - [La PRJ privée](../comprendre/prj-privee.md)
 - [Les acteurs](../comprendre/acteurs.md)
 - [La boîte à outils du livre XX](../comprendre/boite-a-outils.md)
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+</div>
+
+Toutes les notes sur : [PRJ privée](../actualites/themes.md#prj-privee)
+
+</div>
+<!-- actualites:auto:end -->

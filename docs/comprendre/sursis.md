@@ -33,7 +33,7 @@ Les créances nées de prestations fournies au débiteur **après** l'ouverture 
 
 Aucune saisie nouvelle ne peut être pratiquée du chef des créances sursitaires (art. XX.51, § 1er). Les saisies antérieures conservent leur caractère conservatoire : elles gèlent le bien mais ne peuvent plus déboucher sur une vente. Le tribunal peut en accorder la mainlevée, sur requête et après avoir entendu le juge délégué, le créancier et le débiteur, si elle n'impose pas un préjudice significatif au créancier.
 
-Prenons une entreprise de transport dont un fournisseur de carburant a fait pratiquer une saisie-arrêt entre les mains de ses clients avant l'ouverture de la PRJ. La saisie reste en place mais devient conservatoire. Si elle bloque l'encaissement des factures dont dépend la trésorerie, le débiteur peut demander au tribunal d'en ordonner la mainlevée.
+Prenons une entreprise de transport dont un fournisseur de carburant a fait pratiquer une saisie-arrêt entre les mains de ses clients avant l'ouverture de la PRJ. La saisie reste en place mais devient conservatoire. Si elle bloque l'encaissement des factures dont dépend la trésorerie, le débiteur peut demander au tribunal d'en ordonner la mainlevée. La règle est la même pour une [saisie-arrêt du SPF Finances reçue par eBox](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md).
 
 ### Les ventes forcées déjà fixées
 
@@ -130,6 +130,11 @@ Le sursis prend fin à son échéance s'il n'est pas prorogé, par le jugement q
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">18.12.2026 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026</span>
+
+[Saisie-arrêt du SPF Finances par eBox : règles 2027](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
 

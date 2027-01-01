@@ -136,6 +136,11 @@ Le tribunal statue dans les quinze jours de l'audience et, en tout cas, avant la
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">17.12.2026</span>
+
+[Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](../actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">24.09.2023 · Arrêté royal du 24 septembre 2023 établissant une liste de contrôle relative au plan de réorganisation des petites et moyennes entreprises</span>
 
 [Plan de réorganisation des PME : une liste de contrôle fixée par arrêté royal](../actualites/2026-11-19-arrete-royal-liste-controle-plan-pme.md)

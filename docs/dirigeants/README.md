@@ -94,6 +94,7 @@ Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une sociét�
 [**Cessation de paiement** Le mois pour faire aveu, la réorganisation encore possible, la période suspecte.](cessation-de-paiement.md){ .ifa-subtile }
 [**Aide aux entreprises en difficulté** CEd Relance, 1890, DYZO : qui aide gratuitement, et ce que l'aide ne couvre pas.](aide-entreprise-en-difficulte.md){ .ifa-subtile }
 [**Factoring** Céder ses factures pour être payé plus vite : coût réel, recours du factor, effet d'une PRJ.](factoring.md){ .ifa-subtile }
+[**Crédit de caisse** Coût réel, préavis si la banque y met fin, sort de la ligne en PRJ.](credit-de-caisse.md){ .ifa-subtile }
 [**Chômage économique** Suspendre les contrats quand le travail manque : conditions, durée, coût pour l'employeur, formalités ONEM.](chomage-economique.md){ .ifa-subtile }
 [**Licenciement collectif** Seuils, procédure Renault, délai de 30 jours, indemnité : ce qui change en PRJ et en faillite.](licenciement-collectif.md){ .ifa-subtile }
 [**Abus de biens sociaux** Article 476 du nouveau Code pénal, peine de niveau 3, lien avec la faillite et la PRJ.](abus-de-biens-sociaux.md){ .ifa-subtile }

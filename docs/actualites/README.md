@@ -29,7 +29,45 @@ Cette rubrique rassemble des notes sur l'actualité du droit belge des entrepris
 Vous pouvez aussi [parcourir les notes par thème](themes.md).
 
 <!-- actualites:auto:start -->
+## 2027
+
+<div class="ifa-note" data-type="legislation" data-themes="creanciers-publics sursis prevention" markdown>
+
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-note__meta">Publiée le 1 janvier 2027 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026, 18 décembre 2026</span>
+
+### [Saisie-arrêt du SPF Finances par eBox : règles 2027](2027-01-01-saisie-arret-spf-finances-ebox.md)
+
+Depuis le 1er janvier 2027, la loi fixe la date à laquelle une saisie-arrêt du SPF Finances envoyée par eBox produit ses effets, soit le jour ouvrable qui suit sa mise à disposition chez la banque ou le client. La sommation qui interrompt la prescription vaut notification le troisième jour ouvrable, même si personne n'a ouvert le message.
+
+[Créanciers publics](themes.md#creanciers-publics){ .ifa-tag } [Le sursis](themes.md#sursis){ .ifa-tag } [Prévention et signaux d'alarme](themes.md#prevention){ .ifa-tag }
+
+</div>
+
 ## 2026
+
+<div class="ifa-note" data-type="pratique" data-themes="droit-europeen prj-privee classes-creanciers chambre-entreprises-difficulte" markdown>
+
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-note__meta">Publiée le 24 décembre 2026</span>
+
+### [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](2026-12-24-reforme-2023-premier-bilan-pratique.md)
+
+Plus de trois ans après l'entrée en vigueur de la réforme du Livre XX, les constats des juges et des praticiens convergent. Les outils amiables et la PRJ privée gagnent du terrain, le régime des classes reste rare, les créanciers utilisent peu leurs nouveaux pouvoirs et les tribunaux attendent des plans mieux documentés.
+
+[Droit européen](themes.md#droit-europeen){ .ifa-tag } [PRJ privée](themes.md#prj-privee){ .ifa-tag } [Classes de créanciers](themes.md#classes-creanciers){ .ifa-tag } [Chambre des entreprises en difficulté](themes.md#chambre-entreprises-difficulte){ .ifa-tag }
+
+</div>
+
+<div class="ifa-note" data-type="pratique" data-themes="classes-creanciers homologation plan-pme" markdown>
+
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-note__meta">Publiée le 17 décembre 2026</span>
+
+### [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md)
+
+Dans le régime des classes, un plan est approuvé par une classe si les créanciers représentant « la moitié des créances en principal et des intérêts » votent pour. Une lecture appuyée sur la version néerlandaise du texte conclut que seul le principal compte pour les créanciers, contrairement au régime des PME. La question n'est pas tranchée et peut décider de l'issue d'un vote.
+
+[Classes de créanciers](themes.md#classes-creanciers){ .ifa-tag } [Homologation du plan](themes.md#homologation){ .ifa-tag } [Plan de réorganisation des PME](themes.md#plan-pme){ .ifa-tag }
+
+</div>
 
 <div class="ifa-note" data-type="pratique" data-themes="statistiques conditions-ouverture transfert" markdown>
 

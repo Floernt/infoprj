@@ -106,7 +106,7 @@ La réforme ne crée pas une exception de plus au sursis : elle élargit une exc
 
 ## Sur le même thème
 
-- [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
-- [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
-- [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
+- [Saisie-arrêt du SPF Finances par eBox : règles 2027](2027-01-01-saisie-arret-spf-finances-ebox.md) — législation, 1 janvier 2027
+- [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](2026-12-24-reforme-2023-premier-bilan-pratique.md) — pratique, 24 décembre 2026
+- [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md) — pratique, 17 décembre 2026
 <!-- actualites:auto:end -->

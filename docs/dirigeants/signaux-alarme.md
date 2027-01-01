@@ -63,7 +63,7 @@ Vous n'êtes pas le seul à surveiller votre entreprise. Le tribunal de l'entrep
 
 Selon l'article XX.22/1, § 1er, ces données comprennent :
 
-1. les avis de saisie ;
+1. les avis de saisie, y compris ceux que le SPF Finances établit après une [saisie-arrêt](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md) ;
 2. les montants dus communiqués au tribunal en application de l'article XX.23 ;
 3. l'indicateur de santé financière calculé par la Banque nationale de Belgique ;
 4. les changements du nombre de travailleurs ;
@@ -96,7 +96,7 @@ Répondez honnêtement. Une ou deux réponses défavorables ne signifient pas qu
 4. Votre marge brute couvre-t-elle vos charges fixes, hors éléments exceptionnels ?
 5. Avez-vous perdu, ou risquez-vous de perdre, un client ou un contrat qui représente une part importante de votre chiffre d'affaires ?
 6. Avez-vous reçu une citation, un commandement ou un avis de saisie au cours des six derniers mois ?
-7. La banque a-t-elle réduit vos lignes, exigé de nouvelles garanties ou constaté un manquement à un engagement ?
+7. La banque a-t-elle [réduit ou dénoncé vos lignes de crédit](credit-de-caisse.md#denonciation), exigé de nouvelles garanties ou constaté un manquement à un engagement ?
 8. Les capitaux propres de la société sont-ils positifs ? Sont-ils supérieurs à la moitié du capital, s'il s'agit d'une SA ?
 9. Vos fournisseurs vous imposent-ils un paiement comptant ou à la commande ?
 10. Si la situation actuelle se prolonge, l'entreprise peut-elle tenir douze mois ?
@@ -121,6 +121,11 @@ Si vous répondez « non » à la dernière question, la continuité est probabl
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">18.12.2026 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026</span>
+
+[Saisie-arrêt du SPF Finances par eBox : règles 2027](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
 

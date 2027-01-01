@@ -75,7 +75,7 @@ Pour un dirigeant, demander un transfert sous autorité judiciaire revient à or
 
 ## Sur le même thème
 
+- [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](2026-12-24-reforme-2023-premier-bilan-pratique.md) — pratique, 24 décembre 2026
 - [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](2026-12-10-statistiques-prj-liege-2009-2024.md) — pratique, 10 décembre 2026
 - [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
-- [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 <!-- actualites:auto:end -->

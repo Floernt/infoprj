@@ -40,7 +40,7 @@ Les **cotisations ONSS** ne relèvent pas du SPF Finances : l'ONSS a son propre 
 
 Deux pièges se lisent dans ce tableau.
 
-**Attendre coûte le plan automatique.** Une demande introduite après une mesure de recouvrement (contrainte, saisie, commandement d'huissier) n'est plus traitée sans examen. Le bon moment pour demander, c'est à la réception de l'avis de paiement, pas à la réception du premier courrier d'huissier.
+**Attendre coûte le plan automatique.** Une demande introduite après une mesure de recouvrement (contrainte, saisie, commandement d'huissier) n'est plus traitée sans examen. Le bon moment pour demander, c'est à la réception de l'avis de paiement, pas à la réception du premier courrier d'huissier. Une saisie peut d'ailleurs arriver sans huissier : depuis le 1er janvier 2027, la loi fixe la [date d'effet d'une saisie-arrêt du SPF Finances envoyée par eBox](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md).
 
 **Le tribunal le voit aussi.** Chaque trimestre, le greffe du tribunal de l'entreprise reçoit la liste des débiteurs en retard d'un trimestre de TVA ou de précompte professionnel (art. XX.23). Un retard qui dure peut donc valoir à l'entreprise une convocation par la chambre des entreprises en difficulté (voir [les signaux d'alarme](signaux-alarme.md)).
 

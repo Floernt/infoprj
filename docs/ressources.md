@@ -43,7 +43,7 @@ Le [Moniteur belge](https://www.ejustice.just.fgov.be/cgi/welcome.pl) publie par
 
 ### Les tribunaux de l'entreprise
 
-Le **tribunal de l'entreprise** du lieu où le débiteur a le centre de ses intérêts principaux connaît des procédures de réorganisation judiciaire : en principe le siège pour une société, le lieu d'activité principal pour un indépendant (article XX.12). Ses coordonnées figurent sur le site du pouvoir judiciaire et sur Regsol. Le tribunal de l'entreprise de Liège, par exemple, comprend des divisions à Liège, Huy, Verviers, Namur, Dinant, Neufchâteau, Arlon et Marche-en-Famenne.
+Le **tribunal de l'entreprise** du lieu où le débiteur a le centre de ses intérêts principaux connaît des procédures de réorganisation judiciaire : en principe le siège pour une société, le lieu d'activité principal pour un indépendant (article XX.12). Ses coordonnées figurent sur le site du pouvoir judiciaire et sur Regsol. Le tribunal de l'entreprise de Liège, par exemple, comprend des divisions à Liège, Huy, Verviers, Namur, Dinant, Neufchâteau, Arlon et Marche-en-Famenne. Depuis le 1er janvier 2027, les nouvelles réorganisations de la province de Luxembourg relèvent de la [division d'Arlon](https://infofaillite.be/actualites/2027-01-01-tribunal-entreprise-arlon-faillites-province-luxembourg/), et non plus de celle de Neufchâteau.
 
 ### Les chambres des entreprises en difficulté
 

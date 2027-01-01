@@ -86,6 +86,11 @@ Illustrons. Un plan prévoit le paiement de 40 % de votre créance de 50 000 eur
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">18.12.2026 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026</span>
+
+[Saisie-arrêt du SPF Finances par eBox : règles 2027](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
 
 [Livre 7 du Code civil : l'action directe face à la PRJ](../actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)

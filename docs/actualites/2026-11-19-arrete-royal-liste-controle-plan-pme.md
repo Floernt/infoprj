@@ -67,7 +67,7 @@ Le dirigeant et son conseil ont intérêt à rédiger le plan en suivant la stru
 
 ## Sur le même thème
 
+- [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md) — pratique, 17 décembre 2026
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
 - [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
-- [Abandons de créances en réorganisation : l'exonération devient temporaire (art. 48/1 CIR)](2026-10-30-abandons-creance-imposition-etalee-48-1-cir.md) — législation, 30 octobre 2026
 <!-- actualites:auto:end -->

@@ -100,6 +100,16 @@ Pour un créancier, la règle est un argument concret. Si votre classe dissident
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">17.12.2026</span>
+
+[Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](../actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
 
 [Livre 7 du Code civil : l'action directe face à la PRJ](../actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
@@ -113,11 +123,6 @@ Pour un créancier, la règle est un argument concret. Si votre classe dissident
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">26.11.2026 · Juridictions françaises et néerlandaises</span>
 
 [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](../actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md)
-</div>
-<div class="ifa-relcard" markdown>
-<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">23.01.2024 · Tribunal de l'entreprise de Liège, division Namur</span>
-
-[Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](../actualites/2026-10-30-namur-application-forcee-interclasse.md)
 </div>
 </div>
 

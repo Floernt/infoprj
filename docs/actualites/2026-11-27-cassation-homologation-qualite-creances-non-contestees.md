@@ -90,7 +90,7 @@ Un créancier doit vérifier la liste dès qu'elle lui est communiquée, non seu
 
 ## Sur le même thème
 
+- [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](2026-12-24-reforme-2023-premier-bilan-pratique.md) — pratique, 24 décembre 2026
+- [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md) — pratique, 17 décembre 2026
 - [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md) — législation, 6 décembre 2026
-- [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md) — jurisprudence, 26 novembre 2026
-- [Plan de réorganisation des PME : une liste de contrôle fixée par arrêté royal](2026-11-19-arrete-royal-liste-controle-plan-pme.md) — législation, 19 novembre 2026
 <!-- actualites:auto:end -->
