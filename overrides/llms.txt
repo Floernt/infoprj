@@ -43,6 +43,7 @@ Organisation du site : quatre rubriques par profil (dirigeant, créancier, repre
 - [Cessation de paiement](https://infoprj.be/dirigeants/cessation-de-paiement/): Cessation de paiement en Belgique : définition, aveu dans le mois, réorganisation judiciaire encore possible, risques pour le dirigeant.
 - [Aide aux entreprises en difficulté](https://infoprj.be/dirigeants/aide-entreprise-en-difficulte/): Aide à une entreprise ou un indépendant en difficulté : CEd Relance, 1890, DYZO, gratuité, financement, puis les outils du tribunal.
 - [Factoring](https://infoprj.be/dirigeants/factoring/): Factoring ou affacturage en Belgique : fonctionnement, coût réel sur un exemple, recours du factor, notification au client, effet d'une PRJ.
+- [Crédit de caisse](https://infoprj.be/dirigeants/credit-de-caisse/): Crédit de caisse en Belgique : définition, coût réel sur un exemple, préavis si la banque le dénonce, effet d'une réorganisation judiciaire.
 - [Chômage économique](https://infoprj.be/dirigeants/chomage-economique/): Chômage économique en Belgique : conditions, durée maximale, formalités ONEM, coût chiffré pour l'employeur, ouvriers et employés, PRJ.
 - [Licenciement collectif](https://infoprj.be/dirigeants/licenciement-collectif/): Licenciement collectif en Belgique : seuils, procédure Renault, délai de 30 jours, indemnité CCT 10. Et en PRJ ou en faillite ?
 - [Abus de biens sociaux](https://infoprj.be/dirigeants/abus-de-biens-sociaux/): Abus de biens sociaux en Belgique : article 476 du nouveau Code pénal, peine de niveau 3, lien avec la faillite, la PRJ et la responsabilité civile.
@@ -127,6 +128,7 @@ Organisation du site : quatre rubriques par profil (dirigeant, créancier, repre
 
 ## Optional
 
+- [Saisie-arrêt du SPF Finances par eBox : ce qui change pour les entreprises depuis le 1er janvier 2027](https://infoprj.be/actualites/2027-01-01-saisie-arret-spf-finances-ebox/): Saisie-arrêt du SPF Finances par eBox : date d'effet, délai pour s'opposer, rôle de la banque ou du client, protection par le sursis.
 - [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](https://infoprj.be/actualites/2026-12-24-reforme-2023-premier-bilan-pratique/): Premier bilan pratique de la réforme du Livre XX (loi du 7 juin 2023) - PRJ privée, accord amiable, régime des classes, rôle du juge délégué et des créanciers, selon les constats des praticiens
 - [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](https://infoprj.be/actualites/2026-12-17-vote-classes-principal-interets-xx83-14/): Article XX.83/14 CDE - Calcul de la majorité dans les classes de créanciers, en principal seul ou avec intérêts, et comparaison avec la double majorité de l'article XX.78/2
 - [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](https://infoprj.be/actualites/2026-12-10-statistiques-prj-liege-2009-2024/): Nombre de requêtes en réorganisation judiciaire et en transfert au tribunal de l'entreprise de Liège de 2009 à 2024, par division - évolution et lecture des chiffres

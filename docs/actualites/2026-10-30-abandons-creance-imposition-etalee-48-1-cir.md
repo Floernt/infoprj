@@ -70,7 +70,7 @@ Pour le dirigeant, un plan de réorganisation qui prévoit de larges abattements
 
 ## Sur le même thème
 
+- [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md) — pratique, 17 décembre 2026
 - [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
 - [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
-- [Plan de réorganisation des PME : une liste de contrôle fixée par arrêté royal](2026-11-19-arrete-royal-liste-controle-plan-pme.md) — législation, 19 novembre 2026
 <!-- actualites:auto:end -->

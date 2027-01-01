@@ -104,6 +104,11 @@ Sur le plan fiscal, l'article 48/1 du Code des impôts sur les revenus exonère,
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">17.12.2026</span>
+
+[Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](../actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">22.10.2026 · Cour de cassation</span>
 
 [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](../actualites/2026-11-27-cassation-homologation-qualite-creances-non-contestees.md)

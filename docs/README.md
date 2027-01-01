@@ -42,25 +42,25 @@ Vous cherchez une activité à reprendre ? [Consultez les entreprises en transfe
 
 <!-- actualites:auto:start -->
 <div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">20.02.2025 · Statistiques du tribunal de l'entreprise de Liège</span>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">18.12.2026 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026</span>
 
-### [Réorganisations judiciaires dans le ressort de Liège : quinze ans de chiffres (2009-2024)](actualites/2026-12-10-statistiques-prj-liege-2009-2024.md)
+### [Saisie-arrêt du SPF Finances par eBox : règles 2027](actualites/2027-01-01-saisie-arret-spf-finances-ebox.md)
 
-[Lire la note](actualites/2026-12-10-statistiques-prj-liege-2009-2024.md){ .ifa-more }
+[Lire la note](actualites/2027-01-01-saisie-arret-spf-finances-ebox.md){ .ifa-more }
 </div>
 <div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">24.09.2026 · Cour constitutionnelle</span>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
 
-### [Cessation de paiement : l'appel court dès la publication](actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md)
+### [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
 
-[Lire la note](actualites/2026-12-09-cessation-de-paiement-l-appel-court-des-la.md){ .ifa-more }
+[Lire la note](actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md){ .ifa-more }
 </div>
 <div class="ifa-feat" markdown>
-<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">23.09.2026 · Loi du 22 juillet 2026 insérant le livre 7 « Les contrats spéciaux » dans le Code civil et modifiant les livres 1, 5, 8 et 9 du même Code et diverses autres lois</span>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">17.12.2026</span>
 
-### [Livre 7 du Code civil : l'action directe face à la PRJ](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md)
+### [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md)
 
-[Lire la note](actualites/2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md){ .ifa-more }
+[Lire la note](actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md){ .ifa-more }
 </div>
 
 [Toutes les actualités](actualites/README.md){ .ifa-more }

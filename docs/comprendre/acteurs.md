@@ -109,3 +109,21 @@ Pour une PRJ publique, le registre contient le dossier de la procédure : requê
 - [La boîte à outils du Livre XX](boite-a-outils.md)
 - [Accord et médiation devant la chambre](../dirigeants/chambre-entreprises-difficulte.md)
 - [Le glossaire](../glossaire.md)
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+</div>
+
+Toutes les notes sur : [Chambre des entreprises en difficulté](../actualites/themes.md#chambre-entreprises-difficulte)
+
+</div>
+<!-- actualites:auto:end -->

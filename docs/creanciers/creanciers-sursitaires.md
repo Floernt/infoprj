@@ -88,6 +88,11 @@ Les représentants du personnel ont accès au dossier de la procédure publique 
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--legislation">Législation</span> <span class="ifa-date">18.12.2026 · Loi du 18 décembre 2026 portant des dispositions fiscales diverses, Moniteur belge du 28 décembre 2026</span>
+
+[Saisie-arrêt du SPF Finances par eBox : règles 2027](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
 
 [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)

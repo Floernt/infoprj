@@ -73,3 +73,21 @@ Le médiateur est utile lorsque plusieurs créanciers aux intérêts divergents 
 - [Accord et médiation, côté dirigeant](../dirigeants/chambre-entreprises-difficulte.md)
 - [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md)
 - [Les acteurs de la procédure](../comprendre/acteurs.md)
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+</div>
+
+Toutes les notes sur : [Chambre des entreprises en difficulté](../actualites/themes.md#chambre-entreprises-difficulte)
+
+</div>
+<!-- actualites:auto:end -->

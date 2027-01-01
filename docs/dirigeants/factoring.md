@@ -175,7 +175,7 @@ Une cession contre une avance versée le jour même, à un prix normal, n'entre 
 
 | Votre situation | Le factoring aide-t-il ? | À regarder plutôt |
 |---|---|---|
-| Croissance, clients solides qui paient à 60 ou 90 jours | Oui, c'est son usage naturel | Comparer avec un crédit de caisse |
+| Croissance, clients solides qui paient à 60 ou 90 jours | Oui, c'est son usage naturel | Comparer avec un [crédit de caisse](credit-de-caisse.md) |
 | Un seul gros client en retard | Peu : il finance un flux de factures, pas un impayé isolé | Mise en demeure, recouvrement |
 | Dettes ONSS ou TVA ponctuelles | Parfois, pour respecter un plan | [Plan de paiement ONSS](plan-de-paiement-onss.md), [plan du SPF Finances](plan-de-paiement-spf-finances.md) |
 | Plusieurs créanciers impatients, activité rentable | Insuffisant seul | [Accord devant la chambre des entreprises en difficulté](chambre-entreprises-difficulte.md), PRJ |

@@ -100,6 +100,11 @@ Le cœur de la procédure demeure. La PRJ publique s'ouvre toujours sur une requ
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--jurisprudence">Jurisprudence</span> <span class="ifa-date">26.11.2026 · Juridictions françaises et néerlandaises</span>
 
 [Classes et cram-down : ce que la jurisprudence française et néerlandaise peut apprendre au juge belge](../actualites/2026-11-26-cram-down-jurisprudence-etrangere-regard-compare.md)

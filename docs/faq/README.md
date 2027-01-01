@@ -7,7 +7,7 @@ keywords: questions fréquentes réorganisation judiciaire, FAQ PRJ belgique, su
 hide:
 - navigation
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2027-01-01'
 hero:
   kicker: Questions fréquentes
   lede: Des réponses courtes et sourcées, classées dans l'ordre de la procédure, à
@@ -191,6 +191,17 @@ Il aide une entreprise rentable dont les clients paient tard : le factor avance 
 En réorganisation judiciaire, le contrat de factoring ne prend pas fin du seul fait de la procédure (article XX.56, § 1er, du CDE). Il faut vérifier avant le dépôt si le factor peut réduire ses avances.
 
 [Pour aller plus loin : le factoring en Belgique](../dirigeants/factoring.md){ .ifa-more }
+
+</details>
+
+<details class="ifa-faq" id="credit-de-caisse" data-profils="dirigeant chiffre" markdown>
+<summary>La banque peut-elle mettre fin au crédit de caisse d'une entreprise en difficulté ?</summary>
+
+Oui. Si le crédit est à durée indéterminée et que l'entreprise respecte son contrat, une PME a droit à un préavis raisonnable : la clause contraire est abusive et nulle (article 13 de la loi du 21 décembre 2013). En cas de manquement, le contrat peut permettre à la banque de suspendre ou de résilier la ligne immédiatement.
+
+La réorganisation judiciaire ne met pas fin au crédit de caisse par elle-même (article XX.56, § 1er, du CDE). Le solde négatif au jour de l'ouverture devient une créance sursitaire. Le sursis ne protège pas le dirigeant qui s'est porté caution.
+
+[Pour aller plus loin : le crédit de caisse, son coût et sa dénonciation](../dirigeants/credit-de-caisse.md){ .ifa-more }
 
 </details>
 
@@ -757,6 +768,15 @@ Par un transfert sous autorité de justice : le praticien de la liquidation dés
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Il aide une entreprise rentable dont les clients paient tard : le factor avance en général 75 à 85 % des factures cédées, contre une commission et un intérêt. Il ne règle pas des pertes répétées, et il n'apporte de l'argent frais qu'au démarrage du contrat. En réorganisation judiciaire, le contrat de factoring ne prend pas fin du seul fait de la procédure (article XX.56, § 1er, du CDE). Il faut vérifier avant le dépôt si le factor peut réduire ses avances."
+      }
+    },
+    {
+      "@type": "Question",
+      "@id": "https://infoprj.be/faq/#credit-de-caisse",
+      "name": "La banque peut-elle mettre fin au crédit de caisse d'une entreprise en difficulté ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Si le crédit est à durée indéterminée et que l'entreprise respecte son contrat, une PME a droit à un préavis raisonnable : la clause contraire est abusive et nulle (article 13 de la loi du 21 décembre 2013). En cas de manquement, le contrat peut permettre à la banque de suspendre ou de résilier la ligne immédiatement. La réorganisation judiciaire ne met pas fin au crédit de caisse par elle-même (article XX.56, § 1er, du CDE). Le solde négatif au jour de l'ouverture devient une créance sursitaire. Le sursis ne protège pas le dirigeant qui s'est porté caution."
       }
     },
     {

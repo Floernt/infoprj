@@ -9,7 +9,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-06'
+updated: '2027-01-01'
 ---
 # Accord amiable et accord collectif
 
@@ -23,7 +23,7 @@ Une PRJ publique tend soit à un accord amiable avec un ou plusieurs créanciers
 
 En cas d'accord, le tribunal, sur requête contradictoire du débiteur et sur rapport du juge délégué, homologue l'accord, lui confère un caractère exécutoire et clôture la procédure (art. XX.65, § 3). Si un ou plusieurs créanciers concernés refusent, le tribunal peut, à la demande du débiteur, leur imposer des **délais modérés** de paiement au sens de l'article 5.201 du Code civil ; sa décision vaut accord amiable à leur égard. L'accord et les actes accomplis en exécution échappent à certaines nullités de la période suspecte en cas de faillite ultérieure (art. XX.65, § 2), et les créanciers qui y ont participé ne peuvent pas voir leur responsabilité engagée pour la seule raison que l'accord n'a pas sauvé l'entreprise (§ 8). Les décisions sont publiées au Moniteur belge (§ 5).
 
-Prenons une société de négoce dont les difficultés tiennent essentiellement à deux créanciers : sa banque, qui exige le remboursement d'un crédit de caisse, et son bailleur. Elle n'a pas besoin de soumettre un plan à l'ensemble de ses fournisseurs, qu'elle paie normalement. Une PRJ par accord amiable lui donne quatre mois de sursis pour négocier un rééchelonnement avec la banque et un étalement des arriérés avec le bailleur. Si le bailleur refuse tout accord, le tribunal peut lui imposer des délais modérés.
+Prenons une société de négoce dont les difficultés tiennent essentiellement à deux créanciers : sa banque, qui exige le remboursement d'un [crédit de caisse](../dirigeants/credit-de-caisse.md), et son bailleur. Elle n'a pas besoin de soumettre un plan à l'ensemble de ses fournisseurs, qu'elle paie normalement. Une PRJ par accord amiable lui donne quatre mois de sursis pour négocier un rééchelonnement avec la banque et un étalement des arriérés avec le bailleur. Si le bailleur refuse tout accord, le tribunal peut lui imposer des délais modérés.
 
 ---
 
@@ -126,6 +126,11 @@ Tout créancier peut demander la révocation du plan qui n'est pas ponctuellemen
 ## Actualités liées
 
 <div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">17.12.2026</span>
+
+[Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](../actualites/2026-12-17-vote-classes-principal-interets-xx83-14.md)
+</div>
 <div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
 

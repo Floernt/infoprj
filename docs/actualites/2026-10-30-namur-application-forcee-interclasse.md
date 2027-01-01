@@ -75,10 +75,11 @@ Une PME qui envisage le régime des classes a intérêt à faire établir tôt, 
 - [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md)
 - [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
 - [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
+- [Attestation ONSS et marché public : dettes sociales, dettes fiscales et PRJ](../dirigeants/attestation-onss-marche-public.md)
 
 ## Sur le même thème
 
-- [Livre 7 du Code civil : l'action directe face à la PRJ](2026-12-06-livre-7-code-civil-action-directe-sous-traitant-prj.md) — législation, 6 décembre 2026
-- [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](2026-12-03-spf-finances-fin-reglement-administratif-dettes.md) — pratique, 3 décembre 2026
-- [Cassation : à l'homologation, le juge ne peut plus revoir la qualité d'une créance non contestée à temps](2026-11-27-cassation-homologation-qualite-creances-non-contestees.md) — jurisprudence, 27 novembre 2026
+- [Saisie-arrêt du SPF Finances par eBox : règles 2027](2027-01-01-saisie-arret-spf-finances-ebox.md) — législation, 1 janvier 2027
+- [Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](2026-12-24-reforme-2023-premier-bilan-pratique.md) — pratique, 24 décembre 2026
+- [Vote dans les classes : les intérêts des créances comptent-ils ? Une question ouverte de l'article XX.83/14](2026-12-17-vote-classes-principal-interets-xx83-14.md) — pratique, 17 décembre 2026
 <!-- actualites:auto:end -->

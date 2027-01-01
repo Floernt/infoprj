@@ -103,3 +103,21 @@ Les honoraires du praticien sont, en cas de litige, taxés par le tribunal ; ils
 - [Quelle voie choisir ?](../dirigeants/choisir-sa-voie.md)
 - [Prendre l'initiative](../creanciers/initiative-creancier.md)
 - [La FAQ sur la PRJ privée](../faq/README.md#prj-privee)
+
+<!-- actualites:auto:start -->
+<div class="ifa-related" markdown>
+
+## Actualités liées
+
+<div class="ifa-relcards" markdown>
+<div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+</div>
+
+Toutes les notes sur : [PRJ privée](../actualites/themes.md#prj-privee)
+
+</div>
+<!-- actualites:auto:end -->

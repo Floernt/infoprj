@@ -111,6 +111,11 @@ Si vous avez besoin d'être protégé contre des poursuites ou d'imposer un plan
 
 <div class="ifa-relcards" markdown>
 <div class="ifa-relcard" markdown>
+<span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">24.12.2026</span>
+
+[Réforme de 2023 : un premier bilan pratique à partir des constats des juges et des praticiens](../actualites/2026-12-24-reforme-2023-premier-bilan-pratique.md)
+</div>
+<div class="ifa-relcard" markdown>
 <span class="ifa-type ifa-type--pratique">Pratique</span> <span class="ifa-date">03.12.2026</span>
 
 [Dettes fiscales : le SPF Finances remplace le règlement administratif de dettes par un plan de paiement de douze mois](../actualites/2026-12-03-spf-finances-fin-reglement-administratif-dettes.md)
@@ -122,7 +127,7 @@ Si vous avez besoin d'être protégé contre des poursuites ou d'imposer un plan
 </div>
 </div>
 
-Toutes les notes sur : [Accord amiable](../actualites/themes.md#accord-amiable)
+Toutes les notes sur : [Chambre des entreprises en difficulté](../actualites/themes.md#chambre-entreprises-difficulte) · [Accord amiable](../actualites/themes.md#accord-amiable)
 
 </div>
 <!-- actualites:auto:end -->

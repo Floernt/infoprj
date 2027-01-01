@@ -52,6 +52,7 @@ Pour un dirigeant, le plan de paiement de douze mois peut suffire à passer un c
 - [Créanciers sursitaires : ordinaire, extraordinaire, public](../creanciers/creanciers-sursitaires.md)
 - [Votre débiteur est en réorganisation judiciaire : ce qui change pour vous](../creanciers/debiteur-en-prj.md)
 - [Précompte immobilier : obtenir un plan de paiement pour votre entreprise](../dirigeants/plan-de-paiement-precompte-immobilier.md)
+- [Attestation ONSS et marché public : dettes sociales, dettes fiscales et PRJ](../dirigeants/attestation-onss-marche-public.md)
 - [Les signaux d'alarme : reconnaître à temps une entreprise en difficulté](../dirigeants/signaux-alarme.md)
 - [Repérer un débiteur fragile et vous protéger à temps](../creanciers/signaux-creancier.md)
 - [Accord amiable et accord collectif](../comprendre/accord-amiable-collectif.md)
@@ -59,7 +60,7 @@ Pour un dirigeant, le plan de paiement de douze mois peut suffire à passer un c
 
 ## Sur le même thème
 
+- [Saisie-arrêt du SPF Finances par eBox : règles 2027](2027-01-01-saisie-arret-spf-finances-ebox.md) — législation, 1 janvier 2027
 - [79 % des entreprises en réorganisation disparues dans les cinq ans : comment lire ce chiffre](2026-11-12-79-pourcent-entreprises-disparues-cinq-ans.md) — pratique, 12 novembre 2026
 - [Faillites record en 2025 : ce que les chiffres disent du recours à la réorganisation](2026-11-05-faillites-record-2025-recours-reorganisation.md) — pratique, 5 novembre 2026
-- [Namur : l'une des premières applications forcées interclasse en Belgique, malgré l'opposition des créanciers publics](2026-10-30-namur-application-forcee-interclasse.md) — jurisprudence, 30 octobre 2026
 <!-- actualites:auto:end -->
