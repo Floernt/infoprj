@@ -1,7 +1,7 @@
 ---
 title: 'Attestation ONSS marché public : dettes, seuil et PRJ'
-description: 'Attestation ONSS et dettes fiscales en marché public : seuil de 3 000 €,
-  régularisation en 5 jours, effet du sursis de PRJ, exemple chiffré.'
+description: 'Attestation ONSS et dettes fiscales en marché public : seuil de 3 000
+  €, régularisation en 5 jours, effet du sursis de PRJ, exemple chiffré.'
 keywords: attestation onss marché public, attestation dettes marchés publics, dettes
   onss marché public, dettes fiscales marché public, attestation fiscale marché public,
   telemarc, exclusion marché public dettes sociales, marché public réorganisation
@@ -10,7 +10,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-17'
-updated: '2026-12-17'
+updated: '2027-01-01'
 ---
 # Attestation ONSS et marché public : dettes sociales, dettes fiscales et PRJ
 

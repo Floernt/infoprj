@@ -24,7 +24,7 @@ description: 'Livre 7 du Code civil (loi du 22 juillet 2026) : l''action directe
 keywords: livre 7 code civil, contrats spéciaux, action directe sous-traitant, article
   7.4.31 code civil, article 1798 ancien code civil, XX.53, réorganisation judiciaire
   sous-traitant, auxiliaire prestataire client
-updated: '2026-12-06'
+updated: '2027-01-01'
 ---
 # Livre 7 du Code civil : l'action directe face à la PRJ
 

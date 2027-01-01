@@ -7,7 +7,7 @@ keywords: homologation plan réorganisation effets, exécution plan PRJ, révoca
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2027-01-01'
 ---
 # Après l'homologation : exécuter le plan sans faux pas
 

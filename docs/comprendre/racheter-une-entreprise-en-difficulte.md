@@ -112,7 +112,7 @@ Le détail, avec le sort de chaque dette salariale selon sa date, figure dans [q
 5. Négocier l'accord social avec les représentants du personnel si vous reprenez des travailleurs.
 6. Attendre l'autorisation : celle du tribunal dans un transfert, celle que demande le curateur dans une faillite. Signer ensuite l'acte et payer le prix.
 
-Florian Ernotte, avocat en droit de l'insolvabilité, conseille les candidats repreneurs avant le dépôt d'une offre : voir [Contact](../contact.md).
+Florian Ernotte, avocat en droit de l'insolvabilité, conseille les candidats repreneurs avant le dépôt d'une offre : voir [être accompagné](etre-accompagne.md).
 
 ---
 

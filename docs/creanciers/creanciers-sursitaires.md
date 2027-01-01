@@ -7,7 +7,7 @@ keywords: créancier sursitaire extraordinaire, créancier sursitaire ordinaire,
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-12-17'
+updated: '2027-01-01'
 ---
 # Créanciers sursitaires : ordinaire, extraordinaire, public
 

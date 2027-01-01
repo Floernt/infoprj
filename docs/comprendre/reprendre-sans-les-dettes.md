@@ -93,7 +93,7 @@ Prenons un exemple fictif. Vous achetez un fonds de commerce pour 80 000 euros e
 
 Le **certificat** est demandé par le vendeur, auprès de chaque organisme. Il doit dater des trente jours qui précèdent la notification et être joint à l'acte. Une entreprise en difficulté l'obtient rarement, puisqu'elle a souvent des dettes envers l'un ou l'autre. Il faut alors notifier l'acte aux deux organismes et ne pas libérer le prix avant la fin du délai. Prévoyez-le dans la convention : si le prix est confié à un tiers, elle doit indiquer qu'il n'est pas encore acquis au vendeur.
 
-Tant que vous devez le prix, le receveur peut aussi le saisir entre vos mains (article 21 du CRAF). Si vous recevez une saisie, ne payez plus le vendeur sans avis.
+Tant que vous devez le prix, le receveur peut aussi le saisir entre vos mains (article 21 du CRAF). Si vous recevez une saisie, ne payez plus le vendeur sans avis. La saisie peut vous parvenir par eBox et produire ses effets dès le [jour ouvrable suivant](../actualites/2027-01-01-saisie-arret-spf-finances-ebox.md).
 
 Si la vente comprend un **immeuble**, le notaire doit avertir le SPF Finances, qui peut lui notifier les dettes du vendeur et inscrire une hypothèque légale (articles 35 et 36 du CRAF).
 
@@ -144,7 +144,7 @@ Il faut y ajouter les frais de l'acte et la trésorerie nécessaire à la relanc
 5. Le projet d'acte, avec toutes les obligations mises à votre charge.
 6. Pour un achat direct, les certificats de l'ONSS, du SPF Finances et, le cas échéant, de la caisse d'assurances sociales.
 
-La façon de présenter les contrats et les dettes reprises dans l'offre est décrite dans [rédiger une offre de reprise](offre-de-reprise.md#perimetre). Pour faire vérifier un projet d'acte, voyez [Contact](../contact.md).
+La façon de présenter les contrats et les dettes reprises dans l'offre est décrite dans [rédiger une offre de reprise](offre-de-reprise.md#perimetre). Pour faire vérifier un projet d'acte, voyez [être accompagné](etre-accompagne.md).
 
 ---
 
