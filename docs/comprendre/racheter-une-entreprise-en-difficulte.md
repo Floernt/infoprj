@@ -107,7 +107,7 @@ Le détail, avec le sort de chaque dette salariale selon sa date, figure dans [q
 
 1. Repérer l'entreprise et la procédure : transfert sous autorité de justice ou faillite. Identifier le praticien ou le curateur.
 2. Obtenir l'information : liste des actifs, contrats en cours, chiffres, personnel. Demandez par écrit les dettes salariales qui vous seraient transmises.
-3. Évaluer les actifs et l'activité, et vérifier, dans un transfert, que votre prix atteint la valeur de réalisation forcée.
+3. Évaluer les actifs et l'activité, et vérifier, dans un transfert, que votre prix atteint la valeur de réalisation forcée. Préparez en même temps le [financement](financer-la-reprise.md).
 4. Déposer une [offre](offre-de-reprise.md) dans le délai et selon la procédure fixée, avec les garanties demandées : prix, emploi, financement, contrats repris.
 5. Négocier l'accord social avec les représentants du personnel si vous reprenez des travailleurs.
 6. Attendre l'autorisation : celle du tribunal dans un transfert, celle que demande le curateur dans une faillite. Signer ensuite l'acte et payer le prix.
