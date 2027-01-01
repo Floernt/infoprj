@@ -1,11 +1,12 @@
 ---
 title: Reprendre une entreprise sans ses dettes
-description: 'Racheter une entreprise en difficulté sans reprendre ses dettes : ce qui
-  reste au vendeur, ce qui suit le repreneur, ONSS, impôts, salaires et contrats.'
+description: 'Racheter une entreprise en difficulté sans reprendre ses dettes : ce
+  qui reste au vendeur, ce qui suit le repreneur, ONSS, impôts, salaires et contrats.'
 keywords: reprendre une entreprise avec des dettes, racheter une entreprise sans les
   dettes, dettes du vendeur repreneur, responsabilité solidaire cession fonds de commerce,
   certificat ONSS cession fonds de commerce, dettes fiscales cession fonds de commerce,
   transfert sous autorité de justice dettes
+updated: '2027-01-01'
 ---
 # Reprendre une entreprise en difficulté sans ses dettes
 
