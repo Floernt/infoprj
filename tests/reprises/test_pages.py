@@ -162,6 +162,7 @@ def test_dossier_clos_hors_index_et_sans_appel_a_offrir(stock):
         assert (meta(texte).get("robots") == "noindex") == (bce in clos)
         assert (nom.removesuffix(".md") in plan) == (bce not in clos)
         assert ("À vérifier avant d'offrir" in texte) == (bce not in clos)
+        assert ('href="../../comprendre/offre-de-reprise/"' in texte) == (bce not in clos)
         assert ("prépare votre offre" in texte) == (bce not in clos)
 
 
