@@ -887,7 +887,9 @@ def _a_verifier(d: dict, jour: date, clos: bool) -> str:
     points = "\n".join(
         f'<li><input type="checkbox" id="ifa-rep-v{i}"><label for="ifa-rep-v{i}"><b>{titre}</b>{texte}</label></li>'
         for i, (titre, texte) in enumerate(VERIFICATIONS))
-    return _section("À vérifier avant d'offrir", releves, f'<ul class="ifa-rep-verif">\n{points}\n</ul>')
+    suite = ('<p>Pour la suite : <a href="../../comprendre/offre-de-reprise/">rédiger une offre de reprise</a>, '
+             "du prix minimum aux travailleurs repris.</p>")
+    return _section("À vérifier avant d'offrir", releves, f'<ul class="ifa-rep-verif">\n{points}\n</ul>', suite)
 
 
 def _bandeau_etat(d: dict, jour: date, lu_jusqu_au: str | None) -> str:

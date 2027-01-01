@@ -63,3 +63,9 @@ def test_top_level_nav_order() -> None:
         "Guides",
         "Actualités",
     ]
+
+
+def test_readme_hors_tete_reste_dans_le_menu() -> None:
+    """Le thème retire du menu tout README.md ; le nôtre, seulement en tête de rubrique."""
+    gabarit = (ROOT / "overrides/partials/nav-item.html").read_text(encoding="utf-8")
+    assert "item.is_index and loop.first" in gabarit

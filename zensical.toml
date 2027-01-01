@@ -93,6 +93,7 @@ nav = [
   { "Je veux racheter" = [
     { "Racheter une entreprise" = "comprendre/racheter-une-entreprise-en-difficulte.md" },
     { "Rédiger une offre de reprise" = "comprendre/offre-de-reprise.md" },
+    { "Quels travailleurs reprendre ?" = "comprendre/travailleurs-repris.md" },
     { "Entreprises à reprendre" = "reprises/README.md" },
     { "Recevoir les nouveaux dossiers" = "alerte-reprises.md" },
   ] },
