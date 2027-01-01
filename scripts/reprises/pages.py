@@ -888,7 +888,7 @@ def _a_verifier(d: dict, jour: date, clos: bool) -> str:
         f'<li><input type="checkbox" id="ifa-rep-v{i}"><label for="ifa-rep-v{i}"><b>{titre}</b>{texte}</label></li>'
         for i, (titre, texte) in enumerate(VERIFICATIONS))
     suite = ('<p>Pour la suite : <a href="../../comprendre/offre-de-reprise/">rédiger une offre de reprise</a>, '
-             "du prix minimum aux travailleurs repris.</p>")
+             'du prix minimum aux travailleurs repris, et <a href="../../comprendre/etre-accompagne/">être accompagné</a>.</p>')
     return _section("À vérifier avant d'offrir", releves, f'<ul class="ifa-rep-verif">\n{points}\n</ul>', suite)
 
 

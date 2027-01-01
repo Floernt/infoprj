@@ -130,7 +130,7 @@ L'activité étant souvent arrêtée, le temps compte davantage. Prenez contact 
 6. Les garanties et les plans demandés sont joints.
 7. La durée de validité est écrite, et les éventuelles conditions sont admises par le cahier des charges.
 
-Ce site est né de la pratique d'avocats qui interviennent régulièrement dans ces procédures. Pour faire relire une offre avant son dépôt, voyez [Contact](../contact.md), en indiquant le délai fixé par le praticien.
+Ce site est né de la pratique d'avocats qui interviennent régulièrement dans ces procédures. Pour faire relire une offre avant son dépôt, voyez [être accompagné](etre-accompagne.md) et écrivez-nous en indiquant le délai fixé par le praticien.
 
 ---
 

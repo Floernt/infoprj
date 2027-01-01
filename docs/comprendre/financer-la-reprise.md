@@ -140,7 +140,7 @@ La garantie publique n'apparaît pas dans ce tableau, parce qu'elle n'est pas un
 
 Faites vérifier avec un comptable le régime de **TVA** de la vente et les **droits d'enregistrement** dus sur un immeuble. Une TVA à avancer sur le prix, même récupérable, peut peser sur la trésorerie des premiers mois.
 
-Ce site est né de la pratique d'avocats qui interviennent régulièrement dans ces procédures. Pour relire une offre et les conditions de son financement, voyez [Contact](../contact.md).
+Ce site est né de la pratique d'avocats qui interviennent régulièrement dans ces procédures. Pour relire une offre et les conditions de son financement, voyez [être accompagné](etre-accompagne.md).
 
 ---
 
