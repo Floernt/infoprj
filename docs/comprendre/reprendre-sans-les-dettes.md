@@ -10,7 +10,7 @@ updated: '2027-01-01'
 ---
 # Reprendre une entreprise en difficulté sans ses dettes
 
-Oui, l'activité d'une entreprise endettée peut se reprendre sans l'essentiel de ses dettes, à condition d'acheter **ses actifs** et non ses parts. Dans un transfert sous autorité de justice, le repreneur garde en principe deux sortes de dettes : celles des contrats qu'il a choisi de reprendre, et les dettes salariales dont il a été informé. Après une faillite, les dettes restent en principe dans la faillite. Le risque est plus grand quand on achète directement à une entreprise en difficulté, sans procédure : l'acheteur peut alors devoir payer des cotisations sociales et des impôts du vendeur.
+Oui, l'activité d'une entreprise endettée peut se reprendre sans l'essentiel de ses dettes, à condition d'acheter **ses actifs** et non ses parts. Dans un transfert sous autorité de justice, le repreneur garde en principe deux sortes de dettes : celles des contrats qu'il a choisi de reprendre, et les dettes salariales dont il a été informé. Après une faillite, les dettes restent en principe dans la faillite. Le risque est plus grand quand on achète directement à une entreprise en difficulté, sans procédure : l'acheteur peut avoir de mauvaises surprises.
 
 !!! note "Information générale"
     Cette page s'adresse au candidat repreneur. Pour choisir entre les procédures, voyez [racheter une entreprise en difficulté](racheter-une-entreprise-en-difficulte.md#comparaison).
@@ -32,8 +32,8 @@ Si vous achetez ses **actifs** (machines, stock, clientèle, nom commercial), la
 | **Fournisseurs, banques** | Reste au vendeur | Reste dans la faillite | Reste en principe au vendeur |
 | **Contrats que vous reprenez** | Pour vous, arriérés compris | Selon ce qui est négocié | Selon ce qui est négocié |
 | **Salaires des travailleurs repris** | Pour vous, si vous en avez été informé | Reste en principe dans la faillite | Pour vous et le vendeur |
-| **Cotisations ONSS** | Reste au vendeur, à notre sens, par analogie | Reste dans la faillite | Pour vous aussi, si la cession n'est pas notifiée ou si vous payez trop tôt |
-| **Impôts, TVA et précompte dus au SPF Finances** | Reste au vendeur | Reste dans la faillite | Pour vous aussi, dans les mêmes cas |
+| **Cotisations ONSS** | Reste au vendeur, à notre sens, par analogie | Reste dans la faillite | Pour vous aussi, à concurrence de ce que vous payez avant la fin du délai légal |
+| **Impôts, TVA et précompte dus au SPF Finances** | Reste au vendeur | Reste dans la faillite | Pour vous aussi, dans la même limite |
 
 ---
 
@@ -41,13 +41,13 @@ Si vous achetez ses **actifs** (machines, stock, clientèle, nom commercial), la
 
 La loi organise la séparation entre l'activité vendue et le passif. « Par l'effet de la vente des meubles ou immeubles, les droits des créanciers sont reportés sur le prix », et la vente est purgeante (article XX.92 du Code de droit économique). Les créanciers sont donc payés sur le prix, selon leur rang. À la clôture de la procédure, le repreneur est déchargé « de toutes les obligations autres que celles mentionnées dans l'acte de transfert » (article XX.95).
 
-L'acte de transfert mérite donc une lecture attentive avant la signature. Une obligation qui y figure vous reste.
+L'acte de transfert mérite donc une lecture attentive avant la signature. 
 
-### Les contrats que vous désignez { #contrats }
+### Les contrats que vous reprenez { #contrats }
 
 Vous pouvez reprendre un contrat en cours sans l'accord de l'autre partie, sauf s'il a été conclu en considération de la personne. Il faut alors le reprendre « intégralement, dettes du passé incluses » (article XX.87, § 3). Demandez le montant des arriérés avant de désigner un contrat : un bail utile peut porter plusieurs mois de loyers impayés.
 
-Si les arriérés sont trop lourds, vous pouvez renoncer à cette désignation et négocier un nouveau contrat avec le cocontractant. Il reste libre de refuser.
+Si les arriérés sont trop lourds, vous pouvez renoncer à cette reprise et négocier un nouveau contrat avec le cocontractant. Il reste libre de refuser.
 
 ### Les dettes envers les travailleurs repris { #salaires }
 
@@ -57,7 +57,7 @@ Les dettes salariales exigibles à l'ouverture de la réorganisation judiciaire 
 
 Deux textes rendent l'acheteur d'un fonds de commerce responsable de certaines dettes du vendeur. Leur portée est différente dans un transfert :
 
-- pour les **créances du SPF Finances**, l'exception est expresse. Elle vise le mandataire chargé « d'organiser et de réaliser un transfert sous autorité de justice conformément à l'article XX.85 » (article 50, § 4, du Code du recouvrement amiable et forcé des créances fiscales et non fiscales) ;
+- pour les **créances du SPF Finances**, l'exception est expresse. Elle vise le mandataire chargé « d'organiser et de réaliser un transfert sous autorité de justice conformément à l'article XX.85 » (article 50, § 4, du Code du recouvrement amiable et forcé des créances fiscales et non fiscales, ou CRAF) ;
 - pour les **cotisations ONSS**, le texte écarte les cessions réalisées par « un curateur, un mandataire judiciaire » (article 41quinquies, § 4, de la loi du 27 juin 1969). Il ne cite pas le praticien de la liquidation, titre apparu avec la réforme de 2023. À notre sens, l'exception s'applique par analogie.
 
 ---
@@ -76,23 +76,45 @@ Trois points demandent tout de même une vérification :
 
 ## Acheter directement à une entreprise en difficulté { #achat-direct }
 
-Une entreprise peut vendre son fonds de commerce elle-même, avant toute procédure. L'opération paraît plus simple, mais elle offre moins de protection à l'acheteur.
+Une entreprise peut vendre son fonds de commerce elle-même, sans transfert organisé par le tribunal. L'opération paraît plus simple, mais elle offre moins de protection à l'acheteur.
 
-### Les cotisations et les impôts du vendeur { #solidarite }
+### Les impôts et les cotisations du vendeur { #solidarite }
 
-La cession n'est opposable à l'ONSS et au SPF Finances qu'à l'expiration du mois qui suit celui de sa **notification**. L'acheteur répond des dettes du vendeur existant à ce moment, à concurrence de ce qu'il a déjà payé avant la fin du délai (articles 41quinquies, §§ 1er et 2, et 50, §§ 1er et 2, précités). Une règle semblable existe pour les cotisations sociales des indépendants (article 16ter de l'arrêté royal n° 38 du 27 juillet 1967).
+Deux règles parallèles visent la cession d'un fonds de commerce : l'article 50 du **Code du recouvrement amiable et forcé des créances fiscales et non fiscales** (CRAF) pour le SPF Finances, et l'article 41quinquies de la loi du 27 juin 1969 pour l'ONSS. Une troisième, semblable, concerne les cotisations sociales des indépendants (article 16ter de l'arrêté royal n° 38 du 27 juillet 1967).
 
-Prenons un exemple fictif. Vous achetez un fonds de commerce pour 80 000 euros et l'acte est notifié le 10 mars : le délai expire le 30 avril. Si vous avez versé 50 000 euros à la signature, vous pouvez être tenu des dettes du vendeur à concurrence de 50 000 euros, en plus du prix. Si vous ne payez rien avant l'expiration du délai, votre responsabilité est nulle, puisqu'elle se limite à ce que vous avez déjà payé.
+| Point | SPF Finances | ONSS |
+|---|---|---|
+| **Dettes visées** | Impôts sur les revenus, précomptes, TVA, amendes et intérêts, mais aussi les créances non fiscales que le SPF Finances recouvre (articles 2, § 1er, 7° et 8°, et 50, § 2, du CRAF) | Cotisations, majorations et intérêts de retard (article 41quinquies, § 2) |
+| **Cession opposable** | À l'expiration du mois qui suit celui de la notification de l'acte au receveur (article 50, § 1er) | Même délai, à partir de la notification à l'ONSS (§ 1er) |
+| **Responsabilité de l'acheteur** | Solidaire, à concurrence de ce qu'il a « déjà payé ou attribué » avant la fin du délai (article 50, § 2) | Même règle (§ 2) |
+| **Certificat qui écarte la règle** | Refusé si le vendeur reste redevable d'une somme, ou si la demande suit l'annonce d'un contrôle fiscal ou une demande de renseignements (article 50, § 3) | Refusé si le vendeur a une dette liquide et certaine, ou si la demande suit l'annonce d'un contrôle (§ 3) |
 
-Un **certificat** délivré au vendeur dans les trente jours qui précèdent la notification, et joint à l'acte, écarte la règle. Chaque organisme délivre le sien. Il le refuse si le vendeur a des dettes envers lui, ce qui est fréquent pour une entreprise en difficulté. Il faut alors notifier l'acte et garder le prix bloqué jusqu'à la fin du délai.
+Prenons un exemple fictif. Vous achetez un fonds de commerce pour 80 000 euros et l'acte est notifié le 10 mars : le délai expire le 30 avril. Si vous avez versé 50 000 euros à la signature, vous pouvez être tenu des dettes du vendeur à concurrence de 50 000 euros, en plus du prix. Si vous n'avez rien payé ni attribué avant le 30 avril, vous échappez à cette responsabilité. Jusqu'à cette date, la cession reste toutefois inopposable, et les biens achetés peuvent encore être saisis pour les dettes du vendeur.
+
+Le **certificat** est demandé par le vendeur, auprès de chaque organisme. Il doit dater des trente jours qui précèdent la notification et être joint à l'acte. Une entreprise en difficulté l'obtient rarement, puisqu'elle a souvent des dettes envers l'un ou l'autre. Il faut alors notifier l'acte aux deux organismes et ne pas libérer le prix avant la fin du délai. Prévoyez-le dans la convention : si le prix est confié à un tiers, elle doit indiquer qu'il n'est pas encore acquis au vendeur.
+
+Tant que vous devez le prix, le receveur peut aussi le saisir entre vos mains (article 21 du CRAF). Si vous recevez une saisie, ne payez plus le vendeur sans avis.
+
+Si la vente comprend un **immeuble**, le notaire doit avertir le SPF Finances, qui peut lui notifier les dettes du vendeur et inscrire une hypothèque légale (articles 35 et 36 du CRAF).
+
+### Le gage sur le fonds de commerce { #gage }
+
+Un gage enregistré suit les biens « dans quelques mains qu'ils passent ». Un acheteur professionnel ne peut pas invoquer sa bonne foi contre un gage inscrit au registre des gages (articles 24 et 25 du livre III, titre XVII, de l'ancien Code civil). Consultez ce registre avant de signer. Si un gage y figure, demandez l'accord du créancier sur la vente et la mainlevée contre paiement.
 
 ### Les travailleurs { #travailleurs-direct }
 
-Hors faillite et hors transfert sous autorité de justice, vous ne choisissez pas les travailleurs : leurs contrats passent à l'acheteur avec l'activité. Le vendeur et l'acheteur sont tenus ensemble des dettes qui existent à la date du transfert et résultent de ces contrats (articles 7 et 8 de la CCT n° 32 bis).
+Si vous reprenez une activité organisée qui garde son identité, et non quelques biens isolés, les contrats de travail passent à l'acheteur avec elle (articles 6 et 7 de la CCT n° 32 bis). Vous ne choisissez donc pas les travailleurs. La cession n'est pas en elle-même un motif de licenciement, mais un licenciement reste possible pour motif grave ou pour des raisons économiques, techniques ou d'organisation (article 9).
+
+Le vendeur et l'acheteur sont tenus ensemble des dettes qui existent à la date du transfert et résultent de ces contrats, sauf celles des régimes complémentaires de prestations sociales (article 8). Vous n'avez pas besoin d'en avoir été informé, à la différence du transfert sous autorité de justice.
 
 ### Le risque d'une faillite ultérieure { #faillite-ulterieure }
 
-Si le vendeur est ensuite déclaré en faillite, la vente peut être remise en cause. C'est le cas d'une vente conclue après la cessation des paiements lorsque la valeur du bien dépasse notablement le prix reçu (article XX.111), ou lorsque l'acheteur savait que le vendeur avait cessé ses paiements (article XX.112). Dans le second cas, le juge apprécie. Une vente en fraude des créanciers est inopposable quelle que soit sa date (article XX.114).
+Si le vendeur est ensuite déclaré en faillite, la vente peut être remise en cause lorsqu'elle a été conclue après la cessation de ses paiements. Le tribunal peut faire remonter cette date jusqu'à six mois avant le jugement, sauf cas particulier (article XX.105). Deux situations sont visées :
+
+- la valeur des biens dépasse notablement le prix reçu : la vente est inopposable à la masse (article XX.111, 1°) ;
+- l'acheteur savait que le vendeur avait cessé ses paiements : elle peut être déclarée inopposable (article XX.112).
+
+Une vente faite en fraude des créanciers est inopposable quelle que soit sa date (article XX.114). Faites donc évaluer les biens par un tiers et conservez son rapport.
 
 Quand l'entreprise ne paie déjà plus ses dettes, comparez cette voie avec un transfert sous autorité de justice ou avec une [faillite préparée](faillite-silencieuse.md).
 
@@ -135,4 +157,4 @@ La façon de présenter les contrats et les dettes reprises dans l'offre est dé
 </div>
 
 - [Transfert et autres issues](transfert-alternatives.md)
-- Sources, consultées le 1er janvier 2027 : [Code de droit économique, Livre XX (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/02/28/2013A11134/justel) ; [loi du 27 juin 1969, article 41quinquies (Justel)](https://www.ejustice.just.fgov.be/eli/loi/1969/06/27/1969062710/justel) ; [Code du recouvrement amiable et forcé des créances fiscales et non fiscales, article 50 (Justel)](https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2019041312&table_name=loi) ; [arrêté royal n° 38 du 27 juillet 1967, article 16ter (Justel)](https://www.ejustice.just.fgov.be/eli/arrete/1967/07/27/1967072702/justel) ; [CCT n° 102 (Conseil national du travail)](https://cnt-nar.be/sites/default/files/documents/CCT-COORD/cct-102.pdf) ; [CCT n° 32 bis (Conseil national du travail)](https://cnt-nar.be/sites/default/files/documents/CCT-COORD/cct-032-bis.pdf)
+- Sources, consultées le 1er janvier 2027 : [Code de droit économique, Livre XX (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/02/28/2013A11134/justel) ; [loi du 27 juin 1969, article 41quinquies (Justel)](https://www.ejustice.just.fgov.be/eli/loi/1969/06/27/1969062710/justel) ; [Code du recouvrement amiable et forcé des créances fiscales et non fiscales, articles 2, 21, 35, 36 et 50 (Justel)](https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=fr&la=F&cn=2019041312&table_name=loi) ; [arrêté royal n° 38 du 27 juillet 1967, article 16ter (Justel)](https://www.ejustice.just.fgov.be/eli/arrete/1967/07/27/1967072702/justel) ; [loi du 11 juillet 2013 sur les sûretés réelles mobilières (Justel)](https://www.ejustice.just.fgov.be/eli/loi/2013/07/11/2013009377/justel) ; [CCT n° 102 (Conseil national du travail)](https://cnt-nar.be/sites/default/files/documents/CCT-COORD/cct-102.pdf) ; [CCT n° 32 bis (Conseil national du travail)](https://cnt-nar.be/sites/default/files/documents/CCT-COORD/cct-032-bis.pdf)
