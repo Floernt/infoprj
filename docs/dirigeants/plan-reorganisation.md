@@ -7,7 +7,7 @@ keywords: plan de réorganisation, contenu plan PRJ, article XX.70/1, abattement
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-10'
+updated: '2027-01-01'
 ---
 # Rédiger le plan de réorganisation
 

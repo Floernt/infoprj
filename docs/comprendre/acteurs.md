@@ -11,7 +11,7 @@ public:
 - creancier
 - chiffre
 published: '2026-10-30'
-updated: '2026-12-30'
+updated: '2027-01-01'
 ---
 # Les acteurs de la réorganisation judiciaire
 

@@ -11,7 +11,7 @@ public:
 - dirigeant
 - chiffre
 published: '2026-12-11'
-updated: '2026-12-11'
+updated: '2027-01-01'
 ---
 # Précompte immobilier : obtenir un plan de paiement pour votre entreprise
 

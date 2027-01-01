@@ -1,10 +1,11 @@
 ---
 title: Être accompagné pour reprendre une entreprise
-description: 'Avocat pour la reprise d''une entreprise en difficulté en Belgique : ce
-  qu''il fait avant l''offre, devant le tribunal et après, et comment le contacter.'
+description: 'Avocat pour la reprise d''une entreprise en difficulté en Belgique :
+  ce qu''il fait avant l''offre, devant le tribunal et après, et comment le contacter.'
 keywords: avocat reprise d'entreprise, avocat rachat entreprise en difficulté, accompagnement
-  repreneur belgique, avocat transfert sous autorité de justice, faire relire une offre
-  de reprise, conseil repreneur entreprise en faillite
+  repreneur belgique, avocat transfert sous autorité de justice, faire relire une
+  offre de reprise, conseil repreneur entreprise en faillite
+updated: '2027-01-01'
 ---
 # Être accompagné pour reprendre une entreprise en difficulté
 

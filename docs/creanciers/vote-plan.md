@@ -6,7 +6,7 @@ keywords: vote plan de réorganisation, majorité XX.78/2, vote par classes XX.8
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-11-30'
+updated: '2027-01-01'
 ---
 # Voter et contester le plan de réorganisation
 
