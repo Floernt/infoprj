@@ -83,7 +83,7 @@ Vous choisissez les travailleurs que vous reprenez, pour des « raisons techniqu
 
 La loi protège aussi les représentants du personnel. L'absence de différenciation interdite est présumée si leur proportion par rapport aux autres travailleurs est respectée après le transfert. Vérifiez ce point avant d'arrêter votre liste.
 
-Entre des offres comparables, le tribunal donne la priorité à celle qui garantit la permanence de l'emploi par un accord social (article XX.89, § 1er). Si vous envisagez un tel accord, commencez à en discuter avant le délai ultime. Les règles sur les contrats de travail et les dettes salariales figurent dans [que deviennent les travailleurs ?](racheter-une-entreprise-en-difficulte.md#travailleurs)
+Entre des offres comparables, le tribunal donne la priorité à celle qui garantit la permanence de l'emploi par un accord social (article XX.89, § 1er). Si vous envisagez un tel accord, commencez à en discuter avant le délai ultime. Les règles sur les contrats de travail et les dettes salariales figurent dans [quels travailleurs reprendre ?](travailleurs-repris.md)
 
 ---
 

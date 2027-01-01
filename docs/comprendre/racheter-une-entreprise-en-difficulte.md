@@ -97,6 +97,8 @@ La convention de transfert peut être homologuée par le tribunal du travail. Le
 
 En faillite, le choix vous revient aussi, selon la **CCT n° 32 bis** (article 12). Elle s'applique si la reprise a lieu dans les deux mois de la faillite, délai qui peut être prolongé deux fois de deux mois (article 11). Les conditions collectives de travail sont maintenues, sauf nouvelle négociation (articles 13 et 15), et l'ancienneté acquise compte pour le préavis (article 14).
 
+Le détail, avec le sort de chaque dette salariale selon sa date, figure dans [quels travailleurs reprendre ?](travailleurs-repris.md)
+
 ---
 
 ## Comment se déroule un rachat, côté repreneur ? { #etapes }
