@@ -20,7 +20,7 @@ Cette page suit le cas du transfert, le plus encadré des deux. Une section est 
 
 ## Avant d'écrire : l'appel d'offres et les informations { #avant }
 
-Commencez par demander l'appel d'offres au praticien de la liquidation. Lorsqu'il vend de gré à gré, c'est ce document qui fixe les règles : la procédure à suivre, le délai ultime, l'organisation d'éventuelles surenchères et, le cas échéant, les garanties et les plans financiers à joindre (article XX.87, § 1er). Ses coordonnées figurent souvent dans les fiches de la [liste des entreprises à reprendre](../reprises/README.md).
+Commencez par demander l'appel d'offres, et le cahier des charges s'il en existe un, au praticien de la liquidation. Lorsqu'il vend de gré à gré, c'est l'appel d'offres qui fixe les règles : la procédure à suivre, le délai ultime, l'organisation d'éventuelles surenchères et, le cas échéant, les garanties et les plans financiers à joindre (article XX.87, § 1er). Ses coordonnées figurent souvent dans les fiches de la [liste des entreprises à reprendre](../reprises/README.md).
 
 Demandez aussi les informations dont dépend votre prix :
 
@@ -60,7 +60,7 @@ Les dettes passées des contrats que vous reprenez ne comptent pas dans ce calcu
 
 Atteindre ce minimum ne suffit pas toujours. Lorsque la vente se fait de gré à gré, les créanciers qui ont fait inscrire ou enregistrer une sûreté, par exemple un gage sur le fonds de commerce, sont appelés devant le tribunal. Ils peuvent demander que l'autorisation dépende de certaines conditions, « telle que la fixation d'un prix de vente minimum » (article XX.88, § 4). Demandez donc au praticien quelles sûretés grèvent les biens.
 
-Ventilez le prix entre les éléments achetés : matériel, stock, clientèle, immeuble. Le prix est réparti entre les créanciers selon leur rang (article XX.91), et cette ventilation aide à savoir quelle part revient à celui qui a un droit sur un bien précis.
+Ventiler le prix entre les éléments achetés (matériel, stock, clientèle, immeuble) est une piste à examiner au cas par cas. Le prix est réparti entre les créanciers selon leur rang (article XX.91), et une ventilation peut aider à savoir quelle part revient à celui qui a un droit sur un bien précis. Vérifiez d'abord si le cahier des charges la demande.
 
 ---
 
@@ -93,7 +93,7 @@ Oui, si elle est complète. Selon l'article 5.19 du Code civil, l'offre contient
 
 Si vous voulez seulement montrer votre intérêt et obtenir des informations, écrivez-le clairement : une **manifestation d'intérêt** ne contient pas d'engagement d'acheter. Elle ne remplace pas l'offre à remettre avant le délai ultime.
 
-Une offre peut contenir des conditions, comme l'obtention d'un crédit ou l'accord d'un bailleur. Chacune rend la vente moins certaine, et l'appel d'offres peut les exclure. Gardez celles dont votre projet dépend vraiment, et fixez une date à laquelle elles seront levées.
+La loi ne contient pas de règle particulière sur les offres soumises à des conditions, comme l'obtention d'un crédit ou l'accord d'un bailleur. Le cahier des charges rédigé par le praticien précise généralement si elles sont admises et lesquelles. La réponse varie donc d'un dossier à l'autre : lisez ce document avant d'assortir votre offre d'une condition et, s'il n'en dit rien, interrogez le praticien.
 
 ---
 
@@ -128,7 +128,7 @@ L'activité étant souvent arrêtée, le temps compte davantage. Prenez contact 
 4. Le choix des travailleurs est motivé par catégorie.
 5. Un éventuel lien avec l'entreprise ou ses dirigeants est mentionné.
 6. Les garanties et les plans demandés sont joints.
-7. La durée de validité et les conditions sont écrites.
+7. La durée de validité est écrite, et les éventuelles conditions sont admises par le cahier des charges.
 
 Ce site est né de la pratique d'avocats qui interviennent régulièrement dans ces procédures. Pour faire relire une offre avant son dépôt, voyez [Contact](../contact.md), en indiquant le délai fixé par le praticien.
 
