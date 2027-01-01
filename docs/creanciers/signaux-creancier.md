@@ -6,7 +6,7 @@ keywords: signaux d'alerte débiteur, client en difficulté, réserve de propri�
 public:
 - creancier
 published: '2026-10-30'
-updated: '2026-12-06'
+updated: '2027-01-01'
 ---
 # Repérer un débiteur fragile et vous protéger à temps
 
@@ -49,7 +49,7 @@ Un fournisseur de marchandises peut stipuler, par écrit, qu'il reste propriéta
 
 ### Suivre et ajuster votre exposition
 
-Les mesures les plus simples sont souvent les plus efficaces : réduire les délais de paiement ou exiger un acompte, plafonner l'encours, suspendre une livraison tant qu'un arriéré n'est pas réglé, recourir à l'assurance-crédit. Les banques ajoutent le suivi des engagements financiers (covenants) et une attention particulière aux tiers qui prennent des garanties, même de rang inférieur, car ils disposent d'un droit d'initiative en cas de réalisation. Ces mesures doivent rester proportionnées : un créancier qui coupe brutalement un client encore viable peut précipiter la défaillance qu'il redoutait.
+Les mesures les plus simples sont souvent les plus efficaces : réduire les délais de paiement ou exiger un acompte, plafonner l'encours, suspendre une livraison tant qu'un arriéré n'est pas réglé, recourir à l'assurance-crédit. Les banques ajoutent le suivi des engagements financiers (covenants) et une attention particulière aux tiers qui prennent des garanties, même de rang inférieur, car ils disposent d'un droit d'initiative en cas de réalisation. Ces mesures doivent rester proportionnées : l'arrêt soudain des livraisons ou du crédit à un client encore viable peut précipiter la défaillance que l'on voulait éviter.
 
 !!! note "Les clauses de résiliation pour réorganisation"
     Une clause qui vous permet de résilier le contrat du seul fait d'une demande ou de l'ouverture d'une réorganisation judiciaire est sans effet (art. XX.56, § 1er). Elle ne vous protège pas ; ce sont les garanties et le suivi de l'encours qui le font.

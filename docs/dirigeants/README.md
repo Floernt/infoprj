@@ -7,12 +7,12 @@ keywords: entreprise en difficulté que faire, dirigeant PRJ, réorganisation ju
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-23'
+updated: '2027-01-01'
 hero:
   kicker: Je dirige l'entreprise
-  lede: Les factures s'empilent, l'ONSS ou la TVA accusent un retard ? Le Livre XX
-    offre plusieurs outils pour traiter ces difficultés avant la faillite. Voici par
-    où commencer.
+  lede: Les factures s'empilent, les créanciers s'impatientent ? Le Livre XX offre
+    plusieurs outils pour traiter ces difficultés avant la faillite. Voici par où
+    commencer.
   actions:
   - label: J'anticipe
     href: /dirigeants/signaux-alarme/
@@ -29,7 +29,7 @@ hero:
 ---
 # Je dirige une entreprise en difficulté : par où commencer ?
 
-Les factures s'empilent, l'ONSS ou la TVA accusent un retard, un client important vient de partir ou la banque devient plus nerveuse. Le Livre XX du Code de droit économique offre plusieurs outils pour traiter ces difficultés avant qu'elles ne tournent à la faillite, du simple accord négocié devant la chambre des entreprises en difficulté jusqu'à la procédure de réorganisation judiciaire (PRJ) publique avec sursis. Le bon outil dépend surtout du moment où vous agissez : plus tôt vous réagissez, plus vous avez le choix.
+Les factures s'empilent, des cotisations sociales ou de la TVA restent impayées, un client important vient de partir, ou des créanciers s'impatientent et engagent des mesures d'exécution forcée. Le Livre XX du Code de droit économique offre plusieurs outils pour traiter ces difficultés avant qu'elles ne tournent à la faillite, du simple accord négocié devant la chambre des entreprises en difficulté jusqu'à la procédure de réorganisation judiciaire (PRJ) publique avec sursis. Le bon outil dépend surtout du moment où vous agissez : plus tôt vous réagissez, plus vous avez le choix.
 
 Cette rubrique concerne aussi bien le gérant ou l'administrateur d'une société que l'indépendant en nom propre. Commencez par situer votre degré d'urgence.
 

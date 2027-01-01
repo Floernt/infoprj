@@ -7,7 +7,7 @@ keywords: signaux alarme entreprise, entreprise en difficulté indices, clignota
 public:
 - dirigeant
 published: '2026-10-30'
-updated: '2026-12-09'
+updated: '2027-01-01'
 ---
 # Les signaux d'alarme : reconnaître à temps une entreprise en difficulté
 
@@ -29,7 +29,7 @@ Ce sont les plus visibles, parce qu'ils apparaissent dans la comptabilité et su
 
 - une trésorerie qui diminue de mois en mois et un fonds de roulement devenu négatif ;
 - l'utilisation permanente, puis le dépassement, des lignes de crédit à court terme ;
-- des charges financières en hausse et un durcissement des conditions de la banque (taux, garanties supplémentaires, réduction de lignes) ;
+- des charges financières en hausse et des conditions de crédit plus strictes (taux, garanties supplémentaires, réduction de lignes) ;
 - des stocks qui tournent lentement, des créances clients de plus en plus anciennes ;
 - des retards de paiement des salaires, de l'ONSS, de la TVA ou du précompte professionnel ;
 - un ratio d'endettement en hausse, des capitaux propres qui fondent, un actif net qui devient négatif ;
