@@ -105,7 +105,7 @@ Un gage enregistré suit les biens « dans quelques mains qu'ils passent ». Un 
 
 Si vous reprenez une activité organisée qui garde son identité, et non quelques biens isolés, les contrats de travail passent à l'acheteur avec elle (articles 6 et 7 de la CCT n° 32 bis). Vous ne choisissez donc pas les travailleurs. La cession n'est pas en elle-même un motif de licenciement, mais un licenciement reste possible pour motif grave ou pour des raisons économiques, techniques ou d'organisation (article 9).
 
-Le vendeur et l'acheteur sont tenus ensemble des dettes qui existent à la date du transfert et résultent de ces contrats, sauf celles des régimes complémentaires de prestations sociales (article 8). Vous n'avez pas besoin d'en avoir été informé, à la différence du transfert sous autorité de justice.
+Le vendeur et l'acheteur sont tenus ensemble des dettes qui existent à la date du transfert et résultent de ces contrats, sauf celles des régimes complémentaires de prestations sociales (article 8). Ces dettes vous lient même si personne ne vous en a averti, à la différence du transfert sous autorité de justice.
 
 ### Le risque d'une faillite ultérieure { #faillite-ulterieure }
 
