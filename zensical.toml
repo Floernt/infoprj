@@ -96,6 +96,7 @@ nav = [
     { "Rédiger une offre de reprise" = "comprendre/offre-de-reprise.md" },
     { "Quels travailleurs reprendre ?" = "comprendre/travailleurs-repris.md" },
     { "Reprendre sans les dettes" = "comprendre/reprendre-sans-les-dettes.md" },
+    { "Financer la reprise" = "comprendre/financer-la-reprise.md" },
     { "Entreprises à reprendre" = "reprises/README.md" },
     { "Recevoir les nouveaux dossiers" = "alerte-reprises.md" },
   ] },

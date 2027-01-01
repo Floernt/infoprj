@@ -69,6 +69,7 @@ Organisation du site : quatre rubriques par profil (dirigeant, créancier, repre
 - [Rédiger une offre de reprise](https://infoprj.be/comprendre/offre-de-reprise/): Offre de reprise d'une entreprise en difficulté en Belgique : contenu, prix minimum, contrats, travailleurs, conditions et délai à respecter.
 - [Quels travailleurs reprendre ?](https://infoprj.be/comprendre/travailleurs-repris/): Quels travailleurs reprendre dans un transfert sous autorité de justice ou après une faillite : choix, contrats, ancienneté et dettes salariales.
 - [Reprendre sans les dettes](https://infoprj.be/comprendre/reprendre-sans-les-dettes/): Racheter une entreprise en difficulté sans reprendre ses dettes : ce qui reste au vendeur, ce qui suit le repreneur, ONSS, impôts, salaires et contrats.
+- [Financer la reprise](https://infoprj.be/comprendre/financer-la-reprise/): Comment financer la reprise d'une entreprise en difficulté en Belgique : budget, crédit, garanties publiques, prêt de proches, apport et calendrier de l'offre.
 - [Entreprises à reprendre](https://infoprj.be/reprises/): Entreprises à reprendre en Belgique : liste des transferts sous autorité de justice publiés au Moniteur belge, et comment trouver les autres dossiers.
 - [Recevoir les nouveaux dossiers](https://infoprj.be/alerte-reprises/): Alerte gratuite par courriel : les nouvelles entreprises à reprendre en Belgique, publiées au Moniteur belge, selon vos secteurs et vos provinces.
 
