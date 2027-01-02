@@ -30,3 +30,9 @@ def test_la_page_a_propos_decrit_les_reglages():
     assert "var CLE" in JS and "MOIS = 6" in JS and "**six mois**" in section
     assert "data-ifa-audience" in section
     assert "data-ifa-audience" in (RACINE / "overrides/partials/footer.html").read_text(encoding="utf-8")
+
+
+def test_seuls_les_parametres_de_campagne_sont_envoyes():
+    assert 'beforeSend = "ifaAudience"' in JS and 'excludeHash = "true"' in JS
+    assert "/^utm_(source|medium|campaign|content|term)=/" in JS
+    assert "« utm_ »" in APROPOS.split("{ #statistiques }")[1].replace("\u00a0", " ")
