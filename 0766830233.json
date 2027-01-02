@@ -1,0 +1,68 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "HASSELT",
+    "cp": "3500",
+    "province": "Limbourg",
+    "rue": "VELDSTRAAT 99"
+  },
+  "avis": [
+    {
+      "echeance": "2027-01-29",
+      "edition": 1,
+      "jugement": "2026-11-20",
+      "page": 62185,
+      "pdf_page": 255,
+      "procedure": "20260037",
+      "publie": "2026-11-25",
+      "reference": "2026/150261",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0766.830.233",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "WFI PHOENIX",
+  "praticiens": [
+    {
+      "courriel": "schreurs@omnius.be",
+      "nom": "CARL SCHREURS",
+      "ville": "GENK"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "62200",
+        "libelle": "Activités de conseil en informatique et de gestion d’installations informatiques",
+        "principale": true
+      },
+      {
+        "code": "61100",
+        "libelle": "Activités de télécommunications filaires, sans fil et satellitaires",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2021-04-16",
+    "etablissements": [
+      {
+        "commune": "Leuven",
+        "cp": "3001",
+        "nom": null,
+        "rue": "Grauwmeer 1 bte 59"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "activite": "Exploitation d’une franchise de grande distribution",
+  "adresse": {
+    "commune": "LEUZE (NAM.)",
+    "cp": "5310",
+    "province": "Namur",
+    "rue": "CHAUSSEE DE NAMUR,LEUZE 323"
+  },
+  "avis": [
+    {
+      "echeance": "2026-04-23",
+      "edition": 1,
+      "jugement": "2025-12-23",
+      "page": 35379,
+      "pdf_page": 215,
+      "procedure": "20250050",
+      "publie": "2026-07-02",
+      "reference": "2026/129797",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-03",
+      "page": 14143,
+      "pdf_page": 121,
+      "procedure": "20260070",
+      "publie": "2026-03-11",
+      "reference": "2026/110141",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0887.877.820",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "LEUZECO",
+  "praticiens": [
+    {
+      "courriel": "k.steinier@wallaw.be",
+      "nom": "KARL STEINIER",
+      "ville": "NAMUR"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47110",
+        "libelle": "Commerce de détail non spécialisé dans lequel les produits alimentaires et le tabac prédominent",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2007-03-05",
+    "etablissements": [
+      {
+        "commune": "Eghezée",
+        "cp": "5310",
+        "nom": null,
+        "rue": "Chaussée de Namur,Leuze 323"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

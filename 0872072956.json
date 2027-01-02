@@ -1,0 +1,84 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "ISNES",
+    "cp": "5032",
+    "province": "Namur",
+    "rue": "RUE JEAN SONET, ISNES 10"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-23",
+      "edition": 1,
+      "jugement": "2025-12-23",
+      "page": 47,
+      "pdf_page": 47,
+      "procedure": "20250049",
+      "publie": "2026-01-02",
+      "reference": "2025/155286",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-03",
+      "page": 13864,
+      "pdf_page": 170,
+      "procedure": "20260072",
+      "publie": "2026-03-09",
+      "reference": "2026/109650",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0872.072.956",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "STRATICELL SCREENING TECHNOLOGIES",
+  "praticiens": [
+    {
+      "courriel": "v.dancot@citalex.be",
+      "nom": "VERONIQUE DANCOT",
+      "ville": "NAMUR"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "72109",
+        "libelle": "Recherche-développement en autres sciences physiques et naturelles",
+        "principale": true
+      },
+      {
+        "code": "32500",
+        "libelle": "Fabrication d’instruments et de fournitures à usage médical et dentaire",
+        "principale": false
+      },
+      {
+        "code": "47730",
+        "libelle": "Commerce de détail de produits pharmaceutiques",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2005-02-23",
+    "etablissements": [
+      {
+        "commune": "Gembloux",
+        "cp": "5032",
+        "nom": null,
+        "rue": "Rue Jean Sonet,Isnes 10"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

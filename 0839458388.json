@@ -1,0 +1,105 @@
+{
+  "activite": "dans le secteur des titres-services",
+  "adresse": {
+    "commune": "ANDERLUES",
+    "cp": "6150",
+    "province": "Hainaut",
+    "rue": "CHAUSSEE DE THUIN 427"
+  },
+  "avis": [
+    {
+      "echeance": "2026-05-05",
+      "edition": 1,
+      "jugement": "2026-01-05",
+      "page": 2437,
+      "pdf_page": 2164,
+      "procedure": "20250040",
+      "publie": "2026-01-15",
+      "reference": "2026/100768",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-08-31",
+      "edition": 1,
+      "jugement": "2026-04-30",
+      "page": 26641,
+      "pdf_page": 111,
+      "procedure": "20250040",
+      "publie": "2026-05-12",
+      "reference": "2026/119873",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-08-31",
+      "page": 49805,
+      "pdf_page": 209,
+      "procedure": "20260272",
+      "publie": "2026-09-11",
+      "reference": "2026/137025",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0839.458.388",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "NETEXPRESS TITRES-SERVICES",
+  "praticiens": [
+    {
+      "courriel": "k.deridder@avocat.be",
+      "nom": "KARL DE RIDDER",
+      "ville": "CHARLEROI"
+    }
+  ],
+  "registre": {
+    "activites": [],
+    "consulte": "2026-12-29",
+    "creation": "2011-09-20",
+    "etablissements": [
+      {
+        "commune": "Verviers",
+        "cp": "4800",
+        "nom": "Bella Vita By Net",
+        "rue": "Rue Jardon 25"
+      },
+      {
+        "commune": "Rochefort",
+        "cp": "5580",
+        "nom": null,
+        "rue": "Rue Jacquet 39"
+      },
+      {
+        "commune": "Aiseau-Presles",
+        "cp": "6250",
+        "nom": "Bella Vita By Net",
+        "rue": "Rue de Fosses(PR) 52"
+      },
+      {
+        "commune": "Thuin",
+        "cp": "6534",
+        "nom": "Bella Vita By Net",
+        "rue": "Rue de Marchienne(GOZ) 212 bte A"
+      },
+      {
+        "commune": "La Louvière",
+        "cp": "7110",
+        "nom": "Bella Vita By Net",
+        "rue": "Rue Florentine Joos-Lambert(S-B) 16"
+      }
+    ],
+    "noms": [
+      "Bella Vita By Net"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": null
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

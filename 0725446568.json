@@ -1,0 +1,126 @@
+{
+  "activite": "commerce de détail de cycles",
+  "adresse": {
+    "commune": "Stavelot",
+    "cp": "4970",
+    "province": "Liège",
+    "rue": "avenue des Démineurs 24"
+  },
+  "avis": [
+    {
+      "echeance": "2026-09-30",
+      "edition": 2,
+      "jugement": "2026-06-30",
+      "page": 37893,
+      "pdf_page": 223,
+      "procedure": "20260042",
+      "publie": "2026-07-14",
+      "reference": "2026/131996",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-11-30",
+      "edition": 2,
+      "jugement": "2026-09-29",
+      "page": 59526,
+      "pdf_page": 82,
+      "procedure": null,
+      "publie": "2026-11-05",
+      "reference": "(2585)",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-10-20",
+      "page": 59525,
+      "pdf_page": 81,
+      "procedure": null,
+      "publie": "2026-11-05",
+      "reference": "(2584)",
+      "type": "vente_autorisee"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-12-04",
+      "page": 69479,
+      "pdf_page": 389,
+      "procedure": "20260752",
+      "publie": "2026-12-16",
+      "reference": "2026/154340",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0725.446.568",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "NORTH BIKE",
+  "praticiens": [
+    {
+      "courriel": "p.legras@cavenaile.be",
+      "nom": "Pierre LEGRAS",
+      "ville": "Liège"
+    },
+    {
+      "courriel": "f.ligot@cavenaile.be",
+      "nom": "François LIGOT",
+      "ville": "Liège"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47632",
+        "libelle": "Commerce de détail de cycles",
+        "principale": true
+      },
+      {
+        "code": "95290",
+        "libelle": "Réparation et entretien d’autres biens personnels ou domestiques nca",
+        "principale": false
+      },
+      {
+        "code": "77210",
+        "libelle": "Location et location-bail d’articles de loisirs et de sport",
+        "principale": false
+      },
+      {
+        "code": "46495",
+        "libelle": "Commerce de gros de cycles",
+        "principale": false
+      },
+      {
+        "code": "47820",
+        "libelle": "Commerce de détail de pièces et accessoires de véhicules automobiles",
+        "principale": false
+      },
+      {
+        "code": "47639",
+        "libelle": "Commerce de détail d’autres articles de sport",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2019-04-17",
+    "etablissements": [
+      {
+        "commune": "Stavelot",
+        "cp": "4970",
+        "nom": null,
+        "rue": "Avenue des Démineurs 24"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "ALLE-SUR-SEMOIS",
+    "cp": "5550",
+    "province": "Namur",
+    "rue": "RUE DE SEDAN,92"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-28",
+      "edition": 1,
+      "jugement": "2026-04-28",
+      "page": 26966,
+      "pdf_page": 298,
+      "procedure": "20260031",
+      "publie": "2026-05-13",
+      "reference": "2026/120836",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-09-30",
+      "edition": 1,
+      "jugement": "2026-08-18",
+      "page": 46315,
+      "pdf_page": 289,
+      "procedure": "20260031",
+      "publie": "2026-08-24",
+      "reference": "2026/135153",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-12-30",
+      "edition": 1,
+      "jugement": "2026-09-29",
+      "page": 52994,
+      "pdf_page": 100,
+      "procedure": "20260031",
+      "publie": "2026-10-05",
+      "reference": "2026/140725",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2027-03-30",
+      "edition": 1,
+      "jugement": "2026-12-22",
+      "page": 72993,
+      "pdf_page": 415,
+      "procedure": "20260031",
+      "publie": "2026-12-28",
+      "reference": "2026/156122",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0407.704.262",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "LEPLANG BOIS",
+  "praticiens": [
+    {
+      "courriel": "v.dancot@citalex.be",
+      "nom": "VERONIQUE DANCOT",
+      "ville": "NAMUR"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "16110",
+        "libelle": "Sciage et rabotage du bois",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "1970-12-30",
+    "etablissements": [
+      {
+        "commune": "Vresse-sur-Semois",
+        "cp": "5550",
+        "nom": null,
+        "rue": "Rue de Sedan,Alle 92"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "ESTINNES-AU-MONT",
+    "cp": "7120",
+    "province": "Hainaut",
+    "rue": "CHAUSSEE BRUNEHAULT 233"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-03-23",
+      "page": 19103,
+      "pdf_page": 277,
+      "procedure": "20260102",
+      "publie": "2026-03-27",
+      "reference": "2026/113552",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0765.220.033",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "ESTIPRO",
+  "praticiens": [],
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

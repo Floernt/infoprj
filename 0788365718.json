@@ -1,0 +1,99 @@
+{
+  "activite": "management-/patrimoniumvennootschap",
+  "adresse": {
+    "commune": "ZOUTLEEUW",
+    "cp": "3440",
+    "province": "Brabant flamand",
+    "rue": "STATIONSSTRAAT 47/3"
+  },
+  "avis": [
+    {
+      "echeance": "2026-11-27",
+      "edition": 1,
+      "jugement": "2026-08-26",
+      "page": 47690,
+      "pdf_page": 150,
+      "procedure": "20260004",
+      "publie": "2026-09-01",
+      "reference": "2026/135829",
+      "type": "conversion"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-10-30",
+      "page": 59850,
+      "pdf_page": 158,
+      "procedure": "20260654",
+      "publie": "2026-11-09",
+      "reference": "2026/147469",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0788.365.718",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "BRELA",
+  "praticiens": [
+    {
+      "courriel": "felix.ruysschaert@consenso.be",
+      "nom": "FELIX RUYSSCHAERT",
+      "ville": "GENK"
+    },
+    {
+      "courriel": "mark.bernaerts@consenso.be",
+      "nom": "MARK BERNAERTS",
+      "ville": "GENK"
+    },
+    {
+      "courriel": "stefanie.grosemans@consenso.be",
+      "nom": "STEFANIE GROSEMANS",
+      "ville": "GENK"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "64210",
+        "libelle": "Activités de société holding",
+        "principale": true
+      },
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": false
+      },
+      {
+        "code": "82990",
+        "libelle": "Autres activités de service de soutien aux entreprises nca",
+        "principale": false
+      },
+      {
+        "code": "70100",
+        "libelle": "Activités des sièges sociaux",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2022-07-07",
+    "etablissements": [
+      {
+        "commune": "Zoutleeuw",
+        "cp": "3440",
+        "nom": null,
+        "rue": "Stationsstraat 47 bte 3"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "SERAING",
+    "cp": "4100",
+    "province": "Liège",
+    "rue": "RUE GUILLAUME D’ORANGE 111"
+  },
+  "avis": [
+    {
+      "echeance": "2026-07-19",
+      "edition": 1,
+      "jugement": "2026-03-19",
+      "page": 18196,
+      "pdf_page": 168,
+      "procedure": "20260010",
+      "publie": "2026-03-26",
+      "reference": "2026/113325",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0676.843.630",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "IMMORANGE",
+  "praticiens": [
+    {
+      "courriel": "edouard.franck@henry-mersch.be",
+      "nom": "EDOUARD FRANCK",
+      "ville": "LIEGE"
+    },
+    {
+      "courriel": "frederic.georges@henry-mersch.be",
+      "nom": "FREDERIC GEORGES",
+      "ville": "LIEGE"
+    },
+    {
+      "courriel": "christophe@nihon.be",
+      "nom": "CHRISTOPHE NIHON",
+      "ville": "OREYE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68201",
+        "libelle": "Location et exploitation de biens immobiliers résidentiels propres ou loués, sauf logements sociaux",
+        "principale": true
+      },
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": false
+      },
+      {
+        "code": "68203",
+        "libelle": "Location et exploitation de biens immobiliers non résidentiels propres ou loués, sauf terrains",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2017-06-15",
+    "etablissements": [
+      {
+        "commune": "Seraing",
+        "cp": "4100",
+        "nom": null,
+        "rue": "Rue Guillaume d'Orange 111"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

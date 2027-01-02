@@ -1,0 +1,81 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-27",
+      "edition": 1,
+      "jugement": "2026-04-27",
+      "page": 24653,
+      "pdf_page": 78,
+      "procedure": "20260031",
+      "publie": "2026-05-05",
+      "reference": "2026/119388",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-12-25",
+      "edition": 1,
+      "jugement": "2026-08-25",
+      "page": 47689,
+      "pdf_page": 149,
+      "procedure": "20260031",
+      "publie": "2026-09-01",
+      "reference": "2026/135718",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0471.462.560",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "LOVELY",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "55100",
+        "libelle": "Hôtels et hébergement similaire",
+        "principale": true
+      },
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2000-03-20",
+    "etablissements": [
+      {
+        "commune": "Aalst",
+        "cp": "9320",
+        "nom": "IBIS AALST CENTRUM",
+        "rue": "Villalaan 20"
+      }
+    ],
+    "noms": [
+      "IBIS AALST CENTRUM"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

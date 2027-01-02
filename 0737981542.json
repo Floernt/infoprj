@@ -1,0 +1,76 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "CHARLEROI",
+    "cp": "6000",
+    "province": "Hainaut",
+    "rue": "PLACE VERTE 28"
+  },
+  "avis": [
+    {
+      "echeance": "2026-06-30",
+      "edition": 1,
+      "jugement": "2026-04-23",
+      "page": 26509,
+      "pdf_page": 355,
+      "procedure": "20260025",
+      "publie": "2026-05-11",
+      "reference": "2026/120252",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-08-18",
+      "page": 46399,
+      "pdf_page": 67,
+      "procedure": "20260260",
+      "publie": "2026-08-25",
+      "reference": "2026/135401",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0737.981.542",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "AND CHARLEROI",
+  "praticiens": [
+    {
+      "courriel": "i.bronkaert@avocat.be",
+      "nom": "ISABELLE BRONKAERT",
+      "ville": "MONT-SUR-MARCHIENNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "56112",
+        "libelle": "Restauration à service restreint, à l'exclusion de restauration mobile",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2019-11-22",
+    "etablissements": [
+      {
+        "commune": "Charleroi",
+        "cp": "6000",
+        "nom": "Point B",
+        "rue": "Place Verte 28"
+      }
+    ],
+    "noms": [
+      "Point B"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "activite": "hotellerie",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-12-25",
+      "edition": 1,
+      "jugement": "2026-09-25",
+      "page": 54855,
+      "pdf_page": 229,
+      "procedure": "20260066",
+      "publie": "2026-10-13",
+      "reference": "2026/142564",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0870.878.173",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "ROOT KOUTER",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [],
+    "consulte": "2026-12-29",
+    "creation": "2004-12-29",
+    "etablissements": [
+      {
+        "commune": "Saint-Josse-ten-Noode",
+        "cp": "1210",
+        "nom": null,
+        "rue": "Boulevard Saint-Lazare 4-10"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": null
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

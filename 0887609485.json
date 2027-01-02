@@ -1,0 +1,96 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "LOYERS",
+    "cp": "5101",
+    "province": "Namur",
+    "rue": "AVENUE DES DESSUS DE LIVES 2"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-01",
+      "edition": 1,
+      "jugement": "2026-02-17",
+      "page": 9576,
+      "pdf_page": 140,
+      "procedure": "Q/25/00045",
+      "publie": "2026-02-24",
+      "reference": "(397)",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-03-17",
+      "page": 20449,
+      "pdf_page": 155,
+      "procedure": "20260108",
+      "publie": "2026-04-03",
+      "reference": "2026/114623",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0887.609.485",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "BUROGEST OFFICE PARK",
+  "praticiens": [
+    {
+      "courriel": "jslenaerts@intakt.law",
+      "nom": "Jean-Sébastien Lenaerts",
+      "ville": "Bruxelles"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": true
+      },
+      {
+        "code": "56210",
+        "libelle": "Activités de traiteur événementiel",
+        "principale": false
+      },
+      {
+        "code": "56111",
+        "libelle": "Restauration à service complet",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2007-02-28",
+    "etablissements": [
+      {
+        "commune": "Machelen (Brab.)",
+        "cp": "1831",
+        "nom": null,
+        "rue": "Woluwelaan 148-150"
+      },
+      {
+        "commune": "Namur",
+        "cp": "5101",
+        "nom": null,
+        "rue": "Avenue des Dessus de Lives(LO) 2"
+      },
+      {
+        "commune": "Namur",
+        "cp": "5101",
+        "nom": null,
+        "rue": "Avenue des Dessus de Lives(LO) 4"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

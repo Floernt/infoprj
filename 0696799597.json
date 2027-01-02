@@ -1,0 +1,68 @@
+{
+  "activite": "immobilier et management",
+  "adresse": {
+    "commune": "WAVRE",
+    "cp": "1300",
+    "province": "Brabant wallon",
+    "rue": "VENELLE GASPARD 25"
+  },
+  "avis": [
+    {
+      "echeance": "2026-07-22",
+      "edition": 1,
+      "jugement": "2026-03-26",
+      "page": 19771,
+      "pdf_page": 185,
+      "procedure": "20260016",
+      "publie": "2026-04-01",
+      "reference": "2026/114151",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-12-17",
+      "edition": 1,
+      "jugement": "2026-07-22",
+      "page": 40182,
+      "pdf_page": 384,
+      "procedure": "20260016",
+      "publie": "2026-07-28",
+      "reference": "2026/133179",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0696.799.597",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "IMMO DES",
+  "praticiens": [
+    {
+      "courriel": "a.braun@ibilaw.be",
+      "nom": "ANTOINE BRAUN",
+      "ville": "BIERGES"
+    }
+  ],
+  "registre": {
+    "activites": [],
+    "consulte": "2026-12-29",
+    "creation": "2018-05-25",
+    "etablissements": [
+      {
+        "commune": "Wavre",
+        "cp": "1300",
+        "nom": null,
+        "rue": "Venelle Gaspard 25"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": null
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

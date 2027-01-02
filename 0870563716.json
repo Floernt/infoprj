@@ -1,0 +1,63 @@
+{
+  "activite": "hôtellerie",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-12-25",
+      "edition": 1,
+      "jugement": "2026-09-25",
+      "page": 54854,
+      "pdf_page": 228,
+      "procedure": "20260067",
+      "publie": "2026-10-13",
+      "reference": "2026/142563",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0870.563.716",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "MPT KOUTER",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68310",
+        "libelle": "Activités de service d’intermédiation pour les activités immobilières",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2004-12-14",
+    "etablissements": [
+      {
+        "commune": "Saint-Josse-ten-Noode",
+        "cp": "1210",
+        "nom": null,
+        "rue": "Boulevard Saint-Lazare 4-10"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "activite": "fabrication de machines pour la métallurgie et fonderie de fonte",
+  "adresse": {
+    "commune": "Liège",
+    "cp": "4000",
+    "province": "Liège",
+    "rue": "Rue Ernest-Solvay 372"
+  },
+  "avis": [
+    {
+      "echeance": "2026-06-05",
+      "edition": 1,
+      "jugement": "2026-03-05",
+      "page": 16049,
+      "pdf_page": 159,
+      "procedure": "20260009",
+      "publie": "2026-03-17",
+      "reference": "2026/111067",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-04-30",
+      "page": 25015,
+      "pdf_page": 321,
+      "procedure": "20260282",
+      "publie": "2026-05-06",
+      "reference": "2026/119828",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0403.965.705",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "Fonderies J. Marichal Ketin et Cie",
+  "praticiens": [
+    {
+      "courriel": "p.thiry@cavenaile.be",
+      "nom": "PIERRE THIRY",
+      "ville": "LIEGE"
+    },
+    {
+      "courriel": "laurent.weerts@wconseil.eu",
+      "nom": "LAURENT WEERTS",
+      "ville": "LIEGE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "28910",
+        "libelle": "Fabrication de machines pour la métallurgie",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-30",
+    "creation": "1910-07-15",
+    "etablissements": [
+      {
+        "commune": "Liège",
+        "cp": "4000",
+        "nom": null,
+        "rue": "Verte-Voie 39"
+      }
+    ],
+    "noms": [],
+    "sites": [
+      "https://mkb.be"
+    ],
+    "situation": "2026-12-29",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

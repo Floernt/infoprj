@@ -1,0 +1,33 @@
+{
+  "activite": "draai- en freeswerken en het vervaardigen van hoogwaardige machineonderdelen",
+  "adresse": {
+    "commune": "TESSENDERLO-HAM",
+    "cp": "3980",
+    "province": "Limbourg",
+    "rue": "AMBACHTSSTRAAT 7"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-06",
+      "page": 14413,
+      "pdf_page": 257,
+      "procedure": "20260153",
+      "publie": "2026-03-12",
+      "reference": "2026/110393",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0755.691.069",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "LENMATEC DRAAI- EN FREESWERKEN",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

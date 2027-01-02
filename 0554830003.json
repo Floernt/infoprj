@@ -1,0 +1,118 @@
+{
+  "activite": "fiscaliste",
+  "adresse": {
+    "commune": "Dalhem",
+    "cp": "4607",
+    "province": "Liège",
+    "rue": "rue des Trois Rois 5"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-30",
+      "edition": 1,
+      "jugement": "2026-04-30",
+      "page": 26636,
+      "pdf_page": 106,
+      "procedure": null,
+      "publie": "2026-05-12",
+      "reference": "(1249)",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-08-30",
+      "edition": 1,
+      "jugement": "2026-04-30",
+      "page": 29929,
+      "pdf_page": 101,
+      "procedure": "20260028",
+      "publie": "2026-06-02",
+      "reference": "2026/123656",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-11-30",
+      "edition": 1,
+      "jugement": "2026-08-21",
+      "page": 47521,
+      "pdf_page": 227,
+      "procedure": "20260028",
+      "publie": "2026-08-31",
+      "reference": "2026/135557",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-11-30",
+      "edition": 1,
+      "jugement": "2026-08-21",
+      "page": 60483,
+      "pdf_page": 111,
+      "procedure": null,
+      "publie": "2026-11-13",
+      "reference": "(2655)",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-11-03",
+      "page": 60483,
+      "pdf_page": 111,
+      "procedure": null,
+      "publie": "2026-11-13",
+      "reference": "(2656)",
+      "type": "vente_autorisee"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-11-27",
+      "page": 66173,
+      "pdf_page": 179,
+      "procedure": null,
+      "publie": "2026-12-07",
+      "reference": "(2849)",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0554.830.003",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "Cabinet d’Etude en gestion, expertise-comptable et conseil fiscal Ceulemans & Partners",
+  "praticiens": [
+    {
+      "courriel": "pascal.lambert@troxquet-avocats.com",
+      "nom": "Pascal LAMBERT",
+      "ville": "Verviers"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "69201",
+        "libelle": "Activités des experts-comptables (fiscalistes) (certifiés)",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2014-06-27",
+    "etablissements": [
+      {
+        "commune": "Visé",
+        "cp": "4600",
+        "nom": null,
+        "rue": "Rue de Maestricht(VIS) 102"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "activite": "installation, entretien dépannage et mai ntenance d’équipement liés au chauffage",
+  "adresse": {
+    "commune": "ANDRIMONT",
+    "cp": "4821",
+    "province": "Liège",
+    "rue": "RUE DU PROGRES 18"
+  },
+  "avis": [
+    {
+      "echeance": "2027-01-20",
+      "edition": 1,
+      "jugement": "2026-10-20",
+      "page": 58178,
+      "pdf_page": 318,
+      "procedure": "20260083",
+      "publie": "2026-10-28",
+      "reference": "2026/145413",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-11-23",
+      "page": 62811,
+      "pdf_page": 297,
+      "procedure": "20260723",
+      "publie": "2026-11-30",
+      "reference": "2026/151021",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0778.622.265",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "GOESSENS THERMIQUE",
+  "praticiens": [
+    {
+      "courriel": "t.cavenaile@cavenaile.be",
+      "nom": "THIERRY CAVENAILE",
+      "ville": "LIEGE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "43222",
+        "libelle": "Installation de systèmes de chauffage, de climatisation, de refroidissement et de ventilation alimentés par l'électricité",
+        "principale": true
+      },
+      {
+        "code": "43221",
+        "libelle": "Travaux sanitaires",
+        "principale": true
+      },
+      {
+        "code": "41001",
+        "libelle": "Construction générale de bâtiments résidentiels",
+        "principale": false
+      },
+      {
+        "code": "43230",
+        "libelle": "Mise en place de l’isolation",
+        "principale": false
+      },
+      {
+        "code": "35300",
+        "libelle": "Production et distribution de vapeur et d’air conditionné",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2021-12-14",
+    "etablissements": [
+      {
+        "commune": "Dison",
+        "cp": "4821",
+        "nom": null,
+        "rue": "Rue du Progrès 18"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

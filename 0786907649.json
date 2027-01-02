@@ -1,0 +1,88 @@
+{
+  "activite": "promotions immobilières",
+  "adresse": {
+    "commune": "WAVRE",
+    "cp": "1300",
+    "province": "Brabant wallon",
+    "rue": "AVENUE ZENOBE GRAMME 31"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-19",
+      "edition": 1,
+      "jugement": "2026-04-23",
+      "page": 24548,
+      "pdf_page": 156,
+      "procedure": "20260029",
+      "publie": "2026-05-04",
+      "reference": "2026/119215",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0786.907.649",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "SAMBREO",
+  "praticiens": [
+    {
+      "courriel": "b.vanham@avocat.be",
+      "nom": "BERNARD VANHAM",
+      "ville": "NIVELLES"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68121",
+        "libelle": "Promotion immobilière résidentielle",
+        "principale": true
+      },
+      {
+        "code": "68122",
+        "libelle": "Promotion immobilière non résidentielle",
+        "principale": false
+      },
+      {
+        "code": "68201",
+        "libelle": "Location et exploitation de biens immobiliers résidentiels propres ou loués, sauf logements sociaux",
+        "principale": false
+      },
+      {
+        "code": "68203",
+        "libelle": "Location et exploitation de biens immobiliers non résidentiels propres ou loués, sauf terrains",
+        "principale": false
+      },
+      {
+        "code": "68204",
+        "libelle": "Location et exploitation de terrains",
+        "principale": false
+      },
+      {
+        "code": "68110",
+        "libelle": "Achat et vente de biens propres",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2022-06-08",
+    "etablissements": [
+      {
+        "commune": "Wavre",
+        "cp": "1300",
+        "nom": null,
+        "rue": "Avenue Zénobe Gramme 31"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

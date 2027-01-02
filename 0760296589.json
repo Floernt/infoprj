@@ -1,0 +1,79 @@
+{
+  "activite": "entreprise spécialisée dans la réalisation de cloisons et verrières et fabrication d’éléments en acier ou inox",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "RUE MARCEL CREUSIAUX 40A"
+  },
+  "avis": [
+    {
+      "echeance": "2027-01-21",
+      "edition": 1,
+      "jugement": "2026-10-15",
+      "page": 57600,
+      "pdf_page": 160,
+      "procedure": "20260080",
+      "publie": "2026-10-26",
+      "reference": "2026/144990",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0760.296.589",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "GPS GLOBAL PROPERTIES SERVICES",
+  "praticiens": [
+    {
+      "courriel": "i.bronkaert@avocat.be",
+      "nom": "ISABELLE BRONKAERT",
+      "ville": "MONT-SUR-MARCHIENNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": true
+      },
+      {
+        "code": "25120",
+        "libelle": "Fabrication de portes et fenêtres en métal",
+        "principale": true
+      },
+      {
+        "code": "82990",
+        "libelle": "Autres activités de service de soutien aux entreprises nca",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2020-12-18",
+    "etablissements": [
+      {
+        "commune": "Charleroi",
+        "cp": "6041",
+        "nom": null,
+        "rue": "Rue Marcel Creusiaux 40 bte A"
+      },
+      {
+        "commune": "Pont-à-Celles",
+        "cp": "6230",
+        "nom": null,
+        "rue": "Rue de Thiméon(THI) 20"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

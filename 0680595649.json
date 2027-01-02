@@ -1,0 +1,100 @@
+{
+  "activite": "promotions immobilières",
+  "adresse": {
+    "commune": "WAVRE",
+    "cp": "1300",
+    "province": "Brabant wallon",
+    "rue": "AVENUE ZENOBE GRAMME 31"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-19",
+      "edition": 1,
+      "jugement": "2026-04-23",
+      "page": 24548,
+      "pdf_page": 156,
+      "procedure": "20260031",
+      "publie": "2026-05-04",
+      "reference": "2026/119217",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-08-19",
+      "edition": 1,
+      "jugement": "2026-08-05",
+      "page": 45996,
+      "pdf_page": 173,
+      "procedure": "20260031",
+      "publie": "2026-08-21",
+      "reference": "2026/134272",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-10-22",
+      "page": 58173,
+      "pdf_page": 313,
+      "procedure": "20260402",
+      "publie": "2026-10-28",
+      "reference": "2026/145478",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0680.595.649",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "CNL DEVELOPPEMENT",
+  "praticiens": [
+    {
+      "courriel": "b.vanham@avocat.be",
+      "nom": "BERNARD VANHAM",
+      "ville": "NIVELLES"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68121",
+        "libelle": "Promotion immobilière résidentielle",
+        "principale": true
+      },
+      {
+        "code": "68322",
+        "libelle": "Estimation et évaluation de biens immobiliers pour compte de tiers",
+        "principale": false
+      },
+      {
+        "code": "68122",
+        "libelle": "Promotion immobilière non résidentielle",
+        "principale": false
+      },
+      {
+        "code": "68321",
+        "libelle": "Activités des syndics de biens immobiliers",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2017-08-31",
+    "etablissements": [
+      {
+        "commune": "Grez-Doiceau",
+        "cp": "1390",
+        "nom": null,
+        "rue": "Les Gottes 2"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

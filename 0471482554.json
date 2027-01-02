@@ -1,0 +1,85 @@
+{
+  "activite": "productions de films documentaires",
+  "adresse": {
+    "commune": "LA HULPE",
+    "cp": "1310",
+    "province": "Brabant wallon",
+    "rue": "CLOS DES POMMIERS 7"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2025-12-18",
+      "page": 99342,
+      "pdf_page": 164,
+      "procedure": null,
+      "publie": "2025-12-31",
+      "reference": "(3142)",
+      "type": "conversion"
+    },
+    {
+      "echeance": "2026-03-26",
+      "edition": 1,
+      "jugement": "2025-12-18",
+      "page": 50644,
+      "pdf_page": 182,
+      "procedure": "20250067",
+      "publie": "2026-09-17",
+      "reference": "2026/137151",
+      "type": "conversion"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-04-09",
+      "page": 21923,
+      "pdf_page": 139,
+      "procedure": "20260133",
+      "publie": "2026-04-15",
+      "reference": "2026/116413",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0471.482.554",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "IOTA PRODUCTION",
+  "praticiens": [
+    {
+      "courriel": "mas@aceris.be",
+      "nom": "MARC-ALAIN SPEIDEL",
+      "ville": "LASNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "59113",
+        "libelle": "Production de vidéos et de films, à l’exception des films cinématographiques et des films pour la télévision",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2000-03-23",
+    "etablissements": [
+      {
+        "commune": "La Hulpe",
+        "cp": "1310",
+        "nom": null,
+        "rue": "Clos des Pommiers 7"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

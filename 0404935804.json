@@ -1,0 +1,33 @@
+{
+  "activite": "vervaardiging van sieraden",
+  "adresse": {
+    "commune": "SCHOTEN",
+    "cp": "2900",
+    "province": "Anvers",
+    "rue": "BRECHTSEBAAN 913"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-11",
+      "page": 16046,
+      "pdf_page": 156,
+      "procedure": "20260327",
+      "publie": "2026-03-17",
+      "reference": "2026/111072",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0404.935.804",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "P.C. BOSCHMANS",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Antwerpen",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "activite": "Société holding",
+  "adresse": {
+    "commune": "LEUZE (NAM.)",
+    "cp": "5310",
+    "province": "Namur",
+    "rue": "CHAUSSEE DE NAMUR 323"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-03",
+      "page": 14143,
+      "pdf_page": 121,
+      "procedure": "20260071",
+      "publie": "2026-03-11",
+      "reference": "2026/110142",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "1001.004.465",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "GAR-PET",
+  "praticiens": [],
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

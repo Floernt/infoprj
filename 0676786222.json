@@ -1,0 +1,79 @@
+{
+  "activite": "promotions immobilières",
+  "adresse": {
+    "commune": "WAVRE",
+    "cp": "1300",
+    "province": "Brabant wallon",
+    "rue": "AVENUE ZENOBE GRAMME 31"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-19",
+      "edition": 1,
+      "jugement": "2026-04-23",
+      "page": 24548,
+      "pdf_page": 156,
+      "procedure": "20260033",
+      "publie": "2026-05-04",
+      "reference": "2026/119219",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-10-15",
+      "page": 56905,
+      "pdf_page": 181,
+      "procedure": "20260386",
+      "publie": "2026-10-21",
+      "reference": "2026/144169",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0676.786.222",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "ARDEGANE",
+  "praticiens": [
+    {
+      "courriel": "b.vanham@avocat.be",
+      "nom": "BERNARD VANHAM",
+      "ville": "NIVELLES"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68121",
+        "libelle": "Promotion immobilière résidentielle",
+        "principale": true
+      },
+      {
+        "code": "68122",
+        "libelle": "Promotion immobilière non résidentielle",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2017-06-13",
+    "etablissements": [
+      {
+        "commune": "Grez-Doiceau",
+        "cp": "1390",
+        "nom": null,
+        "rue": "Les Gottes 2"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

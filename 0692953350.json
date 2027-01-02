@@ -1,0 +1,65 @@
+{
+  "activite": "hôtellerie",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-12-25",
+      "edition": 1,
+      "jugement": "2026-09-25",
+      "page": 54854,
+      "pdf_page": 228,
+      "procedure": "20260068",
+      "publie": "2026-10-13",
+      "reference": "2026/142562",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0692.953.350",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "PLACE D’ARMES",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "55100",
+        "libelle": "Hôtels et hébergement similaire",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2018-03-27",
+    "etablissements": [
+      {
+        "commune": "Gent",
+        "cp": "9000",
+        "nom": "MOXY GENT KOUTER CENTER",
+        "rue": "Kouter 150"
+      }
+    ],
+    "noms": [
+      "MOXY GENT KOUTER CENTER"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "MONTSAINT-AUBERT",
+    "cp": "7542",
+    "province": "Hainaut",
+    "rue": "TRIEU MORIAU 3"
+  },
+  "avis": [
+    {
+      "echeance": "2026-09-30",
+      "edition": 1,
+      "jugement": "2026-06-29",
+      "page": 36042,
+      "pdf_page": 182,
+      "procedure": "20250025",
+      "publie": "2026-07-03",
+      "reference": "2026/129898",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-09-29",
+      "page": 54388,
+      "pdf_page": 110,
+      "procedure": "20260118",
+      "publie": "2026-10-09",
+      "reference": "2026/142142",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0474.317.231",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "ASBL",
+  "nom": "LA RESIDENCE L’ ELYSEE",
+  "praticiens": [
+    {
+      "nom": "DAMIEN CATFOLIS",
+      "ville": "MOUSCRON"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "87202",
+        "libelle": "Activités de soins résidentiels pour adultes avec un handicap mental",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2001-01-05",
+    "etablissements": [
+      {
+        "commune": "Tournai",
+        "cp": "7542",
+        "nom": null,
+        "rue": "Trieu Moriau(MSA) 3"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Tournai",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "activite": "fabrication de films documentaires",
+  "adresse": {
+    "commune": "La Hulpe",
+    "cp": "1310",
+    "province": "Brabant wallon",
+    "rue": "clos des Pommiers 7"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-26",
+      "edition": 1,
+      "jugement": "2025-12-18",
+      "page": 99116,
+      "pdf_page": 3188,
+      "procedure": "20250066",
+      "publie": "2025-12-30",
+      "reference": "2025/153861",
+      "type": "conversion"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2025-12-18",
+      "page": 99342,
+      "pdf_page": 164,
+      "procedure": null,
+      "publie": "2025-12-31",
+      "reference": "(3143)",
+      "type": "conversion"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-04-09",
+      "page": 21924,
+      "pdf_page": 140,
+      "procedure": "20260134",
+      "publie": "2026-04-15",
+      "reference": "2026/116414",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0840.819.259",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "TAIO FACILITIES",
+  "praticiens": [
+    {
+      "courriel": "mas@aceris.be",
+      "nom": "Marc-Alain SPEIDEL",
+      "ville": "Lasne"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "90202",
+        "libelle": "Réalisation de spectacles par des ensembles artistiques",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2011-11-04",
+    "etablissements": [
+      {
+        "commune": "La Hulpe",
+        "cp": "1310",
+        "nom": null,
+        "rue": "Clos des Pommiers 7"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

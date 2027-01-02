@@ -1,0 +1,102 @@
+{
+  "activite": "ACTIVITES DE DESIGN GRAPHIQUE ET DE COMMUNICATION VISUELLE",
+  "adresse": {
+    "commune": "MONS",
+    "cp": "7000",
+    "province": "Hainaut",
+    "rue": "RUE DE L’EPARGNE 16"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-20",
+      "edition": 1,
+      "jugement": "2026-02-09",
+      "page": 13479,
+      "pdf_page": 233,
+      "procedure": "20250042",
+      "publie": "2026-03-05",
+      "reference": "2026/106255",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-04-16",
+      "edition": 1,
+      "jugement": "2026-03-16",
+      "page": 18016,
+      "pdf_page": 210,
+      "procedure": "20250042",
+      "publie": "2026-03-25",
+      "reference": "2026/112502",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-06-29",
+      "page": 36263,
+      "pdf_page": 199,
+      "procedure": "20260131",
+      "publie": "2026-07-06",
+      "reference": "2026/130472",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0432.059.675",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SCRL",
+  "nom": "4TH AVENUE",
+  "praticiens": [
+    {
+      "courriel": "v.dieu@avocat.be",
+      "nom": "VINCENT DIEU",
+      "ville": "HORNU"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "74120",
+        "libelle": "Activités de design graphique et de communication visuelle",
+        "principale": true
+      },
+      {
+        "code": "73110",
+        "libelle": "Activités d’agence de publicité",
+        "principale": false
+      },
+      {
+        "code": "71112",
+        "libelle": "Activités d'architecture d'intérieur",
+        "principale": false
+      },
+      {
+        "code": "74130",
+        "libelle": "Activités de design d’intérieur",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "1987-09-25",
+    "etablissements": [
+      {
+        "commune": "Mons",
+        "cp": "7000",
+        "nom": "4 TH AVENUE",
+        "rue": "Rue de l'Epargne 16"
+      }
+    ],
+    "noms": [
+      "4 TH AVENUE"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Mons",
+  "web": {
+    "statut": "en_attente"
+  }
+}

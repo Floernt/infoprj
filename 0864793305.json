@@ -1,0 +1,33 @@
+{
+  "activite": "soins infirmier",
+  "adresse": {
+    "commune": "IXELLES",
+    "cp": "1050",
+    "province": "Bruxelles",
+    "rue": "AVENUE LOUISE 207"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-01-09",
+      "page": 2436,
+      "pdf_page": 2163,
+      "procedure": "20260021",
+      "publie": "2026-01-15",
+      "reference": "2026/101202",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0864.793.305",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SPRL",
+  "nom": "HENOC MEDICAL",
+  "praticiens": [],
+  "tribunal": "Tribunal de l’entreprise francophone de Bruxelles",
+  "web": {
+    "statut": "en_attente"
+  }
+}

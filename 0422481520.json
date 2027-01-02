@@ -1,0 +1,33 @@
+{
+  "activite": "groothandel in vaste, vloeibare en gasvormige brandstoffen en aanverwante producten",
+  "adresse": {
+    "commune": "ANTWERPEN",
+    "cp": "2000",
+    "province": "Anvers",
+    "rue": "PLANTINKAAI 13"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-11",
+      "page": 16046,
+      "pdf_page": 156,
+      "procedure": "20260328",
+      "publie": "2026-03-17",
+      "reference": "2026/111073",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0422.481.520",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "OILCHART INTERNATIONAL",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Antwerpen",
+  "web": {
+    "statut": "en_attente"
+  }
+}

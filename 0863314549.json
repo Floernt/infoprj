@@ -1,0 +1,111 @@
+{
+  "activite": "Domaine de l’horticulture",
+  "adresse": {
+    "commune": "MANAGE",
+    "cp": "7170",
+    "province": "Hainaut",
+    "rue": "RUE ROYALE 2"
+  },
+  "avis": [
+    {
+      "echeance": "2026-05-23",
+      "edition": 1,
+      "jugement": "2026-02-23",
+      "page": 13659,
+      "pdf_page": 171,
+      "procedure": "20250055",
+      "publie": "2026-03-06",
+      "reference": "2026/108827",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-09-18",
+      "edition": 1,
+      "jugement": "2026-05-18",
+      "page": 39510,
+      "pdf_page": 174,
+      "procedure": "20250055",
+      "publie": "2026-07-24",
+      "reference": "2026/122784",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-11-17",
+      "edition": 1,
+      "jugement": "2026-09-11",
+      "page": 51354,
+      "pdf_page": 152,
+      "procedure": "20250055",
+      "publie": "2026-09-23",
+      "reference": "2026/137935",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-12-21",
+      "page": 72986,
+      "pdf_page": 408,
+      "procedure": "20260401",
+      "publie": "2026-12-28",
+      "reference": "2026/156281",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0863.314.549",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "LE JARDIN DE BELLECOURT",
+  "praticiens": [
+    {
+      "courriel": "avocats@talentis.be",
+      "nom": "STEPHANE GUCHEZ",
+      "ville": "CHARLEROI"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "01130",
+        "libelle": "Culture de légumes, de melons, de racines et de tubercules",
+        "principale": true
+      },
+      {
+        "code": "01301",
+        "libelle": "Exploitation de pépinières, sauf pépinières forestières",
+        "principale": false
+      },
+      {
+        "code": "01240",
+        "libelle": "Culture de fruits à pépins et à noyau",
+        "principale": false
+      },
+      {
+        "code": "01191",
+        "libelle": "Culture de fleurs",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2004-02-10",
+    "etablissements": [
+      {
+        "commune": "Manage",
+        "cp": "7170",
+        "nom": null,
+        "rue": "Rue Royale 2"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

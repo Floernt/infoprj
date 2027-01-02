@@ -1,0 +1,100 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "KONTICH",
+    "cp": "2550",
+    "province": "Anvers",
+    "rue": "ZWARTHOUTSTRAAT 11"
+  },
+  "avis": [
+    {
+      "echeance": "2026-12-14",
+      "edition": 1,
+      "jugement": "2026-10-14",
+      "page": 56708,
+      "pdf_page": 124,
+      "procedure": "20260065",
+      "publie": "2026-10-20",
+      "reference": "2026/143949",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2027-03-14",
+      "edition": 1,
+      "jugement": "2026-12-16",
+      "page": 71772,
+      "pdf_page": 146,
+      "procedure": "20260065",
+      "publie": "2026-12-21",
+      "reference": "2026/155073",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0550.558.439",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "PAGADERKE",
+  "praticiens": [
+    {
+      "courriel": "gregory@mastermindlaw.be",
+      "nom": "GREGORY WILKIN",
+      "ville": "ANTWERPEN"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "88911",
+        "libelle": "Activités des crèches et des garderies d'enfants",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2014-04-10",
+    "etablissements": [
+      {
+        "commune": "Rijkevorsel",
+        "cp": "2310",
+        "nom": "Dapper maantje rijkevorsel",
+        "rue": "Middelstede 56"
+      },
+      {
+        "commune": "Malle",
+        "cp": "2390",
+        "nom": "Dapper maantje Westmalle",
+        "rue": "Brechtsesteenweg 89"
+      },
+      {
+        "commune": "Malle",
+        "cp": "2390",
+        "nom": "Dapper Maantje Malle",
+        "rue": "Turnhoutsebaan 116"
+      },
+      {
+        "commune": "Zoersel",
+        "cp": "2980",
+        "nom": "Dapper maantje Zoersel",
+        "rue": "De Hulsten 12"
+      }
+    ],
+    "noms": [
+      "Dapper maantje rijkevorsel",
+      "Dapper maantje Westmalle",
+      "Dapper Maantje Malle",
+      "Dapper maantje Zoersel"
+    ],
+    "sites": [
+      "https://www.pagaderke.be",
+      "http://www.kinderopvang-dappermaantje.com"
+    ],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Antwerpen",
+  "web": {
+    "statut": "en_attente"
+  }
+}

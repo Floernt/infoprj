@@ -1,0 +1,44 @@
+{
+  "activite": "Découpe, façonnage et fabrication du verre plat",
+  "adresse": {
+    "commune": "HASSELT",
+    "cp": "3500",
+    "province": "Limbourg",
+    "rue": "HELLEBEEMDEN 10"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-10",
+      "edition": 1,
+      "jugement": "2026-03-10",
+      "page": 16255,
+      "pdf_page": 193,
+      "procedure": "20250091",
+      "publie": "2026-03-18",
+      "reference": "2026/111044",
+      "type": "fin_cloture"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-03-30",
+      "page": 20446,
+      "pdf_page": 152,
+      "procedure": "20260204",
+      "publie": "2026-04-03",
+      "reference": "2026/114700",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0429.906.275",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "LEROI INDUSTRIES",
+  "praticiens": [],
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

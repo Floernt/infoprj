@@ -1,0 +1,33 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "EVERGEM",
+    "cp": "9940",
+    "province": "Flandre orientale",
+    "rue": "RABOTSTRAAT 113"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-04-22",
+      "page": 23927,
+      "pdf_page": 143,
+      "procedure": "20260281",
+      "publie": "2026-04-29",
+      "reference": "2026/118674",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0422.099.854",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "GENISOL",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Gent, afdeling Gent",
+  "web": {
+    "statut": "en_attente"
+  }
+}

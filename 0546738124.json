@@ -1,0 +1,99 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "ANTOING",
+    "cp": "7640",
+    "province": "Hainaut",
+    "rue": "CHEMIN DU BOIS DE FOUAGE 1"
+  },
+  "avis": [
+    {
+      "echeance": "2027-03-25",
+      "edition": 2,
+      "jugement": "2026-11-25",
+      "page": 63522,
+      "pdf_page": 200,
+      "procedure": "20250024",
+      "publie": "2026-12-01",
+      "reference": "2026/151362",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0546.738.124",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "PERONNES INVEST",
+  "praticiens": [
+    {
+      "courriel": "sb@defacto-avocats.be",
+      "nom": "STEPHANE BRUX",
+      "ville": "LA LOUVIERE"
+    },
+    {
+      "courriel": "i.bronkaert@avocat.be",
+      "nom": "ISABELLE BRONKAERT",
+      "ville": "MONT-SUR-MARCHIENNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "70200",
+        "libelle": "Activités de conseil pour les affaires et autre conseil de gestion",
+        "principale": true
+      },
+      {
+        "code": "68121",
+        "libelle": "Promotion immobilière résidentielle",
+        "principale": true
+      },
+      {
+        "code": "74140",
+        "libelle": "Autres activités spécialisées de design",
+        "principale": false
+      },
+      {
+        "code": "74120",
+        "libelle": "Activités de design graphique et de communication visuelle",
+        "principale": false
+      },
+      {
+        "code": "71113",
+        "libelle": "Activités d'architecture d'urbanisme, de paysage et de jardin",
+        "principale": false
+      },
+      {
+        "code": "73200",
+        "libelle": "Études de marché et sondages",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2014-02-20",
+    "etablissements": [
+      {
+        "commune": "Antoing",
+        "cp": "7640",
+        "nom": null,
+        "rue": "Chemin du Bois de Fouage 1"
+      },
+      {
+        "commune": "Antoing",
+        "cp": "7640",
+        "nom": null,
+        "rue": "Place Bara 19"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Tournai",
+  "web": {
+    "statut": "en_attente"
+  }
+}

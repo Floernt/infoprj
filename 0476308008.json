@@ -1,0 +1,84 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "AFSNEE",
+    "cp": "9051",
+    "province": "Flandre orientale",
+    "rue": "POORTAKKERSTRAAT 91"
+  },
+  "avis": [
+    {
+      "echeance": "2027-03-04",
+      "edition": 1,
+      "jugement": "2026-12-04",
+      "page": 68680,
+      "pdf_page": 238,
+      "procedure": "20260035",
+      "publie": "2026-12-11",
+      "reference": "2026/153512",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0476.308.008",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "CERENCE",
+  "praticiens": [
+    {
+      "courriel": "bernard@uprightlaw.be",
+      "nom": "BERNARD DE MEYER",
+      "ville": "GENT"
+    },
+    {
+      "courriel": "m.gesquiere@portelio.be",
+      "nom": "MATTHIAS GESQUIERE",
+      "ville": "AFSNEE"
+    },
+    {
+      "courriel": "pieter.wauman@truyensadvocaten.be",
+      "nom": "PIETER WAUMAN",
+      "ville": "SINT-NIKLAAS"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "62100",
+        "libelle": "Activités de programmation informatique",
+        "principale": true
+      },
+      {
+        "code": "62900",
+        "libelle": "Autres activités de service informatique",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2001-12-13",
+    "etablissements": [
+      {
+        "commune": "Ieper",
+        "cp": "8900",
+        "nom": null,
+        "rue": "Dehemlaan 31"
+      },
+      {
+        "commune": "Gent",
+        "cp": "9051",
+        "nom": null,
+        "rue": "Poortakkerstraat 91"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Gent, afdeling Gent",
+  "web": {
+    "statut": "en_attente"
+  }
+}

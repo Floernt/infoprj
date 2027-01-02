@@ -1,0 +1,63 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "WOMMELGEM",
+    "cp": "2160",
+    "province": "Anvers",
+    "rue": "ANTOON VAN DER PLUYMSTRAAT 1"
+  },
+  "avis": [
+    {
+      "echeance": "2027-01-23",
+      "edition": 1,
+      "jugement": "2026-09-23",
+      "page": 53206,
+      "pdf_page": 184,
+      "procedure": "20260061",
+      "publie": "2026-10-06",
+      "reference": "2026/141355",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0404.057.854",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "DELIBARN WOMMELGEM",
+  "praticiens": [
+    {
+      "courriel": "kjell.swartele@vanhoucke-law.be",
+      "nom": "KJELL SWARTELE",
+      "ville": "ANTWERPEN"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "10130",
+        "libelle": "Préparation de produits à base de viande et viande de volaille",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "1968-01-01",
+    "etablissements": [
+      {
+        "commune": "Wommelgem",
+        "cp": "2160",
+        "nom": null,
+        "rue": "Antoon van der Pluymstraat 1"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Antwerpen",
+  "web": {
+    "statut": "en_attente"
+  }
+}

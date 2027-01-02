@@ -1,0 +1,79 @@
+{
+  "activite": "COMMERCE DE DETAIL D’AUTRES ARTICLES DE SPORT",
+  "adresse": {
+    "commune": "BRAINE-LE-COMTE",
+    "cp": "7090",
+    "province": "Hainaut",
+    "rue": "RUE TURENNE 11"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-13",
+      "edition": 1,
+      "jugement": "2026-04-13",
+      "page": 23597,
+      "pdf_page": 223,
+      "procedure": "20260009",
+      "publie": "2026-04-27",
+      "reference": "2026/118206",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-12-13",
+      "edition": 1,
+      "jugement": "2026-08-11",
+      "page": 45344,
+      "pdf_page": 132,
+      "procedure": "20260009",
+      "publie": "2026-08-18",
+      "reference": "2026/134866",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0474.579.824",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "SPORTIBEL",
+  "praticiens": [
+    {
+      "courriel": "colmant.avocat@skynet.be",
+      "nom": "ALEXIS COLMANT",
+      "ville": "MONS"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47639",
+        "libelle": "Commerce de détail d’autres articles de sport",
+        "principale": true
+      },
+      {
+        "code": "77210",
+        "libelle": "Location et location-bail d’articles de loisirs et de sport",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2001-04-17",
+    "etablissements": [
+      {
+        "commune": "Braine-le-Comte",
+        "cp": "7090",
+        "nom": null,
+        "rue": "Rue Turenne 11"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Mons",
+  "web": {
+    "statut": "en_attente"
+  }
+}

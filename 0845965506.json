@@ -1,0 +1,69 @@
+{
+  "activite": "Activités de soins résidentiels pour adultes avec un handicap mental",
+  "adresse": {
+    "commune": "BLEGNY",
+    "cp": "4670",
+    "province": "Liège",
+    "rue": "RUE ENTRE-DEUX-BOIS 55"
+  },
+  "avis": [
+    {
+      "echeance": "2026-07-17",
+      "edition": 1,
+      "jugement": "2026-03-17",
+      "page": 21780,
+      "pdf_page": 122,
+      "procedure": "20260013",
+      "publie": "2026-04-14",
+      "reference": "2026/116145",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0845.965.506",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "ASBL",
+  "nom": "TOMA STENA",
+  "praticiens": [
+    {
+      "courriel": "francois.minon@henry-mersch.be",
+      "nom": "FRANCOIS MINON",
+      "ville": "LIEGE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "87202",
+        "libelle": "Activités de soins résidentiels pour adultes avec un handicap mental",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2012-05-15",
+    "etablissements": [
+      {
+        "commune": "Herstal",
+        "cp": "4040",
+        "nom": null,
+        "rue": "Rue de l'Aunaie 81"
+      },
+      {
+        "commune": "Blégny",
+        "cp": "4670",
+        "nom": null,
+        "rue": "Rue Entre-deux-Bois 55"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "TESSENDERLO-HAM",
+    "cp": "3980",
+    "province": "Limbourg",
+    "rue": "H. HARTLAAN 21"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-02",
+      "edition": 1,
+      "jugement": "2026-01-02",
+      "page": 291,
+      "pdf_page": 286,
+      "procedure": "20250039",
+      "publie": "2026-01-07",
+      "reference": "2026/100136",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-05-02",
+      "edition": 1,
+      "jugement": "2026-02-27",
+      "page": 13479,
+      "pdf_page": 233,
+      "procedure": "20250039",
+      "publie": "2026-03-05",
+      "reference": "2026/108832",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-07-02",
+      "edition": 1,
+      "jugement": "2026-04-24",
+      "page": 24281,
+      "pdf_page": 337,
+      "procedure": "20250039",
+      "publie": "2026-04-30",
+      "reference": "2026/118665",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-11-02",
+      "edition": 1,
+      "jugement": "2026-06-26",
+      "page": 35150,
+      "pdf_page": 226,
+      "procedure": "20250039",
+      "publie": "2026-07-01",
+      "reference": "2026/129379",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2027-01-02",
+      "edition": 1,
+      "jugement": "2026-10-23",
+      "page": 58177,
+      "pdf_page": 317,
+      "procedure": "20250039",
+      "publie": "2026-10-28",
+      "reference": "2026/145385",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0849.813.337",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "VYNOVA AO BELGIUM",
+  "praticiens": [
+    {
+      "courriel": "dirk@van-coppenolle.be",
+      "nom": "DIRK VAN COPPENOLLE",
+      "ville": "HASSELT"
+    },
+    {
+      "courriel": "frederick@van-coppenolle.be",
+      "nom": "FREDERICK VAN COPPENOLLE",
+      "ville": "HASSELT"
+    },
+    {
+      "courriel": "sofie@van-coppenolle.be",
+      "nom": "SOFIE REPRIELS",
+      "ville": "HASSELT"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "20140",
+        "libelle": "Fabrication d’autres produits chimiques organiques de base",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2012-10-23",
+    "etablissements": [
+      {
+        "commune": "Tessenderlo-Ham",
+        "cp": "3980",
+        "nom": null,
+        "rue": "H. Hartlaan 21"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

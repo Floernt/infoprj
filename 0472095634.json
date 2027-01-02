@@ -1,0 +1,74 @@
+{
+  "activite": "secteur de l’hôtellerie",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-09-18",
+      "edition": 1,
+      "jugement": "2026-05-18",
+      "page": 31954,
+      "pdf_page": 190,
+      "procedure": "20260038",
+      "publie": "2026-06-12",
+      "reference": "2026/125984",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2027-01-18",
+      "edition": 1,
+      "jugement": "2026-09-18",
+      "page": 52122,
+      "pdf_page": 458,
+      "procedure": "20260038",
+      "publie": "2026-09-28",
+      "reference": "2026/138835",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0472.095.634",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "HOTEL BONCELLES",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "55100",
+        "libelle": "Hôtels et hébergement similaire",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2000-06-13",
+    "etablissements": [
+      {
+        "commune": "Seraing",
+        "cp": "4100",
+        "nom": null,
+        "rue": "Route du Condroz 15 B"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

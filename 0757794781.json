@@ -1,0 +1,78 @@
+{
+  "activite": "développement et commercialisation de compléments alimentaires de micronutrition",
+  "adresse": {
+    "commune": "LASNE",
+    "cp": "1380",
+    "province": "Brabant wallon",
+    "rue": "CHEMIN DE BAS-RANSBECK 64"
+  },
+  "avis": [
+    {
+      "echeance": "2027-03-11",
+      "edition": 2,
+      "jugement": "2026-12-10",
+      "page": 70509,
+      "pdf_page": 343,
+      "procedure": "20260062",
+      "publie": "2026-12-18",
+      "reference": "2026/154907",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0757.794.781",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "SUPLEMINT",
+  "praticiens": [
+    {
+      "courriel": "mas@aceris.be",
+      "nom": "MARC-ALAIN SPEIDEL",
+      "ville": "LASNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47120",
+        "libelle": "Autre commerce de détail non spécialisé",
+        "principale": true
+      },
+      {
+        "code": "47279",
+        "libelle": "Autres commerces de détail alimentaires nca",
+        "principale": true
+      },
+      {
+        "code": "72109",
+        "libelle": "Recherche-développement en autres sciences physiques et naturelles",
+        "principale": false
+      },
+      {
+        "code": "71209",
+        "libelle": "Autres activités de contrôle et analyses techniques",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2020-11-04",
+    "etablissements": [
+      {
+        "commune": "Lasne",
+        "cp": "1380",
+        "nom": null,
+        "rue": "Chaussée de Louvain 431 bte H"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

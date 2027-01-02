@@ -1,0 +1,86 @@
+{
+  "activite": "FABRICATION MACHINES OUTILS",
+  "adresse": {
+    "commune": "STEMBERT",
+    "cp": "4801",
+    "province": "Liège",
+    "rue": "RUE SLAR 130"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-21",
+      "edition": 1,
+      "jugement": "2026-04-21",
+      "page": 27473,
+      "pdf_page": 225,
+      "procedure": "20260021",
+      "publie": "2026-05-18",
+      "reference": "2026/121270",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-08-06",
+      "page": 43779,
+      "pdf_page": 87,
+      "procedure": "20260481",
+      "publie": "2026-08-12",
+      "reference": "2026/134500",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0684.673.609",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "POUWELS MB TECHNOLOGY",
+  "praticiens": [
+    {
+      "courriel": "p.thiry@cavenaile.be",
+      "nom": "PIERRE THIRY",
+      "ville": "LIEGE"
+    },
+    {
+      "courriel": "bw@b2-transmission.be",
+      "nom": "BRYAN WHITNACK",
+      "ville": "GEMBLOUX"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "28420",
+        "libelle": "Fabrication d’autres machines-outils",
+        "principale": true
+      },
+      {
+        "code": "46620",
+        "libelle": "Commerce de gros de machines-outils",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2017-11-14",
+    "etablissements": [
+      {
+        "commune": "Verviers",
+        "cp": "4801",
+        "nom": "POUWELS",
+        "rue": "Rue Slar 130"
+      }
+    ],
+    "noms": [
+      "POUWELS"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Liège",
+  "web": {
+    "statut": "en_attente"
+  }
+}

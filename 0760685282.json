@@ -1,0 +1,76 @@
+{
+  "activite": "boulangerie-pâtisserie",
+  "adresse": {
+    "commune": "BIERCEE",
+    "cp": "6533",
+    "province": "Hainaut",
+    "rue": "RUE GRIGNARD 37"
+  },
+  "avis": [
+    {
+      "echeance": "2026-12-18",
+      "edition": 1,
+      "jugement": "2026-08-18",
+      "page": 46315,
+      "pdf_page": 289,
+      "procedure": "20260059",
+      "publie": "2026-08-24",
+      "reference": "2026/135257",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2027-03-18",
+      "edition": 1,
+      "jugement": "2026-12-14",
+      "page": 69727,
+      "pdf_page": 237,
+      "procedure": "20260059",
+      "publie": "2026-12-17",
+      "reference": "2026/154556",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0760.685.282",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "ERIC LIEGEOIS",
+  "praticiens": [
+    {
+      "courriel": "pr.schreder@avocat.be",
+      "nom": "PHILIPPE-ROBERT SCHREDER",
+      "ville": "GILLY"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "10712",
+        "libelle": "Fabrication artisanale de pain et de pâtisserie fraîche",
+        "principale": true
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2020-12-30",
+    "etablissements": [
+      {
+        "commune": "Ham-sur-Heure-Nalinnes",
+        "cp": "6120",
+        "nom": "LIEGEOIS",
+        "rue": "Rue Sainte-Anne(HSH) 35"
+      }
+    ],
+    "noms": [
+      "LIEGEOIS"
+    ],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

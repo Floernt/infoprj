@@ -1,0 +1,63 @@
+{
+  "activite": "promotions immobilières",
+  "adresse": {
+    "commune": "WAVRE",
+    "cp": "1300",
+    "province": "Brabant wallon",
+    "rue": "AVENUE ZENOBE GRAMME 31"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-19",
+      "edition": 1,
+      "jugement": "2026-04-23",
+      "page": 24548,
+      "pdf_page": 156,
+      "procedure": "20260028",
+      "publie": "2026-05-04",
+      "reference": "2026/119214",
+      "type": "ouverture"
+    }
+  ],
+  "bce": "0538.835.493",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "POLYGONIA",
+  "praticiens": [
+    {
+      "courriel": "b.vanham@avocat.be",
+      "nom": "BERNARD VANHAM",
+      "ville": "NIVELLES"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "68121",
+        "libelle": "Promotion immobilière résidentielle",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2013-09-23",
+    "etablissements": [
+      {
+        "commune": "Grez-Doiceau",
+        "cp": "1390",
+        "nom": null,
+        "rue": "Les Gottes 2"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Brabant wallon",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "NOVILLE-LES-BOIS",
+    "cp": "5380",
+    "province": "Namur",
+    "rue": "RUE DU GRAND CHAMP, ZI, 4"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-16",
+      "edition": 1,
+      "jugement": "2026-06-16",
+      "page": 35368,
+      "pdf_page": 204,
+      "procedure": null,
+      "publie": "2026-07-02",
+      "reference": "(1640)",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-08-16",
+      "edition": 1,
+      "jugement": "2026-06-16",
+      "page": 45345,
+      "pdf_page": 133,
+      "procedure": "20260039",
+      "publie": "2026-08-18",
+      "reference": "2026/134870",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-08-16",
+      "edition": 1,
+      "jugement": "2026-08-14",
+      "page": 45827,
+      "pdf_page": 345,
+      "procedure": "20260039",
+      "publie": "2026-08-20",
+      "reference": "2026/134953",
+      "type": "rejet_prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-10-15",
+      "page": 58403,
+      "pdf_page": 101,
+      "procedure": "20260376",
+      "publie": "2026-10-29",
+      "reference": "2026/145748",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0421.449.162",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "RVC CONSEILS ET REALISATIONS INFORMATIQUES",
+  "praticiens": [
+    {
+      "courriel": "p.thiry@avocat.be",
+      "nom": "PIERRE THIRY",
+      "ville": "LIEGE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "62200",
+        "libelle": "Activités de conseil en informatique et de gestion d’installations informatiques",
+        "principale": true
+      },
+      {
+        "code": "62100",
+        "libelle": "Activités de programmation informatique",
+        "principale": true
+      },
+      {
+        "code": "62900",
+        "libelle": "Autres activités de service informatique",
+        "principale": false
+      },
+      {
+        "code": "58290",
+        "libelle": "Édition d’autres logiciels",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "1981-03-30",
+    "etablissements": [
+      {
+        "commune": "Fernelmont",
+        "cp": "5380",
+        "nom": null,
+        "rue": "Rue de la Tour, ZI, Nov. 2 bte A"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise de Liège, division Namur",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "activite": "verhuur en lease van machines en installaties voor de bouwnijverheid",
+  "adresse": {
+    "commune": "TESSENDERLO-HAM",
+    "cp": "3980",
+    "province": "Limbourg",
+    "rue": "AMBACHTSSTRAAT 7"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-06",
+      "page": 14414,
+      "pdf_page": 258,
+      "procedure": "20260154",
+      "publie": "2026-03-12",
+      "reference": "2026/110394",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0877.888.206",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "LENMATEC INDUSTRIAL SERVICES",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

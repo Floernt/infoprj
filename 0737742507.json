@@ -1,0 +1,33 @@
+{
+  "activite": "vervaardiging metalen constructies",
+  "adresse": {
+    "commune": "BERINGEN",
+    "cp": "3580",
+    "province": "Limbourg",
+    "rue": "LOCHTEMANWEG 22"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-06",
+      "page": 14413,
+      "pdf_page": 257,
+      "procedure": "20260152",
+      "publie": "2026-03-12",
+      "reference": "2026/110392",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0737.742.507",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "E&M METALWORKS",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

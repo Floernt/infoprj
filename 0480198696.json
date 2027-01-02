@@ -1,0 +1,76 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-08-27",
+      "edition": 1,
+      "jugement": "2026-04-27",
+      "page": 24654,
+      "pdf_page": 79,
+      "procedure": "20260032",
+      "publie": "2026-05-05",
+      "reference": "2026/119389",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-12-25",
+      "edition": 1,
+      "jugement": "2026-08-25",
+      "page": 47689,
+      "pdf_page": 149,
+      "procedure": "20260032",
+      "publie": "2026-09-01",
+      "reference": "2026/135719",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0480.198.696",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "SAMBROTEL",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "55100",
+        "libelle": "Hôtels et hébergement similaire",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2003-05-12",
+    "etablissements": [
+      {
+        "commune": "Fleurus",
+        "cp": "6220",
+        "nom": "IBIS BUDGET CHARLEROI AEROPORT",
+        "rue": "Avenue Jean Mermoz(H) 33"
+      }
+    ],
+    "noms": [
+      "IBIS BUDGET CHARLEROI AEROPORT"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

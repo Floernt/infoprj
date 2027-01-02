@@ -1,0 +1,90 @@
+{
+  "activite": "Groothandel in elektrisch materiaal, inclusief installatiema",
+  "adresse": {
+    "commune": "GAVERE",
+    "cp": "9880",
+    "province": "Flandre orientale",
+    "rue": "Legen Heirweg 33"
+  },
+  "avis": [
+    {
+      "echeance": "2026-10-16",
+      "edition": 1,
+      "jugement": "2026-06-16",
+      "page": 33533,
+      "pdf_page": 147,
+      "procedure": "20260020",
+      "publie": "2026-06-23",
+      "reference": "2026/127761",
+      "type": "ouverture"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-10-06",
+      "page": 55916,
+      "pdf_page": 236,
+      "procedure": "Q/26/00021",
+      "publie": "2026-10-16",
+      "reference": "(2396)",
+      "type": "vente_autorisee"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-11-03",
+      "page": 59849,
+      "pdf_page": 157,
+      "procedure": "20260646",
+      "publie": "2026-11-09",
+      "reference": "2026/147487",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0768.858.127",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "NV",
+  "nom": "VELLEMAN GROUP",
+  "praticiens": [
+    {
+      "courriel": "m.gesquiere@portelio.be",
+      "nom": "Matthias GESQUIERE",
+      "ville": "GENT"
+    },
+    {
+      "courriel": "pieterhuyghe@kantoortorrekens.be",
+      "nom": "Pieter HUYGHE",
+      "ville": "GENT"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "46643",
+        "libelle": "Commerce de gros de matériel électrique, y compris le matériel d'installation",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2021-05-28",
+    "etablissements": [
+      {
+        "commune": "Gavere",
+        "cp": "9890",
+        "nom": null,
+        "rue": "Legen Heirweg 33"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Gent, afdeling Gent",
+  "web": {
+    "statut": "en_attente"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "activite": "ontwikkeling, productie en levering van draagbare bewerkingsmachines en boutoplossingen",
+  "adresse": {
+    "commune": "TESSENDERLO-HAM",
+    "cp": "3980",
+    "province": "Limbourg",
+    "rue": "AMBACHTSSTRAAT 7"
+  },
+  "avis": [
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-03-06",
+      "page": 14413,
+      "pdf_page": 257,
+      "procedure": "20260156",
+      "publie": "2026-03-12",
+      "reference": "2026/110396",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0459.445.250",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "SYGMA",
+  "praticiens": [],
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

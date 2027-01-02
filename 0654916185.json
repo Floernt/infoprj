@@ -1,0 +1,68 @@
+{
+  "activite": null,
+  "adresse": {
+    "commune": "BRUSSEL",
+    "cp": "1000",
+    "province": "Bruxelles",
+    "rue": "PICARDSTRAAT 7/100"
+  },
+  "avis": [
+    {
+      "echeance": "2027-04-15",
+      "edition": 1,
+      "jugement": "2026-12-22",
+      "page": 72995,
+      "pdf_page": 417,
+      "procedure": "20260036",
+      "publie": "2026-12-28",
+      "reference": "2026/156249",
+      "type": "conversion"
+    }
+  ],
+  "bce": "0654.916.185",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "PAWESOME",
+  "praticiens": [],
+  "registre": {
+    "activites": [
+      {
+        "code": "47762",
+        "libelle": "Commerce de détail d'animaux de compagnie, d'aliments et d'accessoires pour ces animaux",
+        "principale": true
+      },
+      {
+        "code": "46382",
+        "libelle": "Commerce de gros d'aliments pour animaux de compagnie",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2016-05-23",
+    "etablissements": [
+      {
+        "commune": "Bruxelles",
+        "cp": "1000",
+        "nom": null,
+        "rue": "Rue Picard 7 bte 100"
+      },
+      {
+        "commune": "Tienen",
+        "cp": "3300",
+        "nom": null,
+        "rue": "Grijpenlaan 18"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Brussel",
+  "web": {
+    "statut": "en_attente"
+  }
+}

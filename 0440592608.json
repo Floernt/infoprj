@@ -1,0 +1,104 @@
+{
+  "activite": "le commerce de détail d’articles médicaux et de matériel orthopédique",
+  "adresse": {
+    "commune": "FLEURUS",
+    "cp": "6220",
+    "province": "Hainaut",
+    "rue": "AVENUE DU MARQUIS SN"
+  },
+  "avis": [
+    {
+      "echeance": "2026-06-30",
+      "edition": 2,
+      "jugement": "2026-04-13",
+      "page": 26145,
+      "pdf_page": 217,
+      "procedure": "20260023",
+      "publie": "2026-05-08",
+      "reference": "2026/120149",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-09-29",
+      "edition": 1,
+      "jugement": "2026-06-29",
+      "page": 39510,
+      "pdf_page": 174,
+      "procedure": "20260023",
+      "publie": "2026-07-24",
+      "reference": "2026/129984",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2026-11-27",
+      "edition": 1,
+      "jugement": "2026-09-28",
+      "page": 52993,
+      "pdf_page": 99,
+      "procedure": "20260023",
+      "publie": "2026-10-05",
+      "reference": "2026/140729",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 2,
+      "jugement": "2026-11-27",
+      "page": 70509,
+      "pdf_page": 343,
+      "procedure": null,
+      "publie": "2026-12-18",
+      "reference": "2026/152515",
+      "type": "fin_dissolution"
+    }
+  ],
+  "bce": "0440.592.608",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "FLEURUS MEDICAL",
+  "praticiens": [
+    {
+      "courriel": "i.bronkaert@avocat.be",
+      "nom": "ISABELLE BRONKAERT",
+      "ville": "MONT-SUR-MARCHIENNE"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47741",
+        "libelle": "Commerce de détail d'articles médicaux et orthopédiques, à l'exception de lunettes de correction, de lentilles et de lunettes de soleil",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "1990-04-17",
+    "etablissements": [
+      {
+        "commune": "Charleroi",
+        "cp": "6000",
+        "nom": "VIAMEDI CHARLEROI",
+        "rue": "Grand'rue 68"
+      },
+      {
+        "commune": "Fleurus",
+        "cp": "6220",
+        "nom": null,
+        "rue": "Avenue du Marquis(FL) sn"
+      }
+    ],
+    "noms": [
+      "VIAMEDI CHARLEROI"
+    ],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}

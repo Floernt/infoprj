@@ -1,0 +1,89 @@
+{
+  "activite": "diensten in verband met vervoer te land",
+  "adresse": {
+    "commune": "SINT-TRUIDEN",
+    "cp": "3800",
+    "province": "Limbourg",
+    "rue": "MONTENAKENWEG 540"
+  },
+  "avis": [
+    {
+      "echeance": "2026-11-27",
+      "edition": 1,
+      "jugement": "2026-08-26",
+      "page": 47691,
+      "pdf_page": 151,
+      "procedure": "20260002",
+      "publie": "2026-09-01",
+      "reference": "2026/135828",
+      "type": "conversion"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-10-30",
+      "page": 59850,
+      "pdf_page": 158,
+      "procedure": "20260653",
+      "publie": "2026-11-09",
+      "reference": "2026/147470",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0834.848.217",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "BV",
+  "nom": "M-ASSISTANCE",
+  "praticiens": [
+    {
+      "courriel": "felix.ruysschaert@consenso.be",
+      "nom": "FELIX RUYSSCHAERT",
+      "ville": "GENK"
+    },
+    {
+      "courriel": "mark.bernaerts@consenso.be",
+      "nom": "MARK BERNAERTS",
+      "ville": "GENK"
+    },
+    {
+      "courriel": "stefanie.grosemans@consenso.be",
+      "nom": "STEFANIE GROSEMANS",
+      "ville": "GENK"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "52210",
+        "libelle": "Services auxiliaires des transports terrestres",
+        "principale": true
+      },
+      {
+        "code": "95316",
+        "libelle": "Lavage de véhicules automobiles",
+        "principale": false
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "2011-03-23",
+    "etablissements": [
+      {
+        "commune": "Sint-Truiden",
+        "cp": "3800",
+        "nom": null,
+        "rue": "Montenakenweg 540"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Ondernemingsrechtbank Antwerpen, afdeling Hasselt",
+  "web": {
+    "statut": "en_attente"
+  }
+}

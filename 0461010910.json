@@ -1,0 +1,73 @@
+{
+  "activite": "nettoyage",
+  "adresse": {
+    "commune": "EVERE",
+    "cp": "1140",
+    "province": "Bruxelles",
+    "rue": "AVENUE CHAMPS DE REPOS 60"
+  },
+  "avis": [
+    {
+      "echeance": "2026-06-10",
+      "edition": 1,
+      "jugement": "2026-04-27",
+      "page": 26511,
+      "pdf_page": 357,
+      "procedure": "20260013",
+      "publie": "2026-05-11",
+      "reference": "2026/118873",
+      "type": "prorogation"
+    },
+    {
+      "echeance": null,
+      "edition": 1,
+      "jugement": "2026-06-24",
+      "page": 35147,
+      "pdf_page": 223,
+      "procedure": "20260922",
+      "publie": "2026-07-01",
+      "reference": "2026/129414",
+      "type": "fin_faillite"
+    }
+  ],
+  "bce": "0461.010.910",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SPRL",
+  "nom": "CEMRE",
+  "praticiens": [
+    {
+      "nom": "MAIA GUTMANN LE PAIGE",
+      "ville": "ETTERBEEK"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "81220",
+        "libelle": "Autres activités de nettoyage des bâtiments et nettoyage industriel",
+        "principale": true
+      }
+    ],
+    "consulte": "2026-12-29",
+    "creation": "1997-07-02",
+    "etablissements": [
+      {
+        "commune": "Evere",
+        "cp": "1140",
+        "nom": null,
+        "rue": "Avenue Champs de Repos 60"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2026-12-28",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise francophone de Bruxelles",
+  "web": {
+    "statut": "en_attente"
+  }
+}

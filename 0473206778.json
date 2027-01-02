@@ -1,0 +1,95 @@
+{
+  "activite": "commerce de détail de pain et de pâtisserie",
+  "adresse": {
+    "commune": "HOLLAIN",
+    "cp": "7620",
+    "province": "Hainaut",
+    "rue": "RUE DE TOURNAI 181"
+  },
+  "avis": [
+    {
+      "echeance": "2026-03-18",
+      "edition": 2,
+      "jugement": "2026-03-18",
+      "page": 19114,
+      "pdf_page": 288,
+      "procedure": "20260003",
+      "publie": "2026-03-27",
+      "reference": "2026/113590",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2026-09-18",
+      "edition": 2,
+      "jugement": "2026-05-13",
+      "page": 28844,
+      "pdf_page": 132,
+      "procedure": "20260003",
+      "publie": "2026-05-26",
+      "reference": "2026/122021",
+      "type": "prorogation"
+    },
+    {
+      "echeance": "2027-01-18",
+      "edition": 1,
+      "jugement": "2026-09-16",
+      "page": 51183,
+      "pdf_page": 91,
+      "procedure": "20260003",
+      "publie": "2026-09-22",
+      "reference": "2026/138668",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0473.206.778",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SRL",
+  "nom": "NORINE",
+  "praticiens": [
+    {
+      "courriel": "axel.caby@ejavocats.be",
+      "nom": "AXEL CABY",
+      "ville": "MOUSCRON"
+    }
+  ],
+  "registre": {
+    "activites": [
+      {
+        "code": "47241",
+        "libelle": "Commerce de détail de pain et de pâtisserie (dépôts)",
+        "principale": true
+      },
+      {
+        "code": "47400",
+        "libelle": "Commerce de détail d’équipements de l’information et de la communication",
+        "principale": false
+      },
+      {
+        "code": "47789",
+        "libelle": "Autre commerce de détail de biens neufs nca",
+        "principale": false
+      }
+    ],
+    "consulte": "2027-01-02",
+    "creation": "2000-11-06",
+    "etablissements": [
+      {
+        "commune": "Brunehaut",
+        "cp": "7620",
+        "nom": null,
+        "rue": "Rue de Tournai(HOL) 181"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": "2025"
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Tournai",
+  "web": {
+    "statut": "en_attente"
+  }
+}

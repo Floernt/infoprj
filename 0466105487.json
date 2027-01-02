@@ -1,0 +1,68 @@
+{
+  "activite": "secteur de l’hôtellerie",
+  "adresse": {
+    "commune": "GOSSELIES",
+    "cp": "6041",
+    "province": "Hainaut",
+    "rue": "AVENUE GEORGES LEMAITRE 26"
+  },
+  "avis": [
+    {
+      "echeance": "2026-09-18",
+      "edition": 1,
+      "jugement": "2026-05-18",
+      "page": 31953,
+      "pdf_page": 189,
+      "procedure": "20260037",
+      "publie": "2026-06-12",
+      "reference": "2026/125983",
+      "type": "ouverture"
+    },
+    {
+      "echeance": "2027-01-18",
+      "edition": 1,
+      "jugement": "2026-09-18",
+      "page": 52122,
+      "pdf_page": 458,
+      "procedure": "20260037",
+      "publie": "2026-09-28",
+      "reference": "2026/138834",
+      "type": "prorogation"
+    }
+  ],
+  "bce": "0466.105.487",
+  "comptes": {
+    "statut": "en_attente"
+  },
+  "forme": "SA",
+  "nom": "IMMO - IBIS - SUD",
+  "praticiens": [
+    {
+      "courriel": "pe.cornil@codeca.be",
+      "nom": "PIERRE-EMMANUEL CORNIL",
+      "ville": "MONTIGNY-LE-TILLEUL"
+    }
+  ],
+  "registre": {
+    "activites": [],
+    "consulte": "2027-01-02",
+    "creation": "1999-05-26",
+    "etablissements": [
+      {
+        "commune": "Seraing",
+        "cp": "4100",
+        "nom": null,
+        "rue": "Route du Condroz 15"
+      }
+    ],
+    "noms": [],
+    "sites": [],
+    "situation": "2027-01-01",
+    "statut": "ok",
+    "version": null
+  },
+  "tribunal": "Tribunal de l’entreprise du Hainaut, division Charleroi",
+  "web": {
+    "statut": "en_attente"
+  }
+}
