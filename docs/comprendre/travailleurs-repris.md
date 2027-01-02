@@ -52,7 +52,7 @@ Dans un transfert, le praticien de la liquidation vous informe par écrit, pour 
 - des actions qu'ils ont intentées contre l'entreprise ;
 - des conventions collectives d'entreprise, du règlement de travail et du numéro de la commission paritaire.
 
-Chaque travailleur concerné reçoit les données qui le regardent et dispose d'un mois pour les contester auprès du praticien. Vous êtes averti de cette contestation, et cet avertissement vaut information : la dette ou le droit contesté peut donc vous être opposé s'il est ensuite reconnu.
+Chaque travailleur concerné reçoit les données qui le regardent et dispose d'un délai pour les contester auprès du praticien. Vous êtes averti de cette contestation, et cet avertissement vaut information : la dette ou le droit contesté peut donc vous être opposé s'il est ensuite reconnu.
 
 Conservez ces écrits. Ils déterminent ce qui vous lie, comme le montre la section suivante.
 
