@@ -127,7 +127,21 @@ La législation et la jurisprudence évoluent. Avant d'agir sur une situation pr
 
 ## Statistiques de fréquentation { #statistiques }
 
-Pour savoir quelles pages sont lues et lesquelles mériteraient d'être améliorées, je mesure l'audience du site avec [Clicky](https://clicky.com/), configuré sans cookie et avec anonymisation des adresses IP. Aucun cookie de mesure n'est déposé sur votre appareil, aucun profil n'est constitué, et les statistiques ne servent à rien d'autre qu'à faire évoluer le guide. Elles ne sont ni revendues ni utilisées à des fins publicitaires ou de prospection.
+Si vous l'acceptez, le site mesure son audience, pour savoir quelles pages sont lues, d'où viennent les visiteurs et quelles pages améliorer. Ces statistiques ne servent à rien d'autre : ni publicité, ni prospection, ni revente. Tant que vous n'avez pas accepté, l'outil n'est pas chargé et rien n'est mesuré. Un refus ne change rien à la lecture du site.
+
+**Qui est responsable.** LF AVOCATS SRL, dont la dénomination commerciale est Avroy Avocats, numéro d'entreprise 0745.693.438, avenue Constantin de Gerlache 41, 4000 Liège. Pour toute question : <a data-ifa-mail data-u="aW5mbw==" data-d="YXZyb3kuYmU=" data-objet="Mesure d'audience d'infoprj.be : mes données" href="../contact/">écrire au responsable</a>.
+
+**Base légale.** Votre consentement (article 6, § 1er, a, du [RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj/fra)).
+
+**Votre choix.** Il est enregistré dans votre navigateur, avec sa date, et n'est pas transmis. La question vous est posée de nouveau après **six mois**. Vous pouvez changer d'avis à tout moment : <button type="button" class="ifa-lien" data-ifa-audience>modifier mon choix</button>, ou par le bouton « Mesure d'audience : mon choix » en bas de chaque page. Le retrait vaut pour la suite et ne remet pas en cause les mesures déjà faites. Si votre navigateur envoie le signal « Do Not Track » (ne pas me pister) ou « Global Privacy Control », la question n'est pas posée et rien n'est mesuré, sauf si vous acceptez vous-même par l'un de ces boutons.
+
+**Les données.** L'outil, [Umami](https://umami.is/), est un logiciel libre installé sur le serveur du responsable. Il ne dépose aucun cookie. Il enregistre l'adresse et le titre des pages vues, sans les paramètres que l'adresse peut contenir, la page ou le site d'où vous venez, la date et l'heure, le navigateur, le système, le type d'appareil, la taille de l'écran, la langue, ainsi que le pays, la région et la ville déduits de votre adresse IP. L'adresse IP parvient au serveur, comme pour toute connexion, mais elle n'est pas enregistrée avec la visite. Elle sert, avec des informations sur votre navigateur, à calculer un identifiant de visiteur qui change chaque jour : deux visites faites à des jours différents ne sont pas reliées entre elles. Ce que vous écrivez dans les formulaires n'est pas mesuré.
+
+**Qui les reçoit.** Les données sont envoyées à audience.infoprj.be, l'adresse de ce serveur, situé à Paris et hébergé par [Hostinger International Ltd.](https://www.hostinger.com/legal/dpa) (Chypre), sous-traitant. Personne d'autre ne les reçoit.
+
+**Combien de temps.** **13 mois**, pour pouvoir comparer un mois à celui de l'année précédente, puis effacement automatique.
+
+**Vos droits.** Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité (articles 15 à 18 et 20 du RGPD). Comme les mesures ne contiennent ni votre nom, ni votre adresse électronique, ni votre adresse IP, le responsable n'est en principe pas en mesure d'y retrouver vos visites, sauf si vous lui donnez des informations qui le permettent (article 11). Vous pouvez aussi vous adresser à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/citoyen/agir/introduire-une-plainte), rue de la Presse 35, 1000 Bruxelles (article 77).
 
 ---
 
