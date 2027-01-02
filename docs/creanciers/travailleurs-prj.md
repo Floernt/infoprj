@@ -10,7 +10,7 @@ public:
 - creancier
 - dirigeant
 published: '2026-12-06'
-updated: '2026-12-23'
+updated: '2027-01-02'
 ---
 # PRJ et travailleurs : salaire, contrat de travail et licenciement
 
