@@ -21,8 +21,28 @@
     } catch (e) { return memoire; }
   }
 
-  // Relue par umami.js avant chaque envoi : un retrait vaut aussitôt, y compris dans les autres onglets.
-  window.ifaAudience = function (type, donnees) { return lire() === "oui" ? donnees : null; };
+  // D'une adresse, seuls partent le chemin et les paramètres de campagne (utm_*) ; de la page d'origine, aucun paramètre.
+  function propre(adresse, utm) {
+    if (!adresse) return "";
+    try {
+      var u = new URL(adresse, location.origin);
+      var q = utm ? u.search.slice(1).split("&").filter(function (x) { return /^utm_(source|medium|campaign|content|term)=/.test(x); }).join("&") : "";
+      return (u.origin === location.origin ? "" : u.origin) + u.pathname + (q ? "?" + q : "");
+    } catch (e) { return ""; }
+  }
+
+  // Appelée par le script d'Umami avant chaque envoi : un retrait vaut aussitôt, y compris dans les autres onglets.
+  // La recherche change l'adresse sans changer de page : une même adresse n'est pas comptée deux fois de suite.
+  var derniere = null;
+  window.ifaAudience = function (type, donnees) {
+    if (lire() !== "oui") return null;
+    var url = propre(donnees.url, true);
+    if (type === "event" && !donnees.name) {
+      if (url === derniere) return null;
+      derniere = url;
+    }
+    return Object.assign({}, donnees, { url: url, referrer: propre(donnees.referrer, false) });
+  };
 
   function charger() {
     if (document.getElementById("ifa-umami")) return;
@@ -33,7 +53,6 @@
     s.dataset.websiteId = "ef5027ef-a4ea-4425-9c49-e516ffab3987";
     s.dataset.hostUrl = "https://audience.infoprj.be";
     s.dataset.domains = "infoprj.be"; // l'aperçu local n'est pas mesuré
-    s.dataset.excludeSearch = "true";
     s.dataset.excludeHash = "true";
     s.dataset.beforeSend = "ifaAudience";
     document.head.appendChild(s);
