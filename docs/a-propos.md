@@ -125,6 +125,24 @@ La législation et la jurisprudence évoluent. Avant d'agir sur une situation pr
 
 ---
 
+## Formulaire de contact { #formulaire }
+
+Le formulaire, présent au pied des pages, sur la page [Contact](contact.md) et sur les fiches des entreprises à reprendre, transmet votre message à Avroy Avocats.
+
+**Qui est responsable.** LF AVOCATS SRL, dont la dénomination commerciale est Avroy Avocats, numéro d'entreprise 0745.693.438, avenue Constantin de Gerlache 41, 4000 Liège. Pour toute question : <a data-ifa-mail data-u="aW5mbw==" data-d="YXZyb3kuYmU=" data-objet="Formulaire d'infoprj.be : mes données" href="../contact/">écrire au responsable</a>.
+
+**Les données.** Votre nom, votre adresse électronique et votre message sont nécessaires : sans eux, il n'est pas possible de vous répondre. Selon le formulaire, vous pouvez y ajouter votre téléphone, votre profil ou l'aide attendue. L'adresse et le titre de la page d'où vous écrivez sont transmis avec le message. Dans ce premier message, n'indiquez que ce qui est utile pour comprendre votre question.
+
+**À quoi elles servent.** À vous répondre, et à rien d'autre : ni prospection, ni revente, ni décision automatisée. La base est votre consentement, donné en cochant la case (article 6, § 1er, a, du RGPD). Vous pouvez le retirer à tout moment en écrivant au responsable ; ce qui a été fait avant le retrait reste licite. Si vous envisagez de confier un dossier au cabinet, la base est la préparation d'un contrat à votre demande (article 6, § 1er, b).
+
+**Qui les reçoit.** Le message passe par un serveur situé en Allemagne, hébergé par Hetzner et géré par un prestataire informatique du cabinet, puis arrive par courriel chez Avroy Avocats. Les prestataires qui gèrent ce serveur et la messagerie du cabinet interviennent comme sous-traitants. Le message peut être transmis à un membre du cabinet si votre demande le concerne.
+
+**Combien de temps.** **Trois ans** au plus après le dernier échange. Si un dossier est ouvert, les règles de conservation propres à la profession d'avocat s'appliquent.
+
+**Vos droits.** Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité (articles 15 à 18 et 20 du RGPD), ou vous adresser à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/citoyen/agir/introduire-une-plainte) (article 77).
+
+---
+
 ## Statistiques de fréquentation { #statistiques }
 
 Si vous l'acceptez, le site mesure son audience, pour savoir quelles pages sont lues, d'où viennent les visiteurs et quelles pages améliorer. Ces statistiques ne servent à rien d'autre : ni publicité, ni prospection, ni revente. Tant que vous n'avez pas accepté, l'outil n'est pas chargé et rien n'est mesuré. Un refus ne change rien à la lecture du site.
@@ -142,6 +160,14 @@ Si vous l'acceptez, le site mesure son audience, pour savoir quelles pages sont 
 **Combien de temps.** **13 mois**, pour pouvoir comparer un mois à celui de l'année précédente, puis effacement automatique.
 
 **Vos droits.** Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement ou leur portabilité (articles 15 à 18 et 20 du RGPD). Comme les mesures ne contiennent ni votre nom, ni votre adresse électronique, ni votre adresse IP, le responsable n'est en principe pas en mesure d'y retrouver vos visites, sauf si vous lui donnez des informations qui le permettent (article 11). Vous pouvez aussi vous adresser à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/citoyen/agir/introduire-une-plainte), rue de la Presse 35, 1000 Bruxelles (article 77).
+
+---
+
+## Hébergement du site { #hebergement }
+
+Le site est hébergé par **GitHub Pages**, un service de GitHub, Inc. (États-Unis). Pour afficher une page, votre navigateur se connecte à GitHub, qui [enregistre et conserve l'adresse IP des visiteurs pour des raisons de sécurité](https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages), selon sa propre [déclaration de confidentialité](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement). Cet hébergement repose sur l'intérêt légitime à rendre le site accessible (article 6, § 1er, f, du RGPD) ; vous pouvez vous y opposer (article 21). GitHub déclare adhérer au cadre de protection des données UE-États-Unis (Data Privacy Framework), qui encadre ce transfert. Je ne reçois de GitHub aucune adresse IP de visiteur.
+
+Sur la page Contact, le plan est fourni par **OpenStreetMap** : votre navigateur s'y connecte pour l'afficher, et ce service reçoit alors votre adresse IP. Les polices de caractères sont hébergées avec le site.
 
 ---
 
